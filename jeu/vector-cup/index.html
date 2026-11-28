@@ -392,7 +392,7 @@ const COL=(a,b)=>'\\begin{pmatrix}'+(typeof a==='number'?nb(a):a)+'\\\\'+(typeof
 const PT=(L,p)=>L+'('+nb(p[0])+'\\,;'+nb(p[1])+')';
 const kTex=k=>k===1?'':k===-1?'-':nb(k);
 function moveTxt(v){const h=v[0]===0?'':(Math.abs(v[0])+' carreau'+(Math.abs(v[0])>1?'x':'')+(v[0]>0?' vers la droite':' vers la gauche'));const w=v[1]===0?'':(Math.abs(v[1])+' carreau'+(Math.abs(v[1])>1?'x':'')+(v[1]>0?' vers le haut':' vers le bas'));return[h,w].filter(Boolean).join(' et ')||'aucun déplacement';}
-const LETTERS='ABCDEFGHKLMNPRSTUVW'.split('');
+const LETTERS='ABCDEFGHKLNPRSTUVW'.split('');
 // ---- construction d'une configuration : rôles -> lettres + positions, pièges, remplissage
 // roles : {nom:{p:[x,y],team:'B'|'R'|'?'}}  ; traps : liste de points occupés si possible par des Rouges
 function build(roles,traps){
@@ -439,11 +439,11 @@ function gTranslation(d){
  else{vt=V(L.P,L.Q);if(d===0)arrows.push({a:roles.P.p,b:roles.Q.p,dash:1});}
  const q={...b,kind:'translation',mode:'pick',holder:L.H,
   tex:inv?'Passe au joueur $M$ tel que $'+L.H+'$ soit l\'image de $M$ par la translation de vecteur $'+vt+'$.':
-   d===0?'Passe à l\'image de $'+L.H+'$ par la translation qui transforme $'+L.P+'$ en $'+L.Q+'$.':'Passe à l\'image de $'+L.H+'$ par la translation de vecteur $'+vt+'$.',
+   d===0?'Passe au joueur $M\'$, image de $'+L.H+'$ par la translation qui transforme $'+L.P+'$ en $'+L.Q+'$.':'Passe au joueur $M\'$, image de $'+L.H+'$ par la translation de vecteur $'+vt+'$.',
   arrows,rule:RULES.translation,
   hintDef:useU?'Compte le déplacement indiqué par la flèche $'+VU('u')+'$ (horizontalement, puis verticalement) et refais-le depuis $'+L.H+'$.':
    inv?'Cherche le point qui, déplacé selon $'+vt+'$, arrive sur $'+L.H+'$.':'Regarde comment on va de $'+L.P+'$ à $'+L.Q+'$ (combien de carreaux à droite/gauche, en haut/bas), puis fais le même trajet depuis $'+L.H+'$.',
-  corr:(useU?'La flèche $'+VU('u')+'$ indique ':'De $'+L.P+'$ à $'+L.Q+'$ : ')+moveTxt(v)+'. '+(inv?'Depuis $'+L.T+'$, ce déplacement mène bien à $'+L.H+'$ : $'+L.H+'$ est l\'image de $'+L.T+'$.':'Depuis $'+L.H+'$, le même déplacement mène à $'+L.T+'$ : $'+V(L.H,L.T)+'='+vt+'$.'),
+  corr:(useU?'La flèche $'+VU('u')+'$ indique ':'De $'+L.P+'$ à $'+L.Q+'$ : ')+moveTxt(v)+'. '+(inv?'Depuis $'+L.T+'$, ce déplacement mène bien à $'+L.H+'$ : $'+L.H+'$ est l\'image de $'+L.T+'$.':'Depuis $'+L.H+'$, le même déplacement mène à $'+L.T+'$ : $'+V(L.H,L.T)+'='+vt+'$, donc $M\'='+L.T+'$.'),
   shot:'Passe translatée'};
  q.L.T=L.T;q.check=pickCheck(q,[[inv?vadd(H,v):vsub(H,v),'Attention au sens : '+(inv?'on cherche le point de départ, pas d\'arrivée.':'la translation va dans le sens de la flèche.')],[vadd(H,[v[0],-v[1]]),'Le déplacement horizontal est bon, mais vérifie le sens vertical.'],[vadd(H,[-v[0],v[1]]),'Le déplacement vertical est bon, mais vérifie le sens horizontal.'],[vadd(H,[v[1],v[0]]),'Tu as échangé les déplacements horizontal et vertical.']]);
  return q;}
@@ -538,12 +538,12 @@ function gTransCoord(d){
  const roles={H:{p:H,team:'B'},T:{p:T,team:'B'}};let P,Q;if(f==='pq'){P=rpt();Q=vadd(P,u);roles.P={p:P,team:'?'};roles.Q={p:Q,team:'?'};}
  const wrong=f==='inv'?vadd(H,u):vsub(H,u);const b=build(roles,[wrong,vadd(H,[u[1],u[0]])]);if(!b)return null;const{L}=b;
  const vt=f==='pq'?V(L.P,L.Q):VU('u');const given=f==='pq'?'$'+PT(L.P,P)+'$ et $'+PT(L.Q,Q)+'$':'$'+VU('u')+COL(u[0],u[1])+'$';
- const q={...b,kind:'transcoord',mode:'coords',holder:L.H,vlab:'M',ans:T,
+ const q={...b,kind:'transcoord',mode:'coords',holder:L.H,vlab:f==='inv'?'M':"M'",ans:T,
   tex:f==='inv'?'$'+PT(L.H,H)+'$ est l\'image du point $M$ par la translation de vecteur '+given+'. Calcule les coordonnées de $M$ : la passe part vers ce point.':
-   'On donne $'+PT(L.H,H)+'$ et '+given+'. Calcule les coordonnées de l\'image $M$ de $'+L.H+'$ par la translation de vecteur $'+vt+'$ : le receveur s\'y trouve.',
-  arrows:[],rule:RULES.transcoord,hintDef:f==='inv'?'Si $'+L.H+'$ est l\'image de $M$, alors $'+V('M',L.H)+'='+vt+'$, donc $x_M=x_{'+L.H+'}-a$.':(f==='pq'?'Calcule d\'abord les coordonnées de $'+vt+'$, puis ':'')+'ajoute-les à celles de $'+L.H+'$.',
-  corr:(f==='pq'?'$'+vt+COL(nb(Q[0])+'-'+nbp(P[0]),nb(Q[1])+'-'+nbp(P[1]))+'='+COL(u[0],u[1])+'$. ':'')+(f==='inv'?'$'+V('M',L.H)+'='+vt+'$ donc $x_M='+nb(H[0])+'-'+nbp(u[0])+'='+nb(T[0])+'$ et $y_M='+nb(H[1])+'-'+nbp(u[1])+'='+nb(T[1])+'$.':'$x_M='+nb(H[0])+'+'+nbp(u[0])+'='+nb(T[0])+'$ et $y_M='+nb(H[1])+'+'+nbp(u[1])+'='+nb(T[1])+'$.')+' Le receveur est $'+L.T+'$.',shot:'Translation éclair'};
- q.L.T=L.T;q.check=r=>veq(r,T)?{ok:1}:veq(r,wrong)?{ok:0,hint:f==='inv'?'Tu as calculé l\'image de $'+L.H+'$, mais $'+L.H+'$ est déjà l\'image : il faut faire le trajet à l\'envers.':'Attention au signe : on ajoute les coordonnées du vecteur.'}:veq(r,u)?{ok:0,hint:'Ce sont les coordonnées du vecteur : il faut celles du point $M$.'}:{ok:0,hint:q.hintDef};return q;}
+   'On donne $'+PT(L.H,H)+'$ et '+given+'. Calcule les coordonnées de l\'image $M\'$ de $'+L.H+'$ par la translation de vecteur $'+vt+'$ : le receveur s\'y trouve.',
+  arrows:[],rule:RULES.transcoord,hintDef:f==='inv'?'Si $'+L.H+'$ est l\'image de $M$, alors $'+V('M',L.H)+'='+vt+'$, donc $x_M=x_{'+L.H+'}-a$.':(f==='pq'?'Calcule d\'abord les coordonnées de $'+vt+'$, puis ':'')+'ajoute-les à celles de $'+L.H+'$ pour obtenir $M\'$.',
+  corr:(f==='pq'?'$'+vt+COL(nb(Q[0])+'-'+nbp(P[0]),nb(Q[1])+'-'+nbp(P[1]))+'='+COL(u[0],u[1])+'$. ':'')+(f==='inv'?'$'+V('M',L.H)+'='+vt+'$ donc $x_M='+nb(H[0])+'-'+nbp(u[0])+'='+nb(T[0])+'$ et $y_M='+nb(H[1])+'-'+nbp(u[1])+'='+nb(T[1])+'$.':'$x_{M\'}='+nb(H[0])+'+'+nbp(u[0])+'='+nb(T[0])+'$ et $y_{M\'}='+nb(H[1])+'+'+nbp(u[1])+'='+nb(T[1])+'$.')+' Le receveur est $'+L.T+'$.',shot:'Translation éclair'};
+ q.L.T=L.T;q.check=r=>veq(r,T)?{ok:1}:veq(r,wrong)?{ok:0,hint:f==='inv'?'Tu as calculé l\'image de $'+L.H+'$, mais $'+L.H+'$ est déjà l\'image : il faut faire le trajet à l\'envers.':'Attention au signe : on ajoute les coordonnées du vecteur.'}:veq(r,u)?{ok:0,hint:'Ce sont les coordonnées du vecteur : il faut celles du point '+(f==='inv'?'$M$':'$M\'$')+'.'}:{ok:0,hint:q.hintDef};return q;}
 // ---------- 2de : OPÉRATIONS ----------
 function gOps(d){
  const forms=d===0?[[1,1],[1,-1],[2,0],[3,0],[-1,0]]:d===1?[[2,1],[1,-2],[2,-1],[-1,2],[3,-1]]:[[3,-2],[.5,1],[-2,-1],[2,-3],[-1,.5],[1.5,-1]];
@@ -693,7 +693,7 @@ const SND={ctx:null,on:true,music:true,master:null,mus:null,sfx:null,crowd:null,
 };
 
 // ===================== VECTOR CUP — MOTEUR =====================
-const VERSION='Version 2 · 28/11/2026';
+const VERSION='Version 3 · 28/11/2026';
 const INSPI='Ambiance librement inspirée de <i>Captain Tsubasa</i> (<i>Olive et Tom</i>) de Yōichi Takahashi. Personnages, équipes et dialogues originaux.';
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
