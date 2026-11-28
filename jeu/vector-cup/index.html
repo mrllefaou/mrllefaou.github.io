@@ -426,6 +426,7 @@ const RULES={
  coordvec:'Coordonnées d\'un vecteur : $'+V('A','B')+COL('x_B-x_A','y_B-y_A')+'$ (extrémité moins origine).',
  transcoord:'Si $M\'$ est l\'image de $M$ par la translation de vecteur $'+VU('u')+COL('a','b')+'$, alors $x_{M\'}=x_M+a$ et $y_{M\'}=y_M+b$.',
  ops:'$'+VU('u')+COL('x','y')+'$ et $'+VU('v')+COL("x'","y'")+'$ : $'+VU('u')+'+'+VU('v')+COL("x+x'","y+y'")+'$ et $k'+VU('u')+COL('kx','ky')+'$.',
+ colin:'$'+VU('u')+COL('x','y')+'$ et $'+VU('v')+COL("x'","y'")+'$ sont colinéaires $\\iff\\det('+VU('u')+','+VU('v')+')=\\begin{vmatrix}x&x\'\\\\y&y\'\\end{vmatrix}=xy\'-x\'y=0$.',
  missing:'$ABCD$ parallélogramme $\\iff '+V('A','B')+'='+V('D','C')+'\\iff$ ces deux vecteurs ont les mêmes coordonnées.'};
 // ---------- 3e : TRANSLATION ----------
 function gTranslation(d){
@@ -589,6 +590,50 @@ function gMissing(d){
   arrows:[],rule:RULES.coordvec+' Deux vecteurs égaux ont les mêmes coordonnées.',hintDef:'Calcule $'+V('A','B')+'$, puis écris $'+V('C','D')+'$ avec l\'inconnue et égale ligne par ligne.',
   corr:'$'+V('A','B')+COL(v[0],v[1])+'$ et $'+V('C','D')+COL((unk==='y'?nb(D[0]):'x')+'-'+nbp(C[0]),(unk==='x'?nb(D[1]):'y')+'-'+nbp(C[1]))+'$. '+(unk!=='y'?'$x-'+nbp(C[0])+'='+nb(v[0])+'$ donc $x='+nb(D[0])+'$. ':'')+(unk!=='x'?'$y-'+nbp(C[1])+'='+nb(v[1])+'$ donc $y='+nb(D[1])+'$.':''),shot:'Frappe de l\'inconnue'};
  q.check=r=>{const ok=unk==='xy'?veq(r,D):Math.abs(r-q.ans)<1e-9;if(ok)return{ok:1};const bad=unk==='x'?C[0]-v[0]:unk==='y'?C[1]-v[1]:null;if(bad!==null&&Math.abs(r-bad)<1e-9)return{ok:0,hint:'Attention au signe : $x-'+nbp(C[0])+'='+nb(v[0])+'$ donne $x='+nb(v[0])+'+'+nbp(C[0])+'$.'};return{ok:0,hint:q.hintDef};};return q;}
+// ---------- 2de : COLINÉARITÉ (déterminant) ----------
+const DET=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function gColin(d){
+ const forms=d===0?['det','det','qcm','align']:d===1?['det','qcm','y','align','para']:['y','align','para','det','y'];const f=PICK(forms);
+ const sm=()=>{let v;do{v=[RI(-5,5),RI(-5,5)];}while(v[0]===0&&v[1]===0);return v;};
+ const DETX='\\det('+VU('u')+','+VU('v')+')';
+ if(f==='det'||f==='qcm'||f==='y'){const H=rpt(),T=rpt();const b=build({H:{p:H,team:'B'},T:{p:T,team:'B'}},[]);if(!b)return null;const{L}=b;let q;
+  if(f==='det'){const u=sm(),v=sm();const dt=DET(u,v);if(d>0&&Math.random()<.4&&dt!==0)return null;
+   q={...b,kind:'colin',mode:'num',holder:L.H,vlab:DETX,ans:dt,tex:'Avant la passe vers $'+L.T+'$ : avec $'+VU('u')+COL(u[0],u[1])+'$ et $'+VU('v')+COL(v[0],v[1])+'$, calcule $'+DETX+'$.',
+    hintDef:'$'+DETX+'=xy\'-x\'y$ : on multiplie « en croix » puis on soustrait.',
+    corr:'$'+DETX+'=\\begin{vmatrix}'+nb(u[0])+'&'+nb(v[0])+'\\\\'+nb(u[1])+'&'+nb(v[1])+'\\end{vmatrix}='+nbp(u[0])+'\\times'+nbp(v[1])+'-'+nbp(v[0])+'\\times'+nbp(u[1])+'='+nb(dt)+'$. '+(dt===0?'Le déterminant est nul : les vecteurs sont colinéaires.':'Il n\'est pas nul : les vecteurs ne sont pas colinéaires.'),shot:'Tir du déterminant'};
+   q.check=r=>Math.abs(r-dt)<1e-9?{ok:1}:Math.abs(r-(u[0]*v[1]+u[1]*v[0]))<1e-9?{ok:0,hint:'C\'est une différence : $xy\'-x\'y$, pas une somme.'}:Math.abs(r+dt)<1e-9?{ok:0,hint:'Attention à l\'ordre : $xy\'-x\'y$ (abscisse de $'+VU('u')+'$ fois ordonnée de $'+VU('v')+'$ en premier).'}:{ok:0,hint:q.hintDef};}
+  if(f==='y'){const ks=d<2?[2,-1,3,-2]:[2,-1,3,-2,.5,-.5,1.5];const k=PICK(ks);const u=sm();if(u[0]===0||u[1]===0)return null;if(!Number.isInteger(k)&&(u[0]%2||u[1]%2))return null;const v=vmul(k,u);if(Math.abs(v[0])>12||Math.abs(v[1])>12)return null;
+   q={...b,kind:'colin',mode:'num',holder:L.H,vlab:'y',ans:v[1],tex:'Pour réussir la passe vers $'+L.T+'$, trouve $y$ tel que $'+VU('u')+COL(u[0],u[1])+'$ et $'+VU('v')+COL(v[0],'y')+'$ soient colinéaires.',
+    hintDef:'Colinéaires $\\iff '+DETX+'=0$ : écris $'+nbp(u[0])+'\\times y-'+nbp(v[0])+'\\times'+nbp(u[1])+'=0$ et résous.',
+    corr:'$'+DETX+'='+nbp(u[0])+'y-'+nbp(v[0])+'\\times'+nbp(u[1])+'='+nb(u[0])+'y-'+nbp(v[0]*u[1])+'$. Il doit être nul : $'+nb(u[0])+'y='+nb(v[0]*u[1])+'$, donc $y='+nb(v[1])+'$. (On a bien $'+VU('v')+'='+nb(k)+VU('u')+'$.)',shot:'Reprise colinéaire'};
+   q.check=r=>Math.abs(r-v[1])<1e-9?{ok:1}:Math.abs(r+v[1])<1e-9?{ok:0,hint:'Attention au signe en résolvant l\'équation.'}:{ok:0,hint:q.hintDef};}
+  if(f==='qcm'){const k=PICK([2,-1,3,-2]);const u=sm();if(u[0]===0||u[1]===0||u[0]===u[1]||u[0]===-u[1])return null;const g=vmul(k,u);
+   const cands=[[g[0],-g[1]],[g[1],g[0]],[g[0]+1,g[1]],[-g[0],g[1]],[g[0],g[1]-1]].filter(w=>DET(w,u)!==0);const ws=SHUF(cands).slice(0,3);if(ws.length<3)return null;
+   const opts=SHUF([[g,1],...ws.map(w=>[w,0])]);
+   q={...b,kind:'colin',mode:'qcm',holder:L.H,opts:opts.map(o=>'$'+COL(o[0][0],o[0][1])+'$'),ans:opts.findIndex(o=>o[1]),tex:'Quel vecteur est colinéaire à $'+VU('u')+COL(u[0],u[1])+'$ ? (la bonne réponse envoie le ballon à $'+L.T+'$)',
+    hintDef:'Calcule le déterminant de $'+VU('u')+'$ avec chaque vecteur proposé : il doit être nul (ou cherche un $k$ tel que $'+VU('v')+'=k'+VU('u')+'$).',
+    corr:'$'+COL(g[0],g[1])+'='+nb(k)+VU('u')+'$ et $\\det='+nbp(u[0])+'\\times'+nbp(g[1])+'-'+nbp(g[0])+'\\times'+nbp(u[1])+'=0$. Pour les autres, le déterminant n\'est pas nul.',shot:'Volée colinéaire'};
+   q.check=r=>r===q.ans?{ok:1}:{ok:0,hint:q.hintDef};}
+  q.L.T=L.T;q.arrows=[];q.rule=RULES.colin;return q;}
+ // alignement / parallélisme avec les joueurs
+ const H=rpt();let w=sm();if(Math.abs(w[0])>3||Math.abs(w[1])>3)return null;const g=Math.abs(gcd(w[0],w[1]));w=[w[0]/g,w[1]/g];
+ let roles,T,P,Q,v;
+ if(f==='align'){const kP=PICK([1,2,-1,-2]),kT=PICK([2,3,-1,-2,-3,1].filter(x=>x!==kP));P=vadd(H,vmul(kP,w));T=vadd(H,vmul(kT,w));roles={H:{p:H,team:'B'},P:{p:P,team:'?'},T:{p:T,team:'B'}};v=vsub(P,H);}
+ else{P=rpt();const kv=PICK([1,2,-1]);v=vmul(kv,w);Q=vadd(P,v);const kT=PICK([1,-1,2,-2]);T=vadd(H,vmul(kT,w));if(DET(vsub(H,P),v)===0)return null;roles={H:{p:H,team:'B'},P:{p:P,team:'?'},Q:{p:Q,team:'?'},T:{p:T,team:'B'}};}
+ const near=[vadd(T,[1,1]),vadd(T,[-1,-1]),vadd(T,[1,-1]),vadd(H,vadd(vmul(2,w),[1,0]))];
+ const b=build(roles,near);if(!b)return null;const{L}=b;
+ // unicité : aucun autre joueur aligné / donnant une droite parallèle
+ for(const o of b.pts){if(o.l===L.T||o.l===L.H||o.l===L.P||(L.Q&&o.l===L.Q))continue;if(DET(vsub([o.x,o.y],H),w)===0)return null;}
+ if(f==='align'){const q={...b,kind:'colin',mode:'pick',holder:L.H,tex:'Passe au joueur $M$ aligné avec $'+L.H+'$ et $'+L.P+'$'+(d>0?' (vérifie avec le déterminant de $'+V(L.H,L.P)+'$ et $'+V(L.H,'M')+'$).':'.'),arrows:[],rule:RULES.colin+' Trois points $A$, $B$, $C$ sont alignés $\\iff '+V('A','B')+'$ et $'+V('A','C')+'$ sont colinéaires.',
+   hintDef:'Les points $'+L.H+'$, $'+L.P+'$, $M$ sont alignés si $\\det('+V(L.H,L.P)+','+V(L.H,'M')+')=0$.',
+   corr:'$'+V(L.H,L.P)+COL(v[0],v[1])+'$ et $'+V(L.H,L.T)+COL(T[0]-H[0],T[1]-H[1])+'$ : $\\det='+nbp(v[0])+'\\times'+nbp(T[1]-H[1])+'-'+nbp(T[0]-H[0])+'\\times'+nbp(v[1])+'=0$, donc $'+L.H+'$, $'+L.P+'$ et $'+L.T+'$ sont alignés. Pour les autres joueurs, le déterminant n\'est pas nul.',shot:'Frappe alignée'};
+  q.L.T=L.T;q.check=pickCheck(q,[[P,'$M$ doit être un autre joueur que $'+L.P+'$ : cherche un troisième point sur la droite $('+L.H+L.P+')$.']]);return q;}
+ const q={...b,kind:'colin',mode:'pick',holder:L.H,tex:'Passe au joueur $M$ tel que la droite $('+L.H+'M)$ soit parallèle à $('+L.P+L.Q+')$.',arrows:d===0?[{a:P,b:Q,dash:1,seg:1}]:[],rule:RULES.colin+' Deux droites $(AB)$ et $(CD)$ sont parallèles $\\iff '+V('A','B')+'$ et $'+V('C','D')+'$ sont colinéaires.',
+  hintDef:'Cherche $M$ tel que $\\det('+V(L.P,L.Q)+','+V(L.H,'M')+')=0$.',
+  corr:'$'+V(L.P,L.Q)+COL(v[0],v[1])+'$ et $'+V(L.H,L.T)+COL(T[0]-H[0],T[1]-H[1])+'$ : $\\det='+nbp(v[0])+'\\times'+nbp(T[1]-H[1])+'-'+nbp(T[0]-H[0])+'\\times'+nbp(v[1])+'=0$, donc $('+L.H+L.T+')\\parallel('+L.P+L.Q+')$.',shot:'Passe parallèle'};
+ q.L.T=L.T;q.check=pickCheck(q,[]);return q;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function gDemi2(d){return Math.random()<.5?gMissing(d):gColin(d);}
 // ---------- tableau des matchs ----------
 const MATCHES={
  '3e':[{id:'poules',nom:'Phase de poules',notion:'Translation',gens:[gTranslation],adv:'les Rouges de Scalairie'},
@@ -599,12 +644,12 @@ const MATCHES={
  '2de':[{id:'poules',nom:'Phase de poules',notion:'Coordonnées d\'un vecteur',gens:[gCoordVec]},
   {id:'huitieme',nom:'Huitième de finale',notion:'Translation et coordonnées',gens:[gTransCoord]},
   {id:'quart',nom:'Quart de finale',notion:'Somme · produit par un réel (coordonnées)',gens:[gOps]},
-  {id:'demi',nom:'Demi-finale',notion:'Valeurs manquantes · égalités de vecteurs',gens:[gMissing]},
-  {id:'finale',nom:'Finale',notion:'Toutes les notions (3e + 2de)',gens:[gCoordVec,gTransCoord,gOps,gMissing,gChasles,gSommeProduit]}]};
+  {id:'demi',nom:'Demi-finale',notion:'Valeurs manquantes · colinéarité',gens:[gMissing,gColin]},
+  {id:'finale',nom:'Finale',notion:'Toutes les notions (3e + 2de)',gens:[gCoordVec,gTransCoord,gOps,gMissing,gColin,gChasles,gSommeProduit]}]};
 function makeQuestion(classe,mi,lvl,qi){const m=MATCHES[classe][mi];let d=lvl;if(lvl<2&&qi>=12&&Math.random()<.35)d=lvl+1;if(lvl>0&&qi<3&&Math.random()<.5)d=lvl-1;
  const g=m.gens.length>1?m.gens[qi%m.gens.length===0?Math.floor(Math.random()*m.gens.length):Math.floor(Math.random()*m.gens.length)]:m.gens[0];const q=tryGen(g,d);q.d=d;return q;}
 function parseNum(s){s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'');if(!s)return NaN;const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return parseFloat(m[1])/parseFloat(m[2]);if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s);}
-if(false)module.exports={MATCHES,makeQuestion,parseNum,tryGen,gTranslation,gEgalite,gChasles,gSommeProduit,gCoordVec,gTransCoord,gOps,gMissing,far,GK,inb};
+if(false)module.exports={gColin,MATCHES,makeQuestion,parseNum,tryGen,gTranslation,gEgalite,gChasles,gSommeProduit,gCoordVec,gTransCoord,gOps,gMissing,far,GK,inb};
 
 // ===================== SON (Web Audio, tout synthétisé) =====================
 const SND={ctx:null,on:true,music:true,master:null,mus:null,sfx:null,crowd:null,rainG:null,noiseBuf:null,chantT:null,ferveur:.5,
@@ -693,7 +738,7 @@ const SND={ctx:null,on:true,music:true,master:null,mus:null,sfx:null,crowd:null,
 };
 
 // ===================== VECTOR CUP — MOTEUR =====================
-const VERSION='Version 4 · 28/11/2026';
+const VERSION='Version 5 · 28/11/2026';
 const INSPI='Ambiance librement inspirée de <i>Captain Tsubasa</i> (<i>Olive et Tom</i>) de Yōichi Takahashi. Personnages, équipes et dialogues originaux.';
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
@@ -817,7 +862,7 @@ async function setupQuestion(q){G.q=q;G.arrows=[];G.showAns=null;G.players.forEa
  if(G.ball.owner!==holderP.id){G.ball.visible=true;await fly([holderP.x+.3,holderP.y-.1],500,18);ballAt(holderP);}
  G.arrows=q.arrows||[];}
 function renderQ(){const q=G.q;const box=$('answer');$('fb').textContent='';$('fb').className='';
- $('qnum').textContent=(G.pen?'Tir au but · ':'Passe '+(G.qi+1)+'/'+G.nQ+' · ')+({translation:'Translation',egalite:'Égalité de vecteurs',chasles:'Relation de Chasles',produit:'Produit par un réel',somme:'Somme de vecteurs',coordvec:'Coordonnées d\'un vecteur',transcoord:'Translation et coordonnées',ops:'Calcul de vecteurs',missing:'Valeurs manquantes'}[q.kind]);
+ $('qnum').textContent=(G.pen?'Tir au but · ':'Passe '+(G.qi+1)+'/'+G.nQ+' · ')+({translation:'Translation',egalite:'Égalité de vecteurs',chasles:'Relation de Chasles',produit:'Produit par un réel',somme:'Somme de vecteurs',coordvec:'Coordonnées d\'un vecteur',transcoord:'Translation et coordonnées',ops:'Calcul de vecteurs',missing:'Valeurs manquantes',colin:'Colinéarité'}[q.kind]);
  updTries();let txt=q.tex;if(G.pen)txt=(G.pen.side==='B'?'🥅 <b>Tir au but des Bleus</b> — réponds juste pour marquer ! ':'🧤 <b>Tir des Rouges</b> — réponds juste et Kwame arrête le tir ! ')+'<br>'+txt;
  $('qtext').innerHTML=tex(txt);box.innerHTML='';
  if(q.mode==='pick'){box.innerHTML='<div class="inst">👆 Touche le joueur qui doit recevoir le ballon (ou tape sa lettre au clavier).</div>';}
