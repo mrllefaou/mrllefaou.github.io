@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Stat Market — Au Bon Pourcent</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<style>
+@font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700}
+*{box-sizing:border-box}
+html,body{margin:0;color:#23302a;font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#20443a,#162a33 60%,#121c26)}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;color:#e8f3ee;font-size:15px}
+.top a{color:#ffd86b;text-decoration:none;font-weight:600}
+.top a:hover{text-decoration:underline}
+.top .t{margin-left:auto;opacity:.75;font-size:13px}
+#app{display:flex;gap:16px;max-width:1360px;margin:0 auto 16px;padding:0 14px;align-items:flex-start}
+#scrw{flex:1.35;min-width:0;position:sticky;top:8px}
+#hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(32,90,66,.92);color:#fff;border-radius:16px 16px 0 0;padding:6px 10px;font-weight:600;font-size:16px;backdrop-filter:blur(4px)}
+#hud .sp{flex:1}
+#hud .hb{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.22);border-radius:10px;padding:2px 9px}
+#hud button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:4px 9px;font:inherit;font-size:15px;cursor:pointer}
+#hud button.off{opacity:.4}
+#hud button:hover{background:rgba(255,255,255,.3)}
+.stars{color:#ffd23f;letter-spacing:1px}.stars .vide{color:rgba(255,255,255,.25)}
+#scr{position:relative;border-radius:0 0 16px 16px;overflow:hidden;background:#a8c4d6;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#dio,#dio svg{display:block;width:100%;height:100%}
+#fx{position:absolute;inset:0;pointer-events:none}
+.coin{position:absolute;width:5.2%;aspect-ratio:1;margin:-2.6% 0 0 -2.6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 45%,#c9961d);box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 0 0 3px #e0ad2a;pointer-events:auto;cursor:pointer;animation:pop .45s ease-out both;display:flex;align-items:center;justify-content:center;color:#a07010;font-weight:700;font-size:clamp(10px,1.4vw,16px)}
+.coin.got{animation:fly .6s ease-in forwards}
+@keyframes pop{0%{transform:scale(0) translateY(0)}60%{transform:scale(1.2) translateY(-30%)}100%{transform:scale(1) translateY(0)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+#titre{position:absolute;left:0;right:0;top:36%;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#titre.on{opacity:1}
+#titre span{display:inline-block;background:rgba(255,255,255,.9);color:#215e43;border-radius:18px;padding:10px 28px;font-size:clamp(22px,4vw,46px);font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#titre small{display:block;font-size:.45em;color:#6a7a70;font-weight:500}
+#patience{position:absolute;left:3%;top:4%;width:30%;height:12px;background:rgba(255,255,255,.6);border-radius:8px;overflow:hidden;display:none}
+#patience i{display:block;height:100%;background:linear-gradient(90deg,#f2b632,#3aa56b);transition:width .25s linear}
+#patience b{position:absolute;left:8px;top:-2px;font-size:11px;color:#234;line-height:16px}
+#pan{flex:1;min-width:320px;max-width:560px;background:#fffaf0;border-radius:18px;padding:14px 16px;min-height:300px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#pan h1{margin:0 0 2px;font-size:34px;color:#215e43;letter-spacing:.5px}
+#pan h2{margin:4px 0 8px;font-size:20px;color:#215e43}
+#pan h3{margin:12px 0 6px;font-size:16px;color:#215e43}
+#pan p{margin:6px 0;line-height:1.45}
+.small{font-size:13px;color:#5b6a62}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.b{background:#fff;border:2px solid #2f8f5b;color:#215e43;border-radius:12px;padding:8px 14px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.b:hover{background:#eaf6ef}
+.b.pri{background:#2f8f5b;color:#fff}.b.pri:hover{background:#25774b}
+.b.sel{background:#2f8f5b;color:#fff}
+.b.ghost{border-color:#b8c4bc;color:#4a5a52}
+.b:disabled{opacity:.45;cursor:default}
+.lvl{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}
+.lvl b{font-size:17px}.lvl .d{display:block;font-weight:400;font-size:13px;color:#4a5a52;margin-top:2px}
+.lvl:hover .d,.lvl.sel .d{color:inherit}
+.lou-choix{display:flex;gap:10px}
+.lou-choix button{width:92px;padding:4px;border-radius:14px}
+.lou-choix svg{width:80px;height:82px;display:block}
+.dlg{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}
+.dlg .ptw{flex:none;width:86px;height:88px;border-radius:18px;background:linear-gradient(#e4f1f6,#cfe3ee);overflow:hidden;box-shadow:inset 0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.15);position:relative}
+.dlg .ptw.visio{background:linear-gradient(#ffe9f0,#f6cfdc)}
+.dlg .ptw.visio:after{content:"VISIO";position:absolute;left:5px;top:5px;background:#e2453a;color:#fff;font-size:9px;font-weight:700;border-radius:4px;padding:1px 4px}
+.dlg .ptw svg{width:100%;height:100%}
+.dlg .bub{flex:1;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.12);position:relative;line-height:1.45}
+.dlg .bub:before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.dlg .nm{display:block;font-weight:700;color:#c4572a;font-size:14px}
+.qcard{background:#f3f8f4;border-radius:14px;padding:10px 12px;margin:8px 0}
+.qcard .tries{float:right;font-size:13px;color:#5b6a62}
+.qcard .tries i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3aa56b;margin-left:3px}
+.qcard .tries i.used{background:#d8dcd8}
+.arr{font-size:13px;color:#5b6a62;white-space:nowrap}
+.alt{color:#5b6a62;font-size:14px}
+.ans{display:flex;gap:6px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+.ans input{font:inherit;font-size:22px;width:9em;max-width:60%;padding:6px 10px;border:2px solid #2f8f5b;border-radius:10px;background:#fff;text-align:right}
+.ans .u{font-size:22px;font-weight:600;color:#215e43;min-width:1em}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;max-width:330px;background:#dfe5e8;padding:8px;border-radius:14px;box-shadow:inset 0 2px 0 #fff}
+.pad button{font:inherit;font-size:19px;font-weight:600;padding:8px 0;border-radius:9px;border:0;background:#fff;box-shadow:0 2px 0 #b8c0c6;cursor:pointer;color:#23302a}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.pad .ok{background:#3fb36b;color:#fff;box-shadow:0 2px 0 #2a8a4e}.pad .c{background:#e2574c;color:#fff;box-shadow:0 2px 0 #b03a30}.pad .op{background:#f2b632;box-shadow:0 2px 0 #c08a1a}
+.qcm{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.qcm button{text-align:left}
+.qcm button.bad{border-color:#e2574c;color:#a33;background:#fff3f1}
+.qcm button.good{border-color:#2f8f5b;background:#e1f4e8}
+.fb{margin:8px 0;padding:8px 12px;border-radius:12px;display:none;line-height:1.45}
+.fb.ok{display:block;background:#e1f4e8;color:#1d5a3a}
+.fb.ko{display:block;background:#fff1e6;color:#8a3a10}
+.fb.mid{display:block;background:#fff8d6;color:#6a5410}
+.rap{display:none;margin:8px 0;padding:8px 12px;border-left:4px solid #4f9dd9;background:#eef6fd;border-radius:6px;font-size:14px;line-height:1.45}
+.rap.on{display:block}
+.corr{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;border:2px dashed #2f8f5b;line-height:1.6}
+.tickets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tk{background:#fff;border:1px dashed #b8b0a0;border-radius:4px;padding:4px 8px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.08);min-width:64px;text-align:center}
+.tk .tkn{display:block;font-size:10px;color:#8a8a80}
+.tk2{display:flex;gap:12px;flex-wrap:wrap}.tk2>div{flex:1;min-width:160px}
+.tab{border-collapse:collapse;margin:8px 0;font-size:15px;background:#fff}
+.tab th,.tab td{border:1px solid #c8d0c8;padding:4px 10px;text-align:center}
+.tab th{background:#e8f2ec;text-align:left;font-weight:600}
+.chart{width:100%;max-width:440px;display:block;margin:6px 0;border-radius:8px}
+.code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:17px;background:#fff;border:2px dashed #2f8f5b;border-radius:10px;padding:6px 10px;display:inline-block;letter-spacing:1px;user-select:all}
+.shop{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+.shop .it{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.shop .it .ic{font-size:24px;width:32px;text-align:center}
+.shop .it .tx{flex:1;font-size:14px;line-height:1.3}.shop .it .tx b{font-size:15px}
+.shop .it .pr{font-weight:700;color:#a07010;white-space:nowrap}
+.shop .it.owned{opacity:.6}
+.promo{background:#e2453a;color:#fff;border-radius:6px;padding:0 5px;font-size:12px;font-weight:700;margin-left:4px}
+.bilan{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0}
+.bilan div{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dotted #d8dcd8}
+.calc{position:fixed;right:16px;bottom:16px;width:250px;background:#2a3038;border-radius:16px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.calc.on{display:block}
+.calc .scr{background:#c9e8cf;border-radius:8px;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace;text-align:right;margin-bottom:8px}
+.calc .scr input{width:100%;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;outline:none}
+.calc .scr .res{font-size:20px;font-weight:700;min-height:24px}
+.calc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.calc button{font:inherit;font-size:16px;padding:7px 0;border:0;border-radius:7px;background:#4a525e;color:#fff;cursor:pointer}
+.calc button.o{background:#f2b632;color:#222}.calc button.e{background:#3fb36b}.calc button.c{background:#e2574c}
+.calc .hd{display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:6px}
+.calc .hd button{background:none;padding:0 4px;font-size:16px}
+#ov{position:fixed;inset:0;background:rgba(10,20,24,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+#ov[hidden]{display:none}
+#ov .box{background:#fffaf0;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#215e43;color:#fff;border-radius:12px;padding:8px 16px;z-index:60;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+.mention{font-size:12px;color:#6a7a70;margin-top:12px;line-height:1.4}
+.notions{font-size:13px;color:#4a5a52;margin:4px 0 0;padding-left:18px}
+.scene-ctl{display:flex;gap:8px;margin-bottom:8px}
+.narr{font-size:17px;line-height:1.5}
+/* animations du diorama et des portraits */
+.dio .bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+.dio .clign{animation:clign 1.6s ease-in-out infinite}
+@keyframes clign{50%{opacity:.35}}
+.dio .neon{animation:neon 3s infinite}
+@keyframes neon{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.5}}
+.dio .pluie{animation:pluie .5s linear infinite}
+@keyframes pluie{from{transform:translate(0,-8px)}to{transform:translate(-2px,8px)}}
+.dio .neige{animation:neige 3s linear infinite}
+@keyframes neige{from{transform:translate(0,-10px)}to{transform:translate(3px,14px)}}
+.dio .vapeur{animation:vap 2s ease-in-out infinite}
+@keyframes vap{50%{opacity:.2;transform:translateY(-3px)}}
+.dio .mood{animation:moodpop .4s ease-out both}
+@keyframes moodpop{from{transform:scale(0)}}
+.dio .chat .queue{animation:queue 3s ease-in-out infinite;transform-origin:58px 70px}
+@keyframes queue{50%{transform:rotate(8deg)}}
+.pt .pt-in{transform-origin:100px 205px}
+.emo-joie .pt-in,.emo-rire .pt-in{animation:sautille .6s ease-in-out 3}
+@keyframes sautille{50%{transform:translateY(-6px)}}
+.emo-triste .pt-in{animation:affaisse 1.2s ease-out forwards}
+@keyframes affaisse{to{transform:translateY(5px) scale(.98)}}
+.emo-grimace .pt-in{animation:tremble .12s linear 8}
+@keyframes tremble{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.emo-surpris .pt-in{animation:surpris .35s ease-out}
+@keyframes surpris{40%{transform:translateY(-8px)}}
+.emo-sourire .pt-in{animation:hoche 1s ease-in-out 2}
+@keyframes hoche{50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1000px){
+ #app{flex-direction:column;align-items:stretch;padding:0 8px}
+ #scrw{position:static}
+ #pan{max-width:none;min-width:0}
+ .top .t{display:none}
+}
+@media (max-width:520px){#pan{padding:10px}.pad button{font-size:17px;padding:7px 0}#hud{font-size:14px}.ans input{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span>🛒 Stat Market</span><span class="t">Statistiques et pourcentages · 3e – 2de</span></div>
+<div id="app">
+ <div id="scrw">
+  <div id="hud"><span class="hb" id="hJour">Stat Market</span><span class="hb stars" id="hStars"></span><span class="hb" id="hCoins"></span><span class="sp"></span>
+   <button id="bCalc" title="Calculatrice" hidden>🧮</button><button id="bMus" title="Musique">🎵</button><button id="bSon" title="Tout le son">🔊</button><button id="bPause" title="Pause" hidden>⏸ Pause</button></div>
+  <div id="scr"><div id="dio"></div><div id="fx"></div><div id="patience"><i></i><b>Pourboire</b></div><div id="titre"></div></div>
+ </div>
+ <div id="pan"></div>
+</div>
+<div class="calc" id="calc"><div class="hd"><span>🧮 Calculatrice</span><button id="calcX" title="Fermer">✕</button></div><div class="scr"><input id="calcIn" autocomplete="off" aria-label="Calcul"><div class="res" id="calcRes"></div></div><div class="g" id="calcG"></div></div>
+<div id="ov" hidden><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ======================================================================
+   Stat Market — moteur de questions (statistiques et pourcentages)
+   Classe : "3e" | "2de" ; niveau : 0 Petit commerce, 1 Supérette, 2 Hypermarché
+   ====================================================================== */
+var ST=(function(){
+"use strict";
+/* ---------- hasard reproductible ---------- */
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function shuffle(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const R2=x=>Math.round(x*100+1e-9*Math.sign(x))/100, R1=x=>Math.round(x*10+1e-9*Math.sign(x))/10;
+const near=(a,b,t)=>Math.abs(a-b)<=t+1e-9;
+/* ---------- écriture des nombres ---------- */
+function fmt(x,dec){
+ if(dec===undefined){dec=0;while(dec<4&&Math.abs(x*Math.pow(10,dec)-Math.round(x*Math.pow(10,dec)))>1e-7)dec++;}
+ let s=Math.abs(x).toFixed(dec);let [i,d]=s.split(".");
+ i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+ return (x<-1e-12?"−":"")+i+(d?","+d:"");
+}
+const eur=x=>{const ent=Math.abs(x-Math.round(x))<1e-9;return fmt(x,ent?0:2)+" €";};
+const eur2=x=>fmt(x,2)+" €";
+const pc=x=>fmt(x)+" %";
+const sg=x=>(x>0?"+":"")+fmt(x);
+const cm=x=>fmt(x);
+/* ---------- lecture d'une réponse ---------- */
+function parse(str){
+ if(str==null)return NaN;let s=String(str).trim().replace(/[\s  ]/g,"").replace(/[€%°]/g,"").replace(/euros?/i,"").replace(/[−–]/g,"-").replace(",",".");
+ if(s==="")return NaN;
+ if(/^[+-]?\d+\/\d+$/.test(s)){const [a,b]=s.split("/");return +a/+b;}
+ if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+ return parseFloat(s);
+}
+/* ---------- notions : nom + rappel de cours ---------- */
+const NOTIONS={
+ pct:["Calculer un pourcentage d'une quantité","t % d'une quantité = quantité × t ÷ 100. Par exemple 10 % de 40 € = 40 × 10 ÷ 100 = 4 €."],
+ remise:["Diminuer de t %","Diminuer de t % revient à multiplier par (1 − t/100). Par exemple −25 % : prix × 0,75."],
+ hausse:["Augmenter de t %","Augmenter de t % revient à multiplier par (1 + t/100). Par exemple +10 % : prix × 1,1."],
+ calcpct:["Calculer un pourcentage","Pourcentage = partie ÷ total × 100. Une remise ou une hausse en % se calcule toujours par rapport à la valeur de départ."],
+ promo2e:["Promotion « 2e à −50 % »","« 2e à −50 % » : le 1er article est au prix normal, seul le 2e est à moitié prix."],
+ offres:["Comparer des offres","Pour comparer deux promotions, on calcule le prix payé dans chaque cas, pour le même achat."],
+ debat:["Pourcentages successifs","Deux remises successives ne s'additionnent pas : la 2e s'applique au prix déjà réduit."],
+ moitie:["Retrouver le prix avant « moitié prix »","À moitié prix, on paie la moitié : le prix de départ est le double du prix payé."],
+ coef:["Coefficient multiplicateur","Hausse de t % : CM = 1 + t/100. Baisse de t % : CM = 1 − t/100. Taux = (CM − 1) × 100."],
+ taux:["Taux d'évolution","Taux d'évolution = (valeur d'arrivée − valeur de départ) ÷ valeur de départ × 100 = (CM − 1) × 100."],
+ recip:["Évolution réciproque","Pour revenir à la valeur de départ, on divise par le coefficient : CM réciproque = 1 ÷ CM. Ce n'est pas le taux opposé !"],
+ succ:["Évolutions successives","Pour des évolutions successives, on multiplie les coefficients : CM global = CM1 × CM2. Les taux ne s'additionnent pas."],
+ effectif:["Effectifs","L'effectif d'une valeur est le nombre de fois où elle apparaît. Sur un diagramme en bâtons, c'est la hauteur du bâton."],
+ frequence:["Fréquences","Fréquence = effectif ÷ effectif total. En pourcentage : × 100."],
+ moyenne:["Moyenne","Moyenne = somme des valeurs ÷ nombre de valeurs."],
+ mediane:["Médiane","On range les valeurs dans l'ordre croissant. Effectif impair : la valeur du milieu. Effectif pair : la moyenne des deux valeurs du milieu."],
+ etendue:["Étendue","Étendue = plus grande valeur − plus petite valeur."],
+ circulaire:["Diagramme circulaire","Angle du secteur = fréquence × 360°. Par exemple 25 % → 0,25 × 360 = 90°."],
+ moypond:["Moyenne pondérée","Moyenne pondérée = (somme des valeurs × effectifs) ÷ effectif total."],
+ ecc:["Effectifs cumulés croissants","L'ECC d'une valeur = nombre de valeurs inférieures ou égales à elle : on additionne les effectifs depuis le début."],
+ fcc:["Fréquences cumulées croissantes","FCC = ECC ÷ effectif total. Sur la courbe des FCC, on part de la fréquence sur l'axe vertical et on lit la valeur sur l'axe horizontal."],
+ histo:["Histogramme","Dans un histogramme à classes de même amplitude, la hauteur de chaque rectangle représente l'effectif de la classe."],
+ dispersion:["Comparer deux séries","La moyenne ou la médiane indiquent un niveau ; l'étendue mesure la dispersion (l'écart entre extrêmes)."]
+};
+/* ---------- tirages de nombres selon le niveau ---------- */
+// remise / hausse : prix P (en €) et taux t tels que le résultat soit « propre » selon le niveau
+function prixTaux(r,lv,kind){
+ if(lv===0){
+  const t=pick(r,[10,25,50]);
+  const base=t===25?pick(r,[20,40,60,80,100]):t===50?pick(r,[8,12,16,20,30,40,50]):pick(r,[10,20,30,40,50,60,80]);
+  return {P:base,t};
+ }
+ if(lv===1){
+  const t=pick(r,kind==="hausse"?[5,10,15,20,30]:[15,20,30,35,40,5,10]);
+  // prix en multiples de 0,20 € → résultat au centime exact
+  const P=R2(ri(r,10,90)*0.2+ (r()<.5?0:0));
+  return {P:Math.max(2,P),t};
+ }
+ const t=pick(r,kind==="hausse"?[7,12,3,8,18,2.5,4]:[12,18,7,35,22,15,33,12.5]);
+ const P=R2(ri(r,300,9800)/100);
+ return {P,t};
+}
+const ARR2="(arrondi au centime)";
+function roundingNote(lv){return lv===2?" <span class='arr'>"+ARR2+"</span>":"";}
+/* produits pour habiller les énoncés */
+const PRODS={s:["le pot de confiture","la baguette tradition","le litre de lait bio","la boîte d'œufs","le savon de Marseille","la tablette de chocolat noir","le paquet de pâtes fraîches","le kilo de pommes","la bouteille de jus de pomme","le paquet de biscuits au beurre","le kilo de clémentines"],
+ m:["le pot de miel de lavande","le paquet de café en grains","la bouteille d'huile d'olive","le fromage de chèvre","le sac de riz basmati","la boîte de chocolats","le coffret de thés","le morceau de comté"],
+ l:["le panier garni","le colis de légumes bio","le plateau de fromages","la commande du restaurant de Tom","le coffret cadeau gourmand","la commande de Yasmine pour le chantier","le grand panier de Noël"]};
+function prod(r,P){return pick(r,P<8?PRODS.s:P<=30?PRODS.m:PRODS.l);}
+const PROD=PRODS.m;
+/* =====================================================================
+   GÉNÉRATEURS : chacun renvoie un objet question
+   q = {notion, kind:'num'|'qcm', prompt, unit, ans, tol, traps:[[v,msg]], corr, choices, ok, chart, round}
+   ===================================================================== */
+const G={};
+// ---------- 3e : pourcentage d'une quantité
+G.pct=(r,lv,ctx)=>{
+ let {P,t}=prixTaux(r,lv,"hausse");const vv=ctx&&ctx.v!=null?ctx.v:ri(r,0,2);
+ if(vv===2&&lv===0){t=10;P=pick(r,[20,30,40,50,60,80]);}if(vv===2&&lv===1){t=pick(r,[5,10,15]);}
+ const a=lv===2?R2(P*t/100):P*t/100;
+ const p=prod(r,P);
+ const variants=[
+  ()=>`Sur ${p} à <b>${eur(P)}</b>, la remise est de <b>${pc(t)}</b>. Elle représente combien d'euros ?`,
+  ()=>`Rosa annonce une hausse de <b>${pc(t)}</b> sur ${p}, qui coûte <b>${eur(P)}</b>. De combien d'euros le prix augmente-t-il ?`,
+  ()=>`Je laisse <b>${pc(t)}</b> de pourboire sur un panier de <b>${eur(P)}</b>, ça fait combien ?`];
+ return {notion:"pct",kind:"num",prompt:variants[vv]()+roundingNote(lv),unit:"€",ans:a,tol:.005,
+  traps:[[R2(P*(1-t/100)),"Tu as calculé le prix après remise. On demande seulement le <b>montant</b> du pourcentage."],[R2(P*(1+t/100)),"Tu as calculé le nouveau prix. On demande seulement le <b>montant</b> en euros."],[R2(P/t),"Il faut multiplier par t puis diviser par 100 (et pas diviser par t)."],[t,"Ce n'est pas le pourcentage lui-même : calcule "+fmt(t)+" % de "+eur(P)+"."]],
+  corr:`${fmt(t)} % de ${eur(P)} = ${fmt(P)} × ${fmt(t)} ÷ 100 = <b>${eur(a)}</b>`};
+};
+// ---------- remise : prix soldé
+G.remise=(r,lv,ctx)=>{
+ const {P,t}=prixTaux(r,lv,"remise");const a=R2(P*(1-t/100));const p=prod(r,P);
+ const variants=[
+  ()=>`${cap(p)} est à <b>${eur(P)}</b>, avec <b>−${pc(t)}</b>. Il me revient à combien ?`,
+  ()=>`Soldes ! ${cap(p)} à <b>${eur(P)}</b> passe à <b>−${pc(t)}</b>. Quel est le nouveau prix ?`,
+  ()=>`J'ai un bon de réduction de <b>${pc(t)}</b> sur ${p} à <b>${eur(P)}</b>. Je paie combien ?`];
+ return {notion:"remise",kind:"num",prompt:pick(r,variants)()+roundingNote(lv),unit:"€",ans:a,tol:.005,
+  traps:[[R2(P*t/100),"Tu as calculé le <b>montant de la remise</b>. Il faut encore l'enlever du prix de départ."],[R2(P*(1+t/100)),"C'est une remise : le prix doit <b>baisser</b>, pas augmenter."],[R2(P-t),"−"+fmt(t)+" %, ce n'est pas −"+fmt(t)+" € ! Calcule d'abord "+fmt(t)+" % du prix."],[R2(P*t/100*(1-t/100)),"Le pourcentage s'applique au prix de départ."]],
+  corr:`Remise : ${fmt(P)} × ${fmt(t)} ÷ 100 = ${eur(R2(P*t/100))}<br>Prix payé : ${eur(P)} − ${eur(R2(P*t/100))} = <b>${eur(a)}</b><br><span class='alt'>ou directement : ${fmt(P)} × ${cm(1-t/100)} = ${eur(a)}</span>`};
+};
+// ---------- hausse : nouveau prix
+G.hausse=(r,lv,ctx)=>{
+ const {P,t}=prixTaux(r,lv,"hausse");const a=R2(P*(1+t/100));const p=prod(r,P);
+ const variants=[
+  ()=>`Rosa : « Mon fournisseur augmente ${p} de <b>${pc(t)}</b>. » Ancien prix : <b>${eur(P)}</b>. Quel est le nouveau prix ?`,
+  ()=>`${cap(p)} à <b>${eur(P)}</b> augmente de <b>${pc(t)}</b>. Quel prix écrire sur la nouvelle étiquette ?`];
+ return {notion:"hausse",kind:"num",prompt:pick(r,variants)()+roundingNote(lv),unit:"€",ans:a,tol:.005,
+  traps:[[R2(P*t/100),"Tu as calculé le <b>montant de la hausse</b>. Il faut encore l'ajouter au prix de départ."],[R2(P*(1-t/100)),"C'est une hausse : le prix doit <b>augmenter</b>."],[R2(P+t),"+"+fmt(t)+" %, ce n'est pas +"+fmt(t)+" € ! Calcule d'abord "+fmt(t)+" % du prix."]],
+  corr:`Hausse : ${fmt(P)} × ${fmt(t)} ÷ 100 = ${eur(R2(P*t/100))}<br>Nouveau prix : ${eur(P)} + ${eur(R2(P*t/100))} = <b>${eur(a)}</b><br><span class='alt'>ou directement : ${fmt(P)} × ${cm(1+t/100)} = ${eur(a)}</span>`};
+};
+// ---------- calculer un pourcentage (part ou remise en %)
+G.calcpct=(r,lv,ctx)=>{
+ const mode=ctx&&ctx.mode||pick(r,["remise","part"]);
+ if(mode==="remise"){
+  let P,t;
+  if(lv===0){t=pick(r,[10,20,25,50]);P=pick(r,[20,40,60,80,100]);}else if(lv===1){t=pick(r,[5,15,20,30,35,40]);P=ri(r,2,18)*5;}else{t=pick(r,[12,15,18,22,35,24,6]);P=ri(r,5,40)*5;}
+  const pay=R2(P*(1-t/100));const p=prod(r,P);
+  return {notion:"calcpct",kind:"num",prompt:`Prix affiché pour ${p} : <b>${eur(P)}</b>. J'ai payé <b>${eur(pay)}</b>. C'était une remise de combien de pour cent ?`,unit:"%",ans:t,tol:.05,
+   traps:[[R2(P-pay),"Ça, c'est la remise <b>en euros</b>. Il faut la comparer au prix de départ."],[R2(100-t),"Tu as calculé la part que j'ai <b>payée</b>, pas la remise."],[R2((P-pay)/pay*100),"Le pourcentage se calcule par rapport au prix <b>de départ</b> ("+eur(P)+"), pas au prix payé."],[R1((P-pay)/pay*100),"Le pourcentage se calcule par rapport au prix <b>de départ</b> ("+eur(P)+"), pas au prix payé."]],
+   corr:`Remise en euros : ${eur(P)} − ${eur(pay)} = ${eur(R2(P-pay))}<br>En pourcentage du prix de départ : ${fmt(R2(P-pay))} ÷ ${fmt(P)} × 100 = <b>${pc(t)}</b>`};
+ }
+ // part : clients
+ let N,k;
+ if(lv===0){N=pick(r,[20,40,50,100]);k=N*pick(r,[10,20,25,50,30])/100;}else if(lv===1){N=pick(r,[40,60,80,120]);k=N*pick(r,[15,35,45,5,65])/100;}else{N=ri(r,37,96);k=ri(r,7,N-10);}
+ const a=lv===2?R1(k/N*100):k/N*100;
+ const what=pick(r,["ont acheté du pain","ont payé par carte","ont pris un produit en promotion","avaient un sac réutilisable","ont acheté des fruits"]);
+ return {notion:"calcpct",kind:"num",prompt:`Aujourd'hui, sur <b>${N}</b> clients, <b>${k}</b> ${what}. Quel pourcentage des clients cela représente-t-il ?`+(lv===2?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===2?.05:.05,
+  traps:[[R2(k/N),"C'est la proportion en écriture décimale : multiplie par 100 pour l'avoir en %."],[R1(N/k*100),"On divise la partie par le total (et pas l'inverse)."],[k,"C'est l'effectif : il faut le diviser par le total."]],
+  corr:`${k} ÷ ${N} × 100 ${lv===2?"≈":"="} <b>${pc(a)}</b>`};
+};
+// ---------- promotion « 2e à −50 % »
+G.promo2e=(r,lv,ctx)=>{
+ let P;if(lv===0)P=pick(r,[4,6,8,10,12,20]);else if(lv===1)P=R2(ri(r,8,60)*0.5);else P=R2(ri(r,250,2400)/100);
+ const p=prod(r,P);const total=R2(P*1.5);
+ const askRate=ctx&&ctx.rate||(lv>0&&r()<.4);
+ if(askRate){
+  return {notion:"promo2e",kind:"num",prompt:`Avec « <b>le 2e à −50 %</b> » sur ${p} (<b>${eur(P)}</b> l'unité), j'en prends deux. Quelle remise en % ai-je eue sur l'ensemble ?`,unit:"%",ans:25,tol:.05,
+   traps:[[50,"Non : le 1er article est au prix normal. Seul le 2e est à −50 %."],[R2(P*0.5),"C'est la remise en euros. Compare-la au prix normal des deux articles."],[75,"Tu as calculé la part payée. On demande la remise."]],
+   corr:`Prix normal : 2 × ${eur(P)} = ${eur(2*P)}<br>Prix payé : ${eur(P)} + ${eur(R2(P/2))} = ${eur(total)}<br>Remise : ${eur(R2(P/2))} ÷ ${eur(2*P)} × 100 = <b>25 %</b>`};
+ }
+ return {notion:"promo2e",kind:"num",prompt:`Promo « <b>le 2e à −50 %</b> » sur ${p} à <b>${eur(P)}</b>. J'en prends deux : je paie combien ?`,unit:"€",ans:total,tol:.005,
+  traps:[[P,"Seul le <b>2e</b> article est à −50 %, pas les deux."],[2*P,"Tu as oublié la remise sur le 2e article."],[R2(P*0.5),"C'est le prix du 2e article seul. Il faut ajouter le 1er."]],
+  corr:`1er : ${eur(P)} · 2e à moitié prix : ${eur(R2(P/2))}<br>Total : <b>${eur(total)}</b>`};
+};
+// ---------- comparer deux offres (QCM)
+G.offres=(r,lv,ctx)=>{
+ let P;if(lv===0)P=pick(r,[10,20,30,40]);else if(lv===1)P=R2(ri(r,6,40)*1);else P=R2(ri(r,300,4500)/100);
+ const cases=[
+  {a:"−20 % sur tout",b:"3 pour le prix de 2",n:3,pa:R2(3*P*0.8),pb:R2(2*P),ca:`3 × ${eur(P)} × 0,8`,cb:`2 × ${eur(P)}`},
+  {a:"−30 % sur le 2e article",b:"−15 % sur tout",n:2,pa:R2(P+P*0.7),pb:R2(2*P*0.85),ca:`${eur(P)} + ${eur(P)} × 0,7`,cb:`2 × ${eur(P)} × 0,85`},
+  {a:"le 2e à −50 %",b:"−20 % sur tout",n:2,pa:R2(P*1.5),pb:R2(2*P*0.8),ca:`${eur(P)} + ${eur(P)} × 0,5`,cb:`2 × ${eur(P)} × 0,8`},
+  {a:"−20 % sur tout",b:"4 pour le prix de 3",n:4,pa:R2(4*P*0.8),pb:R2(3*P),ca:`4 × ${eur(P)} × 0,8`,cb:`3 × ${eur(P)}`},
+  {a:"−10 % sur tout",b:"le 3e offert",n:3,pa:R2(3*P*0.9),pb:R2(2*P),ca:`3 × ${eur(P)} × 0,9`,cb:`2 × ${eur(P)}`}];
+ const c=ctx&&ctx.c!=null?cases[ctx.c]:pick(r,cases);
+ const ok=near(c.pa,c.pb,.004)?2:(c.pa<c.pb?0:1);
+ const who=ctx&&ctx.who||"l'épicerie et l'HyperCentre";
+ return {notion:"offres",kind:"qcm",prompt:`Pour <b>${c.n}</b> articles à <b>${eur(P)}</b> l'unité, quelle offre est la plus avantageuse pour le client ?<br>Offre A : « ${c.a} » · Offre B : « ${c.b} »`,
+  choices:["Offre A","Offre B","Les deux se valent"],ok,
+  qtraps:["Calcule le prix payé avec chaque offre pour "+c.n+" articles, puis compare.","Calcule le prix payé avec chaque offre pour "+c.n+" articles, puis compare.","Les pourcentages ne se comparent pas directement : calcule les deux prix."],
+  corr:`Offre A : ${c.ca} = ${eur(c.pa)}<br>Offre B : ${c.cb} = ${eur(c.pb)}<br><b>${["L'offre A","L'offre B","Les deux offres"][ok]}</b> ${ok===2?"coûtent autant.":"coûte le moins cher."}`};
+};
+// ---------- débat « qui a raison ? » (QCM)
+G.debat=(r,lv,ctx,cl)=>{
+ const P=lv===0?pick(r,[100,200,50]):lv===1?pick(r,[80,120,60,40]):R2(ri(r,2000,9000)/100);
+ const sets=cl==="2de"?[[10,10],[20,20],[25,20],[50,50],[20,25]]:[[20,10],[10,10],[30,20],[50,50],[20,30]];
+ let [t1,t2]=pick(r,sets);const kind=cl==="2de"&&r()<.6?"hb":"rr";
+ if(kind==="rr"){ // deux remises successives
+  const fin=R2(P*(1-t1/100)*(1-t2/100));const glob=R2((1-(1-t1/100)*(1-t2/100))*100);
+  return {notion:"debat",kind:"qcm",prompt:`Armand : « −${t1} % puis encore −${t2} %, ça fait −${t1+t2} % en tout ! »<br>Gisèle : « Mais non, ça fait <b>moins</b> que −${t1+t2} % ! »<br>Sur un article à <b>${eur(P)}</b>, qui a raison ?`,
+   choices:["Armand","Gisèle","Les deux ont raison"],ok:1,qtraps:["Calcule le prix après les deux remises : la 2e s'applique au prix déjà réduit.","","Calcule le prix final et compare avec −"+(t1+t2)+" %."],
+   corr:`Après −${t1} % : ${fmt(P)} × ${cm(1-t1/100)} = ${eur(R2(P*(1-t1/100)))}<br>Après −${t2} % : × ${cm(1-t2/100)} = ${eur(fin)}<br>Remise totale : ${pc(glob)}, moins que ${t1+t2} %. <b>Gisèle a raison.</b>`};
+ }
+ const fin=R2(P*(1+t1/100)*(1-t2/100));
+ const back=near(fin,P,.004);
+ return {notion:"debat",kind:"qcm",prompt:`Armand : « Une hausse de ${t1} % puis une baisse de ${t2} %, on revient au prix de départ ! »<br>Gisèle : « Pas sûr… »<br>Sur un article à <b>${eur(P)}</b>, Armand a-t-il raison ?`,
+  choices:["Oui, on revient au prix de départ","Non, on arrive en dessous","Non, on arrive au-dessus"],ok:back?0:(fin<P?1:2),qtraps:["Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix.","Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix.","Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix."],
+  corr:`Après +${t1} % : ${fmt(P)} × ${cm(1+t1/100)} = ${eur(R2(P*(1+t1/100)))}<br>Après −${t2} % : × ${cm(1-t2/100)} = <b>${eur(fin)}</b>`};
+};
+// ---------- 3e Hypermarché : moitié prix → prix de départ
+G.moitie=(r,lv)=>{
+ const P=R2(ri(r,300,3000)/100*2);const pay=R2(P/2);
+ return {notion:"moitie",kind:"num",prompt:`Samir : « J'ai payé <b>${eur(pay)}</b> ce coffret, à <b>moitié prix</b>. Il coûtait combien avant ? »`,unit:"€",ans:P,tol:.005,
+  traps:[[R2(pay/2),"À moitié prix, on a payé la moitié : le prix de départ est <b>plus grand</b>."],[R2(pay*1.5),"Ajouter 50 % au prix payé ne suffit pas : le prix payé est la moitié du prix de départ."]],
+  corr:`Prix payé = prix de départ ÷ 2, donc prix de départ = ${eur(pay)} × 2 = <b>${eur(P)}</b>`};
+};
+/* ---------------- 2de : coefficients, taux ---------------- */
+function tauxNiv(r,lv,signe){
+ const L=lv===0?[10,20,25,50]:lv===1?[5,15,30,35,40,12,8]:[7,2.5,12.5,3,18,0.5,4.5,22];
+ let t=pick(r,L);if(signe<0&&t>=50&&lv>0)t=35;return t*(signe<0?-1:1);
+}
+G.coef=(r,lv,ctx)=>{
+ const mode=ctx&&ctx.mode||pick(r,["t2c","t2c","c2t"]);
+ const s=r()<.5?1:-1;const t=tauxNiv(r,lv,s);const c=R2(1+t/100+1e-12);const cc=Math.round((1+t/100)*10000)/10000;
+ if(mode==="t2c"){
+  const txt=t>0?`une hausse de <b>${pc(t)}</b>`:`une remise de <b>${pc(-t)}</b>`;
+  return {notion:"coef",kind:"num",prompt:`Pour appliquer ${txt} sur toute l'étiquette, par quel coefficient faut-il multiplier les prix ?`,unit:"",ans:cc,tol:.00005,
+   traps:[[Math.abs(t)/100,"C'est le taux en écriture décimale. Le coefficient vaut 1 "+(t>0?"+":"−")+" "+cm(Math.abs(t)/100)+"."],[Math.abs(t),"Le coefficient multiplicateur s'écrit sous forme décimale, proche de 1."],[Math.round((1-t/100)*10000)/10000,"Attention au sens : "+(t>0?"une hausse donne un coefficient plus grand que 1.":"une baisse donne un coefficient plus petit que 1.")],[R2(1+Math.abs(t)/10),"Le taux "+fmt(Math.abs(t))+" % s'écrit "+cm(Math.abs(t)/100)+" en décimal."]],
+   corr:`${t>0?"Hausse":"Baisse"} de ${pc(Math.abs(t))} : CM = 1 ${t>0?"+":"−"} ${cm(Math.abs(t)/100)} = <b>${cm(cc)}</b>`};
+ }
+ return {notion:"coef",kind:"num",prompt:`Sur le prospectus de l'HyperCentre, tous les prix sont multipliés par <b>${cm(cc)}</b>. Quelle est l'évolution en % ? <span class='arr'>(négatif pour une baisse)</span>`,unit:"%",ans:t,tol:.005,
+  traps:[[-t,"Attention au signe : "+(cc>1?"un coefficient plus grand que 1 donne une hausse.":"un coefficient plus petit que 1 donne une baisse.")],[R2((cc)*100),"Taux = (CM − 1) × 100 : il faut d'abord enlever 1."],[R2(Math.abs(cc-1)),"Écris le taux en pourcentage : (CM − 1) × 100."],[R2((1-cc)*100)===-t?null:R2((1-cc)*100),""]].filter(x=>x[0]!=null&&x[1]),
+  corr:`Taux = (${cm(cc)} − 1) × 100 = <b>${pc(t)}</b>`};
+};
+G.applycoef=(r,lv,ctx)=>{
+ const s=ctx&&ctx.s||(r()<.5?1:-1);const t=tauxNiv(r,lv,s);
+ const {P}=prixTaux(r,lv===0?1:lv,s>0?"hausse":"remise");const PP=lv===0?pick(r,[20,40,60,80,120]):P;
+ const c=Math.round((1+t/100)*10000)/10000;const a=R2(PP*c);const p=prod(r,PP);
+ return {notion:"coef",kind:"num",prompt:`${cap(p)} coûte <b>${eur(PP)}</b>. Je multiplie son prix par le coefficient <b>${cm(c)}</b>. Quel est le nouveau prix ?`+roundingNote(lv)+` <span class='arr'>(${t>0?"hausse":"baisse"} de ${pc(Math.abs(t))})</span>`,unit:"€",ans:a,tol:.005,
+  traps:[[R2(PP*Math.abs(t)/100),"Tu as calculé le montant de l'évolution. Multiplie directement le prix par le coefficient."],[R2(PP*(1-t/100)),"Attention au sens de l'évolution."],[R2(PP+c),"On multiplie par le coefficient, on ne l'ajoute pas."]],
+  corr:`${fmt(PP)} × ${cm(c)} = <b>${eur(a)}</b>`};
+};
+G.taux=(r,lv,ctx)=>{
+ const s=ctx&&ctx.s||(r()<.55?1:-1);const t=tauxNiv(r,lv,s);
+ let V0;if(lv===0)V0=pick(r,[2,4,8,10,20,40]);else if(lv===1)V0=pick(r,[2,4,5,6,8,12,20,0.8,1.6]);else V0=R2(ri(r,100,900)/100*4);
+ const V1=R2(V0*(1+t/100));const real=(V1-V0)/V0*100;const a=lv===2?R1(real):R2(real);
+ const p=prod(r,V0);
+ return {notion:"taux",kind:"num",prompt:`Mei : « ${cap(p)} est passé de <b>${eur(V0)}</b> à <b>${eur(V1)}</b>. Ça a ${V1>V0?"augmenté":"baissé"} de combien de pour cent ? »`+(lv===2?" <span class='arr'>(taux en %, arrondi au dixième, négatif pour une baisse)</span>":" <span class='arr'>(négatif pour une baisse)</span>"),unit:"%",ans:a,tol:lv===2?.05:.005,
+  traps:[[R2((V1-V0)/V1*100),"On divise par la valeur <b>de départ</b> ("+eur(V0)+"), pas par la valeur d'arrivée."],[R1((V1-V0)/V1*100),"On divise par la valeur <b>de départ</b> ("+eur(V0)+"), pas par la valeur d'arrivée."],[R2(V1-V0),"C'est la variation en euros. Divise-la par la valeur de départ, puis × 100."],[R2(V1/V0),"C'est le coefficient multiplicateur. Taux = (CM − 1) × 100."],[-a,"Attention au signe : "+(V1>V0?"le prix a augmenté, le taux est positif.":"le prix a baissé, le taux est négatif.")]],
+  corr:`Taux = (${fmt(V1)} − ${fmt(V0)}) ÷ ${fmt(V0)} × 100 ${lv===2&&Math.abs(real-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+};
+G.recip=(r,lv,ctx)=>{
+ const mode=ctx&&ctx.mode||"prix";
+ if(mode==="taux"){
+  const L=lv===0?[[-20,25],[-50,100],[25,-20],[100,-50]]:lv===1?[[-20,25],[-50,100],[25,-20],[-60,150],[-75,300],[60,-37.5]]:[[-10,11.1],[20,-16.7],[-30,42.9],[15,-13],[-40,66.7],[8,-7.4]];
+  const [t,a]=pick(r,L);
+  return {notion:"recip",kind:"num",prompt:`Après une ${t<0?"baisse":"hausse"} de <b>${pc(Math.abs(t))}</b>, de quel pourcentage faut-il ${t<0?"augmenter":"baisser"} le prix pour revenir au prix de départ ? <span class='arr'>(taux en %, négatif pour une baisse${lv===2?", arrondi au dixième":""})</span>`,unit:"%",ans:a,tol:lv===2?.05:.005,
+   traps:[[-t,"Le taux réciproque n'est <b>pas</b> l'opposé du taux : on repart d'une valeur différente."],[t,"Il faut faire l'évolution inverse pour revenir au départ."],[-a,"Attention au signe."]],
+   corr:`CM = ${cm(1+t/100)} ; CM réciproque = 1 ÷ ${cm(1+t/100)} ${lv===2?"≈":"="} ${cm(Math.round(1/(1+t/100)*10000)/10000)}<br>Taux réciproque = (CM' − 1) × 100 ${lv===2?"≈":"="} <b>${pc(a)}</b>`};
+ }
+ const s=ctx&&ctx.s||(r()<.65?-1:1);const t=tauxNiv(r,lv,s);const c=1+t/100;
+ let V0;
+ if(lv===0){V0=pick(r,[20,40,60,80,100,120]);}else if(lv===1){V0=ri(r,4,60)*1;}else V0=R2(ri(r,500,9000)/100);
+ const V1=R2(V0*c);const a=lv===2?R2(V1/c):V0;
+ const p=prod(r,V0);
+ const txt=t<0?`J'ai payé <b>${eur(V1)}</b> pour ${p} après une remise de <b>${pc(-t)}</b>. C'était combien avant la remise ?`:`Rosa : « Après ma hausse de <b>${pc(t)}</b>, ${p} est à <b>${eur(V1)}</b>. » Quel était le prix avant la hausse ?`;
+ return {notion:"recip",kind:"num",prompt:txt+roundingNote(lv),unit:"€",ans:a,tol:.005,
+  traps:[[R2(V1*(1-t/100)),"Réciproque ≠ opposé : on ne "+(t<0?"rajoute pas "+fmt(-t)+" %":"retire pas "+fmt(t)+" %")+" au prix final. On <b>divise</b> par le coefficient "+cm(c)+"."],[R2(V1*c),"Il faut faire le chemin inverse : diviser par "+cm(c)+"."],[R2(V1-V1*t/100),"Il faut diviser le prix final par le coefficient "+cm(c)+"."]],
+  corr:`Prix avant × ${cm(c)} = ${eur(V1)}<br>Prix avant = ${fmt(V1)} ÷ ${cm(c)} ${lv===2?"≈":"="} <b>${eur(a)}</b>`};
+};
+G.succ=(r,lv,ctx)=>{
+ const mode=ctx&&ctx.mode||pick(r,["taux","prix"]);
+ const t1=tauxNiv(r,lv,1),t2=tauxNiv(r,lv,-1);
+ const c1=1+t1/100,c2=1+t2/100,cg=c1*c2;const g=(cg-1)*100;
+ if(mode==="prix"){
+  let P=lv===0?pick(r,[20,40,80,100,200]):lv===1?ri(r,4,40)*5:R2(ri(r,800,9000)/100);
+  const a=R2(P*cg);
+  return {notion:"succ",kind:"num",prompt:`${cap(prod(r,P))} coûte <b>${eur(P)}</b>. Hausse fournisseur de <b>${pc(t1)}</b>, puis soldes à <b>−${pc(-t2)}</b>. Quel est le prix final ?`+roundingNote(lv),unit:"€",ans:a,tol:.005,
+   traps:[[R2(P*(1+(t1+t2)/100)),"Les taux ne s'additionnent pas : on multiplie les coefficients ("+cm(c1)+" × "+cm(c2)+")."],[R2(P*c1),"Tu t'es arrêté·e après la hausse : il reste les soldes."],[R2(P*c2),"Tu as oublié la hausse avant les soldes."]],
+   corr:`${fmt(P)} × ${cm(c1)} × ${cm(c2)} = ${fmt(P)} × ${cm(Math.round(cg*10000)/10000)} = <b>${eur(a)}</b>`};
+ }
+ const a=lv===2?R1(g):R2(g);
+ return {notion:"succ",kind:"num",prompt:`Une hausse de <b>${pc(t1)}</b> suivie d'une baisse de <b>${pc(-t2)}</b> : quelle est l'évolution globale en % ? <span class='arr'>(négatif pour une baisse${lv===2?", arrondi au dixième":""})</span>`,unit:"%",ans:a,tol:lv===2?.05:.005,
+  traps:[[t1+t2,"Les taux ne s'additionnent pas ! On multiplie les coefficients : "+cm(c1)+" × "+cm(c2)+"."],[R2(cg),"C'est le coefficient global. Taux = (CM − 1) × 100."],[-a,"Attention au signe."]],
+  corr:`CM global = ${cm(c1)} × ${cm(c2)} = ${cm(Math.round(cg*10000)/10000)}<br>Taux global = (${cm(Math.round(cg*10000)/10000)} − 1) × 100 ${lv===2&&Math.abs(g-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+};
+/* ---------------- données statistiques ---------------- */
+function paniers(r,lv,n){
+ n=n||(lv===0?pick(r,[5,7]):lv===1?pick(r,[8,10,12,9]):pick(r,[11,12,14,15]));
+ let v=[];
+ for(let i=0;i<n;i++)v.push(lv===2?R2(ri(r,250,6000)/100):ri(r,lv===0?2:3,lv===0?20:30)*(lv===0?2:2)/ (lv===0?1:1));
+ if(lv===0){ // moyenne entière
+  const s=v.reduce((a,b)=>a+b,0);const rest=s%n;v[n-1]-=rest;if(v[n-1]<3)v[n-1]+=n;
+ }
+ if(lv===1){const s=v.reduce((a,b)=>a+b,0);const rest=s%n;v[n-1]-=rest;if(v[n-1]<4)v[n-1]+=n; if(r()<.5){v[0]+=1;}}
+ // éviter les doublons au milieu pour la médiane en Petit commerce
+ return v;
+}
+function tableArticles(r,lv){
+ const vals=[1,2,3,4,5];
+ const N=lv===0?20:lv===1?pick(r,[25,40,50]):pick(r,[32,36,45,48]);
+ // effectifs multiples d'une unité qui donne des fréquences « propres »
+ const unit=lv===0?1:lv===1?(N===25?1:N===40?2:2):1;
+ let eff,ok=false,guard=0;
+ while(!ok&&guard++<500){
+  eff=vals.map(()=>ri(r,1,Math.ceil(N/3)));
+  const s=eff.reduce((a,b)=>a+b,0);
+  // ajuster à N
+  let d=N-s;let k=0;
+  while(d!==0&&k<200){const i=ri(r,0,4);if(d>0){eff[i]++;d--;}else if(eff[i]>1){eff[i]--;d++;}k++;}
+  ok=eff.reduce((a,b)=>a+b,0)===N&&eff.every(e=>e>=1);
+  if(ok&&lv===1&&N===40)ok=eff.every(e=>e%2===0);
+  if(ok&&lv===1&&N===50)ok=eff.every(e=>e%1===0);
+ }
+ return {vals,eff,N};
+}
+function nomRayons(r,frais){
+ const base=["Épicerie","Fruits et légumes","Boissons","Hygiène"];if(frais)base.push("Rayon frais");return base;
+}
+function partsRayons(r,lv,k){
+ let step=lv===0?5:lv===1?2.5:1;
+ let parts,guard=0;
+ do{parts=[];let rest=100;for(let i=0;i<k-1;i++){const p=Math.max(step,Math.round(ri(r,8,Math.max(10,rest-(k-i-1)*8))/step)*step);parts.push(Math.min(p,rest-(k-i-1)*step));rest-=parts[i];}parts.push(R2(rest));}
+ while((parts.some(p=>p<step)||parts[k-1]>60)&&guard++<200);
+ return parts;
+}
+function classes(r,lv){
+ const w=10,K=5;const bounds=[0,10,20,30,40,50];
+ const N=lv===0?20:lv===1?40:pick(r,[40,80]);
+ // FCC qui atteint exactement 75 % (et 50 % ou 25 %) à une borne
+ let eff,guard=0,target;
+ do{eff=[];let rest=N;for(let i=0;i<K-1;i++){const e=ri(r,1,Math.max(1,Math.floor(rest/2)));eff.push(e);rest-=e;}eff.push(rest);
+   target=null;let c=0;for(let i=0;i<K;i++){c+=eff[i];if(c*100/N===75)target=i;}}
+ while((target===null||eff.some(e=>e<1)||target===K-1)&&guard++<5000);
+ return {bounds,eff,N,i75:target};
+}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sorted=a=>a.slice().sort((x,y)=>x-y);
+function med(a){const s=sorted(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;}
+/* ---------------- générateurs statistiques ---------------- */
+G.moyenne=(r,lv)=>{
+ const v=paniers(r,lv);const m=mean(v);const a=lv===0?m:(lv===1?R1(m):R2(m));
+ return {notion:"moyenne",kind:"num",prompt:`Voici les montants des derniers paniers de la journée. Quel est le <b>panier moyen</b> ?`+(lv===1&&Math.abs(m-R1(m))>1e-9?" <span class='arr'>(arrondi au dixième)</span>":lv===2?" <span class='arr'>"+ARR2+"</span>":""),unit:"€",ans:a,tol:lv===0?.005:lv===1?.05:.005,
+  chart:{type:"tickets",values:v},
+  traps:[[med(v),"Ça, c'est la médiane. Pour la moyenne : somme des valeurs ÷ nombre de valeurs."],[R2(v.reduce((x,y)=>x+y,0)),"C'est le total. Il faut encore diviser par le nombre de paniers ("+v.length+")."],[R2(v.reduce((x,y)=>x+y,0)/(v.length-1)),"Divise par le nombre de paniers : "+v.length+"."],[R2(v.reduce((x,y)=>x+y,0)/(v.length+1)),"Divise par le nombre de paniers : "+v.length+"."]],
+  corr:`Somme : ${v.map(x=>fmt(x)).join(" + ")} = ${fmt(R2(v.reduce((x,y)=>x+y,0)))}<br>Moyenne : ${fmt(R2(v.reduce((x,y)=>x+y,0)))} ÷ ${v.length} ${Math.abs(m-a)>1e-9?"≈":"="} <b>${eur(a)}</b>`};
+};
+G.mediane=(r,lv)=>{
+ let v=paniers(r,lv);if(lv===0){v=Array.from(new Set(v));while(v.length<5)v.push(ri(r,2,40));if(v.length%2===0)v.pop();}
+ const s=sorted(v),n=v.length,m=med(v);
+ return {notion:"mediane",kind:"num",prompt:`Voici les montants des paniers de ce matin. Quel est le <b>panier médian</b> ?`,unit:"€",ans:R2(m),tol:.005,
+  chart:{type:"tickets",values:v},
+  traps:[[v[(n-1)>>1],"La série n'est pas rangée ! Commence par ranger les montants dans l'ordre croissant."],[R2(mean(v)),"Ça, c'est la moyenne. La médiane partage la série rangée en deux moitiés."],[n%2===0?s[n/2-1]:null,"L'effectif est pair : la médiane est la moyenne des deux valeurs du milieu."],[n%2===0?s[n/2]:null,"L'effectif est pair : la médiane est la moyenne des deux valeurs du milieu."]].filter(x=>x[0]!=null),
+  corr:`Série rangée : ${s.map(x=>fmt(x)).join(" ; ")}<br>${n} valeurs : ${n%2?"la "+((n+1)/2)+"e valeur":"moyenne des "+(n/2)+"e et "+(n/2+1)+"e valeurs"} → médiane = <b>${eur(R2(m))}</b>`};
+};
+G.etendue=(r,lv)=>{
+ const v=paniers(r,lv);const s=sorted(v);const a=R2(s[s.length-1]-s[0]);
+ return {notion:"etendue",kind:"num",prompt:`Quelle est l'<b>étendue</b> des montants de ces paniers ?`,unit:"€",ans:a,tol:.005,chart:{type:"tickets",values:v},
+  traps:[[s[s.length-1],"C'est le plus gros panier. Étendue = plus grand − plus petit."],[R2(s[s.length-1]+s[0]),"On soustrait le plus petit montant au plus grand (on ne les additionne pas)."],[R2(v[v.length-1]-v[0]),"Cherche le plus grand et le plus petit montant de toute la liste."]],
+  corr:`Plus grand : ${eur(s[s.length-1])} · plus petit : ${eur(s[0])}<br>Étendue : ${fmt(s[s.length-1])} − ${fmt(s[0])} = <b>${eur(a)}</b>`};
+};
+G.effectif=(r,lv)=>{
+ const T=tableArticles(r,lv);const i=ri(r,0,4);
+ const ask=r()<.5||lv===0?"eq":"ge";
+ if(ask==="eq") return {notion:"effectif",kind:"num",prompt:`Le diagramme montre le nombre d'articles par panier. Combien de paniers contenaient exactement <b>${T.vals[i]} article${T.vals[i]>1?"s":""}</b> ?`,unit:"",ans:T.eff[i],tol:.001,chart:{type:"batons",vals:T.vals,eff:T.eff,lab:"articles par panier"},
+  traps:[[T.N,"C'est le nombre total de paniers. Lis la hauteur du bâton."]],corr:`On lit la hauteur du bâton « ${T.vals[i]} » : <b>${T.eff[i]}</b> paniers.`};
+ const s=T.eff.slice(i).reduce((a,b)=>a+b,0);
+ return {notion:"effectif",kind:"num",prompt:`Combien de paniers contenaient <b>au moins ${T.vals[i]} articles</b> ?`,unit:"",ans:s,tol:.001,chart:{type:"batons",vals:T.vals,eff:T.eff,lab:"articles par panier"},
+  traps:[[T.eff[i],"« Au moins "+T.vals[i]+" » : il faut aussi compter les paniers avec plus d'articles."],[T.eff.slice(i+1).reduce((a,b)=>a+b,0),"« Au moins "+T.vals[i]+" » inclut les paniers de "+T.vals[i]+" articles."]],
+  corr:`On additionne les effectifs de ${T.vals[i]} à 5 : ${T.eff.slice(i).join(" + ")} = <b>${s}</b>`};
+};
+G.frequence=(r,lv)=>{
+ const T=tableArticles(r,lv);const i=ri(r,0,4);const f=T.eff[i]/T.N*100;const a=lv===2?R1(f):R2(f);
+ return {notion:"frequence",kind:"num",prompt:`Sur les <b>${T.N}</b> paniers du jour, quelle est la <b>fréquence</b> (en %) des paniers de <b>${T.vals[i]} article${T.vals[i]>1?"s":""}</b> ?`+(lv===2&&Math.abs(f-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===2?.05:.005,chart:{type:"batons",vals:T.vals,eff:T.eff,lab:"articles par panier"},
+  traps:[[T.eff[i],"Ça, c'est l'effectif. Fréquence = effectif ÷ effectif total."],[R2(T.eff[i]/T.N),"C'est la fréquence en écriture décimale : × 100 pour l'avoir en %."],[R2(T.eff[i]/T.N*10),"Pour passer en pourcentage, on multiplie par 100."]],
+  corr:`${T.eff[i]} ÷ ${T.N} × 100 ${Math.abs(f-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+};
+G.circulaire=(r,lv,ctx)=>{
+ const noms=nomRayons(r,ctx&&ctx.frais);const k=noms.length;const parts=partsRayons(r,lv,k);
+ const i=ri(r,0,k-1);const mode=r()<.65?"angle":"pct";
+ if(mode==="angle"){const a=R1(parts[i]*3.6);
+  return {notion:"circulaire",kind:"num",prompt:`Le rayon « <b>${noms[i]}</b> » représente <b>${pc(parts[i])}</b> des ventes. Quel angle faut-il pour son secteur dans le diagramme circulaire ?`+(Math.abs(a-parts[i]*3.6)>1e-9?" <span class='arr'>(au dixième de degré)</span>":""),unit:"°",ans:a,tol:.05,chart:{type:"camembert",noms,parts,hide:i},
+   traps:[[parts[i],"Ce n'est pas l'angle : il faut multiplier la fréquence par 360°."],[R1(parts[i]/100),"0,"+"… × 360 : n'oublie pas de multiplier par 360."],[R1(parts[i]*1.8),"Le tour complet fait 360° (et non 180°)."]],
+   corr:`${fmt(parts[i])} % de 360° = ${cm(parts[i]/100)} × 360 = <b>${fmt(a)}°</b>`};}
+ const ang=R1(parts[i]*3.6);
+ return {notion:"circulaire",kind:"num",prompt:`Dans le diagramme circulaire des ventes, le secteur « <b>${noms[i]}</b> » mesure <b>${fmt(ang)}°</b>. Quel pourcentage des ventes représente ce rayon ?`,unit:"%",ans:parts[i],tol:.05,chart:{type:"camembert",noms,parts,mark:i,nolabel:true},
+  traps:[[ang,"C'est l'angle. Fréquence = angle ÷ 360, puis × 100."],[R2(ang/360),"C'est la fréquence en décimal : × 100."]],
+  corr:`${fmt(ang)} ÷ 360 × 100 = <b>${pc(parts[i])}</b>`};
+};
+G.moypond=(r,lv)=>{
+ const T=tableArticles(r,lv);const s=T.vals.reduce((a,v,i)=>a+v*T.eff[i],0);const m=s/T.N;const a=lv===0?R2(m):R2(m);
+ const dec=Math.abs(m-R2(m))>1e-9;
+ return {notion:"moypond",kind:"num",prompt:`D'après le tableau, quel est le <b>nombre moyen d'articles</b> par panier ?`+(dec?" <span class='arr'>(arrondi au centième)</span>":""),unit:"",ans:a,tol:.005,chart:{type:"table",vals:T.vals,eff:T.eff,lab:"Articles",labE:"Nombre de paniers"},
+  traps:[[3,"La moyenne de 1, 2, 3, 4, 5 ne tient pas compte des effectifs : il faut <b>pondérer</b>."],[R2(T.N/5),"Il faut multiplier chaque valeur par son effectif, puis diviser par l'effectif total."],[s,"C'est le total d'articles : divise par le nombre de paniers ("+T.N+")."],[R2(s/5),"Divise par l'effectif total ("+T.N+"), pas par le nombre de valeurs."]],
+  corr:`(${T.vals.map((v,i)=>v+"×"+T.eff[i]).join(" + ")}) ÷ ${T.N} = ${s} ÷ ${T.N} ${dec?"≈":"="} <b>${fmt(a)}</b>`};
+};
+G.ecc=(r,lv)=>{
+ const T=tableArticles(r,lv);const i=ri(r,1,3);const c=T.eff.slice(0,i+1).reduce((a,b)=>a+b,0);
+ const useF=lv>0&&r()<.5;
+ if(!useF) return {notion:"ecc",kind:"num",prompt:`Combien de paniers contenaient <b>au plus ${T.vals[i]} articles</b> ? (c'est l'effectif cumulé croissant de ${T.vals[i]})`,unit:"",ans:c,tol:.001,chart:{type:"table",vals:T.vals,eff:T.eff,lab:"Articles",labE:"Nombre de paniers",ecc:true},
+  traps:[[T.eff[i],"« Au plus "+T.vals[i]+" » : il faut aussi compter les paniers avec moins d'articles (on cumule)."],[T.N-c+T.eff[i],"On cumule depuis la plus petite valeur (1 article) jusqu'à "+T.vals[i]+"."]],
+  corr:`ECC(${T.vals[i]}) = ${T.eff.slice(0,i+1).join(" + ")} = <b>${c}</b>`};
+ const f=c/T.N*100;const a=lv===2?R1(f):R2(f);
+ return {notion:"fcc",kind:"num",prompt:`Quel <b>pourcentage</b> des paniers contenait au plus <b>${T.vals[i]} articles</b> ? (fréquence cumulée croissante)`+(Math.abs(f-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===2?.05:.005,chart:{type:"table",vals:T.vals,eff:T.eff,lab:"Articles",labE:"Nombre de paniers",ecc:true},
+  traps:[[c,"C'est l'effectif cumulé : divise par "+T.N+" puis × 100."],[R2(T.eff[i]/T.N*100),"Il faut cumuler les effectifs depuis 1 article."],[R2(c/T.N),"× 100 pour l'avoir en pourcentage."]],
+  corr:`ECC = ${T.eff.slice(0,i+1).join(" + ")} = ${c}<br>FCC = ${c} ÷ ${T.N} × 100 ${Math.abs(f-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+};
+G.fcc=(r,lv)=>{
+ const C=classes(r,lv);const b=C.bounds[C.i75+1];
+ return {notion:"fcc",kind:"num",prompt:`Pour commander le bon stock de sacs, Mireille veut savoir : « <b>75 % des clients</b> dépensent moins de combien ? » Lis-le sur la courbe des fréquences cumulées croissantes.`,unit:"€",ans:b,tol:.01,chart:{type:"fcc",C},
+  traps:[[75,"75 % se lit sur l'axe <b>vertical</b> ; la réponse se lit sur l'axe horizontal (en euros)."],[C.bounds[C.i75],"Regarde bien où la courbe atteint 75 % : un peu plus à droite."],[C.bounds[C.i75+2],"Regarde bien où la courbe atteint 75 % : un peu plus à gauche."]],
+  corr:`On part de 75 % sur l'axe vertical, on rejoint la courbe, puis on descend sur l'axe horizontal : <b>${eur(b)}</b>.<br>75 % des clients dépensent moins de ${eur(b)} : on prévoit le stock pour ces paniers-là.`};
+};
+G.histo=(r,lv)=>{
+ const C=classes(r,lv);const i=ri(r,0,4);
+ const mode=lv===2?pick(r,["pct","eff"]):"eff";
+ if(mode==="eff")return {notion:"histo",kind:"num",prompt:`D'après l'histogramme des paniers, combien de clients ont dépensé entre <b>${C.bounds[i]} €</b> (inclus) et <b>${C.bounds[i+1]} €</b> (exclu) ?`,unit:"",ans:C.eff[i],tol:.001,chart:{type:"histo",C},
+  traps:[[C.N,"C'est l'effectif total. Lis la hauteur du rectangle de la classe."]],corr:`Le rectangle de la classe [${C.bounds[i]} ; ${C.bounds[i+1]}[ a une hauteur de <b>${C.eff[i]}</b> clients.`};
+ const s=C.eff.slice(i).reduce((a,b)=>a+b,0);const f=s/C.N*100;const a=R1(f);
+ return {notion:"histo",kind:"num",prompt:`D'après l'histogramme, quel pourcentage des clients a dépensé <b>au moins ${C.bounds[i]} €</b> ?`+(Math.abs(f-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:.05,chart:{type:"histo",C},
+  traps:[[s,"C'est le nombre de clients : divise par "+C.N+" puis × 100."],[R1(C.eff[i]/C.N*100),"« Au moins "+C.bounds[i]+" € » : il faut compter toutes les classes à partir de "+C.bounds[i]+" €."]],
+  corr:`${C.eff.slice(i).join(" + ")} = ${s} clients sur ${C.N} → ${s} ÷ ${C.N} × 100 ${Math.abs(f-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+};
+G.dispersion=(r,lv)=>{
+ // deux séries de même moyenne, étendues différentes
+ const n=lv===0?5:lv===1?6:7;let A,B,guard=0;
+ do{A=paniers(r,lv===2?1:lv,n);B=A.map(()=>0);const m=mean(A);B=B.map((_,i)=>Math.round(m+(A[i]-m)*(r()<.5?.4:1.8)));const d=Math.round(m*n-B.reduce((x,y)=>x+y,0));B[0]+=d;}
+ while((B.some(x=>x<1)||Math.abs((Math.max(...A)-Math.min(...A))-(Math.max(...B)-Math.min(...B)))<3)&&guard++<300);
+ const eA=Math.max(...A)-Math.min(...A),eB=Math.max(...B)-Math.min(...B);
+ const ok=eA>eB?0:1;
+ return {notion:"dispersion",kind:"qcm",prompt:`Voici les paniers de jeudi (J) et de vendredi (V). Les deux jours ont le même panier moyen (${eur(R2(mean(A)))}). Quel jour les montants sont-ils <b>les plus dispersés</b> ?`,
+  choices:["Jeudi","Vendredi","Autant dispersés"],ok,chart:{type:"tickets2",A,B},
+  qtraps:["Compare les étendues des deux séries : plus grand − plus petit.","Compare les étendues des deux séries : plus grand − plus petit.","Même moyenne ne veut pas dire même dispersion : calcule les étendues."],
+  corr:`Étendue jeudi : ${Math.max(...A)} − ${Math.min(...A)} = ${eA} €<br>Étendue vendredi : ${Math.max(...B)} − ${Math.min(...B)} = ${eB} €<br>Les montants sont plus dispersés <b>${ok?"vendredi":"jeudi"}</b>.`};
+};
+/* ---------------- chiffre d'affaires de la semaine ---------------- */
+function semaineCA(seed,lv,cl){
+ const r=rng(seed*7+lv*101+(cl==="2de"?5:0));
+ const RT=lv===0?{p:[10,20,25,50],m:[-10,-20,-25]}:lv===1?{p:[5,15,30,35,12],m:[-5,-15,-30,-12]}:{p:[7,13,4.5,18,22,9],m:[-8,-11,-6.5,-14]};
+ const sign=[1,-1,1,1,1]; // mar +, mer −, jeu +, ven +, sam +
+ let best=null;
+ for(let tr=0;tr<4000&&!best;tr++){
+  const start=lv===0?pick(r,[400,480,500,600,800]):lv===1?pick(r,[420,460,540,620]):R2(ri(r,38000,72000)/100);
+  const rates=sign.map(s=>s>0?pick(r,RT.p):pick(r,RT.m));
+  let ok=true;const ca=[start];
+  for(const t of rates){let v=ca[ca.length-1]*(1+t/100);
+   if(lv===0){if(Math.abs(v-Math.round(v))>1e-6){ok=false;break;}v=Math.round(v);}else if(lv===1){if(Math.abs(v*100-Math.round(v*100))>1e-6){ok=false;break;}v=R2(v);}else v=R2(v);
+   ca.push(v);}
+  if(!ok)continue;
+  if(lv===0){const g=(ca[5]/ca[0]-1)*100;if(Math.abs(g-Math.round(g))>1e-9)continue;}
+  if(ca[5]<=ca[0])continue;
+  if(ca.some(v=>v>3000))continue;
+  best={ca,rates};
+ }
+ if(!best){best={ca:[400,440,396,495,594,742.5],rates:[10,-10,25,20,25]};}
+ return best;
+}
+G.ca=(r,lv,ctx,cl)=>{
+ const W=ctx.W,d=ctx.day; // d : 1..5 (mardi..samedi) ; W.ca[0] = lundi
+ const v0=W.ca[d-1],v1=W.ca[d];const t=(v1-v0)/v0*100;
+ const jours=["lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+ const chart={type:"ca",ca:W.ca.slice(0,d+1)};
+ if(cl==="3e"){
+  if(ctx.week){const g=(W.ca[d]/W.ca[0]-1)*100;const a=lv===0?R2(g):R1(g);
+   return {notion:"calcpct",kind:"num",prompt:`Margot : « Ton chiffre d'affaires est passé de <b>${eur(W.ca[0])}</b> lundi à <b>${eur(W.ca[d])}</b> samedi. Ça fait une hausse de combien de pour cent ? »`+(Math.abs(g-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===0?.005:.05,chart,
+    traps:[[R2(W.ca[d]-W.ca[0]),"C'est la hausse en euros. Divise-la par le chiffre d'affaires de lundi, puis × 100."],[R1((W.ca[d]-W.ca[0])/W.ca[d]*100),"On divise par la valeur de <b>départ</b> (lundi)."],[R2(W.rates.reduce((a,b)=>a+b,0)),"Les pourcentages de chaque jour ne s'additionnent pas : compare directement lundi et samedi."]],
+    corr:`Hausse : ${eur(W.ca[d])} − ${eur(W.ca[0])} = ${eur(R2(W.ca[d]-W.ca[0]))}<br>En % de lundi : ${fmt(R2(W.ca[d]-W.ca[0]))} ÷ ${fmt(W.ca[0])} × 100 ${Math.abs(g-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};}
+  if(r()<.5||lv===2){ // augmenter / diminuer : calculer le CA du jour
+   return {notion:t>0?"hausse":"remise",kind:"num",prompt:`Le chiffre d'affaires de ${jours[d-1]} était de <b>${eur(v0)}</b>. Aujourd'hui, il a ${t>0?"augmenté":"baissé"} de <b>${pc(Math.abs(W.rates[d-1]))}</b>. Quel est le chiffre d'affaires de ${jours[d]} ?`+(lv===2?" <span class='arr'>"+ARR2+"</span>":""),unit:"€",ans:v1,tol:.01,chart:Object.assign({},chart,{ca:W.ca.slice(0,d)}),
+    traps:[[R2(v0*Math.abs(t)/100),"C'est le montant de l'évolution : il faut encore "+(t>0?"l'ajouter au":"l'enlever du")+" CA de départ."],[R2(v0*(1-t/100)),"Attention au sens de l'évolution."]],
+    corr:`${fmt(v0)} × ${cm(1+W.rates[d-1]/100)} = <b>${eur(v1)}</b>`};
+  }
+  const a=lv===0?R2(Math.abs(t)):R1(Math.abs(t));
+  return {notion:"calcpct",kind:"num",prompt:`Le chiffre d'affaires est passé de <b>${eur(v0)}</b> (${jours[d-1]}) à <b>${eur(v1)}</b> (${jours[d]}). De combien de pour cent a-t-il ${t>0?"augmenté":"baissé"} ?`,unit:"%",ans:a,tol:.05,chart,
+   traps:[[R2(Math.abs(v1-v0)),"C'est la variation en euros. Divise-la par le CA de départ, puis × 100."],[R1(Math.abs(v1-v0)/v1*100),"On divise par la valeur de <b>départ</b> ("+eur(v0)+")."]],
+   corr:`Variation : ${fmt(R2(Math.abs(v1-v0)))} € ; ${fmt(R2(Math.abs(v1-v0)))} ÷ ${fmt(v0)} × 100 ${Math.abs(Math.abs(t)-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
+ }
+ // 2de
+ const kind=ctx.kind||"taux";
+ if(kind==="taux"){const a=lv===2?R1(t):R2(t);
+  return {notion:"taux",kind:"num",prompt:`Chiffre d'affaires : <b>${eur(v0)}</b> ${jours[d-1]}, <b>${eur(v1)}</b> ${jours[d]}. Quel est le taux d'évolution ? <span class='arr'>(en %, négatif pour une baisse${lv===2?", arrondi au dixième":""})</span>`,unit:"%",ans:a,tol:lv===2?.05:.005,chart,
+   traps:[[R1((v1-v0)/v1*100),"On divise par la valeur de <b>départ</b>."],[R2(v1/v0),"C'est le coefficient. Taux = (CM − 1) × 100."],[-a,"Attention au signe."],[R2(v1-v0),"C'est la variation en euros."]],
+   corr:`(${fmt(v1)} − ${fmt(v0)}) ÷ ${fmt(v0)} × 100 ${Math.abs(t-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};}
+ if(kind==="succ"){ // depuis lundi, à partir des taux
+  const rs=W.rates.slice(0,d);const cg=rs.reduce((a,t)=>a*(1+t/100),1);const g=(cg-1)*100;const a=R1(g);
+  return {notion:"succ",kind:"num",prompt:`Évolutions du chiffre d'affaires depuis lundi : ${rs.map(t=>"<b>"+sg(t)+" %</b>").join(", ")}. Quelle est l'évolution globale depuis lundi ? <span class='arr'>(en %, arrondi au dixième)</span>`,unit:"%",ans:a,tol:.05,chart:{type:"ca",ca:W.ca.slice(0,d+1),rates:rs},
+   traps:[[R1(rs.reduce((a,b)=>a+b,0)),"Les taux ne s'additionnent pas ! On multiplie les coefficients."],[R2(cg),"C'est le coefficient global. Taux = (CM − 1) × 100."]],
+   corr:`CM global = ${rs.map(t=>cm(1+t/100)).join(" × ")} ≈ ${cm(Math.round(cg*10000)/10000)}<br>Taux global ≈ <b>${pc(a)}</b>`};}
+ if(kind==="recip"){ // quel taux pour revenir au CA de lundi ? (ou de la veille)
+  const c=v1/v0;const tr=(1/c-1)*100;const a=R1(tr);
+  return {notion:"recip",kind:"num",prompt:`Le CA a évolué de <b>${sg(W.rates[d-1])} %</b> entre ${jours[d-1]} et ${jours[d]}. Quel taux d'évolution ramènerait demain le CA à son niveau de ${jours[d-1]} ? <span class='arr'>(en %, arrondi au dixième)</span>`,unit:"%",ans:a,tol:.05,chart,
+   traps:[[-W.rates[d-1],"Le taux réciproque n'est pas l'opposé du taux."],[R2(1/c),"C'est le coefficient réciproque : taux = (CM' − 1) × 100."]],
+   corr:`CM = ${cm(1+W.rates[d-1]/100)} ; CM' = 1 ÷ ${cm(1+W.rates[d-1]/100)} ≈ ${cm(Math.round(1/c*10000)/10000)}<br>Taux réciproque ≈ <b>${pc(a)}</b>`};}
+ // global semaine
+ const cg=W.ca[d]/W.ca[0];const g=(cg-1)*100;const a=R1(g);
+ return {notion:"succ",kind:"num",prompt:`Margot : « Évolutions de ton CA cette semaine : ${W.rates.slice(0,d).map(t=>sg(t)+" %").join(", ")}. Au total, ton CA a évolué de combien depuis lundi ? » <span class='arr'>(en %, arrondi au dixième)</span>`,unit:"%",ans:a,tol:.05,chart:{type:"ca",ca:W.ca.slice(0,d+1),rates:W.rates.slice(0,d)},
+  traps:[[R1(W.rates.slice(0,d).reduce((a,b)=>a+b,0)),"Les taux ne s'additionnent pas : on multiplie les coefficients."],[R2(cg),"C'est le coefficient global."]],
+  corr:`CM global = ${W.rates.slice(0,d).map(t=>cm(1+t/100)).join(" × ")} ≈ ${cm(Math.round(cg*10000)/10000)}<br>Taux ≈ <b>${pc(a)}</b>`};
+};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+/* =====================================================================
+   PROGRAMME DE LA SEMAINE : 7 questions par jour
+   slots : m (matin), c1..c3 (caisse), e (événement), d1, d2 (tableau de bord)
+   ===================================================================== */
+const PLAN={
+ "3e":[
+  {m:["pct",{v:1}],c:[["remise"],["pct",{v:2}],["remise"]],e:["remise"],d:[["effectif"],["frequence"]]},
+  {m:["hausse"],c:[["remise"],["hausse"],["pct",{v:0}]],e:["debat"],d:[["moyenne"],["ca"]]},
+  {m:["hausse"],c:[["calcpct",{mode:"remise"}],["remise"],["calcpct",{mode:"remise"},"moitie"]],e:["calcpct",{mode:"part"}],d:[["mediane"],["ca"]]},
+  {m:["pct"],c:[["promo2e"],["promo2e",{rate:true},"promo2e"],["calcpct",{mode:"remise"}]],e:["debat"],d:[["circulaire",{frais:true}],["ca"]]},
+  {m:["remise"],c:[["offres"],["remise"],["calcpct"]],e:["offres",{who:"Margot"}],d:[["etendue"],["ca"]]},
+  {m:["hausse"],c:[["mix"],["mix"],["mix"]],e:["offres",{who:"Margot"}],d:[["mixstat"],["ca",{week:true}]]}],
+ "2de":[
+  {m:["coef",{mode:"t2c"}],c:[["applycoef",{s:-1}],["coef",{mode:"t2c"}],["remise"]],e:["coef",{mode:"c2t"}],d:[["frequence"],["ecc"]]},
+  {m:["taux",{s:1}],c:[["taux"],["applycoef"],["taux",{s:-1}]],e:["debat"],d:[["moypond"],["ca",{kind:"taux"}]]},
+  {m:["recip",{s:1}],c:[["recip",{s:-1}],["applycoef"],["recip"]],e:["taux",{s:-1}],d:[["histo"],["ca",{kind:"taux"}]]},
+  {m:["succ",{mode:"prix"}],c:[["succ",{mode:"taux"}],["promo2e",{rate:true}],["recip"]],e:["succ"],d:[["fcc"],["ca",{kind:"succ"}]]},
+  {m:["recip",{mode:"taux"}],c:[["offres"],["recip",{mode:"taux"}],["succ"]],e:["offres",{who:"Margot"}],d:[["dispersion"],["ca",{kind:"recip"}]]},
+  {m:["coef"],c:[["mix"],["mix"],["mix"]],e:["offres",{who:"Margot"}],d:[["mixstat"],["ca",{kind:"global"}]]}]
+};
+const MIX={"3e":["remise","hausse","pct","calcpct","promo2e","offres"],"2de":["applycoef","taux","recip","succ","coef","promo2e"]};
+const MIXSTAT={"3e":["moyenne","mediane","etendue","frequence"],"2de":["moypond","mediane","ecc","histo"]};
+function make(cl,lv,day,slot,seed,opts){
+ // day 0..5 ; slot "m","c0","c1","c2","e","d0","d1"
+ const P=PLAN[cl][day];const r=rng((seed*1009+day*97+slot.charCodeAt(0)*13+(slot.charCodeAt(1)||0)*7+(opts&&opts.retry||0)*31)>>>0);
+ let spec;
+ if(slot==="m")spec=P.m;else if(slot==="e")spec=P.e;else if(slot[0]==="c")spec=P.c[+slot[1]];else spec=P.d[+slot[1]];
+ let name=spec[0],ctx=Object.assign({},spec[1]||{});
+ if(spec[2]&&cl==="3e"&&lv===2&&spec[2]==="moitie"){name="moitie";}
+ else if(spec[2]&&lv===0&&spec[2]==="promo2e"){name="promo2e";ctx={};}
+ if(name==="mix")name=pick(r,MIX[cl]);
+ if(name==="mixstat")name=pick(r,MIXSTAT[cl]);
+ if(name==="circulaire"&&opts)ctx.frais=!!opts.frais;
+ if(name==="ca"){ctx.W=semaineCA(seed,lv,cl);ctx.day=day;}
+ const q=G[name](r,lv,ctx,cl);
+ q.gen=name;q.lv=lv;q.cl=cl;
+ return q;
+}
+/* ---------- vérification d'une réponse ---------- */
+function check(q,input){
+ if(q.kind==="qcm"){
+  const k=+input;if(k===q.ok)return {res:"ok"};
+  return {res:"faux",msg:(q.qtraps&&q.qtraps[k])||"Ce n'est pas la bonne réponse. Reprends le calcul."};
+ }
+ const v=parse(input);
+ if(isNaN(v))return {res:"invalide",msg:"Écris un nombre (avec une virgule si besoin)."};
+ if(near(v,q.ans,q.tol))return {res:"ok"};
+ // presque : arrondi
+ const rel=q.unit==="€"?0.011:(q.tol>=.05?0.11:0.011);
+ if(near(v,q.ans,rel)||(Math.abs(q.ans)>=1&&Math.abs(v-q.ans)/Math.abs(q.ans)<0.002&&q.lv===2))return {res:"presque",msg:"Presque ! Vérifie l'arrondi demandé (ta réponse est très proche)."};
+ for(const [t,m] of q.traps||[]){if(t!=null&&m&&near(v,t,Math.max(q.tol,0.006))&&!near(t,q.ans,q.tol))return {res:"faux",msg:m};}
+ // signe
+ if(q.unit==="%"&&near(v,-q.ans,q.tol)&&q.ans!==0)return {res:"faux",msg:"Attention au signe : "+(q.ans>0?"c'est une hausse.":"c'est une baisse (taux négatif).")};
+ // ordre de grandeur
+ if(q.unit==="€"&&q.ans>0&&(v>q.ans*5||v<q.ans/5))return {res:"faux",msg:"L'ordre de grandeur ne va pas : estime d'abord le résultat."};
+ return {res:"faux",msg:"Ce n'est pas ça. Reprends le calcul étape par étape."};
+}
+return {rng,ri,pick,shuffle,R1,R2,fmt,eur,eur2,pc,parse,check,make,PLAN,G,NOTIONS,semaineCA,mean,med,sorted};
+})();
+if(typeof module!=="undefined")module.exports=ST;
+
+/* ======================================================================
+   Stat Market — graphismes : diorama isométrique « figurines 3D »,
+   portraits avec émotions, graphiques du tableau de bord.
+   ====================================================================== */
+var ART=(function(){
+"use strict";
+let uid=0;const U=p=>p+"_"+(uid++).toString(36);
+function hex(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+function toHex(a){return "#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");}
+const L=(h,t)=>toHex(hex(h).map(v=>v+(255-v)*t)), D=(h,t)=>toHex(hex(h).map(v=>v*(1-t)));
+/* ---------------- coiffures (repère de tête : centre 0,0, rayon ~45) ---------------- */
+const HAIR={
+ pics:{back:"M-47,4 C-52,-40 -30,-64 0,-64 C30,-64 52,-40 47,4 L40,-8 C38,-30 -38,-30 -40,-8 Z",
+  front:"M-45,-6 C-44,-48 -6,-66 26,-58 C44,-50 50,-30 46,-6 L38,-22 L32,-10 L24,-30 L14,-14 L5,-32 L-6,-16 L-15,-34 L-25,-16 L-33,-28 L-40,-12 Z"},
+ chignon:{back:"M-46,24 C-54,-30 -30,-62 0,-62 C30,-62 54,-30 46,24 L38,18 C40,-20 -40,-20 -38,18 Z",bun:[10,-70,18],
+  front:"M-44,-4 C-46,-52 2,-66 40,-46 C46,-34 46,-18 42,-2 C34,-28 12,-38 -14,-38 C-28,-34 -38,-20 -44,-4 Z"},
+ carre:{back:"M-52,34 C-58,-30 -30,-66 0,-64 C30,-66 58,-30 52,34 C44,38 38,34 36,22 L-36,22 C-38,34 -44,38 -52,34 Z",
+  front:"M-44,-4 C-46,-48 -10,-64 20,-58 C42,-52 48,-30 44,-4 C30,-28 0,-36 -18,-30 C-30,-24 -38,-14 -44,-4 Z"},
+ court:{back:"M-46,0 C-50,-42 -28,-62 0,-62 C28,-62 50,-42 46,0 L40,-12 C36,-30 -36,-30 -40,-12 Z",
+  front:"M-44,-10 C-44,-50 -10,-62 18,-60 C38,-56 46,-38 44,-10 C34,-32 10,-40 -16,-38 C-30,-34 -40,-24 -44,-10Z"},
+ long:{back:"M-50,52 C-58,-30 -30,-66 0,-64 C30,-66 58,-30 50,52 C40,58 36,40 36,20 L-36,20 C-36,40 -40,58 -50,52Z",
+  front:"M-44,-2 C-46,-50 -4,-66 0,-60 C4,-66 46,-50 44,-2 C38,-30 14,-50 0,-52 C-14,-50 -38,-30 -44,-2Z"},
+ frange:{back:"M-50,48 C-58,-30 -30,-66 0,-64 C30,-66 58,-30 50,48 C40,54 36,40 36,20 L-36,20 C-36,40 -40,54 -50,48Z",
+  front:"M-45,0 C-48,-52 48,-52 45,0 L40,-18 L-40,-18 Z"},
+ afro:{back:"M-60,12 C-72,-52 -30,-82 0,-80 C30,-82 72,-52 60,12 C52,22 42,12 40,2 L-40,2 C-42,12 -52,22 -60,12Z",
+  front:"M-47,-6 C-52,-42 -30,-64 0,-66 C30,-64 52,-42 47,-6 C38,-26 20,-34 0,-34 C-20,-34 -38,-26 -47,-6Z",bumps:true},
+ tresses:{back:"M-52,62 C-60,-30 -30,-66 0,-64 C30,-66 60,-30 52,62 C44,66 38,50 38,24 L-38,24 C-38,50 -44,66 -52,62Z",
+  front:"M-44,-4 C-46,-50 -4,-66 0,-60 C4,-66 46,-50 44,-4 C38,-30 14,-48 0,-50 C-14,-48 -38,-30 -44,-4Z",braids:true},
+ queue:{back:"M-46,10 C-52,-36 -30,-62 0,-62 C30,-62 52,-36 46,10 L40,-6 C38,-28 -38,-28 -40,-6 Z",tail:true,
+  front:"M-44,-6 C-46,-50 -6,-64 22,-58 C42,-52 48,-32 44,-6 C34,-30 12,-38 -16,-36 C-30,-32 -40,-20 -44,-6Z"},
+ chauve:{back:"M-47,14 C-50,-6 -47,-18 -43,-22 L-40,4 Z M47,14 C50,-6 47,-18 43,-22 L40,4 Z",front:""},
+ boucles:{back:"M-48,6 C-54,-40 -30,-64 0,-64 C30,-64 54,-40 48,6 L40,-8 C38,-30 -38,-30 -40,-8 Z",
+  front:"M-44,-8 C-46,-46 -8,-62 20,-58 C40,-52 48,-32 44,-8 C34,-30 12,-38 -16,-36 C-30,-32 -40,-20 -44,-8Z",curls:true},
+ casquette:{back:"M-46,20 C-56,-20 -40,-50 0,-52 C40,-50 56,-20 46,20 C40,30 30,24 30,14 L-30,14 C-30,24 -40,30 -46,20 Z",cap:true,tail:true},
+ hijab:{back:"M-58,70 C-66,-30 -36,-72 0,-72 C36,-72 66,-30 58,70 Z",front:"M-46,6 C-50,-52 50,-52 46,6 C42,-30 22,-42 0,-42 C-22,-42 -42,-30 -46,6Z",hijab:true},
+ casque:{back:"M-48,6 C-54,-40 -30,-64 0,-64 C30,-64 54,-40 48,6 L40,-8 C38,-30 -38,-30 -40,-8 Z",helmet:true,curls:true,
+  front:"M-44,-8 C-46,-46 -8,-62 20,-58 C40,-52 48,-32 44,-8 C34,-30 12,-38 -16,-36 C-30,-32 -40,-20 -44,-8Z"}
+};
+/* ---------------- personnages ---------------- */
+const CH={
+ lou:{nom:"Lou",hair:"pics",skin:"#d9a27a",hc:"#3b2a20",iris:"#5a3a1e",cloth:"#d9a23a",extra:"apron",pants:"#3b4a66"},
+ lou2:{nom:"Lou",hair:"queue",skin:"#f0c4a0",hc:"#1f1a1c",iris:"#3a2a1c",cloth:"#7a5fc4",extra:"apron",pants:"#2f3442",glasses:"#3a3a48"},
+ margot:{nom:"Margot",g:"f",hair:"chignon",skin:"#f1c8a8",hc:"#b5532a",iris:"#3f7a4e",cloth:"#24345e",extra:"blazer",freckles:true,pants:"#1d2a4c"},
+ mireille:{nom:"Tata Mireille",g:"f",hair:"carre",skin:"#8a5636",hc:"#cfd0d6",iris:"#3a2414",cloth:"#c83f6f",extra:"scarf",glasses:"#e0457b",age:true,pants:"#3b3046"},
+ rosa:{nom:"Rosa",g:"f",hair:"casquette",skin:"#c99470",hc:"#1c1716",iris:"#2c1d12",cloth:"#2f6fb0",extra:"vest",pants:"#3b4250"},
+ lucien:{nom:"Lucien",hair:"chauve",skin:"#f0c8a0",hc:"#e4e4ea",iris:"#4a6a8a",cloth:"#8a6440",extra:"cardigan",glasses:"#5a4a3a",age:true,mustache:true,pants:"#4a4a52"},
+ awa:{nom:"Awa",g:"f",hair:"tresses",skin:"#6b3f26",hc:"#1d1414",iris:"#2a1a10",cloth:"#58b2d6",extra:"blouse",pants:"#2f5f7a"},
+ hugo:{nom:"Hugo",hair:"court",skin:"#f2cba6",hc:"#8a5a2a",iris:"#3a6a8a",cloth:"#d9443a",extra:"hoodie",kid:.86,pants:"#30384a"},
+ tom:{nom:"Tom",hair:"court",skin:"#c58b62",hc:"#2a1e18",iris:"#3a2414",cloth:"#f2f2f2",extra:"chef",beard:true,pants:"#2a2a30"},
+ chloe:{nom:"Chloé",g:"f",hair:"long",skin:"#f5d0b5",hc:"#6a4228",iris:"#4a7a5a",cloth:"#8a5bc4",wheel:true,pants:"#2f3442"},
+ bastien:{nom:"Bastien",hair:"court",skin:"#e0b08a",hc:"#4a3022",iris:"#3a2a1c",cloth:"#4a7a4a",beard:true,pants:"#3a3a44"},
+ jade:{nom:"Jade",g:"f",hair:"chignon",skin:"#e8bb96",hc:"#4a3022",iris:"#3a2a1c",cloth:"#f2c230",kid:.62,pants:"#d0466a"},
+ yasmine:{nom:"Yasmine",g:"f",hair:"queue",skin:"#b98260",hc:"#2a1a14",iris:"#2a1a10",cloth:"#f07a2a",extra:"vest2",hardhat:true,pants:"#2f3a4a"},
+ mei:{nom:"Mei",g:"f",hair:"frange",skin:"#f3d2b0",hc:"#141218",iris:"#2a1a10",cloth:"#2a8a86",pants:"#2a2a34"},
+ gisele:{nom:"Gisèle",g:"f",hair:"carre",skin:"#f1cfb5",hc:"#f2f2f4",iris:"#5a7a9a",cloth:"#d46a8a",age:true,pants:"#4a3a4a"},
+ armand:{nom:"Armand",hair:"chauve",skin:"#9a6a48",hc:"#c8c8cc",iris:"#2a1a10",cloth:"#4a6a8a",glasses:"#2a2a2a",age:true,beard:true,pants:"#3a3a3a"},
+ samir:{nom:"Samir",hair:"casque",skin:"#b07850",hc:"#1a1412",iris:"#2a1a10",cloth:"#f0a830",extra:"courier",pants:"#2a3040"},
+ priya:{nom:"Priya",g:"f",hair:"queue",skin:"#a8704a",hc:"#1a1210",iris:"#2a1a10",cloth:"#d9a23a",glasses:"#7a3a3a",extra:"cardigan",pants:"#3a3a50"},
+ leila:{nom:"Leïla",g:"f",hair:"hijab",skin:"#e2b48e",hc:"#3a7a6a",iris:"#3a2a1c",cloth:"#efe6d2",pants:"#3a4a6a"},
+ kofi:{nom:"Kofi",hair:"afro",skin:"#5a3420",hc:"#1a1210",iris:"#2a1a10",cloth:"#3a6ad0",pants:"#2a2a30"},
+ jeanne:{nom:"Jeanne",g:"f",hair:"boucles",skin:"#f4d4bc",hc:"#c87a3a",iris:"#4a7a5a",cloth:"#6aa84a",pants:"#3a3a4a",age:true},
+ noe:{nom:"Noé",hair:"long",skin:"#dcae86",hc:"#2a2018",iris:"#2a1a10",cloth:"#a33a3a",beard:true,pants:"#2a2a34"}
+};
+/* ---------------- yeux, sourcils, bouche selon l'émotion ---------------- */
+function eyes(c,emo){let s="";
+ for(const sd of [-1,1]){const x=sd*16,y=6;
+  if(emo==="joie"||emo==="rire"){s+=`<path d="M${x-8},${y+2} Q${x},${y-8} ${x+8},${y+2}" fill="none" stroke="#2a2220" stroke-width="4" stroke-linecap="round"/>`;continue;}
+  if(emo==="grimace"){s+=`<path d="M${x-8},${y-1} L${x+8},${y+2}" stroke="#2a2220" stroke-width="2" ${sd<0?"":`transform="scale(-1,1) translate(${-2*x},0)"`}/><ellipse cx="${x}" cy="${y+2}" rx="6" ry="5.5" fill="#2a2220"/><circle cx="${x-2}" cy="${y}" r="1.8" fill="#fff"/>`;continue;}
+  const ry=emo==="surpris"?10:emo==="triste"?7:8.5,rx=emo==="surpris"?7.5:6.5;
+  s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2a2220"/><ellipse cx="${x}" cy="${y+2}" rx="${rx-2}" ry="${ry-3.5}" fill="${c.iris}" opacity=".85"/><circle cx="${x-2.2}" cy="${y-3}" r="2.4" fill="#fff"/><circle cx="${x+2}" cy="${y+3}" r="1" fill="#fff" opacity=".8"/>`;
+  if(emo==="concentre")s+=`<path d="M${x-8},${y-6} L${x+8},${y-5}" stroke="${c.skin}" stroke-width="5"/>`;
+ }return s;}
+function brows(c,emo){const col=D(c.hc==="#e4e4ea"||c.hc==="#f2f2f4"||c.hc==="#cfd0d6"||c.hc==="#c8c8cc"?"#9a9aa2":c.hc,.15);let s="";
+ for(const sd of [-1,1]){const xi=sd*6,xo=sd*26;let yi=-16,yo=-15;
+  if(emo==="triste"){yi=-21;yo=-13;}if(emo==="joie"||emo==="rire"){yi=-19;yo=-18;}if(emo==="surpris"){yi=-23;yo=-22;}
+  if(emo==="grimace"){yi=-10;yo=-19;}if(emo==="concentre"){yi=-12;yo=-15;}
+  s+=`<path d="M${xi},${yi} Q${(xi+xo)/2},${Math.min(yi,yo)-3} ${xo},${yo}" fill="none" stroke="${col}" stroke-width="3.4" stroke-linecap="round"/>`;}
+ return s;}
+function mouth(c,emo){const y=30,st="#5a2a26";
+ if(c.mustache)var mu=`<path d="M-14,22 Q-7,16 0,20 Q7,16 14,22 Q7,26 0,23 Q-7,26 -14,22Z" fill="${c.hc}"/>`;else mu="";
+ let m;
+ if(emo==="joie"||emo==="rire")m=`<path d="M-13,${y-4} Q0,${y+16} 13,${y-4} Z" fill="#8a2c2c"/><path d="M-6,${y+5} Q0,${y+9} 6,${y+5} Q0,${y+1} -6,${y+5}Z" fill="#e07070"/><path d="M-11,${y-3} L11,${y-3} L9,${y} L-9,${y}Z" fill="#fff"/>`;
+ else if(emo==="triste")m=`<path d="M-9,${y+4} Q0,${y-4} 9,${y+4}" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;
+ else if(emo==="sourire")m=`<path d="M-12,${y-2} Q0,${y+10} 12,${y-2}" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;
+ else if(emo==="grimace")m=`<path d="M-11,${y+2} L-6,${y-1} L-1,${y+2} L4,${y-1} L9,${y+2}" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ else if(emo==="surpris")m=`<ellipse cx="0" cy="${y+2}" rx="6" ry="7" fill="#8a2c2c"/>`;
+ else if(emo==="concentre")m=`<path d="M-6,${y+1} L6,${y}" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;
+ else m=`<path d="M-8,${y} Q0,${y+5} 8,${y}" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;
+ return mu+m;}
+/* ---------------- tête (repère normalisé, sans contour) ---------------- */
+function head(c,emo,defs){
+ const H=HAIR[c.hair];const gS=U("sk"),gH=U("hr");
+ defs.push(`<radialGradient id="${gS}" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="${L(c.skin,.28)}"/><stop offset=".55" stop-color="${c.skin}"/><stop offset="1" stop-color="${D(c.skin,.2)}"/></radialGradient>`);
+ defs.push(`<linearGradient id="${gH}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${L(c.hc,.3)}"/><stop offset=".45" stop-color="${c.hc}"/><stop offset="1" stop-color="${D(c.hc,.35)}"/></linearGradient>`);
+ const fS=`url(#${gS})`,fH=`url(#${gH})`;let s="";
+ if(H.bun)s+=`<circle cx="${H.bun[0]}" cy="${H.bun[1]}" r="${H.bun[2]}" fill="${fH}"/>`;
+ if(c.hair==="chignon"&&c.kid)s+=`<circle cx="-34" cy="-52" r="14" fill="${fH}"/><circle cx="34" cy="-52" r="14" fill="${fH}"/>`;
+ if(H.tail)s+=`<path d="M30,-30 C62,-30 66,10 54,40 C48,20 40,0 28,-6Z" fill="${fH}"/>`;
+ s+=`<path d="${H.back}" fill="${H.hijab?c.hc:fH}"/>`;
+ if(H.braids)for(let i=-1;i<=1;i+=2)for(let k=0;k<4;k++)s+=`<path d="M${i*(40+k*3)},${0+k*2} L${i*(42+k*3)},${58-k*4}" stroke="${D(c.hc,.5)}" stroke-width="1.5" opacity=".7"/>`;
+ if(!H.hijab)s+=`<ellipse cx="-43" cy="6" rx="7" ry="10" fill="${fS}"/><ellipse cx="43" cy="6" rx="7" ry="10" fill="${fS}"/>`;
+ s+=`<path d="M-43,-4 C-43,-52 43,-52 43,-4 C43,30 22,50 0,52 C-22,50 -43,30 -43,-4 Z" fill="${fS}"/>`;
+ s+=`<ellipse cx="-24" cy="20" rx="9" ry="5" fill="#ff7a7a" opacity="${emo==="grimace"?.65:.42}"/><ellipse cx="24" cy="20" rx="9" ry="5" fill="#ff7a7a" opacity="${emo==="grimace"?.65:.42}"/>`;
+ if(c.freckles)for(const [x,y] of [[-26,12],[-20,15],[-30,16],[26,12],[20,15],[30,16]])s+=`<circle cx="${x}" cy="${y}" r="1.3" fill="#b5653f" opacity=".8"/>`;
+ if(c.beard)s+=`<path d="M-38,10 C-36,40 -20,56 0,56 C20,56 36,40 38,10 C30,30 18,36 0,36 C-18,36 -30,30 -38,10Z" fill="${fH}" opacity=".92"/>`;
+ s+=eyes(c,emo)+brows(c,emo)+mouth(c,emo);
+ if(c.age)s+=`<path d="M-30,10 q4,4 8,4 M30,10 q-4,4 -8,4" fill="none" stroke="${D(c.skin,.25)}" stroke-width="1.6"/>`;
+ if(H.cap){s+=`<path d="M-46,-14 C-48,-64 46,-64 46,-14 C20,-20 -20,-20 -46,-14Z" fill="#2f6fb0"/><path d="M-24,-16 C8,-28 48,-26 64,-14 C44,-6 2,-8 -24,-16Z" fill="#205088"/><circle cx="0" cy="-40" r="7" fill="#f3d36b"/>`;
+  for(const [x,y] of [[-44,-6],[-46,6],[44,-6],[46,6]])s+=`<circle cx="${x}" cy="${y}" r="7" fill="${fH}"/>`;}
+ else if(H.front)s+=`<path d="${H.front}" fill="${H.hijab?D(c.hc,.1):fH}"/>`;
+ if(H.curls)for(let i=0;i<7;i++)s+=`<circle cx="${-36+i*12}" cy="${-34-Math.sin(i/6*Math.PI)*16}" r="8" fill="${fH}"/>`;
+ if(H.bumps)for(let i=0;i<6;i++)s+=`<circle cx="${-40+i*16}" cy="${-46-Math.sin(i/5*Math.PI)*18}" r="13" fill="${fH}"/>`;
+ if(H.helmet)s+=`<path d="M-48,-14 C-50,-70 50,-70 48,-14 C30,-22 -30,-22 -48,-14Z" fill="#e94a3a"/><path d="M-30,-56 L-18,-30 M0,-62 L0,-32 M30,-56 L18,-30" stroke="#b02a20" stroke-width="5"/><ellipse cx="-14" cy="-50" rx="12" ry="4" fill="#fff" opacity=".4"/>`;
+ if(c.hardhat)s+=`<path d="M-50,-18 C-50,-72 50,-72 50,-18 Z" fill="#f2d23a"/><rect x="-58" y="-22" width="116" height="9" rx="4" fill="#e0b820"/><ellipse cx="-16" cy="-50" rx="14" ry="5" fill="#fff" opacity=".45"/>`;
+ if(!H.cap&&!H.helmet&&!c.hardhat&&H.front&&!H.hijab)s+=`<ellipse cx="-14" cy="-44" rx="16" ry="5" fill="#fff" opacity=".33" transform="rotate(-14 -14 -44)"/>`;
+ if(c.hair==="chauve")s+=`<ellipse cx="-12" cy="-36" rx="14" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 -12 -36)"/>`;
+ if(c.glasses){const gw=2.6;s+=`<circle cx="-16" cy="5" r="12" fill="#fff" fill-opacity=".12" stroke="${c.glasses}" stroke-width="${gw}"/><circle cx="16" cy="5" r="12" fill="#fff" fill-opacity=".12" stroke="${c.glasses}" stroke-width="${gw}"/><path d="M-4,4 Q0,1 4,4 M-28,4 L-38,0 M28,4 L38,0" stroke="${c.glasses}" stroke-width="${gw}" fill="none"/>`;}
+ if(emo==="triste")s+=`<path d="M-22,14 q-4,10 0,14 q4,-4 0,-14Z" fill="#7cc7ff"/>`;
+ if(emo==="grimace")s+=`<path d="M26,-40 l6,6 m0,-6 l-6,6 M34,-34 l6,-6" stroke="#e03030" stroke-width="3" stroke-linecap="round"/>`;
+ if(emo==="concentre")s+=`<path d="M40,-20 q4,8 0,12 q-4,-4 0,-12Z" fill="#9ad4ff"/>`;
+ return s;
+}
+/* ---------------- buste pour les portraits (200×205) ---------------- */
+function clothesBust(c,defs){
+ const g=U("cl");defs.push(`<linearGradient id="${g}" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${L(c.cloth,.2)}"/><stop offset=".6" stop-color="${c.cloth}"/><stop offset="1" stop-color="${D(c.cloth,.25)}"/></linearGradient>`);
+ const gk=U("nk");defs.push(`<linearGradient id="${gk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${D(c.skin,.2)}"/><stop offset="1" stop-color="${c.skin}"/></linearGradient>`);
+ let s=`<path d="M24,205 C26,160 54,140 100,140 C146,140 174,160 176,205 Z" fill="url(#${g})"/>`;
+ s+=`<path d="M86,118 L86,146 Q100,156 114,146 L114,118 Z" fill="url(#${gk})"/>`;
+ if(c.extra==="apron"){s+=`<path d="M70,205 L74,156 Q100,166 126,156 L130,205 Z" fill="#3aa56b"/><path d="M78,150 L74,156 M122,150 L126,156" stroke="#2a7a4e" stroke-width="2"/><circle cx="100" cy="182" r="10" fill="#f3d36b"/><text x="100" y="186.5" font-size="12" font-weight="700" text-anchor="middle" fill="#2f6b45" font-family="Fredoka,sans-serif">%</text>`;}
+ if(c.extra==="blazer"){s+=`<path d="M100,150 L84,146 L78,205 L100,205Z M100,150 L116,146 L122,205 L100,205Z" fill="#f4f1ea"/><path d="M84,146 L92,168 L80,172 L72,205 M116,146 L108,168 L120,172 L128,205" fill="none" stroke="#101a33" stroke-width="1.8"/><rect x="124" y="176" width="26" height="14" rx="3" fill="#f07c2a"/><text x="137" y="186" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif">HC</text>`;}
+ if(c.extra==="scarf"){s+=`<path d="M72,150 Q100,170 128,150 Q132,162 124,170 Q100,182 76,170 Q68,162 72,150Z" fill="#f2b632"/><path d="M108,168 L116,204 L102,204 Z" fill="#f2b632"/><path d="M80,160 l6,6 M92,166 l6,4 M110,166 l6,-4" stroke="#c83f6f" stroke-width="2.5"/>`;}
+ if(c.extra==="vest"||c.extra==="vest2"){const vc=c.extra==="vest"?"#e6f03a":"#f2f23a";s+=`<path d="M60,205 L66,158 L86,146 L92,205Z M140,205 L134,158 L114,146 L108,205Z" fill="${vc}"/><path d="M64,182 L91,182 M136,182 L109,182" stroke="#c8ccd4" stroke-width="5"/>`;}
+ if(c.extra==="cardigan"){s+=`<path d="M100,148 L92,205 L108,205Z" fill="${L(c.cloth,.5)}"/>`;for(let i=0;i<3;i++)s+=`<circle cx="106" cy="${168+i*12}" r="2.5" fill="${D(c.cloth,.4)}"/>`;}
+ if(c.extra==="blouse"){s+=`<path d="M88,146 L100,162 L112,146" fill="none" stroke="#fff" stroke-width="4"/><rect x="118" y="166" width="20" height="12" rx="2" fill="#fff"/><path d="M128,168 v8 M124,172 h8" stroke="#e04a4a" stroke-width="2"/>`;}
+ if(c.extra==="hoodie"){s+=`<path d="M70,150 Q100,138 130,150 Q120,170 100,168 Q80,170 70,150Z" fill="${D(c.cloth,.15)}"/><path d="M94,164 L92,186 M106,164 L108,186" stroke="#fff" stroke-width="2"/>`;}
+ if(c.extra==="chef"){for(let i=0;i<2;i++)for(let j=0;j<3;j++)s+=`<circle cx="${92+i*16}" cy="${166+j*12}" r="3" fill="#c8c8cc"/>`;s+=`<path d="M78,148 Q100,160 122,148" fill="none" stroke="#c8c8cc" stroke-width="3"/>`;}
+ if(c.extra==="courier"){s+=`<path d="M64,160 L136,200" stroke="#2a2a30" stroke-width="8"/>`;}
+ return s;
+}
+function bust(key,emo){const c=CH[key];const defs=[];let s="";
+ if(c.wheel){} s+=clothesBust(c,defs);
+ s+=`<g transform="translate(100,80)">${head(c,emo||"neutre",defs)}</g>`;
+ return {defs:defs.join(""),body:s};}
+/* portrait encadré (HTML) */
+function portrait(key,emo,cls){const b=bust(key,emo);
+ return `<svg class="pt ${cls||""} emo-${emo||"neutre"}" viewBox="0 0 200 205" aria-hidden="true"><defs>${b.defs}</defs><g class="pt-in">${b.body}</g></svg>`;}
+/* ---------------- projection isométrique ---------------- */
+let IS={cx:480,cy:150,s:34};
+function P(x,y,z){return [IS.cx+(x-y)*0.866*IS.s, IS.cy+(x+y)*0.5*IS.s-(z||0)*IS.s];}
+const f1=v=>v.toFixed(1);
+function poly(pts,fill,extra){return `<path d="M${pts.map(p=>f1(p[0])+","+f1(p[1])).join(" L")}Z" fill="${fill}" ${extra||""}/>`;}
+function box(x,y,z,w,d,h,col,opt){
+ const top=L(col,.18),left=D(col,.12),right=D(col,.3);let s="";
+ s+=poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],left);
+ s+=poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],right);
+ s+=poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],top);
+ if(opt&&opt.edge)s+=`<path d="M${P(x,y+d,z+h)} L${P(x+w,y+d,z+h)} L${P(x+w,y,z+h)}" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>`;
+ return s;}
+function shadow(x,y,rx,ry){const p=P(x,y,0);return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${rx}" ry="${ry}" fill="#000" opacity=".22" filter="url(#blurC)"/>`;}
+/* ---------------- figurine en pied ---------------- */
+function figure(key,x,y,emo,opt){
+ opt=opt||{};const c=CH[key];const sc=(opt.scale||0.9)*(c.kid||1)*IS.s/34;const p=P(x,y,0);const defs=[];
+ const gT=U("fT"),gA=U("fA"),gL=U("fL"),gK=U("fK");const pants=c.pants||"#3b4250";
+ defs.push(`<linearGradient id="${gT}" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="${L(c.cloth,.25)}"/><stop offset=".55" stop-color="${c.cloth}"/><stop offset="1" stop-color="${D(c.cloth,.3)}"/></linearGradient><linearGradient id="${gA}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L(c.cloth,.15)}"/><stop offset="1" stop-color="${D(c.cloth,.25)}"/></linearGradient><linearGradient id="${gL}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L(pants,.2)}"/><stop offset="1" stop-color="${D(pants,.25)}"/></linearGradient><radialGradient id="${gK}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${L(c.skin,.25)}"/><stop offset="1" stop-color="${D(c.skin,.2)}"/></radialGradient>`);
+ let s=shadow(x,y,(c.wheel?40:30)*sc,(c.wheel?14:11)*sc);
+ const flip=opt.flip?` translate(120,0) scale(-1,1)`:"";
+ s+=`<g transform="translate(${f1(p[0]-60*sc)},${f1(p[1]-170*sc)}) scale(${sc.toFixed(3)})${flip}"><g class="fig ${opt.cls||""}">`;
+ const walk=opt.walk!=null?Math.sin(opt.walk*Math.PI*2):0;
+ if(c.wheel){ // fauteuil roulant
+  s+=`<circle cx="44" cy="146" r="22" fill="none" stroke="#2a2a30" stroke-width="5"/><circle cx="44" cy="146" r="3" fill="#888"/><path d="M44,124 L44,168 M22,146 L66,146" stroke="#666" stroke-width="1.2"/><circle cx="84" cy="162" r="7" fill="#2a2a30"/>`;
+  s+=`<path d="M34,118 L34,140 L84,140 L84,132" fill="none" stroke="#5a5a66" stroke-width="5" stroke-linejoin="round"/><rect x="36" y="124" width="44" height="12" rx="4" fill="#4a4a58"/>`;
+  s+=`<rect x="44" y="118" width="34" height="13" rx="6" fill="url(#${gL})"/><rect x="70" y="122" width="12" height="32" rx="6" fill="url(#${gL})"/><ellipse cx="80" cy="156" rx="9" ry="5" fill="#2a2420"/>`;
+ } else {
+  s+=`<rect x="46" y="${128}" width="13" height="38" rx="6" fill="url(#${gL})" transform="rotate(${walk*12} 52 128)"/><rect x="61" y="128" width="13" height="38" rx="6" fill="url(#${gL})" transform="rotate(${-walk*12} 68 128)"/>`;
+  s+=`<ellipse cx="${52-walk*8}" cy="166" rx="9.5" ry="5" fill="#2a2420"/><ellipse cx="${68+walk*8}" cy="166" rx="9.5" ry="5" fill="#2a2420"/>`;
+  s+=`<path d="M43,124 Q60,120 77,124 L76,138 Q60,142 44,138Z" fill="url(#${gL})"/>`;
+ }
+ const by=c.wheel?-6:0;
+ s+=`<g transform="translate(0,${by})">`;
+ s+=`<rect x="31" y="98" width="12" height="32" rx="6" fill="url(#${gA})" transform="rotate(${10-walk*14} 37 100)"/><circle cx="${33-walk*5}" cy="131" r="6" fill="url(#${gK})"/>`;
+ s+=`<rect x="54" y="84" width="12" height="14" rx="4" fill="url(#${gK})"/>`;
+ s+=`<path d="M37,108 C37,98 46,93 60,93 C74,93 83,98 83,108 L80,130 Q60,136 40,130 Z" fill="url(#${gT})"/>`;
+ const e=c.extra;
+ if(e==="apron")s+=`<path d="M47,103 L73,103 L76,136 Q60,140 44,136Z" fill="#3aa56b"/><path d="M49,103 L45,95 M71,103 L75,95" stroke="#2a7a4e" stroke-width="2.5"/><circle cx="60" cy="118" r="5.5" fill="#f3d36b"/><text x="60" y="121" font-size="7" font-weight="700" text-anchor="middle" fill="#2f6b45" font-family="Fredoka,sans-serif">%</text>`;
+ if(e==="blazer")s+=`<path d="M53,94 L60,112 L67,94Z" fill="#f4f1ea"/><path d="M53,94 L58,110 L50,112 L46,132 M67,94 L62,110 L70,112 L74,132" stroke="#101a33" stroke-width="1.6" fill="none"/><rect x="66" y="114" width="11" height="6" rx="1.5" fill="#f07c2a"/>`;
+ if(e==="vest"||e==="vest2")s+=`<path d="M40,104 L53,95 L55,132 L42,130Z M80,104 L67,95 L65,132 L78,130Z" fill="${e==="vest"?"#e6f03a":"#f2f23a"}"/><path d="M41,120 L55,120 M79,120 L65,120" stroke="#d6dbe2" stroke-width="3.5"/>`;
+ if(e==="scarf")s+=`<path d="M46,96 Q60,104 74,96 L74,102 Q60,110 46,102Z" fill="#f2b632"/><path d="M64,104 L68,124 L60,124Z" fill="#f2b632"/>`;
+ if(e==="cardigan")s+=`<path d="M60,95 L56,134 L64,134Z" fill="${L(c.cloth,.5)}"/>`;
+ if(e==="blouse")s+=`<path d="M53,95 L60,104 L67,95" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="66" y="108" width="9" height="6" rx="1" fill="#fff"/>`;
+ if(e==="hoodie")s+=`<path d="M44,98 Q60,90 76,98 Q70,108 60,106 Q50,108 44,98Z" fill="${D(c.cloth,.15)}"/>`;
+ if(e==="chef")for(let i=0;i<2;i++)for(let j=0;j<3;j++)s+=`<circle cx="${55+i*10}" cy="${104+j*8}" r="1.8" fill="#c8c8cc"/>`;
+ if(e==="courier")s+=`<path d="M40,100 L80,128" stroke="#2a2a30" stroke-width="5"/><rect x="70" y="112" width="22" height="20" rx="3" fill="#2aa36a" transform="rotate(8 81 122)"/>`;
+ if(opt.carry==="carton")s+=`<g transform="translate(0,-2)">${'<rect x="36" y="104" width="48" height="26" rx="2" fill="#c9a06a"/><rect x="36" y="104" width="48" height="5" fill="#b88c56"/><path d="M60,104 v26" stroke="#a87a44" stroke-width="2"/>'}</g>`;
+ if(opt.carry==="cafe")s+=`<path d="M82,120 L80,104 L92,104 L90,120Z" fill="#fff"/><rect x="79" y="101" width="14" height="4" rx="2" fill="#f07c2a"/>`;
+ if(opt.carry==="sac")s+=`<path d="M78,118 L96,118 L94,140 L80,140Z" fill="#e8dcc0"/><path d="M82,118 Q87,108 92,118" fill="none" stroke="#a89470" stroke-width="2"/><circle cx="85" cy="128" r="3" fill="#3aa56b"/>`;
+ s+=`<path d="M40,128 Q60,134 80,128 L80,131 Q60,137 40,131Z" fill="#000" opacity=".15"/>`;
+ s+=`<rect x="77" y="98" width="12" height="32" rx="6" fill="url(#${gA})" transform="rotate(${opt.wave?-150:(-10+walk*14)} 83 100)"/><circle cx="${opt.wave?95:87+walk*5}" cy="${opt.wave?72:131}" r="6" fill="url(#${gK})"/>`;
+ s+=`<ellipse cx="60" cy="96" rx="15" ry="4" fill="#000" opacity=".18"/>`;
+ s+=`<g transform="translate(60,52.5) scale(.75)">${head(c,emo||"neutre",defs)}</g>`;
+ s+=`</g>`;
+ if(opt.mood)s+=moodIcon(opt.mood);
+ s+=`</g></g>`;
+ return {defs:defs.join(""),body:s};
+}
+function moodIcon(m){
+ const g=`<g transform="translate(92,8)"><g class="mood">`;
+ if(m==="coeur")return g+`<circle r="13" fill="#fff" opacity=".92"/><path d="M0,6 C-12,-2 -8,-12 0,-6 C8,-12 12,-2 0,6Z" fill="#e8456a"/></g></g>`;
+ if(m==="colere")return g+`<circle r="13" fill="#fff" opacity=".92"/><path d="M-6,-6 l4,4 m4,-4 l-4,4 M-6,6 l4,-4 m4,4 l-4,-4" stroke="#e03030" stroke-width="2.6" stroke-linecap="round" transform="scale(1.1)"/></g></g>`;
+ if(m==="question")return g+`<circle r="13" fill="#fff" opacity=".92"/><text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="#3a6ad0" font-family="Fredoka,sans-serif">?</text></g></g>`;
+ if(m==="attente")return g+`<circle r="13" fill="#fff" opacity=".92"/><circle cx="-6" r="2.4" fill="#888"/><circle r="2.4" fill="#888"/><circle cx="6" r="2.4" fill="#888"/></g></g>`;
+ if(m==="etoile")return g+`<circle r="13" fill="#fff" opacity=".92"/><path d="M0,-8 L2.4,-2.5 8,-2.5 3.5,1 5,7 0,3.6 -5,7 -3.5,1 -8,-2.5 -2.4,-2.5Z" fill="#f5b82e"/></g></g>`;
+ return "";
+}
+/* ---------------- chat « Centime » ---------------- */
+function cat(pose){const g=U("ct");
+ let d=`<radialGradient id="${g}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f7b268"/><stop offset=".6" stop-color="#e8913a"/><stop offset="1" stop-color="#b8601b"/></radialGradient>`;const f=`url(#${g})`;
+ let s=`<g class="chat ${pose||""}"><path class="queue" d="M58,70 C80,68 92,52 84,40" fill="none" stroke="#d07a2a" stroke-width="10" stroke-linecap="round"/>`;
+ s+=`<path d="M10,76 C6,40 22,30 34,30 C48,30 62,42 58,76 Z" fill="${f}"/><path d="M14,8 L20,-8 L28,4 Z M40,4 L48,-8 L54,8 Z" fill="${f}"/><ellipse cx="34" cy="14" rx="22" ry="18" fill="${f}"/>`;
+ s+=`<path d="M22,40 l6,4 M20,50 l7,3 M44,40 l-6,4 M46,50 l-7,3" stroke="#c46d22" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="76" rx="8" ry="5" fill="#fff"/>`;
+ if(pose==="dort")s+=`<path d="M20,14 q5,4 10,0 M38,14 q5,4 10,0" stroke="#2a2a2a" stroke-width="2.4" fill="none"/>`;
+ else s+=`<ellipse cx="25" cy="13" rx="3.4" ry="4.4" fill="#2a2a2a"/><ellipse cx="43" cy="13" rx="3.4" ry="4.4" fill="#2a2a2a"/><circle cx="24" cy="11.5" r="1.3" fill="#fff"/><circle cx="42" cy="11.5" r="1.3" fill="#fff"/>`;
+ s+=`<path d="M31,20 L37,20 L34,23Z" fill="#d45a6a"/><path d="M34,23 q-3,4 -6,2 M34,23 q3,4 6,2" stroke="#7a3a20" stroke-width="1.6" fill="none"/><path d="M8,18 L-6,16 M8,22 L-6,24 M60,18 L74,16 M60,22 L74,24" stroke="#6b4a30" stroke-width="1.3"/></g>`;
+ return {defs:d,body:s};}
+/* =====================================================================
+   DIORAMA
+   st = {day:0..5, up:{etals,vitrine,frais,cafe,fidelite,boulangerie,neon,guirlandes,velo},
+         weather:'pluie'|'averse'|'nuage'|'neige'|'soleil', night:bool, dust:bool, banner:0..1,
+         phase:'vieux'|'neuf'|'noel'|'fete', lou:{emo,key}, cat:'assis'|'dort'|null,
+         shutter:0..1, sign:'ferme', lamps:bool, fireworks:t, crowd:bool }
+   ===================================================================== */
+function layout(day){
+ const W=day>=2?12:10,Dd=8,H=5.2;const s=W===10?35.5:33;
+ const cx=480-(W-Dd)*0.866*s/2;const tot=(W+Dd)*0.5*s+H*s;const cy=(540-tot)/2+H*s+8;
+ return {W,D:Dd,H,s,cx,cy};
+}
+function spots(day){const W=layout(day).W;
+ return {lou:[W-1.6,3.9],client:[W-3.2,6.55],queue:[[W-5.0,7.05],[W-6.8,7.45],[W-8.5,7.75]],door:[3.3,0.4],entry:[2.4,4.5],rosa:[3.2,1.7],margot:[W-3.2,6.55],
+  register:[W-1.8,4.75],coinSpot:[W-1.5,5.2,2.2]};}
+function setLayout(day){const l=layout(day);IS={cx:l.cx,cy:l.cy,s:l.s};return l;}
+function room(st){
+ const l=setLayout(st.day);const {W,D:Dd,H}=l;const defs=[];let s="";
+ const ph=st.phase||(st.day<2?"vieux":st.day<4?"neuf":"noel");
+ defs.push(`<filter id="blurC" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.night?"#1b2440":ph==="noel"||ph==="fete"?"#d6e4f0":"#cfe3ee"}"/><stop offset="1" stop-color="${st.night?"#0e1424":ph==="noel"||ph==="fete"?"#a9bdd2":"#a8c4d6"}"/></linearGradient>
+ <radialGradient id="lightC" cx="45%" cy="35%" r="60%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".28"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lampG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>`);
+ s+=`<rect width="960" height="540" fill="url(#bgC)"/>`;
+ if(st.night)for(let i=0;i<40;i++)s+=`<circle cx="${(i*137)%960}" cy="${(i*71)%240}" r="${1+(i%3)*.5}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`;
+ // sol
+ const fl=ph==="vieux"?["#ddd0b6","#c9b796"]:["#ece0c8","#d8c7a8"];
+ for(let i=0;i<W;i++)for(let j=0;j<Dd;j++)s+=poly([P(i,j,0),P(i+1,j,0),P(i+1,j+1,0),P(i,j+1,0)],(i+j)%2?fl[0]:fl[1]);
+ s+=poly([P(0,Dd,0),P(W,Dd,0),P(W,Dd,-0.5),P(0,Dd,-0.5)],"#9c8466");
+ s+=poly([P(W,0,0),P(W,Dd,0),P(W,Dd,-0.5),P(W,0,-0.5)],"#7d6950");
+ // murs
+ const wl=ph==="vieux"?["#e6dcc6","#d8caa8"]:["#f4e6c8","#e9d6b0"];
+ s+=poly([P(0,0,0),P(0,Dd,0),P(0,Dd,H),P(0,0,H)],wl[0]);
+ s+=poly([P(0,0,0),P(W,0,0),P(W,0,H),P(0,0,H)],wl[1]);
+ const band=ph==="vieux"?["#7a9a82","#6a8a72"]:["#3aa56b","#2f8f5b"];
+ s+=poly([P(0,0,H-0.5),P(0,Dd,H-0.5),P(0,Dd,H),P(0,0,H)],band[0]);
+ s+=poly([P(0,0,H-0.5),P(W,0,H-0.5),P(W,0,H),P(0,0,H)],band[1]);
+ // lambris bas
+ s+=poly([P(0,0,0),P(0,Dd,0),P(0,Dd,0.6),P(0,0,0.6)],D(wl[0],.12));
+ s+=poly([P(0,0,0),P(W,0,0),P(W,0,0.6),P(0,0,0.6)],D(wl[1],.12));
+ if(ph==="vieux"){ // fissures, taches
+  s+=`<path d="M${P(0,2,4)} L${P(0,2.4,3.4)} L${P(0,2.2,2.9)} L${P(0,2.7,2.4)}" stroke="#a89878" stroke-width="1.4" fill="none"/>`;
+  s+=`<path d="M${P(8,0,4.4)} L${P(8.3,0,3.9)} L${P(8.1,0,3.5)}" stroke="#a89878" stroke-width="1.4" fill="none"/>`;
+  s+=poly([P(1.2,0,3.6),P(2.0,0,3.6),P(2.0,0,4.3),P(1.2,0,4.3)],"#c9b996",`opacity=".6"`);
+ }
+ // vitrine (mur y=0) : rue, HyperCentre, météo
+ const wx0=W-4.8,wx1=W-0.8;
+ const clipId=U("win");
+ const wq=[P(wx0,0,0.9),P(wx1,0,0.9),P(wx1,0,4.2),P(wx0,0,4.2)];
+ defs.push(`<clipPath id="${clipId}"><path d="M${wq.map(p=>f1(p[0])+","+f1(p[1])).join(" L")}Z"/></clipPath>`);
+ const skyW=st.night?"#2a3550":st.weather==="neige"?"#dfe7ef":st.weather==="averse"?"#7f93a6":st.weather==="soleil"?"#a8d4f0":"#9fb6c8";
+ s+=`<g clip-path="url(#${clipId})">`;
+ s+=poly(wq,skyW);
+ s+=poly([P(wx0+0.2,0,1.6),P(wx1-0.2,0,1.6),P(wx1-0.2,0,3.95),P(wx0+0.2,0,3.95)],st.night?"#c9ccd8":"#eef1f4");
+ s+=poly([P(wx0+0.2,0,3.45),P(wx1-0.2,0,3.45),P(wx1-0.2,0,3.95),P(wx0+0.2,0,3.95)],"#f07c2a");
+ {const a=P((wx0+wx1)/2,0,3.66);s+=`<text font-size="${15*l.s/34}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif" transform="translate(${f1(a[0])},${f1(a[1]+5)}) skewY(30)">HyperCentre</text>`;}
+ if(st.banner!==0){const bn=st.banner==null?1:st.banner;const bx0=wx0+0.5,bx1=bx0+(wx1-wx0-1)*bn;
+  s+=poly([P(bx0,0,2.6),P(bx1,0,2.6),P(bx1,0,3.15),P(bx0,0,3.15)],"#ffd23f");
+  if(bn>.95){const a=P((wx0+wx1)/2,0,2.86);s+=`<text font-size="${12*l.s/34}" font-weight="700" fill="#c4202a" text-anchor="middle" font-family="Fredoka,sans-serif" transform="translate(${f1(a[0])},${f1(a[1]+4)}) skewY(30)">${st.bannerText||"−30 % SUR TOUT !"}</text>`;}}
+ for(let i=0;i<4;i++)s+=poly([P(wx0+0.4+i*0.95,0,1.7),P(wx0+1.0+i*0.95,0,1.7),P(wx0+1.0+i*0.95,0,2.4),P(wx0+0.4+i*0.95,0,2.4)],st.night?"#ffe7a0":"#8db6d2");
+ s+=poly([P(wx0,0,0.9),P(wx1,0,0.9),P(wx1,0,1.4),P(wx0,0,1.4)],st.weather==="neige"?"#f4f7fa":"#8b9199");
+ // météo animée
+ if(st.weather==="pluie"||st.weather==="averse"){const n=st.weather==="averse"?34:20;s+=`<g class="pluie">`;for(let i=0;i<n;i++){const q=P(wx0+((i*37)%39)/10,0,1+((i*53)%33)/10);s+=`<path d="M${f1(q[0])},${f1(q[1])} l-2,9" stroke="#fff" stroke-width="1.3" opacity=".75"/>`;}s+=`</g>`;}
+ if(st.weather==="neige"){s+=`<g class="neige">`;for(let i=0;i<30;i++){const q=P(wx0+((i*37)%39)/10,0,1+((i*53)%33)/10);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${1.5+(i%3)}" fill="#fff" opacity=".95"/>`;}s+=`</g>`;}
+ s+=`</g>`;
+ if(st.shutter){const zt=4.2,zb=4.2-3.3*Math.min(1,st.shutter);s+=poly([P(wx0,0,zb),P(wx1,0,zb),P(wx1,0,zt),P(wx0,0,zt)],"#7a818c");
+  for(let z=zt-0.15;z>zb;z-=0.18){const a1=P(wx0,0,z),a2=P(wx1,0,z);s+=`<path d="M${f1(a1[0])},${f1(a1[1])} L${f1(a2[0])},${f1(a2[1])}" stroke="#5a616c" stroke-width="2"/>`;}}
+ // cadre de vitrine
+ s+=`<path d="M${wq.map(p=>f1(p[0])+","+f1(p[1])).join(" L")}Z" fill="none" stroke="${band[1]}" stroke-width="5"/>`;
+ if(st.up&&st.up.vitrine){for(let i=0;i<7;i++){const q=P(wx0+0.3+i*0.6,0,4.35);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4" fill="#ffe680" class="clign" style="animation-delay:${i*.2}s"/>`;}
+  s+=poly([P(wx0,0.02,0.9),P(wx1,0.02,0.9),P(wx1,1.5,0),P(wx0,1.5,0)],"#fff2b0",`opacity=".25"`);}
+ // porte
+ s+=poly([P(2.4,0,0),P(4.2,0,0),P(4.2,0,3.4),P(2.4,0,3.4)],band[0]);
+ s+=poly([P(2.6,0,1.4),P(4.0,0,1.4),P(4.0,0,3.2),P(2.6,0,3.2)],st.night?"#3a4a6a":"#bcd8e8");
+ if(st.sign==="ferme"){const a=P(3.3,0,2.4);s+=`<g transform="translate(${f1(a[0])},${f1(a[1])}) skewY(30)"><rect x="-26" y="-12" width="52" height="22" rx="3" fill="#fff"/><text y="0" text-anchor="middle" font-size="8" font-weight="700" fill="#c4202a" font-family="Fredoka,sans-serif">FERMÉ POUR</text><text y="8" text-anchor="middle" font-size="8" font-weight="700" fill="#c4202a" font-family="Fredoka,sans-serif">INVENTAIRE</text></g>`;}
+ else {const a=P(3.3,0,2.6);s+=`<g transform="translate(${f1(a[0])},${f1(a[1])}) skewY(30)"><rect x="-17" y="-8" width="34" height="13" rx="3" fill="#fff"/><text y="2" text-anchor="middle" font-size="8" font-weight="700" fill="#2f8f5b" font-family="Fredoka,sans-serif">OUVERT</text></g>`;}
+ // enseigne néon (mur gauche)
+ if(st.up&&st.up.neon){const a=P(0,4.0,4.2);s+=`<g transform="translate(${f1(a[0])},${f1(a[1])}) skewY(-30)"><rect x="-80" y="-18" width="160" height="30" rx="8" fill="#1d2a3a"/><text y="4" text-anchor="middle" font-size="17" font-weight="700" fill="#7dffb0" font-family="Fredoka,sans-serif" class="neon">Au Bon Pourcent</text></g>`;}
+ if(st.up&&st.up.fidelite){const a=P(0,6.9,2.9);s+=`<g transform="translate(${f1(a[0])},${f1(a[1])}) skewY(-30)"><rect x="-26" y="-20" width="52" height="38" rx="3" fill="#fff"/><rect x="-20" y="-12" width="40" height="22" rx="4" fill="#3a6ad0"/><text y="-14" text-anchor="middle" font-size="6.5" font-weight="700" fill="#2a2a2a" font-family="Fredoka,sans-serif">CARTE FIDÉLITÉ</text><text y="4" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" font-family="Fredoka,sans-serif">★ ★ ★</text></g>`;}
+ // guirlandes
+ if((st.up&&st.up.guirlandes)||ph==="fete"){const cols=["#ff5a5a","#ffd23f","#5ad1ff","#7dff7a","#ff8af0"];
+  for(let i=0;i<=Dd*2;i++){const q=P(0,i/2,H-0.7-Math.sin(i*1.4)*0.12);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.6" fill="${cols[i%5]}" class="clign" style="animation-delay:${(i%5)*.3}s"/>`;}
+  for(let i=0;i<=W*2;i++){const q=P(i/2,0,H-0.7-Math.sin(i*1.4)*0.12);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.6" fill="${cols[(i+2)%5]}" class="clign" style="animation-delay:${(i%5)*.3}s"/>`;}}
+ // rayon frais (contre le mur du fond, à gauche de la porte)
+ if(st.up&&st.up.frais){s+=box(0.15,0.05,0,2.0,1.0,3.3,"#dfe8ee",{edge:1});
+  s+=poly([P(0.25,1.06,0.3),P(2.05,1.06,0.3),P(2.05,1.06,3.1),P(0.25,1.06,3.1)],"#a9d6ee",`opacity=".75"`);
+  for(let lv=0;lv<3;lv++)for(let m=0;m<4;m++){const q=P(0.45+m*0.42,1.06,0.6+lv*0.9);s+=`<rect x="${f1(q[0]-6)}" y="${f1(q[1]-10)}" width="12" height="12" rx="2" fill="${["#fff","#f2c94c","#e2574c","#6abf69"][(m+lv)%4]}"/>`;}
+  const q=P(1.15,1.06,3.25);s+=`<text x="${f1(q[0])}" y="${f1(q[1])}" font-size="9" font-weight="700" fill="#2a6a9a" text-anchor="middle" font-family="Fredoka,sans-serif">FRAIS</text>`;}
+ else if(st.borrowFridge){s+=box(0.15,0.05,0,2.0,1.0,3.0,"#f07c2a",{edge:1});s+=poly([P(0.25,1.06,0.3),P(2.05,1.06,0.3),P(2.05,1.06,2.8),P(0.25,1.06,2.8)],"#cfe8f6",`opacity=".8"`);const q=P(1.15,1.06,2.95);s+=`<text x="${f1(q[0])}" y="${f1(q[1])}" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">PRÊT HC</text>`;}
+ // étagères le long du mur gauche
+ const pc=ph==="vieux"?["#c9786c","#d8b45a","#7c9cc0","#88ac80","#cf9468","#9c86b8","#c07890"]:["#e2574c","#f2b632","#4f9dd9","#6abf69","#f08a4b","#9b6cc9","#d94f7a"];
+ const nShelf=3;
+ for(let k=0;k<nShelf;k++){const y0=1.4+k*2.2;if(y0>Dd-1.5)break;
+  s+=box(0,y0,0,1.1,2.0,3.6,ph==="vieux"?"#a88a6a":"#b07a4a");
+  for(let lv=0;lv<3;lv++)for(let m=0;m<5;m++){if(ph==="vieux"&&(m+lv+k)%3===0)continue;const col=pc[(k*7+lv*3+m)%pc.length];
+   s+=box(1.1,y0+0.1+m*0.38,0.4+lv*1.15,0.3,0.32,0.55+((m+lv)%2)*0.2,col);}}
+ if(st.dust){for(const [x,y] of [[0,0],[0,Dd],[W,0]]){const q=P(x,y,H-0.6);s+=`<path d="M${f1(q[0])},${f1(q[1])} l22,6 M${f1(q[0])},${f1(q[1])} l6,22 M${f1(q[0])},${f1(q[1])} l18,18 M${f1(q[0]+8)},${f1(q[1]+3)} q6,6 2,10 M${f1(q[0]+14)},${f1(q[1]+5)} q6,8 0,14" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>`;}
+  s+=box(4.6,5.6,0,1,1,0.8,"#c9a06a")+box(4.7,5.7,0.8,0.8,0.8,0.6,"#b88c56")+box(6.4,1.4,0,1,1,0.7,"#c9a06a");}
+ // gondole centrale
+ const gx=W===10?3.2:3.6;
+ s+=box(gx,2.4,0,1.2,3.0,1.6,ph==="vieux"?"#a88a6a":"#c58b55",{edge:1});
+ if(!st.dust)for(let m=0;m<7;m++){if(ph==="vieux"&&m%3===1)continue;s+=box(gx+0.1+(m%2)*0.5,2.5+Math.floor(m/2)*0.7,1.6,0.42,0.5,0.45,pc[m%pc.length]);}
+ if(W===12){ // 2e gondole après l'agrandissement
+  s+=box(6.4,2.6,0,1.1,2.4,1.5,"#c58b55",{edge:1});
+  for(let m=0;m<6;m++)s+=box(6.5+(m%2)*0.48,2.7+Math.floor(m/2)*0.7,1.5,0.4,0.5,0.45,pc[(m+3)%pc.length]);}
+ // sapin de Noël
+ if(ph==="noel"||ph==="fete"){const q=P(0.8,Dd-0.8,0);s+=shadow(0.8,Dd-0.8,24,9);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])})"><rect x="-5" y="-14" width="10" height="14" fill="#7a4a2a"/><path d="M0,-90 L-26,-40 L-14,-40 L-34,-12 L34,-12 L14,-40 L26,-40Z" fill="#2f8f5b"/><circle cx="-10" cy="-30" r="4" fill="#ff5a5a" class="clign"/><circle cx="12" cy="-24" r="4" fill="#ffd23f" class="clign" style="animation-delay:.4s"/><circle cx="2" cy="-55" r="4" fill="#5ad1ff" class="clign" style="animation-delay:.8s"/><path d="M0,-98 l3,6 6,0 -5,4 2,6 -6,-4 -6,4 2,-6 -5,-4 6,0Z" fill="#ffd23f"/></g>`;}
+ // étal de fruits
+ if(st.up&&st.up.etals){const ex=W-4.4;s+=box(ex,1.3,0,2.2,1.1,1.0,"#9b6a3c");
+  for(let m=0;m<12;m++){const q=P(ex+0.2+(m%6)*0.33,1.5+Math.floor(m/6)*0.5,1.1);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${7*l.s/34}" fill="${m<6?"#e2453a":"#f5a623"}"/><circle cx="${f1(q[0]-2)}" cy="${f1(q[1]-2)}" r="2" fill="#fff" opacity=".55"/>`;}}
+ // Lou derrière le comptoir
+ const sp=spots(st.day);
+ let fig=figure(st.lou&&st.lou.key||"lou",sp.lou[0],sp.lou[1],st.lou&&st.lou.emo||"neutre",{cls:"bob",mood:st.lou&&st.lou.mood});defs.push(fig.defs);
+ if(!st.noLou)s+=fig.body;
+ // comptoir
+ const cx0=W-4.2;
+ s+=shadow(cx0+1.6,5.6,90*l.s/34,30*l.s/34);
+ s+=box(cx0,4.6,0,3.4,1.1,1.5,ph==="vieux"?"#7f5a3e":"#8f5a33",{edge:1});
+ s+=poly([P(cx0+0.2,4.75,1.51),P(cx0+2.2,4.75,1.51),P(cx0+2.2,5.35,1.51),P(cx0+0.2,5.35,1.51)],"#2b2b30");
+ s+=box(cx0+2.4,4.75,1.5,0.8,0.8,0.5,"#d0d6dc");
+ s+=box(cx0+2.55,4.85,2.0,0.55,0.18,0.55,"#2a2f36");
+ {const q=P(cx0+2.82,4.86,2.3);s+=`<rect x="${f1(q[0]-8)}" y="${f1(q[1]-6)}" width="20" height="10" fill="#7fe3a8" transform="skewY(30)" style="transform-box:fill-box;transform-origin:center"/>`;}
+ if(st.up&&st.up.cafe){s+=box(cx0+0.05,4.7,1.5,0.5,0.5,0.7,"#3a3a42");const q=P(cx0+0.3,4.95,2.25);s+=`<path d="M${f1(q[0])},${f1(q[1])} q4,-8 0,-14 M${f1(q[0]+6)},${f1(q[1])} q4,-8 0,-14" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7" class="vapeur"/>`;}
+ if(st.up&&st.up.boulangerie){const bx=cx0-1.5;s+=box(bx,4.9,0,1.2,0.9,1.1,"#c58b55");for(let m=0;m<5;m++){const q=P(bx+0.2+m*0.2,5.2,1.1);s+=`<rect x="${f1(q[0]-3)}" y="${f1(q[1]-26)}" width="7" height="30" rx="3.5" fill="#e0a95a" transform="rotate(${-12+m*6} ${f1(q[0])} ${f1(q[1])})"/>`;}}
+ if(st.items){for(let i=0;i<st.items;i++)s+=box(cx0+0.4+i*0.55,4.85,1.5,0.4,0.35,0.3+(i%2)*0.25,["#f2c94c","#f4f6f8","#e2574c","#4f9dd9"][i%4]);}
+ // chat
+ if(st.cat!==null){const ct=cat(st.cat||"assis");defs.push(ct.defs);const q=P(cx0+3.15,5.25,1.5);s+=`<g transform="translate(${f1(q[0]-24*l.s/34)},${f1(q[1]-60*l.s/34)}) scale(${(.6*l.s/34).toFixed(3)})">${ct.body}</g>`;}
+ // vélo-cargo
+ if(st.up&&st.up.velo){const q=P(0.9,Dd-2.3,0);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])}) scale(${(l.s/34).toFixed(3)})"><circle cx="-26" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><circle cx="30" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><path d="M-26,-14 L-4,-34 L18,-14 L30,-14 M-4,-34 L-8,-44 M18,-14 L22,-40 L30,-42" stroke="#2f8f5b" stroke-width="4" fill="none"/><rect x="-46" y="-48" width="34" height="26" rx="3" fill="#3aa56b"/><text x="-29" y="-31" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="Fredoka,sans-serif">%</text></g>`;}
+ s+=`<rect width="960" height="540" fill="url(#lightC)" pointer-events="none"/>`;
+ return {defs:defs.join(""),body:s};
+}
+/* couche de premier plan : clients, Rosa, Margot (redessinée seule pendant les déplacements) */
+function front(figs,st){
+ setLayout(st.day);let defs=[],s="";
+ const sorted=figs.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ for(const f of sorted){const fg=figure(f.key,f.x,f.y,f.emo,f);defs.push(fg.defs);s+=fg.body;}
+ return {defs:defs.join(""),body:s};
+}
+function overlay(st){ // nuit, rideau, feux d'artifice, poussière
+ let s="";
+ if(st.night)s+=`<rect width="960" height="540" fill="#0a1030" opacity=".34" pointer-events="none"/><ellipse cx="560" cy="300" rx="260" ry="170" fill="url(#lampG)" pointer-events="none"/>`;
+ if(st.dust)s+=`<rect width="960" height="540" fill="#bfae90" opacity=".18" pointer-events="none"/>`;
+ if(st.gloom)s+=`<rect width="960" height="540" fill="#2a3448" opacity=".28" pointer-events="none"/>`;
+ if(st.fireworks!=null){const t=st.fireworks;const cols=["#ff5a5a","#ffd23f","#5ad1ff","#7dff7a","#ff8af0"];
+  for(let k=0;k<5;k++){const ph=((t*0.5+k*0.37)%1);const cx=150+k*170,cy=80+(k%2)*40;const R=ph*70;
+   for(let a=0;a<12;a++){const an=a/12*Math.PI*2;s+=`<circle cx="${(cx+Math.cos(an)*R).toFixed(1)}" cy="${(cy+Math.sin(an)*R+ph*ph*30).toFixed(1)}" r="${3*(1-ph)+0.5}" fill="${cols[(k+a)%5]}" opacity="${(1-ph).toFixed(2)}"/>`;}}}
+ if(st.lampions){for(let i=0;i<9;i++){const x=60+i*105,y=40+Math.sin(i)*10;s+=`<path d="M${x-50},${y-14} Q${x},${y+10} ${x+55},${y-12}" stroke="#4a3a2a" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y+8}" rx="11" ry="14" fill="${["#ff5a5a","#ffd23f","#5ad1ff","#ff8af0"][i%4]}" opacity=".95"/><ellipse cx="${x}" cy="${y+8}" rx="18" ry="20" fill="url(#lampG)"/>`;}}
+ return s;
+}
+function scene(st,figs){
+ const r=room(st);const f=front(figs||[],st);
+ return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" class="dio"><defs>${r.defs}${f.defs}</defs>${r.body}<g id="frontLayer">${f.body}</g><g id="ovLayer">${overlay(st)}</g></svg>`;
+}
+/* =====================================================================
+   GRAPHIQUES DU TABLEAU DE BORD
+   ===================================================================== */
+const F=n=>ST.fmt(n);
+function chart(c,opt){
+ opt=opt||{};
+ if(!c)return "";
+ if(c.type==="tickets"){
+  let h=`<div class="tickets">`;c.values.forEach((v,i)=>{h+=`<div class="tk"><span class="tkn">Ticket ${i+1}</span><b>${ST.eur2(v)}</b></div>`;});return h+`</div>`;}
+ if(c.type==="tickets2"){
+  return `<div class="tk2"><div><b>Jeudi</b><div class="tickets">${c.A.map(v=>`<div class="tk"><b>${ST.eur(v)}</b></div>`).join("")}</div></div><div><b>Vendredi</b><div class="tickets">${c.B.map(v=>`<div class="tk"><b>${ST.eur(v)}</b></div>`).join("")}</div></div></div>`;}
+ if(c.type==="table"){
+  let cum=0;const ecc=c.eff.map(e=>cum+=e);
+  return `<table class="tab"><tr><th>${c.lab}</th>${c.vals.map(v=>`<td>${v}</td>`).join("")}</tr><tr><th>${c.labE}</th>${c.eff.map(v=>`<td>${v}</td>`).join("")}</tr>${c.ecc&&opt.showEcc?`<tr><th>ECC</th>${ecc.map(v=>`<td>${v}</td>`).join("")}</tr>`:""}</table>`;}
+ if(c.type==="batons"){
+  const W=420,H=230,x0=44,y0=196,maxE=Math.max(...c.eff),top=Math.ceil(maxE/2)*2+2;const sy=(y0-20)/top;const dx=(W-x0-20)/c.vals.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart"><rect width="${W}" height="${H}" fill="#fffdf6" rx="8"/>`;
+  for(let k=0;k<=top;k+=top>12?2:1){const y=y0-k*sy;s+=`<path d="M${x0},${y} H${W-12}" stroke="#e5dfd0" stroke-width="1"/><text x="${x0-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#555">${k}</text>`;}
+  c.vals.forEach((v,i)=>{const x=x0+dx*(i+.5);s+=`<rect x="${x-7}" y="${y0-c.eff[i]*sy}" width="14" height="${c.eff[i]*sy}" fill="#3aa56b" rx="2"/><text x="${x}" y="${y0+16}" font-size="12" text-anchor="middle" fill="#333">${v}</text>`;});
+  s+=`<path d="M${x0},${y0} H${W-12} M${x0},${y0} V14" stroke="#333" stroke-width="1.5"/><text x="${(W+x0)/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="#555">${c.lab||""}</text><text x="12" y="12" font-size="11" fill="#555">effectif</text></svg>`;return s;}
+ if(c.type==="camembert"){
+  const cols=["#3aa56b","#f2b632","#4f9dd9","#e2574c","#9b6cc9","#f08a4b"];
+  let s=`<svg viewBox="0 0 420 240" class="chart"><rect width="420" height="240" fill="#fffdf6" rx="8"/>`;let a0=-Math.PI/2;const cx=120,cy=120,R=96;
+  c.parts.forEach((p,i)=>{const a1=a0+p/100*Math.PI*2;const big=a1-a0>Math.PI?1:0;
+   s+=`<path d="M${cx},${cy} L${(cx+R*Math.cos(a0)).toFixed(1)},${(cy+R*Math.sin(a0)).toFixed(1)} A${R},${R} 0 ${big} 1 ${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)}Z" fill="${cols[i%6]}" stroke="#fff" stroke-width="2" ${c.hide===i?`fill-opacity=".25" stroke-dasharray="5 4" stroke="#555"`:""} ${c.mark===i?`stroke="#222" stroke-width="3"`:""}/>`;
+   const am=(a0+a1)/2;if(!c.nolabel&&c.hide!==i)s+=`<text x="${(cx+R*.62*Math.cos(am)).toFixed(1)}" y="${(cy+R*.62*Math.sin(am)+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${F(p)} %</text>`;
+   if(c.hide===i)s+=`<text x="${(cx+R*.6*Math.cos(am)).toFixed(1)}" y="${(cy+R*.6*Math.sin(am)+5).toFixed(1)}" font-size="16" text-anchor="middle" fill="#333" font-weight="700">?</text>`;
+   a0=a1;});
+  c.noms.forEach((n,i)=>{s+=`<rect x="250" y="${40+i*30}" width="16" height="16" rx="3" fill="${cols[i%6]}"/><text x="272" y="${53+i*30}" font-size="13" fill="#333">${n}</text>`;});
+  return s+`</svg>`;}
+ if(c.type==="histo"||c.type==="fcc"){
+  const C=c.C,W=440,H=250,x0=50,y0=210,xMax=50;const sx=(W-x0-20)/xMax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart ${c.type==="fcc"?"fccChart":""}" data-x0="${x0}" data-y0="${y0}" data-sx="${sx}"><rect width="${W}" height="${H}" fill="#fffdf6" rx="8"/>`;
+  if(c.type==="histo"){const top=Math.max(...C.eff)+2;const sy=(y0-20)/top;
+   for(let k=0;k<=top;k+=top>12?2:1)s+=`<path d="M${x0},${y0-k*sy} H${W-12}" stroke="#e5dfd0"/><text x="${x0-6}" y="${y0-k*sy+4}" font-size="11" text-anchor="end" fill="#555">${k}</text>`;
+   C.eff.forEach((e,i)=>{s+=`<rect x="${x0+C.bounds[i]*sx}" y="${y0-e*sy}" width="${10*sx}" height="${e*sy}" fill="#4f9dd9" stroke="#2a5a8a" stroke-width="1.5"/>`;});
+   s+=`<text x="12" y="12" font-size="11" fill="#555">nombre de clients</text>`;}
+  else{const sy=(y0-20)/100;let cum=0;const pts=[[0,0]];C.eff.forEach((e,i)=>{cum+=e;pts.push([C.bounds[i+1],cum/C.N*100]);});
+   for(let k=0;k<=100;k+=10)s+=`<path d="M${x0},${y0-k*sy} H${W-12}" stroke="${k%25===0?"#d8cfb8":"#eee7d6"}"/><text x="${x0-6}" y="${y0-k*sy+4}" font-size="10" text-anchor="end" fill="#555">${k} %</text>`;
+   for(let v=0;v<=xMax;v+=5)s+=`<path d="M${x0+v*sx},${y0} V20" stroke="#eee7d6"/>`;
+   s+=`<polyline points="${pts.map(p=>(x0+p[0]*sx).toFixed(1)+","+(y0-p[1]*sy).toFixed(1)).join(" ")}" fill="none" stroke="#e2574c" stroke-width="3"/>`;
+   pts.forEach(p=>s+=`<circle cx="${(x0+p[0]*sx).toFixed(1)}" cy="${(y0-p[1]*sy).toFixed(1)}" r="4" fill="#e2574c"/>`);
+   s+=`<g class="tracer"></g><text x="12" y="12" font-size="11" fill="#555">fréquences cumulées croissantes</text>`;
+   s+=`<rect class="hit" x="${x0}" y="20" width="${W-x0-12}" height="${y0-20}" fill="transparent" style="cursor:crosshair"/>`;}
+  for(let v=0;v<=xMax;v+=10)s+=`<text x="${x0+v*sx}" y="${y0+16}" font-size="11" text-anchor="middle" fill="#333">${v} €</text>`;
+  s+=`<path d="M${x0},${y0} H${W-12} M${x0},${y0} V14" stroke="#333" stroke-width="1.5"/><text x="${(W+x0)/2}" y="${H-2}" font-size="11" text-anchor="middle" fill="#555">montant du panier</text></svg>`;
+  return s;}
+ if(c.type==="ca"){
+  const jours=["Lun","Mar","Mer","Jeu","Ven","Sam"];const W=420,H=210,x0=56,y0=176;const mx=Math.max(...c.ca)*1.15;const sy=(y0-20)/mx;const dx=(W-x0-16)/6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart"><rect width="${W}" height="${H}" fill="#fffdf6" rx="8"/>`;
+  c.ca.forEach((v,i)=>{const x=x0+dx*(i+.5);s+=`<rect x="${x-16}" y="${y0-v*sy}" width="32" height="${v*sy}" rx="3" fill="${i===c.ca.length-1?"#f2b632":"#3aa56b"}"/><text x="${x}" y="${y0-v*sy-5}" font-size="10" text-anchor="middle" fill="#333">${ST.eur(v)}</text>`;
+   if(c.rates&&i>0)s+=`<text x="${x-dx/2}" y="${y0-Math.max(v,c.ca[i-1])*sy-20}" font-size="10" text-anchor="middle" fill="#c4572a" font-weight="700">${c.rates[i-1]>0?"+":""}${F(c.rates[i-1])} %</text>`;});
+  jours.forEach((j,i)=>s+=`<text x="${x0+dx*(i+.5)}" y="${y0+15}" font-size="11" text-anchor="middle" fill="#555">${j}</text>`);
+  s+=`<path d="M${x0},${y0} H${W-10}" stroke="#333" stroke-width="1.5"/><text x="12" y="14" font-size="11" fill="#555">chiffre d'affaires</text></svg>`;return s;}
+ return "";
+}
+return {CH,HAIR,portrait,bust,scene,room,front,overlay,figure,spots,layout,setLayout,P,chart,cat};
+})();
+if(typeof module!=="undefined")module.exports=ART;
+
+/* ======================================================================
+   Stat Market — musique et bruitages synthétisés (Web Audio, aucun fichier)
+   Styles : "bossa" (lun–mar), "funk" (mer–jeu), "swing" (ven–sam),
+            "intro", "fin", "perdu". Mode « soir » = filtre doux.
+   ====================================================================== */
+var SND=(function(){
+"use strict";
+let ctx=null,master,musBus,sfxBus,ambBus,musFilter,comp,lim;
+let musicOn=true,soundOn=true;
+let style=null,tempo=96,intensity=0,timer=null,nextT=0,step=0,bar=0,sectionId=0;
+let prog=null,lastProg=-1,motif=null,lastMotif=-1;
+let ambNodes=[];
+function init(){
+ if(ctx)return true;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ ctx=new AC();
+ lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+ master=ctx.createGain();master.gain.value=soundOn?0.9:0;master.connect(lim);lim.connect(ctx.destination);
+ musFilter=ctx.createBiquadFilter();musFilter.type="lowpass";musFilter.frequency.value=16000;
+ musBus=ctx.createGain();musBus.gain.value=musicOn?0.55:0;musBus.connect(musFilter);musFilter.connect(master);
+ comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.ratio.value=8;comp.attack.value=.003;comp.release.value=.15;
+ sfxBus=ctx.createGain();sfxBus.gain.value=0.32;sfxBus.connect(comp);comp.connect(master);
+ ambBus=ctx.createGain();ambBus.gain.value=0.1;ambBus.connect(sfxBus);
+ return true;
+}
+function resume(){if(!init())return;if(ctx.state==="suspended")ctx.resume();}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+/* ---------------- instruments ---------------- */
+function env(g,t,a,d,s,r,peak,len){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(peak*s,0.0001),t+a+d);g.gain.setValueAtTime(Math.max(peak*s,0.0001),t+len);g.gain.exponentialRampToValueAtTime(0.0001,t+len+r);}
+function tone(bus,type,freq,t,len,vol,opt){
+ opt=opt||{};const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(opt.glide)o.frequency.exponentialRampToValueAtTime(opt.glide,t+len);
+ if(opt.det)o.detune.value=opt.det;
+ const g=ctx.createGain();let last=g;
+ if(opt.lp){const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(opt.lp,t);if(opt.lpEnv)f.frequency.exponentialRampToValueAtTime(opt.lpEnv,t+len);f.Q.value=opt.q||1;o.connect(f);f.connect(g);}else o.connect(g);
+ env(g,t,opt.a||.005,opt.d||.1,opt.s==null?.6:opt.s,opt.r||.08,vol,len);
+ g.connect(bus);o.start(t);o.stop(t+len+(opt.r||.08)+.05);
+}
+let noiseBuf=null;
+function noise(){if(noiseBuf)return noiseBuf;const n=ctx.sampleRate*1.5;noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return noiseBuf;}
+function nz(bus,t,len,vol,type,freq,q){const s=ctx.createBufferSource();s.buffer=noise();const f=ctx.createBiquadFilter();f.type=type||"highpass";f.frequency.value=freq||6000;f.Q.value=q||1;const g=ctx.createGain();env(g,t,.001,len*.6,.2,len*.4,vol,len*.3);s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+len+.1);}
+function kick(t,v){const o=ctx.createOscillator();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);const g=ctx.createGain();env(g,t,.002,.12,.01,.05,v,.05);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.3);}
+function snare(t,v){nz(musBus,t,.14,v,"bandpass",1800,.8);tone(musBus,"triangle",190,t,.05,v*.5,{d:.05,s:.1});}
+function hat(t,v){nz(musBus,t,.035,v,"highpass",8000);}
+function rim(t,v){tone(musBus,"square",1600,t,.015,v,{d:.015,s:.01,lp:3000});}
+function brush(t,v){nz(musBus,t,.12,v,"bandpass",5000,.5);}
+function ride(t,v){nz(musBus,t,.25,v*.7,"highpass",7000);tone(musBus,"sine",5200,t,.08,v*.25,{d:.2,s:.1});}
+function bell(t,m,v){tone(musBus,"sine",mtof(m),t,.02,v,{a:.002,d:.6,s:.05,r:.6});tone(musBus,"sine",mtof(m)*2.76,t,.02,v*.3,{a:.002,d:.3,s:.05,r:.3});}
+function keys(t,notes,len,v,bright){for(const m of notes){tone(musBus,"triangle",mtof(m),t,len,v,{a:.01,d:.25,s:.45,r:.2,lp:bright?3200:1800});tone(musBus,"sine",mtof(m+12),t,len*.6,v*.25,{a:.01,d:.2,s:.2,r:.15});}}
+function bass(t,m,len,v,funk){tone(musBus,funk?"sawtooth":"triangle",mtof(m),t,len,v,{a:.005,d:.12,s:.5,r:.06,lp:funk?900:600,lpEnv:funk?260:400,q:funk?6:1});}
+function lead(t,m,len,v,type){tone(musBus,type||"square",mtof(m),t,len,v,{a:.02,d:.15,s:.6,r:.12,lp:2200,det:4});}
+function pad(t,notes,len,v){for(const m of notes){tone(musBus,"sawtooth",mtof(m),t,len,v,{a:.6,d:.5,s:.8,r:.8,lp:900,det:7});tone(musBus,"sawtooth",mtof(m),t,len,v*.7,{a:.6,d:.5,s:.8,r:.8,lp:900,det:-7});}}
+/* ---------------- grilles et motifs ---------------- */
+const PROGS={
+ bossa:[[[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,58]],[[53,57,60,64],[51,55,58,62],[50,53,57,60],[48,52,55,58]],[[50,53,57,60],[55,58,62,65],[48,52,55,58],[53,57,60,64]],[[58,62,65,69],[57,60,64,67],[55,58,62,65],[48,52,55,58]]],
+ funk:[[[50,53,57,60],[50,53,57,60],[55,59,62,65],[55,59,62,65]],[[50,53,57,60],[48,52,55,58],[46,50,53,57],[48,52,55,58]],[[52,55,59,62],[57,60,64,67],[50,53,57,60],[55,59,62,65]]],
+ swing:[[[55,59,62,65],[52,55,59,62],[57,60,64,67],[50,54,57,60]],[[55,59,62,66],[57,60,64,67],[59,62,66,69],[50,54,57,60]],[[60,64,67,71],[57,60,64,67],[50,54,57,60],[55,59,62,65]]],
+ intro:[[[53,57,60,64],[50,53,57,60],[58,62,65,69],[48,52,55,58]]],
+ fin:[[[55,59,62,66],[60,64,67,71],[57,60,64,67],[50,54,57,60]],[[60,64,67,71],[55,59,62,66],[52,55,59,62],[50,54,57,60]]],
+ perdu:[[[45,48,52],[41,45,48],[43,47,50],[40,43,47]]]
+};
+const MOTIFS={ // degrés relatifs à la fondamentale de l'accord (en demi-tons), par croches ; null = silence
+ bossa:[[12,null,14,16,null,14,12,null],[7,null,9,null,12,null,9,7],[16,14,12,null,9,null,7,null],[null,12,null,16,19,null,16,null]],
+ funk:[[12,null,12,15,null,17,15,null],[null,19,17,null,15,12,null,10],[12,12,null,null,15,null,17,19]],
+ swing:[[12,14,16,19,21,19,16,14],[19,null,16,null,12,14,16,null],[12,16,19,24,null,21,19,null]],
+ fin:[[12,16,19,24,null,19,24,null],[24,null,23,21,19,null,16,null]],
+ intro:[[12,null,null,16,null,14,null,null]],perdu:[[12,null,11,null,7,null,null,null]]
+};
+function pickNo(arr,last){if(arr.length<2)return 0;let i;do{i=Math.floor(Math.random()*arr.length);}while(i===last);return i;}
+function newSection(){const P=PROGS[style]||PROGS.bossa;const i=pickNo(P,lastProg);lastProg=i;prog=P[i];const M=MOTIFS[style]||MOTIFS.bossa;const j=pickNo(M,lastMotif);lastMotif=j;motif=Math.random()<.75?M[j]:null;sectionId++;}
+/* ---------------- séquenceur ---------------- */
+function schedule(){
+ if(!ctx||!style)return;
+ const spb=60/(tempo*(1+intensity*0.12));const s16=spb/4;
+ while(nextT<ctx.currentTime+0.15){
+  const t=nextT,st=step%16;const barIdx=Math.floor(step/16);
+  if(st===0&&barIdx%4===0)newSection();
+  const ch=prog[barIdx%4];const root=ch[0];
+  const sw=(style==="swing"||style==="fin")&&st%2===1?s16*0.35:0;
+  const tt=t+sw;
+  if(style==="bossa"||style==="intro"){
+   if([0,6,8,14].includes(st))bass(tt,root-12+(st>=8?7:0),s16*3,.32);
+   if([0,3,6,10,12].includes(st))rim(tt,.05);
+   if(st%2===0)hat(tt,.025);
+   if([0,3,6,10,13].includes(st)&&style==="bossa")keys(tt,ch.slice(1).map(m=>m+12),s16*1.6,.045);
+   if(style==="intro"&&st===0)pad(tt,ch.map(m=>m+12),spb*4,.02);
+   if(st===0||st===8)kick(tt,.25);
+  } else if(style==="funk"){
+   if([0,7,10].includes(st))kick(tt,.42);
+   if(st===4||st===12)snare(tt,.22);
+   hat(tt,st%2?.02:.04);
+   if([0,3,6,7,10,14].includes(st))bass(tt,root-12+([7,14].includes(st)?12:0),s16*1.2,.3,true);
+   if([2,6,11].includes(st))keys(tt,ch.slice(1).map(m=>m+12),s16*.8,.05,true);
+  } else if(style==="swing"||style==="fin"){
+   if(st%4===0)bass(tt,root-12+[0,4,7,5][st/4],spb*.9,.3);
+   if(st%4===0)ride(tt,.05);if(st%8===6)ride(tt,.04);
+   if(st===4||st===12)brush(tt,.06);
+   if(st===4||st===12)keys(tt,ch.map(m=>m+12),spb*.5,.04);
+   if(st===0)kick(tt,.2);
+   if((style==="fin"||intensity>0.5)&&st%8===0)bell(tt,ch[2]+24,.05);
+  } else if(style==="perdu"){
+   if(st===0)pad(tt,ch.map(m=>m+12),spb*4,.03);
+   if(st===0)bass(tt,root-12,spb*3.6,.22);
+  }
+  // mélodie : croches
+  if(motif&&st%2===0&&style!=="perdu"){const deg=motif[(st/2)|0];if(deg!=null&&!(barIdx%4===3&&st>8))lead(tt,root+deg+(style==="funk"?0:0),s16*1.7,style==="intro"?.04:.035,style==="swing"||style==="fin"?"triangle":"square");}
+  if(style==="perdu"&&st%4===0&&motif){const deg=motif[(st/2)|0];if(deg!=null)lead(tt,root+deg+12,spb*.9,.03,"triangle");}
+  nextT+=s16;step++;
+ }
+}
+function play(s){
+ if(!init())return;resume();
+ if(style===s)return;
+ style=s;tempo={bossa:96,funk:106,swing:138,intro:90,fin:150,perdu:66}[s]||96;
+ step=0;nextT=ctx.currentTime+.08;newSection();
+ if(!timer)timer=setInterval(schedule,25);
+}
+function stop(){style=null;}
+function setIntensity(x){intensity=Math.max(0,Math.min(1,x));}
+function soir(on){if(!ctx)return;musFilter.frequency.setTargetAtTime(on?1100:16000,ctx.currentTime,.4);}
+/* ---------------- ambiance ---------------- */
+function ambiance(kind){
+ if(!init())return;
+ for(const n of ambNodes){try{n.stop();}catch(e){}}ambNodes=[];
+ if(!kind)return;
+ const s=ctx.createBufferSource();s.buffer=noise();s.loop=true;const f=ctx.createBiquadFilter();const g=ctx.createGain();
+ if(kind==="pluie"||kind==="averse"){f.type="bandpass";f.frequency.value=1400;f.Q.value=.6;g.gain.value=kind==="averse"?.55:.3;}
+ else if(kind==="neige"){f.type="lowpass";f.frequency.value=500;g.gain.value=.25;}
+ else {f.type="lowpass";f.frequency.value=300;g.gain.value=.3;}
+ s.connect(f);f.connect(g);g.connect(ambBus);s.start();ambNodes.push(s);
+}
+/* ---------------- bruitages ---------------- */
+function sfx(name){
+ if(!ctx||!soundOn)return;const t=ctx.currentTime+.01;const B=sfxBus;
+ switch(name){
+  case"bip":tone(B,"square",1850,t,.07,.18,{d:.05,s:.5,lp:4000});break;
+  case"caisse":tone(B,"square",1850,t,.05,.15,{lp:4000});nz(B,t+.08,.18,.25,"highpass",4000);tone(B,"sine",2093,t+.12,.05,.25,{d:.35,s:.1,r:.4});tone(B,"sine",2637,t+.2,.05,.25,{d:.4,s:.1,r:.5});break;
+  case"porte":tone(B,"sine",1318,t,.05,.22,{d:.5,s:.05,r:.5});tone(B,"sine",1046,t+.18,.05,.2,{d:.6,s:.05,r:.6});break;
+  case"piece":[1568,2093].forEach((f,i)=>tone(B,"square",f,t+i*.06,.06,.1,{lp:5000,d:.05,s:.4}));break;
+  case"faux":tone(B,"triangle",300,t,.18,.22,{glide:200,d:.15,s:.4});break;
+  case"presque":tone(B,"triangle",520,t,.08,.18);tone(B,"triangle",520,t+.12,.08,.18);break;
+  case"juste":[784,988,1175].forEach((f,i)=>tone(B,"triangle",f,t+i*.07,.09,.18,{d:.1,s:.5}));break;
+  case"etoile":[659,523,392].forEach((f,i)=>tone(B,"triangle",f,t+i*.16,.15,.22,{d:.15,s:.5}));break;
+  case"etoileplus":[523,659,784,1047].forEach((f,i)=>tone(B,"triangle",f,t+i*.09,.1,.2));break;
+  case"miaou":tone(B,"sawtooth",620,t,.28,.07,{glide:880,lp:1800,a:.05,d:.1,s:.8});break;
+  case"clic":tone(B,"sine",900,t,.02,.12,{d:.03,s:.1});break;
+  case"jour":[523,659,784,1047,784,1047].forEach((f,i)=>tone(B,"triangle",f,t+i*.11,.1,.18));break;
+  case"achat":nz(B,t,.25,.2,"highpass",3000);[1047,1319,1568].forEach((f,i)=>tone(B,"sine",f,t+.1+i*.08,.1,.18,{d:.3,s:.1,r:.3}));break;
+  case"rideau":nz(B,t,1.2,.25,"lowpass",600);break;
+  case"feu":nz(B,t,.6,.3,"lowpass",900);tone(B,"sine",180,t,.1,.25,{glide:60,d:.4,s:.1});break;
+  case"banniere":nz(B,t,.8,.2,"bandpass",900,.5);break;
+ }
+}
+function setMusic(on){musicOn=on;if(musBus)musBus.gain.setTargetAtTime(on?.55:0,ctx.currentTime,.05);}
+function setSound(on){soundOn=on;if(master)master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.05);}
+return {init,resume,play,stop,setIntensity,soir,ambiance,sfx,setMusic,setSound,get musicOn(){return musicOn;},get soundOn(){return soundOn;},get style(){return style;}};
+})();
+
+/* ======================================================================
+   Stat Market — déroulé du jeu
+   ====================================================================== */
+(function(){
+"use strict";
+const VERSION="Version 1 · 29/11/2026";
+const $=id=>document.getElementById(id);
+const pan=$("pan");
+const COEF=[1,1.5,2.5],MAXST=[3,2,1],NIV=["Petit commerce","Supérette","Hypermarché"];
+const JOURS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const METEO=["pluie","pluie","averse","nuage","neige","neige"];
+const MUSIQUE=["bossa","bossa","funk","funk","swing","swing"];
+const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}},del:k=>{try{localStorage.removeItem(k);}catch(e){}}};
+const TEST=location.hash==="#test";
+const wait=ms=>new Promise(r=>setTimeout(r,TEST?Math.min(ms,30):ms));
+/* ---------------- répliques (tirées sans remise) ---------------- */
+const BANK={
+ merci:["Parfait, merci beaucoup !","Super, c'est exactement ça.","Impeccable, je reviendrai !","Merci, c'est clair comme de l'eau de roche.","Top ! Bonne journée à vous.","Génial, le compte est bon.","Merci pour la rapidité !","Nickel. Vous connaissez vos pourcentages !","Ah, voilà qui est net. Merci !","C'est noté, merci !","Bravo, rien à redire.","Très bien, je repasse demain.","Merci, ça m'arrange bien.","Excellent, vous êtes au top.","Ça marche, à bientôt !","Super accueil, comme d'habitude.","Merci, je le dirai aux voisins !","Parfait, je n'avais pas fait le calcul aussi vite."],
+ fache:["Hmm… je vais vérifier à la maison.","Bon… je crois que je vais aller voir en face.","Je ne suis pas convaincu·e, désolé·e.","Ça ne colle pas avec mon calcul…","Je reviendrai quand ce sera plus clair.","Tant pis, je repasserai un autre jour.","Je suis un peu déçu·e, là.","Hmm, ce n'est pas ce que j'attendais."],
+ louOk:["Et voilà !","Un client satisfait de plus !","Ça, c'est fait.","Les pourcentages, c'est mon rayon !","Le tiroir-caisse chante !","Facile… ou presque !","Je prends le coup de main.","Tata Mireille serait fière."],
+ louKo:["Aïe, je me suis emmêlé les pinceaux…","Il faut que je reprenne ça calmement.","Pas mon meilleur calcul.","Bon, on retient la leçon !","Mince… La prochaine sera la bonne."],
+ mireilleCorr:["Pas de panique, Lou, regarde :","On reprend ensemble, étape par étape :","Je te montre, c'est tout bête :","Petite séance de rattrapage depuis la route :","Attends, je t'explique :","Allez, on décortique :"],
+ rosa:["Salut Lou ! Livraison du jour, signe ici !","Coucou ! J'ai les cartons et une nouvelle pas terrible…","Bonjour bonjour ! Attention, c'est lourd.","Me revoilà ! Mon fournisseur a encore changé ses tarifs.","Livraison express, comme promis !","Salut ! Ça sent bon le café ici, dis donc."],
+ rupture:["Aïe, plus de stock sur le rayon le plus demandé : quelques clients sont repartis les mains vides. (−3 pièces)","Rupture de stock ce matin ! La commande d'hier était mal calculée. (−3 pièces)"]
+};
+let pools={};
+function line(k){if(!pools[k]||!pools[k].length)pools[k]=ST.shuffle(Math.random,BANK[k]);return pools[k].pop();}
+const GREET={
+ lucien:["Bonjour. Je vérifie toujours mes tickets, vous savez.","Ah, Lou ! Mireille m'a parlé de vous. Voyons voir…","Bonjour ! J'ai une petite question de calcul…"],
+ awa:["Bonsoir… euh, bonjour ! Je sors de ma garde de nuit.","Salut ! Je fais vite, je file me coucher.","Bonjour, j'ai deux minutes avant mon bus !"],
+ hugo:["Salut ! C'est avec mon argent de poche…","Bonjour ! Ma mère m'a donné une liste.","Euh, bonjour ! J'ai fait le calcul mais je ne suis pas sûr."],
+ tom:["Salut l'épicerie ! Il me faut de quoi tenir le service.","Bonjour ! Commande du restaurant, comme d'habitude.","Hello ! Mon chef de rang m'envoie."],
+ chloe:["Bonjour ! J'ai repéré deux promos, aide-moi à choisir.","Salut ! Petite pause entre deux révisions.","Bonjour, je compare toujours avant d'acheter !"],
+ bastien:["Bonjour ! Jade veut absolument choisir les gâteaux.","Salut ! On fait les courses à deux aujourd'hui.","Bonjour, on a vu la promo dans la vitrine !"],
+ yasmine:["Bonjour ! Je prends pour toute l'équipe du chantier.","Salut ! Pause café pour mes collègues.","Bonjour, on a un chantier d'enfer en face !"],
+ mei:["Bonjour ! J'ai l'impression que les prix ont bougé…","Salut Lou ! J'ai une question qui me trotte dans la tête.","Bonjour, j'ai noté les prix de la semaine dernière."],
+ samir:["Salut ! Livraison terminée, je fais mes courses.","Bonjour ! Je pose le vélo deux minutes.","Hé, salut ! J'ai une question sur mon ticket."],
+ priya:["Bonjour ! Réunion dans dix minutes, je me dépêche.","Salut ! Pause télétravail obligatoire.","Bonjour, j'aime bien faire mes calculs avant de payer."],
+ leila:["Bonjour ! Votre vitrine est de plus en plus jolie.","Salut ! Je viens d'emménager dans le quartier.","Bonjour, on m'a conseillé votre épicerie !"],
+ kofi:["Bonjour ! Je cuisine pour mes cousins ce soir.","Salut ! Il me faut deux-trois choses.","Bonjour, je passe en coup de vent !"],
+ jeanne:["Bonjour ! Je viens ici depuis trente ans, vous savez.","Ah, du nouveau derrière le comptoir ! Bonjour !","Bonjour, comment va Mireille ?"],
+ noe:["Salut ! Je sors de la répétition de l'orchestre.","Bonjour ! J'ai oublié ma liste, mais pas mes questions.","Salut Lou ! Toujours au poste ?"],
+ gisele:["Bonjour ! Armand et moi, on n'est pas d'accord…"],armand:["Bonjour !"]
+};
+function accord(t,k){const g=(ART.CH[k]&&ART.CH[k].g)||"m";return String(t).replace(/(\p{L})·e(s?)/gu,(m,a,pl)=>a+(g==="f"?"e":"")+pl);}
+const PREF={promo2e:["bastien"],taux:["mei"],recip:["samir"],moitie:["samir"],offres:["chloe","leila"],calcpct:["priya","lucien"],pct:["priya","tom"],remise:["lucien","awa","hugo","kofi","jeanne","leila","noe"],hausse:["tom","yasmine"],coef:["awa","kofi"],applycoef:["leila","noe","jeanne"],succ:["lucien","jeanne"]};
+const ROSTER=["lucien","awa","hugo","tom","chloe","bastien","yasmine","mei","samir","priya","leila","kofi","jeanne","noe"];
+const MIREILLE_JOUR=[
+ ["Premier jour ! Rosa passe ce matin avec la livraison. Garde ton calme et tes pourcentages.","Lundi, jour de livraison ! Et n'oublie pas : un pourcentage, c'est toujours « de quelque chose »."],
+ ["Bonjour depuis Lisbonne ! Il paraît que l'hyper distribue des prospectus… Restons zen.","Mardi ! Ce soir, regarde bien le panier moyen."],
+ ["Prague sous la pluie, et toi aussi on dirait ! Bonne nouvelle : j'ai financé l'agrandissement du magasin.","Mercredi ! Les travaux sont finis : plus de place, plus de clients… s'il ne pleut pas trop."],
+ ["Vienne te salue ! Paraît qu'il y a une promo « 2e à −50 % » qui marche fort…","Jeudi ! Méfie-toi du vieux frigo, il fait des bruits bizarres."],
+ ["Budapest est magnifique sous la neige ! Demain c'est la Braderie, prépare-toi.","Vendredi : l'hyper sort l'artillerie lourde. Compare bien les offres !"],
+ ["Grand jour, Lou ! La Braderie de la rue. Je croise les doigts depuis Munich !","Samedi ! Montre à Margot ce que vaut Au Bon Pourcent !"]];
+const EVENT_INTRO={
+ "3e":[["margot","sourire","Coucou, voisin·e ! Je passe en amie avec notre prospectus. Petite question pour voir si tu suis :"],["gisele","grimace",""],["mireille","neutre","Peu de monde aujourd'hui avec cette pluie… Fais-moi un petit point sur la fréquentation :"],["margot","sourire","Ton frigo a lâché ? Je te prête une de nos vitrines réfrigérées, ce n'est rien ! Par contre, Gisèle et Armand se disputent encore…"],["margot","sourire","Regarde notre nouveau prospectus ! Franchement, tu ne fais pas le poids… à moins que ?"],["margot","sourire","C'est la Braderie ! Défi n°1 : quelle offre est la meilleure pour les clients ?"]],
+ "2de":[["margot","sourire","Coucou, voisin·e ! Regarde notre prospectus, tout est calculé avec des coefficients :"],["gisele","grimace",""],["mireille","neutre","Peu de monde aujourd'hui avec cette pluie… Fais-moi le point sur la fréquentation :"],["margot","sourire","Ton frigo a lâché ? Je te prête une de nos vitrines réfrigérées ! Tiens, une question de prix pendant qu'on y est :"],["margot","sourire","Regarde notre nouveau prospectus ! Alors, qui est le plus avantageux ?"],["margot","sourire","C'est la Braderie ! Défi n°1 : quelle offre est la meilleure pour les clients ?"]]
+};
+/* ---------------- améliorations ---------------- */
+const UPG=[
+ {k:"etals",ic:"🍎",n:"Étals de fruits",d:"De belles couleurs près de la vitrine.",p:12},
+ {k:"vitrine",ic:"💡",n:"Vitrine éclairée",d:"Guirlande lumineuse sur la vitrine : +1 pièce par client satisfait.",p:16},
+ {k:"cafe",ic:"☕",n:"Machine à café",d:"Un café offert calme un client mécontent (1 fois par jour).",p:20},
+ {k:"frais",ic:"🧊",n:"Rayon frais",d:"Un nouveau rayon (il apparaîtra dans les ventes).",p:18},
+ {k:"fidelite",ic:"💳",n:"Carte de fidélité",d:"Bonus de série doublé (+2 au lieu de +1).",p:16},
+ {k:"boulangerie",ic:"🥖",n:"Coin boulangerie",d:"Des baguettes croustillantes à côté de la caisse.",p:22},
+ {k:"neon",ic:"✨",n:"Enseigne néon",d:"On la voit de loin : les clients sont plus patients.",p:14},
+ {k:"guirlandes",ic:"🎄",n:"Guirlandes",d:"Pour l'ambiance des fêtes.",p:10},
+ {k:"velo",ic:"🚲",n:"Vélo-cargo",d:"Livraisons à domicile : +3 pièces chaque matin.",p:25}];
+/* ---------------- état ---------------- */
+let S=null,cur=null,busy=false,figs=[],scnState=null,calcAide=LS.get("statMarket_calcAide")==="1";
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newState(cl,lv,lou){return {cl,lv,lou,day:0,stars:MAXST[lv],coins:10,earned:0,up:{},nQ:0,nOK:0,nWrong:0,nFirst:0,streak:0,seed:1+Math.floor(Math.random()*65000),reprises:0,defi:0,rupture:0,miss:{},clients:0,mecontents:0,dayStats:null};}
+/* ---------------- sauvegarde : code de reprise ---------------- */
+const ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const UPK=UPG.map(u=>u.k);
+const FIELDS=[["v",2],["cl",1],["lv",2],["lou",1],["day",3],["stars",2],["coins",9],["earned",10],["up",9],["nQ",6],["nOK",6],["nWrong",7],["nFirst",6],["seed",16],["reprises",4],["rupture",1]];
+function crc8(bits){let c=0;for(const b of bits){const x=((c>>7)&1)^b;c=((c<<1)&255);if(x)c^=0x07;}return c;}
+function encode(st){
+ const val={v:1,cl:st.cl==="2de"?1:0,lv:st.lv,lou:st.lou==="lou2"?1:0,day:st.day,stars:st.stars,coins:Math.min(511,st.coins),earned:Math.min(1023,st.earned),up:UPK.reduce((a,k,i)=>a|(st.up[k]?1<<i:0),0),nQ:Math.min(63,st.nQ),nOK:Math.min(63,st.nOK),nWrong:Math.min(127,st.nWrong),nFirst:Math.min(63,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises),rupture:st.rupture?1:0};
+ const bits=[];for(const [k,n] of FIELDS)for(let i=n-1;i>=0;i--)bits.push((val[k]>>i)&1);
+ const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);
+ while(bits.length%5)bits.push(0);
+ let s="";for(let i=0;i<bits.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*2+bits[i+j];s+=ALPH[v];}
+ return "SM-"+s.match(/.{1,5}/g).join("-");
+}
+function decode(code){
+ let s=String(code||"").toUpperCase().replace(/^SM/,"").replace(/[\s-]/g,"").replace(/[IL]/g,"1").replace(/O/g,"0").replace(/U/g,"V");
+ const bits=[];for(const ch of s){const v=ALPH.indexOf(ch);if(v<0)return null;for(let j=4;j>=0;j--)bits.push((v>>j)&1);}
+ const total=FIELDS.reduce((a,f)=>a+f[1],0);if(bits.length<total+8)return null;
+ const data=bits.slice(0,total),c=bits.slice(total,total+8).reduce((a,b)=>a*2+b,0);
+ if(crc8(data)!==c)return null;
+ const val={};let p=0;for(const [k,n] of FIELDS){let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];val[k]=v;}
+ if(val.v!==1||val.lv>2||val.day>5||val.stars<1||val.stars>MAXST[val.lv])return null;
+ const st=newState(val.cl?"2de":"3e",val.lv,val.lou?"lou2":"lou");
+ Object.assign(st,{day:val.day,stars:val.stars,coins:val.coins,earned:val.earned,nQ:val.nQ,nOK:val.nOK,nWrong:val.nWrong,nFirst:val.nFirst,seed:val.seed||1,reprises:val.reprises,rupture:val.rupture});
+ UPK.forEach((k,i)=>{if(val.up&(1<<i))st.up[k]=1;});
+ return st;
+}
+function saveLocal(){if(!S)return;S.code=encode(S);LS.set("statMarket_sauvegarde",JSON.stringify(S));toast("💾 Partie sauvegardée");}
+/* ---------------- interface : HUD, toasts ---------------- */
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200);}
+function hud(){
+ if(!S){$("hJour").textContent="Stat Market";$("hStars").innerHTML="";$("hCoins").textContent="";$("bPause").hidden=true;$("bCalc").hidden=true;return;}
+ $("hJour").textContent=JOURS[S.day]+" · Jour "+(S.day+1);
+ let st="";for(let i=0;i<MAXST[S.lv];i++)st+=i<S.stars?"★":"<span class='vide'>★</span>";$("hStars").innerHTML=st;$("hStars").title="Réputation";
+ $("hCoins").innerHTML="🪙 "+S.coins;$("bPause").hidden=false;$("bCalc").hidden=!calcAide;
+}
+function sonBtns(){$("bMus").classList.toggle("off",!SND.musicOn);$("bSon").classList.toggle("off",!SND.soundOn);}
+$("bMus").onclick=()=>{SND.init();SND.setMusic(!SND.musicOn);LS.set("statMarket_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
+$("bSon").onclick=()=>{SND.init();SND.setSound(!SND.soundOn);LS.set("statMarket_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
+{const v=LS.get("statMarket_son");if(v){SND.setMusic(v[0]==="1");SND.setSound(v[1]==="1");}sonBtns();}
+$("bPause").onclick=()=>pause();
+$("bCalc").onclick=()=>$("calc").classList.toggle("on");
+/* ---------------- diorama ---------------- */
+function baseState(){return {day:S?S.day:0,up:S?S.up:{},weather:S?METEO[S.day]:"pluie",lou:{key:S?S.lou:"lou",emo:"neutre"},cat:"assis",borrowFridge:S&&S.day===3&&!S.up.frais};}
+function draw(st,f){scnState=st;figs=f||figs;$("dio").innerHTML=ART.scene(st,figs);}
+function drawFront(){const fr=ART.front(figs,scnState);const g=document.getElementById("frontLayer");if(g)g.innerHTML=`<defs>${fr.defs}</defs>${fr.body}`;}
+function drawOverlay(){const g=document.getElementById("ovLayer");if(g)g.innerHTML=ART.overlay(scnState);}
+function louEmo(e,ms){if(!scnState)return;scnState.lou=Object.assign({},scnState.lou,{emo:e});draw(scnState);if(ms){clearTimeout(louEmo._t);louEmo._t=setTimeout(()=>{if(scnState&&scnState.lou.emo===e){scnState.lou.emo="neutre";draw(scnState);}},ms);}}
+function tween(f,to,ms){ // déplace une figurine
+ return new Promise(res=>{
+  if(TEST){f.x=to[0];f.y=to[1];f.walk=null;drawFront();return res();}
+  const x0=f.x,y0=f.y,t0=performance.now();
+  (function fr(now){const k=Math.min(1,(now-t0)/ms);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f.x=x0+(to[0]-x0)*e;f.y=y0+(to[1]-y0)*e;f.walk=k<1?(now-t0)/600:null;drawFront();if(k<1)requestAnimationFrame(fr);else res();})(t0);
+ });}
+function titre(t,sub,ms){const e=$("titre");e.innerHTML=`<span>${t}${sub?`<small>${sub}</small>`:""}</span>`;e.classList.add("on");return wait(ms||1800).then(()=>e.classList.remove("on"));}
+/* pièces à ramasser */
+function coinsFx(n){
+ if(n<=0)return Promise.resolve();
+ const sp=ART.spots(S.day);ART.setLayout(S.day);const p=ART.P(sp.coinSpot[0],sp.coinSpot[1],sp.coinSpot[2]);
+ const fx=$("fx");const els=[];
+ for(let i=0;i<n;i++){const c=document.createElement("div");c.className="coin";c.textContent="€";
+  const ang=-Math.PI/2+(i-(n-1)/2)*0.45;const r=8+Math.random()*3;
+  c.style.left=(p[0]/9.6+Math.cos(ang)*r)+"%";c.style.top=(p[1]/5.4+Math.sin(ang)*r*1.4)+"%";c.style.animationDelay=(i*60)+"ms";
+  c.style.setProperty("--dx",(-p[0]/9.6*0.9+8)+"vw");c.style.setProperty("--dy","-40vh");
+  fx.appendChild(c);els.push(c);}
+ return new Promise(res=>{let left=n;const take=c=>{if(c.got)return;c.got=1;c.classList.add("got");SND.sfx("piece");setTimeout(()=>c.remove(),600);if(--left===0)res();};
+  els.forEach(c=>c.onclick=()=>take(c));setTimeout(()=>els.forEach((c,i)=>setTimeout(()=>take(c),i*70)),TEST?10:2400);});
+}
+/* ---------------- calculatrice ---------------- */
+(function(){const g=$("calcG");const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","C","⌫","+","="];
+ g.innerHTML=K.map(k=>`<button class="${"÷×−+".includes(k)?"o":k==="="?"e":k==="C"?"c":""}">${k}</button>`).join("");
+ const inp=$("calcIn"),res=$("calcRes");
+ function evalc(s){s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s/g,"");let i=0;
+  function num(){let m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
+  function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}return num();}
+  function mul(){let v=fac();while(s[i]==="*"||s[i]==="/"){const o=s[i++];const w=fac();v=o==="*"?v*w:v/w;}return v;}
+  function add(){let v=mul();while(s[i]==="+"||s[i]==="-"){const o=s[i++];const w=mul();v=o==="+"?v+w:v-w;}return v;}
+  const v=add();if(i<s.length)throw 0;return v;}
+ function calc(){try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+ST.fmt(Math.round(v*1e8)/1e8):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}}
+ g.onclick=e=>{const k=e.target.textContent;if(e.target.tagName!=="BUTTON")return;
+  if(k==="C"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();
+  else{inp.value+=k;if(k==="("&&!inp.value.includes(")"))0;}inp.focus();};
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();calc();}if(e.key==="Escape"){inp.value="";res.textContent="";}e.stopPropagation();});
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷");});
+ $("calcX").onclick=()=>$("calc").classList.remove("on");
+})();
+/* ---------------- dialogues ---------------- */
+function nomDe(k){return k==="lou"||k==="lou2"?"Lou":ART.CH[k]?ART.CH[k].nom:k;}
+function dlg(who,emo,text,opt){
+ opt=opt||{};const vis=who==="mireille"&&opt.visio!==false;
+ return `<div class="dlg"><div class="ptw ${vis?"visio":""}">${ART.portrait(who,emo||"neutre")}</div><div class="bub"><span class="nm">${opt.nom||nomDe(who)}</span>${text}</div></div>`;}
+function say(who,emo,text,btn){ // affiche une réplique et attend « Suite »
+ return new Promise(res=>{
+  pan.innerHTML=dlg(who,emo,text)+`<div class="btns"><button class="b pri" id="suite">${btn||"Suite →"}</button></div>`;
+  const b=$("suite");b.focus({preventScroll:true});b.onclick=()=>{SND.sfx("clic");res();};
+  if(TEST)setTimeout(res,5);
+ });}
+/* ---------------- question ---------------- */
+function rappelVisible(q,tries){return S.lv===0||(S.lv===1&&tries>=1)||(S.lv===2&&tries>=2);}
+function ask(q,ctx){
+ // ctx : {who, emo, intro, risk, client, patience}
+ return new Promise(res=>{
+  cur={q,ctx,tries:0,t0:performance.now(),done:false,res};
+  window.SMK&&(window.SMK.q=q);
+  const N=ST.NOTIONS[q.notion]||["",""];
+  let h="";
+  if(ctx.intro)h+=dlg(ctx.who,ctx.emo||"neutre",ctx.intro);
+  h+=`<div class="qcard"><span class="tries" id="tries"></span>${ctx.who&&!ctx.intro?`<b style="color:#c4572a">${nomDe(ctx.who)} :</b> `:""}<span class="prompt">${q.prompt}</span>`;
+  if(q.chart)h+=`<div class="chw">${ART.chart(q.chart)}</div>`;
+  if(q.chart&&q.chart.type==="fcc")h+=`<div class="small">Astuce : touche le graphique pour tracer les pointillés de lecture.</div>`;
+  h+=`<div class="rap ${rappelVisible(q,0)?"on":""}" id="rap">📘 <b>${N[0]}</b> — ${N[1]}</div>`;
+  if(q.kind==="qcm"){h+=`<div class="qcm">${q.choices.map((c,i)=>`<button class="b" data-i="${i}">${i+1}. ${c}</button>`).join("")}</div>`;}
+  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse"><span class="u">${q.unit||""}</span><button class="b pri" id="valid">Valider</button></div>`;
+   h+=`<div class="pad" id="pad">${["7","8","9","⌫","4","5","6","−","1","2","3",",","0","C","",""].map(k=>k?`<button class="${k==="C"?"c":k==="−"||k===","?"op":""}">${k}</button>`:"").join("")}<button class="ok" style="grid-column:span 2">OK</button></div>`;}
+  h+=`</div><div class="fb" id="fb"></div><div id="after"></div>`;
+  pan.innerHTML=h;
+  triesUI();
+  if(q.kind==="qcm"){pan.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>submit(b.dataset.i,b));}
+  else{const inp=$("rep");
+   if(matchMedia("(pointer:coarse)").matches)inp.setAttribute("inputmode","none");
+   inp.focus({preventScroll:true});
+   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit(inp.value);}});
+   $("valid").onclick=()=>submit(inp.value);
+   $("pad").onclick=e=>{if(e.target.tagName!=="BUTTON")return;const k=e.target.textContent;SND.sfx("clic");
+    if(k==="OK")return submit(inp.value);if(k==="C")inp.value="";else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="−")inp.value=inp.value.startsWith("-")?inp.value.slice(1):"-"+inp.value;else inp.value+=k;};}
+  // pointillés de lecture (courbe des FCC)
+  const fc=pan.querySelector(".fccChart");
+  if(fc){fc.querySelector(".hit").addEventListener("click",ev=>{
+   const pt=fc.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(fc.getScreenCTM().inverse());
+   const x0=+fc.dataset.x0,y0=+fc.dataset.y0,sx=+fc.dataset.sx,sy=(y0-20)/100;const C=q.chart.C;
+   let f=Math.max(0,Math.min(100,(y0-p.y)/sy));f=Math.round(f/5)*5;
+   let cum=0,pts=[[0,0]];C.eff.forEach((e,i)=>{cum+=e;pts.push([C.bounds[i+1],cum/C.N*100]);});
+   let xv=null;for(let i=1;i<pts.length;i++){if(f>=pts[i-1][1]&&f<=pts[i][1]&&pts[i][1]>pts[i-1][1]){xv=pts[i-1][0]+(f-pts[i-1][1])/(pts[i][1]-pts[i-1][1])*(pts[i][0]-pts[i-1][0]);break;}}
+   if(xv==null)return;const X=x0+xv*sx,Y=y0-f*sy;
+   fc.querySelector(".tracer").innerHTML=`<path d="M${x0},${Y} H${X} V${y0}" stroke="#215e43" stroke-width="2" stroke-dasharray="6 4" fill="none"/><circle cx="${X}" cy="${Y}" r="5" fill="#215e43"/><text x="${x0+4}" y="${Y-5}" font-size="11" fill="#215e43" font-weight="700">${f} %</text>`;});}
+  if(ctx.client)patienceStart(ctx);
+ });
+}
+function triesUI(){const t=$("tries");if(!t||!cur)return;let h="Essais ";for(let i=0;i<3;i++)h+=`<i class="${i<cur.tries?"used":""}"></i>`;t.innerHTML=h;}
+let patT=null;
+function patienceStart(ctx){const el=$("patience");el.style.display="block";const tot=(ctx.patience||45)*1000;const t0=performance.now();
+ clearInterval(patT);patT=setInterval(()=>{const k=1-(performance.now()-t0)/tot;el.querySelector("i").style.width=Math.max(0,k*100)+"%";
+  if(k<=0.5&&!ctx._half){ctx._half=1;}if(k<=0){clearInterval(patT);if(cur&&!cur.done){setFigMood(ctx.client,"attente");}}},250);}
+function patienceStop(){clearInterval(patT);$("patience").style.display="none";}
+function setFigMood(key,m,emo){const f=figs.find(x=>x.key===key);if(!f)return;f.mood=m;if(emo)f.emo=emo;drawFront();}
+function submit(v,btn){
+ if(!cur||cur.done||busy)return;
+ const q=cur.q;const r=ST.check(q,v);const fb=$("fb");
+ if(r.res==="invalide"){fb.className="fb mid";fb.innerHTML=r.msg;return;}
+ if(r.res==="presque"){fb.className="fb mid";fb.innerHTML="🤏 "+r.msg;SND.sfx("presque");return;}
+ if(r.res==="ok"){cur.done=true;if(btn)btn.classList.add("good");return success();}
+ cur.tries++;S.nWrong++;triesUI();SND.sfx("faux");if(btn){btn.classList.add("bad");btn.disabled=true;}
+ if(cur.ctx.client)setFigMood(cur.ctx.client,"question","concentre");
+ louEmo("grimace",1500);
+ if(cur.tries<3){fb.className="fb ko";fb.innerHTML="❌ "+r.msg+(cur.tries===2?" <b>Dernier essai !</b>":"");
+  if(rappelVisible(q,cur.tries))$("rap").classList.add("on");
+  const inp=$("rep");if(inp){inp.select();inp.focus({preventScroll:true});}
+  return;}
+ cur.done=true;return fail(r.msg);
+}
+async function success(){
+ const q=cur.q,ctx=cur.ctx;patienceStop();
+ S.nQ++;S.nOK++;if(cur.tries===0){S.nFirst++;S.streak++;}else S.streak=0;
+ const el=(performance.now()-cur.t0)/1000;
+ let n=[5,3,2][cur.tries];let extra=[];
+ const quick=ctx.client?el<(ctx.patience||45)/2:el<30;
+ if(quick){n+=2;extra.push(ctx.client?"pourboire +2":"rapidité +2");}
+ if(S.streak>=3){const b=S.up.fidelite?2:1;n+=b;extra.push("série +"+b);}
+ if(ctx.client&&S.up.vitrine){n+=1;extra.push("vitrine +1");}
+ if(ctx.dash)n=[3,2,1][cur.tries]+(q.gen!=="ca"&&cur.tries===0?3:0);
+ S.coins+=n;S.earned+=n;if(S.dayStats)S.dayStats.coins+=n;
+ SND.sfx(ctx.client?"caisse":"juste");
+ louEmo("joie",2500);
+ if(ctx.client){setFigMood(ctx.client,"coeur","joie");S.clients++;if(S.dayStats)S.dayStats.ok++;}
+ const fb=$("fb");fb.className="fb ok";
+ const merci=ctx.client?`<b>${nomDe(ctx.client)} :</b> « ${line("merci")} »`:`<b>Lou :</b> « ${line("louOk")} »`;
+ fb.innerHTML=`✅ ${merci}<br><span class="small">+${n} pièces${extra.length?" ("+extra.join(", ")+")":""}</span>`;
+ if(ctx.dash&&q.gen!=="ca"&&cur.tries===0)fb.innerHTML+=`<br><span class="small">Commande juste : pas de rupture de stock demain (+3).</span>`;
+ const after=$("after");after.innerHTML=`<div class="btns"><button class="b pri" id="suite">Suite →</button><button class="b ghost" id="voir">Voir la correction</button></div>`;
+ $("voir").onclick=()=>{$("voir").remove();after.insertAdjacentHTML("beforeend",`<div class="corr">${q.corr}</div>`);};
+ pan.querySelectorAll(".pad button,#valid,.qcm button").forEach(b=>b.disabled=true);
+ hud();
+ const p=coinsFx(n);
+ await new Promise(r=>{$("suite").onclick=r;$("suite").focus({preventScroll:true});if(TEST)setTimeout(r,5);});
+ await p;
+ cur.res({ok:true,tries:cur.tries});
+}
+async function fail(msg){
+ const q=cur.q,ctx=cur.ctx;patienceStop();
+ S.nQ++;S.streak=0;S.miss[q.notion]=(S.miss[q.notion]||0)+1;
+ louEmo("triste",3000);
+ const fb=$("fb");fb.className="fb ko";fb.innerHTML="❌ "+msg;
+ let cons="";
+ if(ctx.client&&ctx.risk!==false){
+  setFigMood(ctx.client,"colere","grimace");S.mecontents++;if(S.dayStats)S.dayStats.ko++;
+  if(S.up.cafe&&!S.dayStats.cafe){S.dayStats.cafe=1;cons=accord(`☕ Un café offert : ${nomDe(ctx.client)} repart calmé·e. Pas d'étoile perdue (une fois par jour).`,ctx.client);}
+  else{S.stars--;SND.sfx("etoile");cons=accord(`⭐ ${nomDe(ctx.client)} repart mécontent·e : « ${line("fache")} » <b>Réputation −1.</b>`,ctx.client);}
+ }
+ if(ctx.dash&&q.gen!=="ca"){S.rupture=1;cons="📦 La commande de demain sera mal calculée : risque de rupture de stock.";}
+ const after=$("after");
+ after.innerHTML=dlg("mireille","neutre",`${line("mireilleCorr")}<div class="corr">${q.corr}</div>`)+(cons?`<p>${cons}</p>`:"")+`<div class="btns"><button class="b pri" id="suite">Compris →</button></div>`;
+ pan.querySelectorAll(".pad button,#valid,.qcm button").forEach(b=>b.disabled=true);
+ hud();
+ await new Promise(r=>{$("suite").onclick=r;$("suite").focus({preventScroll:true});if(TEST)setTimeout(r,5);});
+ cur.res({ok:false,tries:3});
+}
+/* ---------------- déroulé d'une journée ---------------- */
+function q(slot){return ST.make(S.cl,S.lv,S.day,slot,S.seed,{frais:!!S.up.frais});}
+function setupDayScene(){const st=baseState();draw(st,[]);}
+async function startDay(){
+ hud();S.dayStats={coins:0,ok:0,ko:0,cafe:0};
+ saveLocal();
+ setupDayScene();
+ SND.play(MUSIQUE[S.day]);SND.soir(false);SND.ambiance(METEO[S.day]);SND.setIntensity(0);
+ SND.sfx("jour");
+ await titre(JOURS[S.day]+" · Jour "+(S.day+1),S.day===5?"Grande Braderie de la rue !":["Le grand départ","Le prospectus de l'hyper","Jour de pluie","Le frigo fait des siennes","Veille de Braderie",""][S.day],2000);
+ // message de Mireille + code
+ await new Promise(res=>{
+  pan.innerHTML=dlg("mireille","sourire",pick(MIREILLE_JOUR[S.day]))+`<p class="small">Code de reprise (pour continuer sur un autre ordinateur) :</p><span class="code">${S.code}</span> <button class="b ghost" id="cp">Copier</button>`+
+   (S.rupture?`<p>📦 ${line("rupture")}</p>`:"")+(S.up.velo?`<p>🚲 Le vélo-cargo a livré trois commandes : +3 pièces.</p>`:"")+`<div class="btns"><button class="b pri" id="suite">Ouvrir la boutique →</button></div>`;
+  $("cp").onclick=()=>{try{navigator.clipboard.writeText(S.code);toast("Code copié !");}catch(e){}};
+  $("suite").onclick=res;$("suite").focus({preventScroll:true});if(TEST)setTimeout(res,5);});
+ if(S.rupture){S.coins=Math.max(0,S.coins-3);S.rupture=0;}
+ if(S.up.velo){S.coins+=3;S.earned+=3;S.dayStats.coins+=3;}
+ hud();
+ await morning();
+ if(await opening())return;
+ if(await evenement())return;
+ await closing();
+}
+async function morning(){
+ const sp=ART.spots(S.day);
+ const rosa={key:"rosa",x:sp.door[0],y:sp.door[1],emo:"sourire",carry:"carton"};figs=[rosa];drawFront();SND.sfx("porte");
+ await tween(rosa,sp.rosa,1600);rosa.emo="neutre";drawFront();
+ const qq=q("m");
+ await ask(qq,{who:"rosa",emo:"sourire",intro:line("rosa")});
+ rosa.carry=null;rosa.emo="joie";drawFront();
+ await tween(rosa,sp.door,1400);figs=[];drawFront();
+}
+function chooseClients(){
+ const used=new Set();const out=[];
+ for(let i=0;i<3;i++){const qq=q("c"+i);let cands=(PREF[qq.gen]||PREF[qq.notion]||[]).filter(k=>!used.has(k));
+  if(qq.gen==="pct"&&/pourboire/.test(qq.prompt))cands=["priya","tom","noe"].filter(k=>!used.has(k));
+  let k=cands.length?pick(cands):pick(ROSTER.filter(k=>!used.has(k)));used.add(k);out.push({key:k,q:qq});}
+ return out;}
+async function opening(){
+ const sp=ART.spots(S.day);const L=chooseClients();
+ // les clients entrent et font la queue
+ figs=L.map((c,i)=>({key:c.key,x:sp.door[0],y:sp.door[1],emo:"neutre",carry:i%2?"sac":null}));
+ SND.sfx("porte");
+ for(let i=0;i<figs.length;i++){figs[i].x=sp.entry[0];figs[i].y=sp.entry[1]-0.5;}
+ await Promise.all(figs.map((f,i)=>wait(i*350).then(()=>tween(f,i===0?sp.client:sp.queue[i-1],1700))));
+ for(let i=0;i<L.length;i++){
+  const c=L[i],f=figs.find(x=>x.key===c.key);
+  SND.setIntensity((L.length-i)/3*0.6);
+  f.mood="question";f.emo="sourire";drawFront();
+  scnState.items=1+((i+S.day)%3);draw(scnState);
+  SND.sfx("bip");
+  const pat=Math.round([45,40,55][S.lv]*(["succ","recip","offres","promo2e","taux"].includes(c.q.gen)?1.3:1)*(S.up.neon?1.2:1));
+  const res=await ask(c.q,{who:c.key,emo:"sourire",intro:pick(GREET[c.key]||["Bonjour !"])+"<br>"+"",client:c.key,patience:pat});
+  scnState.items=0;draw(scnState);
+  // le client s'en va, les suivants avancent
+  f.mood=res.ok?"coeur":"colere";
+  await tween(f,[sp.door[0]+0.5,sp.door[1]+0.8],1400);
+  figs=figs.filter(x=>x!==f);drawFront();
+  const rest=figs;await Promise.all(rest.map((g,j)=>tween(g,j===0?sp.client:sp.queue[j-1],900)));
+  hud();
+  if(S.stars<=0){await defeat();return true;}
+ }
+ return false;
+}
+async function evenement(){
+ const sp=ART.spots(S.day);const qq=q("e");const ev=EVENT_INTRO[S.cl][S.day];
+ if(S.day===1){ // Gisèle et Armand se disputent
+  const g={key:"gisele",x:sp.door[0],y:sp.door[1],emo:"grimace"},a={key:"armand",x:sp.door[0],y:sp.door[1],emo:"sourire"};figs=[g,a];SND.sfx("porte");
+  await Promise.all([tween(g,sp.client,1600),wait(300).then(()=>tween(a,sp.queue[0],1500))]);
+  const r=await ask(qq,{who:"gisele",emo:"grimace",intro:"Lou, départagez-nous ! Armand et moi, on n'est pas d'accord…",client:"gisele",patience:60});
+  a.emo=r.ok?"rire":"triste";drawFront();
+  await Promise.all([tween(g,sp.door,1400),tween(a,sp.door,1500)]);figs=[];drawFront();
+  if(S.stars<=0){await defeat();return true;}
+  return false;}
+ if(ev[0]==="mireille"){await ask(qq,{who:"mireille",emo:"neutre",intro:ev[2]});return false;}
+ const m={key:"margot",x:sp.door[0],y:sp.door[1],emo:"sourire",carry:"cafe"};figs=[m];SND.sfx("porte");
+ if(S.day===3&&!S.up.frais){scnState.borrowFridge=true;draw(scnState);}
+ await tween(m,sp.margot,1700);
+ const r=await ask(qq,{who:"margot",emo:"sourire",intro:ev[2]});
+ if(S.day===5&&r.ok)S.defi++;
+ m.emo=r.ok?"surpris":"rire";drawFront();
+ await say("margot",r.ok?"surpris":"sourire",r.ok?pick(["Pas mal du tout… Tu m'impressionnes !","Bien vu ! Je note ça pour mon prochain prospectus.","Tu as l'œil, dis donc !"]):pick(["Hé hé, à charge de revanche !","Pas grave, ça arrive même aux pros.","On en reparle demain !"]));
+ await tween(m,sp.door,1500);figs=[];drawFront();
+ return false;
+}
+async function closing(){
+ SND.soir(true);SND.ambiance(null);
+ scnState.night=true;scnState.cat="dort";draw(scnState,[]);
+ await titre("Fermeture","Tableau de bord du jour",1500);
+ const r0=await ask(q("d0"),{who:"lou",emo:"concentre",intro:"Le rideau est baissé. Voyons les chiffres de la journée…",dash:true});
+ const qd1=q("d1");
+ const r1=await ask(qd1,{who:S.day===5?"margot":"lou",emo:S.day===5?"sourire":"concentre",intro:S.day===5?"Défi n°2 de la Braderie, et c'est le dernier !":(qd1.gen==="ca"?"Et le chiffre d'affaires ?":"Encore une petite analyse :"),dash:true});
+ if(S.day===5&&r1.ok)S.defi++;
+ // bilan
+ const W=ST.semaineCA(S.seed,S.lv,S.cl);
+ const parfait=S.dayStats.ko===0&&S.stars<MAXST[S.lv];
+ if(parfait){S.stars++;SND.sfx("etoileplus");}
+ hud();
+ await new Promise(res=>{
+  pan.innerHTML=`<h2>Bilan de ${JOURS[S.day].toLowerCase()}</h2><div class="bilan"><div><span>Clients satisfaits</span><b>${S.dayStats.ok}</b></div><div><span>Clients mécontents</span><b>${S.dayStats.ko}</b></div><div><span>Chiffre d'affaires du jour</span><b>${ST.eur(W.ca[S.day])}</b></div><div><span>Pièces gagnées aujourd'hui</span><b>🪙 ${S.dayStats.coins}</b></div><div><span>Réputation</span><b>${"★".repeat(S.stars)}${"☆".repeat(MAXST[S.lv]-S.stars)}</b></div></div>`+
+   (parfait?`<p>🌟 Journée parfaite : le bouche-à-oreille fonctionne, <b>+1 étoile</b> de réputation !</p>`:S.dayStats.ko===0?`<p>🌟 Aucun client mécontent aujourd'hui, bravo !</p>`:"")+
+   `<div class="btns"><button class="b pri" id="suite">${S.day<5?"Travaux du soir →":"Résultats de la Braderie →"}</button></div>`;
+  $("suite").onclick=res;if(TEST)setTimeout(res,5);});
+ if(S.day<5){await travaux();S.day++;S.rupture=S.rupture||0;await startDay();}
+ else await victory();
+}
+async function travaux(){
+ const r=ST.rng(S.seed+S.day*13);const dispo=UPG.filter(u=>!S.up[u.k]);
+ const promo=dispo.length?dispo[Math.floor(r()*dispo.length)].k:null;
+ let tp=20;if(promo){const P0=UPG.find(u=>u.k===promo).p;const ok=(S.lv===0?[50,25,10,20]:S.lv===1?[25,20,10,50,30]:[30,15,35,40,25]).filter(t=>Math.abs(P0*t/100-Math.round(P0*t/100))<1e-9);tp=ok.length?ok[Math.floor(r()*ok.length)]:50;}
+ let promoOK=false;
+ return new Promise(res=>{
+  function render(){
+   let h=`<h2>🔨 Travaux du soir</h2><p>Tu as <b>🪙 ${S.coins}</b> pièces. Améliore la boutique pour demain !</p><div class="shop">`;
+   for(const u of UPG){const own=!!S.up[u.k];const isP=u.k===promo&&!own;const price=isP&&promoOK?ST.R2(u.p*(1-tp/100)):u.p;
+    h+=`<div class="it ${own?"owned":""}"><span class="ic">${u.ic}</span><span class="tx"><b>${u.n}</b>${isP?`<span class="promo">−${tp} %</span>`:""}<br>${u.d}</span>${own?`<span class="small">✔ installé</span>`:`<span class="pr">${isP&&promoOK?`<s>${u.p}</s> `:""}🪙 ${ST.fmt(price)}</span><button class="b" data-k="${u.k}" ${S.coins<price?"disabled":""}>Acheter</button>`}</div>`;}
+   h+=`</div>`;
+   if(promo&&!S.up[promo]&&!promoOK){const u=UPG.find(x=>x.k===promo);
+    h+=`<div class="qcard"><b>Promo de l'artisan :</b> « ${u.n} » à <b>${u.p} pièces</b>, <b>−${tp} %</b> si tu calcules toi-même le prix soldé ! (facultatif)<div class="ans"><input id="pp" inputmode="decimal" autocomplete="off" aria-label="Prix soldé"><span class="u">🪙</span><button class="b" id="ppv">Vérifier</button></div><div class="fb" id="ppfb"></div></div>`;}
+   h+=`<div class="btns"><button class="b pri" id="suite">Fermer pour la nuit →</button></div>`;
+   pan.innerHTML=h;
+   pan.querySelectorAll(".shop button[data-k]").forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.k===b.dataset.k);const price=u.k===promo&&promoOK?ST.R2(u.p*(1-tp/100)):u.p;if(S.coins<price)return;S.coins=ST.R2(S.coins-price);S.coins=Math.floor(S.coins);S.up[u.k]=1;SND.sfx("achat");scnState.up=S.up;draw(scnState);hud();toast(u.ic+" "+u.n+" installé !");render();});
+   if($("ppv")){const chk=()=>{const u=UPG.find(x=>x.k===promo);const v=ST.parse($("pp").value);const a=ST.R2(u.p*(1-tp/100));
+     if(Math.abs(v-a)<.006){promoOK=true;SND.sfx("juste");toast("Remise obtenue !");render();}
+     else{const f=$("ppfb");f.className="fb ko";f.innerHTML=Math.abs(v-u.p*tp/100)<.006?"Ça, c'est le montant de la remise. Enlève-le du prix.":"Pas tout à fait. Rappel : −"+tp+" % revient à multiplier par "+ST.fmt(1-tp/100)+".";SND.sfx("faux");}};
+    $("ppv").onclick=chk;$("pp").addEventListener("keydown",e=>{if(e.key==="Enter")chk();});}
+   $("suite").onclick=()=>{SND.sfx("clic");res();};if(TEST)setTimeout(res,5);
+  }
+  render();
+ });
+}
+/* ---------------- fin de partie ---------------- */
+function precision(){const t=S.nOK+S.nWrong;return t?S.nOK/t:0;}
+function score(win){return Math.round((S.earned*50+S.stars*200+(win?1000:0)+(win&&S.defi>=2?500:0))*COEF[S.lv]*(0.5+0.5*precision()));}
+async function victory(){
+ LS.del("statMarket_sauvegarde");
+ await playScene("fin");
+ endScreen(true);
+}
+async function defeat(){
+ LS.del("statMarket_sauvegarde");
+ patienceStop();
+ await playScene("perdu");
+ endScreen(false);
+}
+function endScreen(win){
+ const sc=score(win);const key="statMarket_record_"+S.cl+"_"+S.lv;const old=+(LS.get(key)||0);const rec=sc>old;if(rec)LS.set(key,sc);
+ const miss=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).map(([k])=>ST.NOTIONS[k]?ST.NOTIONS[k][0]:k);
+ SND.play(win?"fin":"perdu");
+ hud();$("bPause").hidden=true;
+ pan.innerHTML=`<h1>${win?"🎉 Semaine réussie !":"Rideau baissé…"}</h1><p>${win?(S.defi>=2?"Tu as remporté le défi de la Braderie ! Margot te propose un partenariat.":"La Braderie est passée et la boutique tient bon. Margot propose un partenariat !"):"La réputation de la boutique est tombée à zéro. Mais Mireille l'a dit : lundi, on rouvre !"}</p>
+ <div class="bilan"><div><span>Classe · niveau</span><b>${S.cl} · ${NIV[S.lv]} (×${ST.fmt(COEF[S.lv])})</b></div><div><span>Jours tenus</span><b>${S.day+(win?1:0)} / 6</b></div><div><span>Pièces gagnées</span><b>🪙 ${S.earned} × 50</b></div><div><span>Réputation finale</span><b>${S.stars} ★ × 200</b></div>${win?`<div><span>Semaine terminée</span><b>+1 000</b></div>`:""}${win&&S.defi>=2?`<div><span>Défi de la Braderie</span><b>+500</b></div>`:""}<div><span>Précision</span><b>${Math.round(precision()*100)} %</b></div><div><span>Score</span><b style="font-size:20px">${sc.toLocaleString("fr-FR")}</b></div><div><span>Record (${S.cl}, ${NIV[S.lv]})</span><b>${Math.max(sc,old).toLocaleString("fr-FR")}${rec?" 🏆 Nouveau record !":""}</b></div>${S.reprises?`<div><span>Reprises</span><b>${S.reprises}</b></div>`:""}</div>
+ ${miss.length?`<h3>Notions à revoir</h3><ul class="notions">${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:`<p>Aucune notion ratée : bravo !</p>`}
+ <div class="btns"><button class="b pri" id="rejouer">Rejouer</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
+ <p class="mention">Gameplay librement inspiré de <i>Supermarket Simulator</i> (Nokta Games). Personnages, graphismes, musiques et textes originaux.</p>`;
+ $("rejouer").onclick=()=>{S=null;accueil();};
+ window.SMK&&(window.SMK.fin={win,score:sc});
+}
+/* ---------------- pause ---------------- */
+function pause(){
+ if(!S)return;const ov=$("ov");ov.hidden=false;
+ $("ovBox").innerHTML=`<h2>⏸ Pause</h2><p>${JOURS[S.day]} · ${S.cl} · ${NIV[S.lv]}</p><p class="small">Code de reprise (début de journée) :</p><span class="code">${S.code||encode(S)}</span>
+ <p class="small">Avec ce code, tu peux reprendre la partie au début de la journée, sur n'importe quel ordinateur (accueil → « J'ai un code de reprise »).</p>
+ <label><input type="checkbox" id="pcalc" ${calcAide?"checked":""}> Afficher la calculatrice</label>
+ <div class="btns"><button class="b pri" id="preprendre">Reprendre</button><button class="b ghost" id="pquit">Quitter la partie</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>`;
+ $("pcalc").onchange=e=>{calcAide=e.target.checked;LS.set("statMarket_calcAide",calcAide?"1":"0");hud();};
+ $("preprendre").onclick=()=>{ov.hidden=true;};
+ $("pquit").onclick=()=>{ov.hidden=true;location.hash="";location.reload();};
+}
+/* ---------------- scènes animées ---------------- */
+function readMs(t){return Math.max(4000,Math.min(6500,1600+t.length*42));}
+async function playScene(name){
+ const sp=ART.spots(S?S.day:0);let skip=false;
+ const ctl=(who,emo,text)=>{pan.innerHTML=`<div class="scene-ctl"><button class="b" id="snext">Suite</button><button class="b ghost" id="sskip">Passer</button></div>`+(who?dlg(who,emo,text):`<p class="narr">${text}</p>`);
+  $("sskip").onclick=()=>{skip=true;if(stepRes)stepRes();};$("snext").onclick=()=>{if(stepRes)stepRes();};};
+ let stepRes=null;
+ const step=(who,emo,text,ms)=>{if(skip)return Promise.resolve();ctl(who,emo,text);return new Promise(r=>{stepRes=r;setTimeout(r,TEST?5:(ms||readMs(text)));}).then(()=>{stepRes=null;});};
+ if(name==="intro"){
+  const st={day:0,up:{},weather:"pluie",dust:true,banner:0,noLou:true,cat:"dort",lou:{key:S?S.lou:"lou"}};
+  SND.play("intro");SND.ambiance("pluie");
+  draw(st,[]);
+  await step(null,"","Rue des Tilleuls, un lundi matin de décembre. La petite épicerie « Au Bon Pourcent » dort sous la poussière…");
+  const lou={key:S?S.lou:"lou",x:sp.door[0],y:sp.door[1],emo:"surpris"};figs=[lou];SND.sfx("porte");
+  const walk=tween(lou,[4.6,5.2],2500);
+  await step(S?S.lou:"lou","surpris","Waouh… Ça fait des années que je n'ai pas mis les pieds ici !");await walk;
+  await step("mireille","joie","Lou ! Tu as trouvé les clés ? Je pars faire le tour de l'Europe en camping-car : l'épicerie est à toi pour la semaine !");
+  await step("mireille","sourire","Les prix, les promos, les comptes du soir… Tu verras, les pourcentages, c'est la vie de tous les jours !");
+  SND.sfx("banniere");
+  if(!skip&&!TEST){for(let k=0;k<=20;k++){st.banner=k/20;draw(st,figs);await wait(60);}}else{st.banner=1;draw(st,figs);}
+  lou.emo="surpris";drawFront();
+  await step(S?S.lou:"lou","surpris","Hein ? En face… « −30 % sur tout » ?!");
+  const m={key:"margot",x:sp.door[0],y:sp.door[1],emo:"sourire",carry:"cafe"};figs=[lou,m];SND.sfx("porte");
+  const w2=tween(m,[6.6,6.6],2200);
+  await step("margot","sourire","Bonjour, voisin·e ! Margot, directrice de l'HyperCentre. Je t'ai apporté un café.");await w2;
+  await step("margot","joie","Petite, j'achetais mes bonbons ici. Samedi, c'est la Braderie de la rue : on verra quelle boutique les clients préfèrent !");
+  st.dust=false;st.noLou=false;st.cat="assis";lou.emo="joie";figs=[m];draw(st,figs);SND.sfx("caisse");
+  await step(S?S.lou:"lou","joie","Défi accepté ! Au Bon Pourcent rouvre ses portes !");
+  if(!skip)await titre("Stat Market","Au Bon Pourcent",2200);
+  LS.set("statMarket_intro","1");
+ }
+ if(name==="fin"){
+  const st={day:5,up:Object.assign({},S.up,{guirlandes:1}),weather:"neige",phase:"fete",lampions:true,lou:{key:S.lou,emo:"joie"},cat:"assis",fireworks:0};
+  SND.play("fin");SND.ambiance(null);
+  const crowd=[["hugo",1.6,6.9],["chloe",2.4,4.6],["tom",3.4,7.6],["awa",2.6,2.4],["jeanne",5.2,6.5],["kofi",5.8,1.7],["leila",1.8,3.4],["samir",6.4,7.8]].map(([k,x,y])=>({key:k,x,y,emo:"joie"}));
+  draw(st,crowd);
+  let anim=true;(async()=>{let t=0;while(anim){t+=0.05;st.fireworks=t;drawOverlay();await wait(50);if(TEST)break;}})();
+  await step(null,"","Dimanche, fête de quartier. La rue des Tilleuls brille de mille lampions.");
+  const mi={key:"mireille",x:sp.door[0],y:sp.door[1],emo:"joie"};figs=crowd.concat([mi]);SND.sfx("porte");
+  const w=tween(mi,[9.8,6.9],2400);
+  await step("mireille","joie","Surprise ! Je suis rentrée plus tôt. Lou, la boutique n'a jamais été aussi belle !",5000);await w;
+  const m={key:"margot",x:sp.door[0],y:sp.door[1],emo:"sourire"};figs=figs.concat([m]);
+  const w3=tween(m,[8.2,7.3],2000);
+  await step("margot","sourire","Bravo, Lou. Et si on travaillait ensemble ? Ton épicerie devient point relais, et mon hyper vend tes produits locaux.");await w3;
+  await step(S.lou,"joie","Marché conclu ! Pour une fois, tout le monde y gagne… à 100 % !");
+  SND.sfx("feu");
+  await step(null,"","FIN — merci d'avoir tenu la boutique ! (Gameplay librement inspiré de Supermarket Simulator.)",4500);
+  anim=false;
+ }
+ if(name==="perdu"){
+  const st={day:S.day,up:S.up,weather:"averse",lou:{key:S.lou,emo:"triste"},cat:"dort",shutter:0,sign:"ferme",gloom:true};
+  SND.play("perdu");SND.ambiance("averse");
+  draw(st,[]);SND.sfx("rideau");
+  if(!TEST)for(let k=0;k<=20;k++){st.shutter=k/20;draw(st,[]);await wait(70);}else{st.shutter=1;draw(st,[]);}
+  await step(S.lou,"triste","Plus un seul client… Je vais devoir baisser le rideau.");
+  const m={key:"margot",x:sp.door[0],y:sp.door[1]+0.3,emo:"triste"};figs=[m];draw(st,figs);tween(m,sp.client,2200);
+  await step("margot","triste","Hé… Ça arrive à tout le monde, une mauvaise semaine. Tu veux un café ?");
+  await step("mireille","sourire","On a toutes et tous eu une mauvaise semaine. Lundi, on rouvre !");
+ }
+}
+/* ---------------- accueil ---------------- */
+let choix={cl:LS.get("statMarket_classe")||"3e",lou:"lou",lv:null};
+const NOTIONS_CL={"3e":"Appliquer un pourcentage, augmenter ou diminuer de t %, calculer un pourcentage, promotions et offres, moyenne, médiane, étendue, effectifs et fréquences, diagrammes en bâtons et circulaire.",
+ "2de":"Tout le programme de 3e, plus : coefficient multiplicateur, taux d'évolution, évolutions successives et réciproques, moyenne pondérée, effectifs et fréquences cumulés (ECC, FCC) et leur courbe, histogramme."};
+function accueil(){
+ S=null;hud();patienceStop();$("calc").classList.remove("on");
+ const st={day:0,up:{etals:1},weather:"soleil",lou:{key:choix.lou,emo:"sourire"},cat:"assis",banner:1};
+ const sp=ART.spots(0);draw(st,[{key:"margot",x:sp.client[0],y:sp.client[1],emo:"sourire",carry:"cafe"},{key:"chloe",x:sp.queue[0][0],y:sp.queue[0][1],emo:"sourire"}]);
+ const sv=LS.get("statMarket_sauvegarde");let save=null;try{save=sv?JSON.parse(sv):null;}catch(e){}
+ const rec=lv=>{const v=LS.get("statMarket_record_"+choix.cl+"_"+lv);return v?` · record ${(+v).toLocaleString("fr-FR")}`:"";};
+ let h=`<h1>Stat Market</h1><p class="small" style="margin-top:0">Au Bon Pourcent · Statistiques et pourcentages</p>
+ <p>Tata Mireille te confie sa petite épicerie pour une semaine… pile quand un hypermarché ouvre en face ! Fixe les prix, encaisse les promos, réponds aux clients et analyse tes ventes chaque soir.</p>`;
+ if(save&&save.cl)h+=`<div class="qcard"><b>Partie en cours :</b> ${save.cl} · ${NIV[save.lv]} · ${JOURS[save.day]}<div class="btns"><button class="b pri" id="reprendre">Reprendre</button><button class="b ghost" id="effacer">Effacer</button></div></div>`;
+ h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de"].map(c=>`<button class="b ${choix.cl===c?"sel":""}" data-cl="${c}">${c==="3e"?"3e":"2de"}</button>`).join("")}</div><p class="small">${NOTIONS_CL[choix.cl]}</p>
+ <h3>2. Ton personnage</h3><div class="lou-choix">${["lou","lou2"].map(k=>`<button class="b ${choix.lou===k?"sel":""}" data-lou="${k}">${ART.portrait(k,"sourire")}</button>`).join("")}</div>
+ <h3>3. Ton niveau</h3>
+ ${[0,1,2].map(lv=>`<button class="b lvl" data-lv="${lv}"><b>${["🏪","🛒","🏬"][lv]} ${NIV[lv]}</b> · ${"★".repeat(MAXST[lv])} · ×${ST.fmt(COEF[lv])}<span class="d">${["Prix ronds, 10 %, 25 %, 50 % ; rappel de cours toujours affiché.","Prix au centime près, taux multiples de 5 % ; rappel après une erreur.","Calculs costauds : taux quelconques, arrondis, pièges ; aucune aide."][lv]}${rec(lv)}</span></button>`).join("")}
+ <label style="display:block;margin:8px 0"><input type="checkbox" id="cbCalc" ${calcAide?"checked":""}> Afficher la calculatrice pendant la partie</label>
+ <div class="btns"><button class="b ghost" id="code">🔑 J'ai un code de reprise</button><button class="b ghost" id="intro">🎬 Revoir l'intro</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
+ <p class="mention">Gameplay librement inspiré de <i>Supermarket Simulator</i> (Nokta Games). Personnages, graphismes, musiques et textes originaux.<br>${VERSION}</p>`;
+ pan.innerHTML=h;
+ pan.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{choix.cl=b.dataset.cl;LS.set("statMarket_classe",choix.cl);accueil();});
+ pan.querySelectorAll("[data-lou]").forEach(b=>b.onclick=()=>{choix.lou=b.dataset.lou;accueil();});
+ pan.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
+ $("cbCalc").onchange=e=>{calcAide=e.target.checked;LS.set("statMarket_calcAide",calcAide?"1":"0");};
+ $("code").onclick=codeDialog;
+ $("intro").onclick=async()=>{SND.init();SND.resume();await playScene("intro");accueil();};
+ if($("reprendre"))$("reprendre").onclick=()=>{SND.init();SND.resume();S=Object.assign(newState(save.cl,save.lv,save.lou),save);S.reprises=(S.reprises||0)+1;S.miss=S.miss||{};go();};
+ if($("effacer"))$("effacer").onclick=()=>{LS.del("statMarket_sauvegarde");accueil();};
+}
+function codeDialog(){
+ const ov=$("ov");ov.hidden=false;
+ $("ovBox").innerHTML=`<h2>🔑 Code de reprise</h2><p>Recopie le code affiché au début d'une journée (les tirets et les majuscules n'ont pas d'importance).</p><input id="cdin" style="font:inherit;font-size:18px;width:100%;padding:8px;border:2px solid #2f8f5b;border-radius:10px" placeholder="SM-XXXXX-XXXXX-XXXXX-XXXX" autocomplete="off"><div class="fb" id="cdfb"></div><div class="btns"><button class="b pri" id="cdok">Reprendre</button><button class="b ghost" id="cdx">Annuler</button></div>`;
+ $("cdin").focus();
+ const ok=()=>{const st=decode($("cdin").value);if(!st){const f=$("cdfb");f.className="fb ko";f.textContent="Code invalide : vérifie chaque caractère.";return;}
+  ov.hidden=true;SND.init();SND.resume();S=st;S.reprises++;go();};
+ $("cdok").onclick=ok;$("cdin").addEventListener("keydown",e=>{if(e.key==="Enter")ok();});$("cdx").onclick=()=>ov.hidden=true;
+}
+async function start(lv){
+ SND.init();SND.resume();
+ S=newState(choix.cl,lv,choix.lou);
+ if(!LS.get("statMarket_intro")&&!TEST)await playScene("intro");
+ go();
+}
+function go(){startDay();}
+/* ---------------- clavier ---------------- */
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="INPUT")return;
+ if(cur&&!cur.done&&cur.q.kind==="qcm"&&/^[1-3]$/.test(e.key)){const b=pan.querySelector(`.qcm button[data-i="${+e.key-1}"]`);if(b&&!b.disabled)b.click();}
+ if(e.key==="Escape"&&S&&$("ov").hidden)pause();
+});
+/* ---------------- crochets de test et démarrage ---------------- */
+window.SMK={get S(){return S;},q:null,encode,decode,
+ answer(v){if(cur&&!cur.done){if(cur.q.kind==="qcm"){const b=pan.querySelector(`.qcm button[data-i="${v}"]`);submit(String(v),b);}else submit(String(v));}},
+ good(){const qq=cur&&cur.q;if(!qq)return;this.answer(qq.kind==="qcm"?qq.ok:ST.fmt(qq.ans));},
+ bad(){const qq=cur&&cur.q;if(!qq)return;this.answer(qq.kind==="qcm"?(qq.ok+1)%qq.choices.length:"999999");},
+ get pending(){return !!(cur&&!cur.done);},start:(cl,lv)=>{choix.cl=cl;start(lv);}};
+const h=location.hash;
+if(h==="#intro"){S=null;(async()=>{document.body.addEventListener("click",()=>{SND.init();SND.resume();},{once:true});await playScene("intro");accueil();})();}
+else if(h==="#fin"||h==="#perdu"){S=newState("3e",0,"lou");S.day=h==="#fin"?5:2;S.up={etals:1,cafe:1,neon:1,vitrine:1};S.earned=120;S.nOK=30;S.nWrong=8;S.stars=h==="#fin"?2:0;S.defi=2;
+ document.body.addEventListener("click",()=>{SND.init();SND.resume();},{once:true});
+ (async()=>{await playScene(h.slice(1));endScreen(h==="#fin");})();}
+else accueil();
+})();
+
+</script>
+</body>
+</html>
