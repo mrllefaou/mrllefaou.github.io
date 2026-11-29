@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mutation Garden — Le Potager des Possibles</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+@font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700}
+*{box-sizing:border-box}
+html,body{margin:0;color:#26321f;font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif}
+body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162419)}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;color:#eef5e6;font-size:15px}
+.top a{color:#ffd86b;text-decoration:none;font-weight:600}
+.top a:hover{text-decoration:underline}
+.top .t{margin-left:auto;opacity:.75;font-size:13px}
+#app{display:flex;gap:16px;max-width:1380px;margin:0 auto 16px;padding:0 14px;align-items:flex-start}
+#scrw{flex:1.35;min-width:0;position:sticky;top:8px}
+#hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(47,106,58,.94);color:#fff;border-radius:16px 16px 0 0;padding:6px 10px;font-weight:600;font-size:16px}
+#hud .sp{flex:1}
+#hud .hb:empty{display:none}
+#hud .hb{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.2);border-radius:10px;padding:2px 9px}
+#hud button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:4px 9px;font:inherit;font-size:15px;cursor:pointer}
+#hud button.off{opacity:.4}
+#hud button:hover{background:rgba(255,255,255,.3)}
+.vies .vide{opacity:.28;filter:grayscale(1)}
+#scr{position:relative;border-radius:0 0 16px 16px;overflow:hidden;background:#a9dcf5;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#dio,#dio svg{display:block;width:100%;height:100%}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coin{position:absolute;width:5%;aspect-ratio:1;margin:-2.5% 0 0 -2.5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 45%,#c9961d);box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 0 0 3px #e0ad2a;pointer-events:auto;cursor:pointer;animation:pop .45s ease-out both;display:flex;align-items:center;justify-content:center;color:#a07010;font-weight:700;font-size:clamp(10px,1.4vw,16px)}
+.coin.got{animation:fly .6s ease-in forwards}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2) translateY(-30%)}100%{transform:scale(1)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.chip{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:10px;padding:1px 7px;font-size:clamp(9px,1.1vw,13px);font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:chip 2.6s ease-out forwards}
+@keyframes chip{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%)}}
+#titre{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#titre.on{opacity:1}
+#titre span{display:inline-block;background:rgba(255,255,255,.92);color:#2f6a3a;border-radius:18px;padding:10px 28px;font-size:clamp(22px,4vw,46px);font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#titre small{display:block;font-size:.45em;color:#6a7a60;font-weight:500}
+#pan{flex:1;min-width:320px;max-width:580px;background:#fffaf0;border-radius:18px;padding:14px 16px;min-height:300px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#pan h1{margin:0 0 2px;font-size:34px;color:#2f6a3a;letter-spacing:.5px}
+#pan h2{margin:4px 0 8px;font-size:20px;color:#2f6a3a}
+#pan h3{margin:12px 0 6px;font-size:16px;color:#2f6a3a}
+#pan p{margin:6px 0;line-height:1.45}
+.small{font-size:13px;color:#5b6a52}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.b{background:#fff;border:2px solid #3f8f4a;color:#2f6a3a;border-radius:12px;padding:8px 14px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.b:hover{background:#ebf6e8}
+.b.pri{background:#3f8f4a;color:#fff}.b.pri:hover{background:#2f7a3a}
+.b.sel{background:#3f8f4a;color:#fff}
+.b.ghost{border-color:#b8c4b0;color:#4a5a42}
+.b:disabled{opacity:.45;cursor:default}
+.lvl{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}
+.lvl b{font-size:17px}.lvl .d{display:block;font-weight:400;font-size:13px;color:#4a5a42;margin-top:2px}
+.lvl:hover .d,.lvl.sel .d{color:inherit}
+.look{display:flex;gap:10px}
+.look button{width:92px;padding:4px;border-radius:14px}
+.look svg{width:80px;height:80px;display:block}
+.notions{background:#eef6e6;border-left:4px solid #3f8f4a;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px;line-height:1.45}
+.notions b{color:#2f6a3a}
+.dlg{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}
+.dlg .ptw{flex:none;width:86px;height:86px;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.dlg .ptw svg{width:100%;height:100%;display:block}
+.dlg .bub{flex:1;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.12);position:relative;line-height:1.45}
+.dlg .bub:before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.dlg .nm{display:block;font-weight:700;color:#b5652a;font-size:14px}
+.qcard{background:#f2f8ee;border-radius:14px;padding:10px 12px;margin:8px 0}
+.qcard .tries{float:right;font-size:13px;color:#5b6a52}
+.qcard .tries i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3f8f4a;margin-left:3px}
+.qcard .tries i.used{background:#d8dcd4}
+.qcard .who{color:#b5652a;font-weight:700}
+.vis{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.vis svg.venn,.vis svg.arbre{width:100%;max-width:320px;height:auto;display:block}
+.vis svg.sachet{width:100%;max-width:260px;height:auto;display:block}
+.leg,.vleg{font-size:13px;color:#4a5a42;display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.etiq{background:linear-gradient(#fffdf6,#f6efdc);border:2px solid #e2d2a8;border-radius:12px;min-width:230px;max-width:320px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.etiq .eh{display:flex;justify-content:space-between;align-items:center;background:#e5452f;color:#fff;padding:4px 10px}
+.etiq .eh span{font-size:12px;opacity:.9}
+.etiq .er{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px dotted #e2d2a8}
+.etiq .er i{width:14px;height:14px;border-radius:50%;flex:none}
+.etiq .er span{flex:1}
+.etiq .er b{color:#2f6a3a}
+.etiq .en{padding:4px 10px;font-size:13px;color:#6a5a3a}
+.rap{display:none;margin:8px 0;padding:8px 12px;border-left:4px solid #4f9dd9;background:#eef6fd;border-radius:6px;font-size:14px;line-height:1.5}
+.rap.on{display:block}
+.ans{display:flex;gap:6px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+.ans input{font:inherit;font-size:22px;width:8em;max-width:60%;padding:6px 10px;border:2px solid #3f8f4a;border-radius:10px;background:#fff}
+.ans .u{font-size:13px;color:#5b6a52}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:330px;margin:6px 0;background:#dfe8d8;padding:6px;border-radius:12px}
+.pad button{font:inherit;font-size:19px;font-weight:600;padding:8px 0;border-radius:9px;border:0;background:#fff;box-shadow:0 2px 0 #b8c0b2;cursor:pointer;color:#26321f}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.pad .ok{background:#3fae5b;color:#fff;box-shadow:0 2px 0 #2a8a44}.pad .c{background:#e2574c;color:#fff;box-shadow:0 2px 0 #b03a30}.pad .op{background:#f2c232;box-shadow:0 2px 0 #c09a1a}
+.qcm{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.qcm button{text-align:left}
+.qcm button.bad{border-color:#e2574c;color:#a33;background:#fff3f1}
+.qcm button.good{border-color:#3f8f4a;background:#e1f4e0}
+.fb{margin:8px 0;padding:8px 12px;border-radius:12px;display:none;line-height:1.45}
+.fb.ok{display:block;background:#e1f4e0;color:#1d5a2a}
+.fb.ko{display:block;background:#fff1e6;color:#8a3a10}
+.fb.mid{display:block;background:#fff8d6;color:#6a5410}
+.corr{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;border:2px dashed #3f8f4a;line-height:1.7;overflow-x:auto}
+.tab{border-collapse:collapse;margin:6px 0;font-size:15px;background:#fff}
+.tab th,.tab td{border:1px solid #c8d0c0;padding:4px 10px;text-align:center}
+.tab th{background:#e8f2e4;font-weight:600}
+.code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:17px;background:#fff;border:2px dashed #3f8f4a;border-radius:10px;padding:6px 10px;display:inline-block;letter-spacing:1px;user-select:all}
+.shop{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+.shop .it{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:7px 10px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.shop .it .ic{font-size:24px;width:32px;text-align:center}
+.shop .it .tx{flex:1;font-size:14px;line-height:1.3}.shop .it .tx b{font-size:15px}
+.shop .it .pr{font-weight:700;color:#a07010;white-space:nowrap}
+.shop .it.owned{opacity:.6}
+.bilan{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0}
+.bilan div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted #d8dcd4}
+.recolte{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.recolte .pl{width:74px;text-align:center;font-size:11.5px;line-height:1.2;background:#fff;border-radius:10px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.recolte .pl.new{box-shadow:0 0 0 2px #f2b51c,0 1px 3px rgba(0,0,0,.1)}
+.recolte svg,.herb svg{width:56px;height:56px;display:block;margin:0 auto}
+.herb{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:8px 0}
+.herb .c{background:#fff;border-radius:10px;padding:3px;text-align:center;font-size:11px;line-height:1.15;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.herb .c.no{background:#eceee8;color:#9aa094}
+.herb .c.no svg{filter:brightness(0) opacity(.18)}
+.ond{display:flex;align-items:center;gap:8px;background:#f5effc;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:14px}
+.ond .bar{flex:1;height:10px;background:#e2d8f0;border-radius:6px;overflow:hidden}.ond .bar i{display:block;height:100%;background:#8a5cc4}
+.ond .bar.me i{background:#3f8f4a}
+.calc{position:fixed;right:16px;bottom:16px;width:250px;background:#2a3028;border-radius:16px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.calc.on{display:block}
+.calc .scr{background:#d4ecc8;border-radius:8px;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace;text-align:right;margin-bottom:8px}
+.calc .scr input{width:100%;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;outline:none}
+.calc .scr .res{font-size:20px;font-weight:700;min-height:24px}
+.calc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.calc button{font:inherit;font-size:16px;padding:7px 0;border:0;border-radius:7px;background:#4a5248;color:#fff;cursor:pointer}
+.calc button.o{background:#f2c232;color:#222}.calc button.e{background:#3fae5b}.calc button.c{background:#e2574c}
+.calc .hd{display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:6px}
+.calc .hd button{background:none;padding:0 4px;font-size:16px}
+#ov{position:fixed;inset:0;background:rgba(10,24,14,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+#ov[hidden]{display:none}
+#ov .box{background:#fffaf0;border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2f6a3a;color:#fff;border-radius:12px;padding:8px 16px;z-index:60;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+.mention{font-size:12px;color:#6a7a60;margin-top:12px;line-height:1.4}
+.liste{font-size:13px;color:#4a5a42;margin:4px 0 0;padding-left:18px}
+.scene-ctl{display:flex;gap:8px;margin-bottom:8px}
+.narr{font-size:17px;line-height:1.5}
+/* animations du diorama */
+.dio .bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.5px)}}
+.dio .pluie{animation:pluie .45s linear infinite}
+@keyframes pluie{from{transform:translate(0,-12px)}to{transform:translate(-4px,12px)}}
+.dio .neige{animation:neige 4s linear infinite}
+@keyframes neige{from{transform:translate(0,-14px)}to{transform:translate(6px,14px)}}
+.dio .vent{animation:vent 3s linear infinite}
+@keyframes vent{from{transform:translate(-40px,-6px)}to{transform:translate(40px,10px)}}
+.dio .brume{animation:brume 9s ease-in-out infinite alternate}
+@keyframes brume{to{transform:translateX(60px)}}
+.dio .chaleur{animation:chaleur 2s ease-in-out infinite alternate}
+@keyframes chaleur{to{transform:translateY(-10px);opacity:.1}}
+.dio .flash{animation:flash 7s infinite}
+@keyframes flash{0%,90%,94%,100%{opacity:0}91%{opacity:.6}93%{opacity:.3}}
+.dio .foudre{animation:foudre 7s infinite}
+@keyframes foudre{0%,90%,94%,100%{opacity:0}91%,93%{opacity:1}}
+.dio .scint{animation:scint 2.2s ease-in-out infinite}
+@keyframes scint{50%{opacity:.2}}
+.dio .lueur{animation:lueur 2.6s ease-in-out infinite}
+@keyframes lueur{50%{opacity:.55}}
+.dio .girouette{animation:gir 6s ease-in-out infinite}
+@keyframes gir{50%{transform:scaleX(-1)}}
+.dio .anemo{animation:anemo .9s linear infinite}
+@keyframes anemo{to{transform:rotate(360deg)}}
+.dio .abeille{animation:abeille 1.6s ease-in-out infinite}
+@keyframes abeille{25%{transform:translate(6px,-4px)}50%{transform:translate(0,-7px)}75%{transform:translate(-6px,-3px)}}
+.dio .eclair{animation:scint .3s steps(2) infinite}
+.dio .focus{animation:focus 1s linear infinite}
+@keyframes focus{to{stroke-dashoffset:-28}}
+.dio .feux>g{animation:feu 2.2s ease-out infinite;opacity:0}
+@keyframes feu{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.2);opacity:0}}
+.dio .nuage{animation:nuage 30s ease-in-out infinite alternate}
+@keyframes nuage{to{transform:translateX(40px)}}
+.dio .limace{animation:limace 3s ease-in-out infinite alternate}
+@keyframes limace{to{transform:translateX(-6px)}}
+.dio .bulle{animation:pop .4s ease-out both}
+/* portraits */
+.pt .pt-in{transform-origin:50px 100px}
+.emo-joie .pt-in{animation:sautille .6s ease-in-out 3}
+@keyframes sautille{50%{transform:translateY(-5px)}}
+.emo-triste .pt-in{animation:affaisse 1.2s ease-out forwards}
+@keyframes affaisse{to{transform:translateY(4px) scale(.98)}}
+.emo-grimace .pt-in{animation:tremble .12s linear 8}
+@keyframes tremble{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.emo-surprise .pt-in{animation:surpris .35s ease-out}
+@keyframes surpris{40%{transform:translateY(-7px)}}
+.emo-neutre .pt-in{animation:hoche 3s ease-in-out infinite}
+@keyframes hoche{50%{transform:rotate(1.5deg)}}
+.emo-concentre .pt-in{animation:pench 2s ease-in-out infinite}
+@keyframes pench{50%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1000px){
+ #app{flex-direction:column;align-items:stretch;padding:0 8px}
+ #scrw{position:static}
+ #pan{max-width:none;min-width:0}
+ .top .t{display:none}
+}
+@media (max-width:520px){#pan{padding:10px}.pad button{font-size:17px;padding:7px 0}#hud{font-size:14px}.ans input{font-size:19px}.dlg .ptw{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span>🌱 Mutation Garden</span><span class="t">Probabilités · 3e – 2de</span></div>
+<div id="app">
+ <div id="scrw">
+  <div id="hud"><span class="hb" id="hJour">Mutation Garden</span><span class="hb vies" id="hVies"></span><span class="hb" id="hCoins"></span><span class="hb" id="hRub"></span><span class="sp"></span>
+   <button id="bCalc" title="Calculatrice" hidden>🧮</button><button id="bMus" title="Musique">🎵</button><button id="bSon" title="Tout le son">🔊</button><button id="bPause" title="Pause" hidden>⏸ Pause</button></div>
+  <div id="scr"><div id="dio"></div><div id="fx"></div><div id="titre"></div></div>
+ </div>
+ <div id="pan"></div>
+</div>
+<div class="calc" id="calc"><div class="hd"><span>🧮 Calculatrice</span><button id="calcX" title="Fermer">✕</button></div><div class="scr"><input id="calcIn" autocomplete="off" aria-label="Calcul"><div class="res" id="calcRes"></div></div><div class="g" id="calcG"></div></div>
+<div id="ov" hidden><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ======================================================================
+   Mutation Garden — moteur de questions (probabilités)
+   Classe : "3e" | "2de" ; niveau : 0 Jeune pousse, 1 Main verte, 2 Botaniste
+   ====================================================================== */
+var PR=(function(){
+"use strict";
+/* ---------- hasard reproductible ---------- */
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function shuffle(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* ---------- fractions exactes ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function F(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d), mul=(a,b)=>F(a.n*b.n,a.d*b.d), div=(a,b)=>F(a.n*b.d,a.d*b.n);
+const val=a=>a.n/a.d, ONE=F(1), eq=(a,b)=>a.n*b.d===b.n*a.d;
+const pc=p=>F(Math.round(p*10),1000); // p en %
+function terminating(f){let d=f.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;}
+/* ---------- écriture des nombres ---------- */
+function fmt(x,dec){
+ if(dec===undefined){dec=0;while(dec<6&&Math.abs(x*Math.pow(10,dec)-Math.round(x*Math.pow(10,dec)))>1e-7)dec++;}
+ let s=Math.abs(x).toFixed(dec);let [i,d]=s.split(".");
+ i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+ return (x<-1e-12?"−":"")+i+(d?","+d:"");
+}
+const dec=f=>terminating(f)?fmt(val(f)):null;
+const pct=f=>terminating(F(f.n*100,f.d))?fmt(val(f)*100)+" %":null;
+const texF=f=>f.d===1?String(f.n):`\\dfrac{${f.n}}{${f.d}}`;
+const texFR=(n,d)=>`\\dfrac{${n}}{${d}}`;
+const texD=f=>dec(f).replace(",","{,}");
+const texP=f=>pct(f).replace(",","{,}").replace(" %","\\,\\%");
+// écriture d'une probabilité selon le mode d'affichage
+function show(f,mode){if(mode==="pct"&&pct(f))return texP(f);if(mode==="dec"&&dec(f))return texD(f);return texF(f);}
+function showTxt(f,mode){if(mode==="pct"&&pct(f))return pct(f);if(mode==="dec"&&dec(f))return dec(f);return f.d===1?String(f.n):f.n+"/"+f.d;}
+// toutes les écritures exactes
+function allForms(f,mode){const d=dec(f),p=pct(f);if((mode==="pct"||mode==="dec")&&d&&f.d!==1){const a=[texD(f)];if(p)a.push(texP(f));if(f.d<=20)a.push(texF(f));return a.join(" = ");}const a=[texF(f)];if(d&&f.d!==1)a.push(texD(f));if(p)a.push(texP(f));return a.join(" = ");}
+/* ---------- KaTeX ---------- */
+function M(t,disp){try{if(typeof katex!=="undefined")return katex.renderToString(t,{throwOnError:false,displayMode:!!disp});}catch(e){}return "<code>"+t+"</code>";}
+function T(s){return String(s).replace(/\$\$([^$]+)\$\$/g,(m,t)=>M(t,true)).replace(/\$([^$]+)\$/g,(m,t)=>M(t));}
+/* ---------- lecture d'une réponse ---------- */
+function parse(str){
+ if(str==null)return null;let s=String(str).trim().replace(/[\s  ]/g,"").replace(/[−–]/g,"-").replace(/,/g,".");
+ if(s==="")return null;let kind="dec";
+ if(/%$/.test(s)){kind="pct";s=s.slice(0,-1);}
+ let v;
+ if(/^[+-]?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)){const [a,b]=s.split("/");if(+b===0)return null;v=+a/+b;kind=kind==="pct"?"pct":"frac";}
+ else if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))v=parseFloat(s);
+ else return null;
+ if(kind==="pct")v/=100;
+ return {v,kind};
+}
+/* ---------- notions : nom + rappel de cours ---------- */
+const NOTIONS={
+ issues:["Équiprobabilité","Quand toutes les issues ont la même probabilité : $P(A)=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}$."],
+ contraire:["Événement contraire","$P(\\overline{A})=1-P(A)$. « Ne pas être dorée » est le contraire de « être dorée »."],
+ incompat:["Événements incompatibles","A et B sont incompatibles s'ils ne peuvent pas se produire en même temps ($A\\cap B$ est vide). Alors $P(A\\cup B)=P(A)+P(B)$."],
+ union:["Réunion « A ou B »","$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ : on retire l'intersection, sinon elle est comptée deux fois."],
+ nini:["Ni A ni B","« Ni A ni B » est le contraire de « A ou B » : $P=1-P(A\\cup B)$."],
+ maispas:["A mais pas B","Dans le diagramme, c'est la partie de A en dehors de B : $P(A)-P(A\\cap B)$."],
+ inter:["Retrouver l'intersection","De $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$, on tire $P(A\\cap B)=P(A)+P(B)-P(A\\cup B)$."],
+ venn3:["Diagramme à trois ensembles","On additionne les effectifs de toutes les zones concernées (sans en compter deux fois), puis on divise par l'effectif total."],
+ arbre:["Arbre pondéré (2 épreuves)","On <b>multiplie</b> les probabilités le long d'un chemin ; on <b>additionne</b> les probabilités des chemins qui réalisent l'événement. Sans remise, la 2e épreuve change."],
+ auMoins:["Au moins un","« Au moins une » est le contraire de « aucune » : $P=1-P(\\text{aucune})$."],
+ notation:["Notations","$A\\cap B$ : A <b>et</b> B ; $A\\cup B$ : A <b>ou</b> B (ou les deux) ; $\\overline{A}$ : <b>non</b> A."],
+ tableau:["Tableau à double entrée","$P(A\\cap B)=\\dfrac{\\text{effectif de la case}}{\\text{effectif total}}$ ; pour $A\\cup B$, on n'oublie pas de retirer la case commune."],
+ cond:["Probabilité conditionnelle","$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : dans un tableau, on divise par le <b>total de la ligne (ou colonne) de A</b>, pas par le total général."],
+ arbreCond:["Arbre et conditionnelles","Sur la 2e branche on lit $P_A(B)$, et $P(A\\cap B)=P(A)\\times P_A(B)$."],
+ totale:["Probabilités totales","$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$."]
+};
+/* ---------- plantes et mutations ---------- */
+const PLANTES={
+ radis:{n:"radis",un:"un radis",le:"le radis",les:"les radis",r:0,f:0},carotte:{n:"carotte",un:"une carotte",le:"la carotte",les:"les carottes",r:0,f:1},laitue:{n:"laitue",un:"une laitue",le:"la laitue",les:"les laitues",r:0,f:1},
+ tomate:{n:"tomate",un:"une tomate",le:"la tomate",les:"les tomates",r:1,f:1},fraise:{n:"fraise",un:"une fraise",le:"la fraise",les:"les fraises",r:1,f:1},potiron:{n:"potiron",un:"un potiron",le:"le potiron",les:"les potirons",r:1,f:0},
+ tournesol:{n:"tournesol",un:"un tournesol",le:"le tournesol",les:"les tournesols",r:2,f:0},aubergine:{n:"aubergine",un:"une aubergine",le:"l'aubergine",les:"les aubergines",r:2,f:1},melon:{n:"melon",un:"un melon",le:"le melon",les:"les melons",r:2,f:0},
+ pasteque:{n:"pastèque",un:"une pastèque",le:"la pastèque",les:"les pastèques",r:3,f:1},pitaya:{n:"pitaya",un:"un pitaya",le:"le pitaya",les:"les pitayas",r:3,f:0},
+ lanterne:{n:"lanterne-de-lune",un:"une lanterne-de-lune",le:"la lanterne-de-lune",les:"les lanternes-de-lune",r:4,f:1}
+};
+const RARE=["● commune","▲ peu commune","■ rare","⬟ épique","★ légendaire"];
+const MUTS={
+ doree:{n:"dorée",l:"D",c:"#f2b51c",fam:"couleur",x:3},arc:{n:"arc-en-ciel",l:"A",c:"#b06bff",fam:"couleur",x:5},argentee:{n:"argentée",l:"R",c:"#a9b4c2",fam:"couleur",x:2},
+ geante:{n:"géante",l:"G",c:"#e5452f",fam:"taille",x:2},
+ pollinisee:{n:"pollinisée",l:"P",c:"#f2c21b",fam:"meteo",x:1.5},mouillee:{n:"mouillée",l:"M",c:"#3c8fe0",fam:"meteo",x:1.5},solaire:{n:"solaire",l:"S",c:"#ff8a1e",fam:"meteo",x:1.5},
+ electrique:{n:"électrique",l:"E",c:"#8a5cff",fam:"meteo",x:2},givree:{n:"givrée",l:"G",c:"#7cc8ea",fam:"meteo",x:2},lumineuse:{n:"lumineuse",l:"L",c:"#35c9c0",fam:"meteo",x:2}
+};
+// accord de l'adjectif : f = féminin
+function adj(m,f,pl){let s=MUTS[m].n;if(m==="arc")return s;if(!f)s=s.replace(/ée$/,"é").replace(/ante$/,"ant").replace(/ière$/,"ier").replace(/euse$/,"eux");if(pl&&!/[sx]$/.test(s))s+="s";return s;}
+const COLORS=["doree","arc","argentee"];
+const SECOND=[["geante","pollinisee","mouillee"],["geante","solaire","electrique"],["geante","mouillee"],["givree","lumineuse"]];
+/* ---------- contexte (graine) ---------- */
+function plante(r,c){return pick(r,c.plants||["tomate","fraise","carotte","laitue","radis"]);}
+function mutPair(r,c,compat){ // [A couleur, B seconde famille ou couleur si incompatible]
+ const a=pick(r,COLORS);
+ if(compat===false){const b=pick(r,COLORS.filter(x=>x!==a));return [a,b];}
+ return [a,pick(r,SECOND[c.season||0])];}
+function evTxt(m,pk){const P=PLANTES[pk];return `« ${P.le.charAt(0).toUpperCase()+P.le.slice(1)} est ${adj(m,P.f)} »`;}
+/* ---------- pools de nombres ---------- */
+function probaPair(r,lv){ // retourne [a,b,c] en % avec c <= min(a,b), a+b-c <= 100, mode d'affichage
+ for(let k=0;k<200;k++){
+  let a,b,c;
+  if(lv===0){a=pick(r,[10,20,25,30,40,50]);b=pick(r,[10,20,25,30,40,50]);c=pick(r,[5,10]);}
+  else if(lv===1){a=5*ri(r,2,12);b=5*ri(r,2,12);c=5*ri(r,1,4);}
+  else{a=pick(r,[12.5,7.5,17.5,22.5,32.5,14,18,24,36,42,8.5,27.5]);b=pick(r,[12.5,7.5,17.5,22.5,32.5,14,18,24,36,42,8.5,27.5]);c=pick(r,[1.5,2.5,3.5,4,4.5,6,2]);}
+  if(c<Math.min(a,b)&&a+b-c<=90&&a!==b)return [a,b,c];
+ }
+ return [20,30,5];
+}
+function modeOf(r,lv){return lv===0?"pct":lv===1?(r()<.6?"pct":"dec"):(r()<.5?"dec":"pct");}
+function vennCounts(r,lv){ // effectifs : x (A seul), y (A et B), z (B seul), w (ni l'un ni l'autre)
+ for(let k=0;k<300;k++){
+  const N=lv===0?pick(r,[10,20]):lv===1?pick(r,[20,25,40]):pick(r,[24,30,36,40,48]);
+  const y=ri(r,1,lv===0?2:Math.max(2,Math.floor(N/8)));const x=ri(r,1,Math.floor(N/3));const z=ri(r,1,Math.floor(N/3));const w=N-x-y-z;
+  if(w>=1&&x!==z)return {N,x,y,z,w};
+ }
+ return {N:20,x:5,y:2,z:4,w:9};
+}
+/* ---------- visuels ---------- */
+function etiquette(pk,rows,note){
+ const P=PLANTES[pk];
+ return {type:"etiq",plant:pk,html:`<div class="etiq"><div class="eh"><b>${P.n.charAt(0).toUpperCase()+P.n.slice(1)}</b><span>${RARE[P.r]}</span></div>${rows.map(([m,t])=>`<div class="er"><i style="background:${m?MUTS[m].c:"#999"}"></i><span>${m?mutLabel(m,P.f):""}</span><b>${t}</b></div>`).join("")}${note?`<div class="en">${note}</div>`:""}</div>`};
+}
+function mutLabel(m,f){const s=adj(m,f);return s.charAt(0).toUpperCase()+s.slice(1);}
+function etiqLabel(ms,f){return ms.map((m,i)=>i?adj(m,f):mutLabel(m,f)).join(" et ");}
+// diagramme de Venn à 2 ensembles : reg = {a, ab, b, out} (chaînes ou null)
+function venn(A,B,reg,opt){
+ opt=opt||{};const W=300,H=170;
+ const ca=MUTS[A.m].c,cb=MUTS[B.m].c;
+ const sep=opt.disjoint?118:64;const cx1=150-sep/2-8,cx2=150+sep/2+8;const R=opt.disjoint?52:60;
+ let s=`<svg class="venn" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramme de Venn">`;
+ s+=`<rect x="4" y="4" width="${W-8}" height="${H-8}" rx="14" fill="#f6f9f0" stroke="#b9c8a8" stroke-width="2"/>`;
+ if(opt.N)s+=`<text x="14" y="22" font-size="12" fill="#5b6a52">${opt.N}</text>`;
+ s+=`<circle cx="${cx1}" cy="90" r="${R}" fill="${ca}" fill-opacity=".28" stroke="${ca}" stroke-width="2.5"/>`;
+ s+=`<circle cx="${cx2}" cy="90" r="${R}" fill="${cb}" fill-opacity=".24" stroke="${cb}" stroke-width="2.5"/>`;
+ s+=`<text x="${cx1-R+4}" y="${90-R+8}" font-size="15" font-weight="700" fill="${shadeHex(ca,-.35)}">${A.l}</text>`;
+ s+=`<text x="${cx2+R-14}" y="${90-R+8}" font-size="15" font-weight="700" fill="${shadeHex(cb,-.35)}">${B.l}</text>`;
+ const lab=(x,y,t)=>t==null?"":`<text x="${x}" y="${y}" font-size="${String(t).length>6?12:14}" font-weight="700" text-anchor="middle" fill="#2a2a2a">${t}</text>`;
+ if(opt.disjoint){s+=lab(cx1,95,reg.a)+lab(cx2,95,reg.b);}
+ else s+=lab(cx1-22,95,reg.a)+lab(150,95,reg.ab)+lab(cx2+22,95,reg.b);
+ if(reg.out!=null)s+=lab(W-34,H-14,reg.out);
+ return s+"</svg>";
+}
+function venn3(L,reg,N){ // L : [m1,m2,m3] ; reg : {a,b,c,ab,ac,bc,abc,out}
+ const W=300,H=220;const C=[[118,92],[182,92],[150,148]];const R=56;
+ let s=`<svg class="venn" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramme de Venn à trois ensembles"><rect x="4" y="4" width="${W-8}" height="${H-8}" rx="14" fill="#f6f9f0" stroke="#b9c8a8" stroke-width="2"/>`;
+ if(N)s+=`<text x="14" y="22" font-size="12" fill="#5b6a52">${N}</text>`;
+ L.forEach((m,i)=>{s+=`<circle cx="${C[i][0]}" cy="${C[i][1]}" r="${R}" fill="${MUTS[m].c}" fill-opacity=".22" stroke="${MUTS[m].c}" stroke-width="2.3"/>`;});
+ const lb=[[70,44],[222,44],[150,214]];L.forEach((m,i)=>{s+=`<text x="${lb[i][0]}" y="${lb[i][1]}" font-size="14" font-weight="700" text-anchor="middle" fill="${shadeHex(MUTS[m].c,-.35)}">${MUTS[m].l}</text>`;});
+ const t=(x,y,v)=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="middle" fill="#2a2a2a">${v}</text>`;
+ s+=t(98,82,reg.a)+t(202,82,reg.b)+t(150,180,reg.c)+t(150,74,reg.ab)+t(122,132,reg.ac)+t(178,132,reg.bc)+t(150,112,reg.abc)+t(268,200,reg.out);
+ return s+"</svg>";
+}
+function shadeHex(h,f){h=h.replace("#","");const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).map(v=>f>=0?v+(255-v)*f:v*(1+f));return "#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");}
+// fraction dans un SVG
+function sfrac(x,y,t,col){
+ col=col||"#2a2a2a";
+ if(t==null)return "";t=String(t);
+ if(/^\d+\/\d+$/.test(t)){const [n,d]=t.split("/");const w=Math.max(n.length,d.length)*7+6;
+  return `<g fill="${col}" font-size="12.5" font-weight="700" text-anchor="middle"><text x="${x}" y="${y-3}">${n}</text><rect x="${x-w/2}" y="${y}" width="${w}" height="1.5"/><text x="${x}" y="${y+13}">${d}</text></g>`;}
+ return `<text x="${x}" y="${y+5}" font-size="13" font-weight="700" text-anchor="middle" fill="${col}">${t}</text>`;
+}
+// arbre à 2 niveaux, 2 branches par nœud : L1 = [[lab,p],[lab,p]], L2 = [[[lab,p],[lab,p]],[[lab,p],[lab,p]]]
+function arbre(L1,L2,opt){
+ opt=opt||{};const W=320,H=210;
+ const x0=16,y0=105,x1=132,x2=262;const ys1=[56,154],ys2=[[26,82],[128,184]];
+ let s=`<svg class="arbre" viewBox="0 0 ${W} ${H}" role="img" aria-label="Arbre pondéré">`;
+ s+=`<circle cx="${x0}" cy="${y0}" r="4" fill="#4a6a3a"/>`;
+ L1.forEach((b,i)=>{
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x1-14}" y2="${ys1[i]}" stroke="#7a9a5a" stroke-width="2.4"/>`;
+  s+=`<rect x="${(x0+x1)/2-22}" y="${(y0+ys1[i])/2-16}" width="44" height="34" rx="8" fill="#fff" opacity=".92"/>`+sfrac((x0+x1)/2,(y0+ys1[i])/2,b[1],b[1]==="?"?"#c4572a":"#2a2a2a");
+  s+=`<text x="${x1}" y="${ys1[i]+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5a2a">${b[0]}</text>`;
+  L2[i].forEach((c,j)=>{
+   const y=ys2[i][j];
+   s+=`<line x1="${x1+14}" y1="${ys1[i]}" x2="${x2-16}" y2="${y}" stroke="#7a9a5a" stroke-width="2.2"/>`;
+   s+=`<rect x="${(x1+x2)/2-22}" y="${(ys1[i]+y)/2-16}" width="44" height="34" rx="8" fill="#fff" opacity=".92"/>`+sfrac((x1+x2)/2,(ys1[i]+y)/2,c[1],c[1]==="?"?"#c4572a":"#2a2a2a");
+   s+=`<text x="${x2}" y="${y+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5a2a">${c[0]}</text>`;
+   if(opt.paths)s+=`<text x="${x2+22}" y="${y+5}" font-size="11" fill="#6a7a60">${opt.paths[i][j]||""}</text>`;
+  });
+ });
+ return s+"</svg>";
+}
+const ftxt=f=>f.d===1?String(f.n):f.n+"/"+f.d;
+function ptxt(f,mode){return mode==="frac"?ftxt(f):(showTxt(f,mode)||ftxt(f));}
+// sachet de graines : items [{pk, n}]
+function sachet(items){
+ const W=300,H=150;const tot=items.reduce((a,b)=>a+b.n,0);
+ let s=`<svg class="sachet" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sachet de graines">`;
+ s+=`<path d="M40,30 L260,30 L272,140 L28,140 Z" fill="#e9d3a8" stroke="#c9a96e" stroke-width="2"/><path d="M40,30 L60,14 L240,14 L260,30Z" fill="#d7bb86"/>`;
+ const cols={radis:"#b8408a",carotte:"#f08a1e",laitue:"#7ac04a",tomate:"#e5452f",fraise:"#ff8fc0",potiron:"#f29a2e",tournesol:"#f2c21b",aubergine:"#7a3fa0",melon:"#b5cf6a",pasteque:"#3f9a4a",pitaya:"#e85aa0",lanterne:"#35c9c0"};
+ let k=0;const per=Math.ceil(Math.sqrt(tot*2.2));const cw=200/Math.max(per,1);const rows=Math.ceil(tot/per);const ch=Math.min(16,88/Math.max(rows,1));
+ items.forEach(it=>{for(let i=0;i<it.n;i++){const cx=56+(k%per)*cw+cw/2,cy=48+Math.floor(k/per)*ch+ch/2;s+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${Math.min(6,cw*.38).toFixed(1)}" ry="${Math.min(4.5,ch*.34).toFixed(1)}" fill="${cols[it.pk]||"#8a6a4a"}" stroke="#5a4026" stroke-width=".6"/>`;k++;}});
+ s+=`</svg><div class="leg">${items.map(it=>`<span><i style="background:${cols[it.pk]}"></i>${it.n} ${PLANTES[it.pk].n}${it.n>1&&!/s$/.test(PLANTES[it.pk].n)?"s":""}</span>`).join("")}</div>`;
+ return s;
+}
+function table(rows,cols,cells,opt){ // cells[i][j] ; totaux calculés ; opt.hide = [[i,j],...] cases masquées
+ const RT=cells.map(r=>r.reduce((a,b)=>a+b,0)),CT=cols.map((c,j)=>cells.reduce((a,r)=>a+r[j],0)),N=RT.reduce((a,b)=>a+b,0);
+ let h=`<table class="tab"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}<th>Total</th></tr>`;
+ rows.forEach((r,i)=>{h+=`<tr><th>${r}</th>${cells[i].map(v=>`<td>${v}</td>`).join("")}<td><b>${RT[i]}</b></td></tr>`;});
+ h+=`<tr><th>Total</th>${CT.map(v=>`<td><b>${v}</b></td>`).join("")}<td><b>${N}</b></td></tr></table>`;
+ return {html:h,RT,CT,N};
+}
+/* ---------- outils de construction ---------- */
+function trap(f,msg){return {v:val(f),msg};}
+function outcomes2(a,b,c,mA,mB){ // probabilités (fractions) → tirage réel
+ const o=[{muts:[mA,mB],p:val(c)},{muts:[mA],p:val(a)-val(c)},{muts:[mB],p:val(b)-val(c)}];
+ o.push({muts:[],p:Math.max(0,1-o.reduce((s,x)=>s+x.p,0))});return o;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+const Q=(o)=>Object.assign({kind:"num",traps:[]},o);
+/* ======================================================================
+   GÉNÉRATEURS
+   ====================================================================== */
+const G={};
+/* --- équiprobabilité : sachet --- */
+G.issues=function(r,lv,cl,c){
+ const pool=shuffle(r,c.plants&&c.plants.length>=3?c.plants:["tomate","fraise","carotte","laitue","radis"]);
+ let items,ask,fav,tot,txt;
+ if(lv===0){const fr=pick(r,[[1,2],[1,4],[3,4],[1,5],[2,5],[1,10],[3,10],[1,3],[2,3]]);const m=fr[1]===10?1:pick(r,[1,2]);tot=fr[1]*m;fav=fr[0]*m;
+  items=[{pk:pool[0],n:fav},{pk:pool[1],n:tot-fav}];ask=[0];}
+ else{const n=[ri(r,2,lv===1?7:12),ri(r,2,lv===1?7:12),ri(r,1,lv===1?6:10)];items=pool.slice(0,3).map((pk,i)=>({pk,n:n[i]}));tot=n[0]+n[1]+n[2];
+  if(lv===1&&r()<.6||lv===2&&r()<.3)ask=[ri(r,0,2)];else ask=lv===2&&r()<.5?"non":[0,1];
+  if(ask==="non"){const k=ri(r,0,2);fav=tot-n[k];ask={non:k};}else fav=ask.reduce((a,i)=>a+n[i],0);}
+ const P=i=>PLANTES[items[i].pk];
+ if(Array.isArray(ask))txt=ask.length===1?`une graine de ${P(ask[0]).n}`:`une graine de ${P(ask[0]).n} ou de ${P(ask[1]).n}`;else txt=`une graine qui n'est <b>pas</b> une graine de ${P(ask.non).n}`;
+ const ans=F(fav,tot);
+ const traps=[trap(F(fav,Math.max(1,tot-fav)),"Tu as divisé par le nombre d'issues <b>défavorables</b> : il faut diviser par le nombre <b>total</b> de graines."),{v:fav,msg:"Ça, c'est le nombre de graines favorables : divise-le par le nombre total de graines."}];
+ if(!Array.isArray(ask))traps.push(trap(F(tot-fav,tot),"C'est la probabilité de tirer cette graine : on demande le contraire."));
+ return Q({notion:Array.isArray(ask)?"issues":"contraire",gen:"issues",
+  prompt:`Nina secoue son <b>sachet surprise</b> : ${tot} graines, toutes de même forme. On en tire une au hasard. Quelle est la probabilité de tirer ${txt} ?`,
+  visual:{type:"sachet",html:sachet(items)},ans,traps,
+  corr:`Les ${tot} graines ont la même chance d'être tirées (équiprobabilité). Issues favorables : ${fav}.<br>${M("P="+texFR(fav,tot)+(eq(F(fav,tot),F(fav,tot))&&gcd(fav,tot)>1?"="+texF(ans):""))}${dec(ans)&&ans.d!==1?" "+M("="+allForms(ans).split(" = ").slice(1).join("=")):""}`,
+  draw:{seed:items[Array.isArray(ask)?ask[0]:(ask.non+1)%3].pk}});
+};
+/* --- événement contraire --- */
+G.contraire=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const m=pick(r,COLORS.concat(SECOND[c.season||0]));
+ let p,mode;
+ if(lv===0){p=pc(pick(r,[10,20,25,30,40,60,75]));mode="pct";}
+ else if(lv===1){if(r()<.5){p=pc(5*ri(r,1,17));mode=modeOf(r,1);}else{p=F(pick(r,[1,2,3]),pick(r,[4,5,8]));mode="frac";}}
+ else{p=r()<.5?pc(pick(r,[12.5,7.5,3.5,17.5,0.5,22.5])):F(pick(r,[3,5,7]),pick(r,[8,12,16,9]));if(p.n>=p.d)p=F(3,8);mode=terminating(p)?"dec":"frac";}
+ const ans=sub(ONE,p);
+ const pre=c.weatherNote?c.weatherNote+" ":"";
+ const vis=etiquette(pk,[[m,show(p,mode)]].map(([a,b])=>[a,M(b)]));
+ const traps=[trap(p,`Ça, c'est la probabilité qu'${P.f?"elle":"il"} <b>soit</b> ${adj(m,P.f)}. On demande l'événement contraire.`)];
+ return Q({notion:"contraire",gen:"contraire",prompt:`${pre}L'étiquette du sachet de ${P.les.replace(/^les /,"")} indique la probabilité de la mutation « ${adj(m,P.f)} ». On récolte ${P.un} au hasard. Quelle est la probabilité qu'${P.f?"elle":"il"} <b>ne soit pas</b> ${adj(m,P.f)} ?`,
+  visual:vis,ans,traps,mode,
+  corr:`« Ne pas être ${adj(m,P.f)} » est l'événement contraire de « être ${adj(m,P.f)} ».<br>${M("P(\\overline{"+MUTS[m].l+"})=1-P("+MUTS[m].l+")=1-"+show(p,mode==="pct"?"dec":mode)+"="+allForms(ans,mode))}`,
+  draw:{plant:pk,out:[{muts:[m],p:val(p)},{muts:[],p:1-val(p)}]}});
+};
+/* --- incompatibles --- */
+G.incompat=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];
+ if(lv<2&&r()<.35){ // QCM : incompatibles ou non ?
+  const comp=r()<.5;const [a,b]=mutPair(r,c,comp?undefined:false);const A={m:a,l:MUTS[a].l},B={m:b,l:MUTS[b].l};
+  const v=vennCounts(r,0);
+  const reg=comp?{a:v.x,ab:v.y,b:v.z,out:v.w}:{a:v.x,b:v.z+v.y,out:v.w};
+  const choices=[`Oui : aucune plante n'est à la fois ${adj(a,1)} et ${adj(b,1)}.`,`Non : certaines plantes sont à la fois ${adj(a,1,1)} et ${adj(b,1,1)}.`,`On ne peut pas savoir sans connaître toutes les probabilités.`];
+  return Q({kind:"qcm",notion:"incompat",gen:"incompatQ",prompt:`Voici le bilan de la parcelle de ${P.les.replace(/^les /,"")} (${v.N} plantes). ${A.l} : « ${adj(a,P.f)} », ${B.l} : « ${adj(b,P.f)} ». Les événements ${A.l} et ${B.l} sont-ils <b>incompatibles</b> ?`,
+   visual:{type:"venn",html:venn(A,B,reg,{disjoint:!comp,N:v.N+" plantes"})},choices,ok:comp?1:0,
+   msgs:[comp?"Regarde la zone commune aux deux cercles : elle contient des plantes.":"",!comp?"Les deux cercles ne se chevauchent pas : aucune plante n'a les deux mutations.":"","Le diagramme suffit : il montre s'il existe des plantes dans les deux ensembles à la fois."],
+   corr:comp?`La zone commune contient ${v.y} plante${v.y>1?"s":""} : ${M(A.l+"\\cap "+B.l)} n'est pas vide, donc ${A.l} et ${B.l} <b>ne sont pas</b> incompatibles.`:`Une plante n'a qu'une seule couleur : les deux cercles sont séparés, ${M(A.l+"\\cap "+B.l+"=\\varnothing")}. ${A.l} et ${B.l} sont <b>incompatibles</b>.`,
+   draw:{plant:pk}});
+ }
+ const three=lv===2&&r()<.5;const ms=three?shuffle(r,COLORS):shuffle(r,COLORS).slice(0,2);
+ let ps;for(let k=0;k<100;k++){ps=ms.map(()=>lv===0?pc(pick(r,[10,20,25,30])):lv===1?pc(5*ri(r,1,8)):pc(pick(r,[2.5,7.5,12.5,4,6,14,3.5,8.5])));if(ps.reduce((a,b)=>a+val(b),0)<.9&&!(ps.length>1&&eq(ps[0],ps[1])))break;}
+ const mode=modeOf(r,lv);const ans=ps.reduce((a,b)=>add(a,b),F(0));
+ const rows=ms.map((m,i)=>[m,M(show(ps[i],mode))]);
+ const L=ms.map(m=>MUTS[m].l);
+ const traps=[trap(ps.reduce((a,b)=>mul(a,b),ONE),"On ne multiplie pas : pour « ou » avec des événements incompatibles, on <b>additionne</b>.")];
+ if(!three)traps.push(trap(sub(add(ps[0],ps[1]),mul(ps[0],ps[1])),"Ces mutations sont incompatibles : il n'y a rien à retirer, l'intersection est vide."));
+ return Q({notion:"incompat",gen:"incompat",prompt:`Une plante n'a qu'<b>une seule couleur</b> : les mutations de couleur sont incompatibles. On récolte ${P.un} au hasard. Quelle est la probabilité qu'${P.f?"elle":"il"} soit ${ms.map(m=>adj(m,P.f)).join(" ou ")} ?`,
+  visual:etiquette(pk,rows,"Une seule couleur par plante"),ans,traps,mode,
+  corr:`Les événements ${L.join(", ")} sont incompatibles (une seule couleur), donc on additionne :<br>${M("P("+L.join("\\cup ")+")="+L.map(l=>"P("+l+")").join("+")+"="+ps.map(p=>show(p,mode==="pct"?"dec":mode)).join("+")+"="+allForms(ans,mode))}`,
+  draw:{plant:pk,out:ms.map((m,i)=>({muts:[m],p:val(ps[i])})).concat([{muts:[],p:1-val(ans)}])}});
+};
+/* --- base commune : union / nini / maispas / inter --- */
+function unionBase(r,lv,c){
+ const pk=plante(r,c),P=PLANTES[pk];const [a,b]=mutPair(r,c);const A={m:a,l:MUTS[a].l},B={m:b,l:MUTS[b].l};
+ const style=lv===0?(r()<.55?"venn":"etiq"):lv===1?(r()<.5?"vennT":"etiq"):(r()<.35?"vennT":"etiq");
+ let pa,pb,pab,mode,vis,data;
+ if(style==="etiq"){const [x,y,z]=probaPair(r,lv);pa=pc(x);pb=pc(y);pab=pc(z);mode=modeOf(r,lv);
+  vis=etiquette(pk,[[a,M(show(pa,mode))],[b,M(show(pb,mode))],[null,M(show(pab,mode))]].map((row,i)=>i===2?[null,row[1]]:row),null);
+  vis.html=vis.html.replace(/<div class="er"><i style="background:#999"><\/i><span><\/span>/,`<div class="er"><i style="background:linear-gradient(90deg,${MUTS[a].c} 50%,${MUTS[b].c} 50%)"></i><span>${etiqLabel([a,b],P.f)}</span>`);
+  data={src:`D'après l'étiquette`};}
+ else{const v=vennCounts(r,lv);pa=F(v.x+v.y,v.N);pb=F(v.y+v.z,v.N);pab=F(v.y,v.N);mode="frac";
+  const reg=style==="venn"?{a:v.x,ab:v.y,b:v.z,out:v.w}:{a:"",ab:"",b:"",out:null};
+  vis={type:"venn",html:venn(A,B,reg,{N:v.N+" plantes"})+(style==="vennT"?`<div class="vleg">${A.l} : ${v.x+v.y} plantes · ${B.l} : ${v.y+v.z} plantes · ${A.l} et ${B.l} : ${v.y} plante${v.y>1?"s":""}</div>`:"")};
+  data={src:`Sur la parcelle de ${v.N} ${P.les.replace(/^les /,"")}`,v,style};}
+ return {pk,P,a,b,A,B,pa,pb,pab,mode,vis,data,style};
+}
+function vennCorr(u){ // explication avec effectifs si Venn
+ if(u.style!=="venn"&&u.style!=="vennT")return "";
+ const v=u.data.v;return `Avec les effectifs : ${u.A.l} contient ${v.x+v.y} plantes, ${u.B.l} en contient ${v.y+v.z}, et ${v.y} ${v.y>1?"sont":"est"} dans les deux.<br>`;
+}
+function intro(u){
+ const f=u.P.f;
+ return `${u.data.src}, on note ${u.A.l} l'événement « ${u.P.le.replace(/^l'/,"l'")} est ${adj(u.a,f)} » et ${u.B.l} : « ${u.P.le} est ${adj(u.b,f)} ». On choisit ${u.P.un} au hasard.`;
+}
+const mm=u=>u.mode==="pct"?"dec":u.mode;
+G.union=function(r,lv,cl,c){
+ const u=unionBase(r,lv,c);const ans=sub(add(u.pa,u.pb),u.pab);
+ const L=u.A.l,K=u.B.l;
+ const traps=[trap(add(u.pa,u.pb),`Tu as oublié de retirer ${M("P("+L+"\\cap "+K+")")} : les plantes à la fois ${adj(u.a,u.P.f)} et ${adj(u.b,u.P.f)} sont comptées deux fois.`),
+  trap(sub(add(u.pa,u.pb),mul(F(2),u.pab)),`Tu as retiré l'intersection <b>deux fois</b> : ça donne « un seul des deux ». Pour « ${L} ou ${K} », on la retire une seule fois.`),
+  trap(add(add(u.pa,u.pb),u.pab),"L'intersection doit être <b>retirée</b>, pas ajoutée."),
+  trap(u.pab,`Ça, c'est ${M(L+"\\cap "+K)} (« et ») ; on demande « ou ».`)];
+ if(u.style==="venn")traps.push(trap(add(F(u.data.v.x,u.data.v.N),F(u.data.v.z,u.data.v.N)),"Tu as oublié la zone commune : les plantes qui ont les deux mutations font aussi partie de « ou »."));
+ return Q({notion:"union",gen:"union",prompt:`${intro(u)} Quelle est la probabilité qu'${u.P.f?"elle":"il"} soit ${adj(u.a,u.P.f)} <b>ou</b> ${adj(u.b,u.P.f)} ?`,
+  visual:u.vis,ans,traps,mode:u.mode,
+  corr:vennCorr(u)+M(`P(${L}\\cup ${K})=P(${L})+P(${K})-P(${L}\\cap ${K})=${show(u.pa,mm(u))}+${show(u.pb,mm(u))}-${show(u.pab,mm(u))}=${allForms(ans,u.mode)}`),
+  draw:{plant:u.pk,out:outcomes2(u.pa,u.pb,u.pab,u.a,u.b)}});
+};
+G.nini=function(r,lv,cl,c){
+ const u=unionBase(r,lv,c);const un=sub(add(u.pa,u.pb),u.pab);const ans=sub(ONE,un);const L=u.A.l,K=u.B.l;
+ const traps=[trap(sub(sub(ONE,u.pa),u.pb),`Tu as calculé ${M("1-P("+L+")-P("+K+")")} : l'intersection est alors retirée deux fois. Passe d'abord par ${M("P("+L+"\\cup "+K+")")}.`),
+  trap(un,`Ça, c'est ${M("P("+L+"\\cup "+K+")")}. « Ni l'un ni l'autre » en est le <b>contraire</b>.`),trap(sub(ONE,u.pab),`${M("1-P("+L+"\\cap "+K+")")} correspond à « pas les deux à la fois », ce n'est pas la même chose.`),
+  trap(sub(ONE,add(u.pa,u.pb)),`Presque : ${M("P("+L+"\\cup "+K+")")} n'est pas ${M("P("+L+")+P("+K+")")}, il faut retirer l'intersection.`)];
+ return Q({notion:"nini",gen:"nini",prompt:`${intro(u)} Quelle est la probabilité qu'${u.P.f?"elle":"il"} ne soit <b>ni</b> ${adj(u.a,u.P.f)} <b>ni</b> ${adj(u.b,u.P.f)} ?`,
+  visual:u.style==="venn"?{type:"venn",html:venn(u.A,u.B,{a:u.data.v.x,ab:u.data.v.y,b:u.data.v.z,out:"?"},{N:u.data.v.N+" plantes"})}:u.vis,ans,traps,mode:u.mode,
+  corr:vennCorr(u)+M(`P(${L}\\cup ${K})=${show(u.pa,mm(u))}+${show(u.pb,mm(u))}-${show(u.pab,mm(u))}=${show(un,mm(u))}`)+"<br>« Ni l'un ni l'autre » est le contraire de « l'un ou l'autre » : "+M(`1-${show(un,mm(u))}=${allForms(ans,u.mode)}`),
+  draw:{plant:u.pk,out:outcomes2(u.pa,u.pb,u.pab,u.a,u.b)}});
+};
+G.maispas=function(r,lv,cl,c){
+ const u=unionBase(r,lv,c);const ans=sub(u.pa,u.pab);const L=u.A.l,K=u.B.l;
+ const traps=[trap(u.pa,`Ça, c'est toute la probabilité de ${L}, y compris les plantes qui sont aussi ${adj(u.b,u.P.f)}. Il faut les retirer.`),trap(sub(add(u.pa,u.pb),u.pab),`Ça, c'est ${M(L+"\\cup "+K)}.`),trap(sub(u.pb,u.pab),`Attention à l'ordre : on veut ${adj(u.a,u.P.f)} mais <b>pas</b> ${adj(u.b,u.P.f)}.`),trap(u.pab,"Ça, c'est la zone commune."),trap(sub(u.pa,u.pb),`On retire seulement la partie commune ${M(L+"\\cap "+K)}, pas tout ${K}.`)];
+ return Q({notion:"maispas",gen:"maispas",prompt:`${intro(u)} Quelle est la probabilité qu'${u.P.f?"elle":"il"} soit ${adj(u.a,u.P.f)} <b>mais pas</b> ${adj(u.b,u.P.f)} ?`,
+  visual:u.vis,ans,traps,mode:u.mode,
+  corr:vennCorr(u)+`On garde la partie de ${L} en dehors de ${K} :<br>`+M(`P(${L}\\cap\\overline{${K}})=P(${L})-P(${L}\\cap ${K})=${show(u.pa,mm(u))}-${show(u.pab,mm(u))}=${allForms(ans,u.mode)}`),
+  draw:{plant:u.pk,out:outcomes2(u.pa,u.pb,u.pab,u.a,u.b)}});
+};
+G.inter=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const [a,b]=mutPair(r,c);const L=MUTS[a].l,K=MUTS[b].l;
+ const [x,y,z]=probaPair(r,Math.max(1,lv));const pa=pc(x),pb=pc(y),pab=pc(z);const un=sub(add(pa,pb),pab);const mode=modeOf(r,Math.max(1,lv));
+ const vis=etiquette(pk,[[a,M(show(pa,mode))],[b,M(show(pb,mode))]],`${M("P("+L+"\\cup "+K+")="+show(un,mode))}`);
+ const traps=[trap(mul(pa,pb),"Ici on n'a pas d'arbre : utilise la formule de la réunion."),trap(sub(un,pa),`Ça, c'est ${M("P("+K+")-P("+L+"\\cap "+K+")")}…`),trap(add(pa,pb),"Il faut retirer la réunion de la somme."),trap(un,"Ça, c'est la réunion, déjà donnée.")];
+ return Q({notion:"inter",gen:"inter",prompt:`Sur l'étiquette des ${P.les.replace(/^les /,"")}, ${L} : « ${adj(a,P.f)} », ${K} : « ${adj(b,P.f)} ». La probabilité de « ${L} ou ${K} » est aussi indiquée. Quelle est la probabilité qu'${P.f?"une":"un"} ${P.n} soit à la fois ${adj(a,P.f)} <b>et</b> ${adj(b,P.f)} ?`,
+  visual:vis,ans:pab,traps,mode,
+  corr:M(`P(${L}\\cup ${K})=P(${L})+P(${K})-P(${L}\\cap ${K})`)+" donc<br>"+M(`P(${L}\\cap ${K})=P(${L})+P(${K})-P(${L}\\cup ${K})=${show(pa,mm({mode}))}+${show(pb,mm({mode}))}-${show(un,mm({mode}))}=${allForms(pab,mode)}`),
+  draw:{plant:pk,out:outcomes2(pa,pb,pab,a,b)}});
+};
+/* --- Venn à trois ensembles (Botaniste) --- */
+G.venn3=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const ms=[pick(r,COLORS),"geante",c.season===3?"lumineuse":pick(r,["mouillee","solaire","pollinisee","electrique"])];
+ let reg,N;for(let k=0;k<200;k++){reg={a:ri(r,2,7),b:ri(r,2,7),c:ri(r,2,7),ab:ri(r,1,4),ac:ri(r,1,4),bc:ri(r,1,4),abc:ri(r,1,3),out:ri(r,3,10)};N=Object.values(reg).reduce((a,b)=>a+b,0);if([24,25,30,32,36,40,45,48,50].includes(N))break;}
+ const L=ms.map(m=>MUTS[m].l);const kind=pick(r,["union","deux","aucune","exact1"]);
+ let fav,q,cx,trs=[];
+ if(kind==="union"){fav=reg.a+reg.b+reg.ab+reg.ac+reg.bc+reg.abc;q=`soit ${adj(ms[0],P.f)} <b>ou</b> ${adj(ms[1],P.f)}`;cx=`Zones de ${L[0]} ou ${L[1]} : ${[reg.a,reg.ab,reg.b,reg.ac,reg.abc,reg.bc].join(" + ")} = ${fav}`;trs.push(trap(F(reg.a+reg.b+reg.ab,N),"Tu as oublié les zones qui touchent aussi le 3e cercle."));}
+ else if(kind==="deux"){fav=reg.ab+reg.ac+reg.bc;q=`ait <b>exactement deux</b> mutations`;cx=`Zones à exactement deux mutations : ${reg.ab} + ${reg.ac} + ${reg.bc} = ${fav}`;trs.push(trap(F(fav+reg.abc,N),"La zone centrale a trois mutations, pas exactement deux."));}
+ else if(kind==="aucune"){fav=reg.out;q=`n'ait <b>aucune</b> de ces trois mutations`;cx=`Zone extérieure : ${fav}`;trs.push(trap(F(N-reg.out,N),"Ça, c'est « au moins une mutation » : le contraire."));}
+ else{fav=reg.a+reg.b+reg.c;q=`ait <b>une seule</b> de ces mutations`;cx=`Zones à une seule mutation : ${reg.a} + ${reg.b} + ${reg.c} = ${fav}`;trs.push(trap(F(N-reg.out,N),"Tu as compté aussi les plantes à plusieurs mutations."));}
+ const ans=F(fav,N);
+ return Q({notion:"venn3",gen:"venn3",prompt:`Bilan de la parcelle de ${P.les.replace(/^les /,"")} (${N} plantes) : ${L[0]} « ${adj(ms[0],P.f)} », ${L[1]} « ${adj(ms[1],P.f)} », ${L[2]} « ${adj(ms[2],P.f)} ». On choisit ${P.un} au hasard. Probabilité qu'${P.f?"elle":"il"} ${q} ?`,
+  visual:{type:"venn",html:venn3(ms,reg,N+" plantes")},ans,traps:trs,mode:"frac",
+  corr:`${cx} plantes, sur ${N} :<br>${M("P="+texFR(fav,N)+(gcd(fav,N)>1?"="+texF(ans):""))}`,draw:{plant:pk}});
+};
+/* --- arbres : deux récoltes (avec remise / indépendantes) --- */
+G.arbreAvec=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const m=pick(r,COLORS.concat(["geante"]));const X=MUTS[m].l;
+ const p=lv===0?F(1,pick(r,[2,4,5,10])):lv===1?pick(r,[F(1,5),F(2,5),F(3,10),F(1,4),F(3,4),F(1,10)]):pick(r,[F(2,5),F(3,5),F(1,3),F(2,3),F(3,8),F(1,6)]);
+ const q=sub(ONE,p);const mode=lv===0?"frac":terminating(p)&&r()<.5?"dec":"frac";
+ const kind=lv===0?"deux":lv===1?pick(r,["deux","exact1","aucune"]):pick(r,["exact1","aucune","deux"]);
+ const pt=f=>ptxt(f,mode);
+ const L1=[[X,pt(p)],["X̄".replace("X",X),pt(q)]];
+ const L2=lv===2?[[[X,"?"],[X+"̄","?"]],[[X,"?"],[X+"̄","?"]]]:[[[X,pt(p)],[X+"̄",pt(q)]],[[X,pt(p)],[X+"̄",pt(q)]]];
+ let ans,txt,cx,traps=[];
+ if(kind==="deux"){ans=mul(p,p);txt=`les <b>deux</b> soient ${adj(m,P.f,1)}`;cx=`${M(`P(${X}${X})=${show(p,mode)}\\times ${show(p,mode)}=${allForms(ans)}`)}`;traps.push(trap(add(p,p),"Le long d'un chemin, on <b>multiplie</b> les probabilités (on n'additionne pas)."),trap(p,"Il faut que la 1re <b>et</b> la 2e récolte soient "+adj(m,P.f,0)+"s : suis le chemin complet."));}
+ else if(kind==="exact1"){ans=mul(F(2),mul(p,q));txt=`<b>exactement une</b> des deux soit ${adj(m,P.f)}`;cx=`Deux chemins conviennent : ${M(X+"\\overline{"+X+"}")} et ${M("\\overline{"+X+"}"+X)}.<br>${M(`P=${show(p,mode)}\\times ${show(q,mode)}+${show(q,mode)}\\times ${show(p,mode)}=${allForms(ans)}`)}`;traps.push(trap(mul(p,q),"Il y a <b>deux</b> chemins qui donnent exactement une : additionne-les."),trap(add(p,q),"Le long d'un chemin, on multiplie."));}
+ else{ans=mul(q,q);txt=`<b>aucune</b> des deux ne soit ${adj(m,P.f)}`;cx=M(`P(\\overline{${X}}\\,\\overline{${X}})=${show(q,mode)}\\times ${show(q,mode)}=${allForms(ans)}`);traps.push(trap(sub(ONE,mul(p,p)),"Ça, c'est « pas les deux ». « Aucune » : la 1re <b>et</b> la 2e ne le sont pas."),trap(q,"Il faut que les deux récoltes ne le soient pas : multiplie."));}
+ return Q({notion:"arbre",gen:"arbreAvec",prompt:`Chaque ${P.n} a une probabilité ${M(show(p,mode))} d'être ${adj(m,P.f)}, ${P.f?"quelle que soit la précédente":"quel que soit le précédent"}. On récolte <b>deux</b> ${P.les.replace(/^les /,"")} ${P.f?"l'une après l'autre":"l'un après l'autre"} (${X} : « ${adj(m,P.f)} »). Quelle est la probabilité que ${txt} ?${lv===2?" (Complète l'arbre de tête.)":""}`,
+  visual:{type:"arbre",html:arbre(L1,L2)},ans,traps,mode,corr:cx,draw:{plant:pk,out:[{muts:[m],p:val(p)},{muts:[],p:val(q)}]}});
+};
+/* --- arbres : deux graines sans remise --- */
+G.arbreSans=function(r,lv,cl,c){
+ const pool=shuffle(r,c.plants&&c.plants.length>=2?c.plants:["melon","potiron","tomate","fraise"]);const X=PLANTES[pool[0]],Y=PLANTES[pool[1]];
+ let a,b;if(lv===0){a=pick(r,[2,3]);b=pick(r,[1,2,3]);}else if(lv===1){a=ri(r,2,5);b=ri(r,2,5);}else{a=ri(r,3,7);b=ri(r,3,8);}
+ const n=a+b;const LX=X.n.charAt(0).toUpperCase(),LY0=Y.n.charAt(0).toUpperCase();const LY=LY0===LX?Y.n.charAt(1).toUpperCase():LY0;
+ const kind=lv===0?"deuxX":lv===1?pick(r,["deuxX","unChaque","deuxY"]):pick(r,["unChaque","auMoinsY","deuxX"]);
+ const fx=F(a,n),fy=F(b,n);
+ const L1=[[LX,a+"/"+n],[LY,b+"/"+n]];
+ const L2=lv===0?[[[LX,(a-1)+"/"+(n-1)],[LY,b+"/"+(n-1)]],[[LX,a+"/"+(n-1)],[LY,(b-1)+"/"+(n-1)]]]:[[[LX,"?"],[LY,"?"]],[[LX,"?"],[LY,"?"]]];
+ const XX=F(a*(a-1),n*(n-1)),XY=F(a*b,n*(n-1)),YY=F(b*(b-1),n*(n-1));
+ let ans,txt,cx,traps=[];
+ if(kind==="deuxX"){ans=XX;txt=`deux graines de ${X.n}`;cx=M(`P(${LX}${LX})=\\dfrac{${a}}{${n}}\\times\\dfrac{${a-1}}{${n-1}}=${allForms(ans)}`);traps.push(trap(mul(fx,fx),`Le tirage est <b>sans remise</b> : au 2e tirage il ne reste que ${n-1} graines, dont ${a-1} de ${X.n}.`),trap(add(fx,F(a-1,n-1)),"Le long d'un chemin, on multiplie."));}
+ else if(kind==="deuxY"){ans=YY;txt=`deux graines de ${Y.n}`;cx=M(`P(${LY}${LY})=\\dfrac{${b}}{${n}}\\times\\dfrac{${b-1}}{${n-1}}=${allForms(ans)}`);traps.push(trap(mul(fy,fy),`Sans remise : au 2e tirage il ne reste que ${n-1} graines, dont ${b-1} de ${Y.n}.`));}
+ else if(kind==="unChaque"){ans=mul(F(2),XY);txt=`une graine de chaque sorte`;cx=`Deux chemins : ${LX}${LY} et ${LY}${LX}.<br>`+M(`P=\\dfrac{${a}}{${n}}\\times\\dfrac{${b}}{${n-1}}+\\dfrac{${b}}{${n}}\\times\\dfrac{${a}}{${n-1}}=${allForms(ans)}`);traps.push(trap(XY,"Il y a deux chemins possibles (l'ordre peut changer) : additionne-les."),trap(mul(F(2),mul(fx,fy)),`Sans remise : au 2e tirage, il n'y a plus que ${n-1} graines.`));}
+ else{ans=sub(ONE,XX);txt=`<b>au moins une</b> graine de ${Y.n}`;cx=`« Au moins une ${Y.n} » est le contraire de « deux ${X.n}s » :<br>`+M(`P=1-\\dfrac{${a}}{${n}}\\times\\dfrac{${a-1}}{${n-1}}=1-${texF(XX)}=${allForms(ans)}`);traps.push(trap(XX,"Ça, c'est la probabilité du contraire (deux "+X.n+"s)."),trap(sub(ONE,mul(fx,fx)),`Sans remise : au 2e tirage, il ne reste que ${n-1} graines.`));}
+ return Q({notion:"arbre",gen:"arbreSans",prompt:`Dans le sachet : ${a} graines de ${X.n} (${LX}) et ${b} graines de ${Y.n} (${LY}). Nina en tire <b>deux</b>, l'une après l'autre, <b>sans remettre</b> la première. Quelle est la probabilité d'obtenir ${txt} ?`,
+  visual:{type:"arbre",html:sachet([{pk:pool[0],n:a},{pk:pool[1],n:b}])+arbre(L1,L2)},ans,traps,mode:"frac",corr:cx,draw:{seed:pool[0]}});
+};
+/* --- au moins un --- */
+G.auMoins=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const m=pick(r,COLORS.concat(SECOND[c.season||0]));const X=MUTS[m].l;
+ const k=lv===2&&r()<.5?3:2;
+ const p=lv===0?pick(r,[F(1,2),F(1,10),F(1,5)]):lv===1?pick(r,[F(1,5),F(3,10),F(1,4),F(2,5)]):pick(r,[F(1,10),F(1,5),F(1,4),F(1,3)]);
+ const mode=terminating(p)?(lv===0?"pct":"dec"):"frac";const q=sub(ONE,p);let qk=ONE;for(let i=0;i<k;i++)qk=mul(qk,q);const ans=sub(ONE,qk);
+ let pk2=ONE;for(let i=0;i<k;i++)pk2=mul(pk2,p);
+ const traps=[trap(mul(F(k),p),`On n'additionne pas ${k} fois la probabilité : passe par le contraire, « aucune ».`),trap(pk2,`Ça, c'est « toutes ${adj(m,P.f,1)} ».`),trap(qk,"Ça, c'est « aucune ». Il faut le contraire."),trap(sub(ONE,pk2),"Le contraire de « au moins une » est « aucune », pas « toutes ».")];
+ return Q({notion:"auMoins",gen:"auMoins",prompt:`Chaque ${P.n} a une probabilité ${M(show(p,mode))} d'être ${adj(m,P.f)}, indépendamment des autres. Tim en récolte <b>${k}</b>. Quelle est la probabilité qu'<b>au moins une</b> soit ${adj(m,P.f)} ?`,
+  visual:k===2&&lv<2?{type:"arbre",html:arbre([[X,ptxt(p,mode)],[X+"̄",ptxt(q,mode)]],[[[X,ptxt(p,mode)],[X+"̄",ptxt(q,mode)]],[[X,ptxt(p,mode)],[X+"̄",ptxt(q,mode)]]])}:null,ans,traps,mode,
+  corr:`« Au moins une » est le contraire de « aucune ».<br>${M(`P(\\text{aucune})=${Array(k).fill(show(q,mode==="pct"?"dec":mode)).join("\\times ")}=${show(qk,mode==="pct"?"dec":"frac")}`)}<br>${M(`P(\\text{au moins une})=1-${show(qk,mode==="pct"?"dec":"frac")}=${allForms(ans)}`)}`,
+  draw:{plant:pk,out:[{muts:[m],p:val(p)},{muts:[],p:val(q)}]}});
+};
+/* ======================= 2de ======================= */
+G.notation=function(r,lv,cl,c){
+ const pk=plante(r,c),P=PLANTES[pk];const [a,b]=mutPair(r,c);const A=MUTS[a].l,B=MUTS[b].l;
+ const cases=[[`est ${adj(a,P.f)} <b>et</b> ${adj(b,P.f)}`,`${A}\\cap ${B}`],[`est ${adj(a,P.f)} <b>ou</b> ${adj(b,P.f)}`,`${A}\\cup ${B}`],[`est ${adj(a,P.f)} <b>mais pas</b> ${adj(b,P.f)}`,`${A}\\cap\\overline{${B}}`],[`<b>n'est pas</b> ${adj(a,P.f)}`,`\\overline{${A}}`]];
+ if(lv>=1)cases.push([`<b>n'est ni</b> ${adj(a,P.f)} <b>ni</b> ${adj(b,P.f)}`,`\\overline{${A}\\cup ${B}}`]);
+ if(lv===2)cases.push([`est ${adj(b,P.f)} <b>mais pas</b> ${adj(a,P.f)}`,`\\overline{${A}}\\cap ${B}`]);
+ const k=ri(r,lv===0?0:1,cases.length-1);const good=cases[k];
+ const pool=[`${A}\\cap ${B}`,`${A}\\cup ${B}`,`${A}\\cap\\overline{${B}}`,`\\overline{${A}}\\cap ${B}`,`\\overline{${A}}\\cup ${B}`,`\\overline{${A}}`,`\\overline{${B}}`,`\\overline{${A}\\cup ${B}}`,`\\overline{${A}}\\cup\\overline{${B}}`,`${A}\\cup\\overline{${B}}`].filter(x=>x!==good[1]&&!(good[1]===`\\overline{${A}\\cup ${B}}`&&x===`\\overline{${A}}\\cap\\overline{${B}}`));
+ const wrong=shuffle(r,pool).slice(0,3);const ch=shuffle(r,[good[1]].concat(wrong));
+ return Q({kind:"qcm",notion:"notation",gen:"notation",prompt:`${A} : « ${P.le} est ${adj(a,P.f)} » ; ${B} : « ${P.le} est ${adj(b,P.f)} ». Quelle notation correspond à l'événement « ${P.le} ${good[0]} » ?`,
+  choices:ch.map(x=>M(x)),ok:ch.indexOf(good[1]),texChoices:ch,
+  msgs:ch.map(x=>x.includes("\\cup")&&!good[1].includes("\\cup")?"$\\cup$ se lit « ou ». Ici, on veut un « et » (ou un « non »).":x.includes("\\cap")&&!good[1].includes("\\cap")?"$\\cap$ se lit « et ».":"Regarde bien où est la barre (le « non »)."),
+  corr:`« ${P.le} ${good[0].replace(/<\/?b>/g,"")} » s'écrit ${M(good[1])}.<br>Rappel : ${M("\\cap")} = et, ${M("\\cup")} = ou, la barre = non.${good[1]===`\\overline{${A}\\cup ${B}}`?` On peut aussi écrire ${M(`\\overline{${A}}\\cap\\overline{${B}}`)}.`:""}`,draw:{plant:pk}});
+};
+function tabData(r,lv,c){
+ const sp=shuffle(r,c.plants&&c.plants.length>=3?c.plants:["tomate","fraise","potiron","laitue"]).slice(0,lv===0?2:3);
+ const m=pick(r,COLORS.concat(["geante"]));const nonm="non "+adj(m,1);
+ let cells,N;
+ for(let k=0;k<400;k++){
+  const NN=lv===0?pick(r,[20,40,50]):lv===1?pick(r,[50,60,80,100]):pick(r,[120,150,160,200,75]);
+  const rows=sp.map(()=>0);let left=NN;
+  cells=sp.map((s,i)=>{const t=i===sp.length-1?left:ri(r,Math.round(NN*.2),Math.round(NN*.5));left-=t;const d=ri(r,1,Math.max(1,Math.floor(t*(lv===0?.5:.6))));return [d,t-d];});
+  N=NN;if(left>=0&&cells.every(x=>x[0]>0&&x[1]>0))break;
+ }
+ return {sp,m,cells,cols:[mutLabel(m,1),cap(nonm)],N};
+}
+G.tableau=function(r,lv,cl,c){
+ const t=tabData(r,lv,c);const T=table(t.sp.map(s=>cap(PLANTES[s].les.replace(/^les /,""))),t.cols,t.cells);const i=ri(r,0,t.sp.length-1);const P=PLANTES[t.sp[i]];const L=P.n.charAt(0).toUpperCase();const D=MUTS[t.m].l;
+ const n=t.cells[i][0];const ans=F(n,T.N);
+ const traps=[trap(F(n,T.RT[i]),`Tu as divisé par le total de la ligne : ça, c'est une probabilité conditionnelle. Ici on choisit une plante <b>parmi toutes</b> (${T.N}).`),trap(F(n,T.CT[0]),`Tu as divisé par le total de la colonne. On choisit parmi <b>toutes</b> les plantes.`),trap(F(T.RT[i],T.N),`Ça, c'est ${M("P("+L+")")}. On veut les plantes à la fois ${P.n} <b>et</b> ${adj(t.m,1)}.`)];
+ return Q({notion:"tableau",gen:"tableau",prompt:`Bilan du potager (${T.N} plantes). On choisit une plante au hasard. ${L} : « c'est ${P.un} », ${D} : « elle est ${adj(t.m,1)} ». Calcule ${M(`P(${L}\\cap ${D})`)}.`,
+  visual:{type:"tab",html:T.html},ans,traps,mode:"frac",corr:`Case « ${P.n} et ${adj(t.m,1)} » : ${n} plantes sur ${T.N}.<br>${M(`P(${L}\\cap ${D})=\\dfrac{${n}}{${T.N}}${gcd(n,T.N)>1?"="+texF(ans):""}`)}${dec(ans)?" "+M("="+texD(ans)):""}`,draw:{plant:t.sp[i]}});
+};
+G.tableauUnion=function(r,lv,cl,c){
+ const t=tabData(r,lv,c);const T=table(t.sp.map(s=>cap(PLANTES[s].les.replace(/^les /,""))),t.cols,t.cells);const i=ri(r,0,t.sp.length-1);const P=PLANTES[t.sp[i]];const L=P.n.charAt(0).toUpperCase();const D=MUTS[t.m].l;
+ const n=t.cells[i][0];const fav=T.RT[i]+T.CT[0]-n;const ans=F(fav,T.N);
+ const traps=[trap(F(T.RT[i]+T.CT[0],T.N),`Les ${P.n}s ${adj(t.m,1,1)} sont comptées deux fois : retire la case commune (${n}).`),trap(F(n,T.N),`Ça, c'est ${M(L+"\\cap "+D)} (« et »).`),trap(F(T.RT[i]+T.CT[0]-2*n,T.N),"Tu as retiré la case commune deux fois.")];
+ return Q({notion:"union",gen:"tableauUnion",prompt:`Bilan du potager (${T.N} plantes). On choisit une plante au hasard. ${L} : « c'est ${P.un} », ${D} : « elle est ${adj(t.m,1)} ». Calcule ${M(`P(${L}\\cup ${D})`)}.`,
+  visual:{type:"tab",html:T.html},ans,traps,mode:"frac",
+  corr:`${M(`P(${L}\\cup ${D})=P(${L})+P(${D})-P(${L}\\cap ${D})=\\dfrac{${T.RT[i]}}{${T.N}}+\\dfrac{${T.CT[0]}}{${T.N}}-\\dfrac{${n}}{${T.N}}=\\dfrac{${fav}}{${T.N}}${gcd(fav,T.N)>1?"="+texF(ans):""}`)}`,draw:{plant:t.sp[i]}});
+};
+G.cond=function(r,lv,cl,c,inv){
+ const t=tabData(r,lv,c);const T=table(t.sp.map(s=>cap(PLANTES[s].les.replace(/^les /,""))),t.cols,t.cells);const i=ri(r,0,t.sp.length-1);const P=PLANTES[t.sp[i]];const L=P.n.charAt(0).toUpperCase();const D=MUTS[t.m].l;
+ const n=t.cells[i][0];
+ const dirD=inv===undefined?r()<.5:inv; // vrai : sachant D, proba L
+ const ans=dirD?F(n,T.CT[0]):F(n,T.RT[i]);
+ const traps=[trap(F(n,T.N),`Tu as divisé par le total général : ça, c'est ${M("P("+L+"\\cap "+D+")")}. « Sachant que… » : on se limite ${dirD?"à la colonne":"à la ligne"} ${dirD?"des plantes "+adj(t.m,1,1):"des "+P.n+"s"}.`),
+  trap(dirD?F(n,T.RT[i]):F(n,T.CT[0]),`Tu as inversé : ${dirD?M("P_{"+L+"}("+D+")")+" n'est pas "+M("P_{"+D+"}("+L+")"):M("P_{"+D+"}("+L+")")+" n'est pas "+M("P_{"+L+"}("+D+")")}. Divise par l'effectif de ${dirD?D:L}.`),
+  trap(dirD?F(T.RT[i],T.N):F(T.CT[0],T.N),"Utilise la case commune, puis divise par le bon total.")];
+ const q=dirD?`On choisit au hasard une plante <b>${adj(t.m,1)}</b>. Quelle est la probabilité que ce soit ${P.un} ? (${M(`P_{${D}}(${L})`)})`:`On choisit au hasard ${P.un}. Quelle est la probabilité qu'${P.f?"elle":"il"} soit ${adj(t.m,P.f)} ? (${M(`P_{${L}}(${D})`)})`;
+ return Q({notion:"cond",gen:dirD?"condD":"condL",prompt:`Bilan du potager (${T.N} plantes). ${L} : « c'est ${P.un} », ${D} : « la plante est ${adj(t.m,1)} ». ${q}`,
+  visual:{type:"tab",html:T.html},ans,traps,mode:"frac",
+  corr:dirD?`Sachant que la plante est ${adj(t.m,1)}, on se limite à la colonne « ${adj(t.m,1)} » : ${T.CT[0]} plantes, dont ${n} ${P.n}s.<br>${M(`P_{${D}}(${L})=\\dfrac{${n}}{${T.CT[0]}}${gcd(n,T.CT[0])>1?"="+texF(ans):""}`)}`:`Sachant que c'est ${P.un}, on se limite à la ligne « ${P.n} » : ${T.RT[i]} plantes, dont ${n} ${adj(t.m,1,1)}.<br>${M(`P_{${L}}(${D})=\\dfrac{${n}}{${T.RT[i]}}${gcd(n,T.RT[i])>1?"="+texF(ans):""}`)}`,draw:{plant:t.sp[i]}});
+};
+G.condInv=(r,lv,cl,c)=>G.cond(r,lv,cl,c,true);
+const WTXT={pluie:"de la pluie",orage:"de l'orage",canicule:"la canicule"};
+function meteoTree(r,lv,c){
+ const W=[["pluie","mouillee","Pl"],["orage","electrique","O"],["canicule","solaire","C"]];const [w,m,Lw]=pick(r,W);
+ let p,q,s;
+ if(lv===0){p=pick(r,[F(1,2),pc(40),pc(30)]);q=pick(r,[F(1,2),pc(60),pc(40)]);s=pick(r,[pc(10),pc(20)]);}
+ else if(lv===1){p=pc(5*ri(r,4,14));q=pc(5*ri(r,8,16));s=pc(5*ri(r,1,4));}
+ else{p=pc(pick(r,[15,25,35,45,65]));q=pc(pick(r,[45,55,72,85,64]));s=pc(pick(r,[4,6,8,12,15]));}
+ const mode=lv===0?"pct":"dec";const Lm=MUTS[m].l;
+ return {w,m,Lw,Lm,p,q,s,mode,np:sub(ONE,p),nq:sub(ONE,q),ns:sub(ONE,s)};
+}
+function treeVis(t,hideSecond){
+ const pt=f=>ptxt(f,t.mode);
+ return {type:"arbre",html:arbre([[t.Lw,pt(t.p)],[t.Lw+"̄",pt(t.np)]],[[[t.Lm,pt(t.q)],[t.Lm+"̄",pt(t.nq)]],[[t.Lm,hideSecond?"?":pt(t.s)],[t.Lm+"̄",hideSecond?"?":pt(t.ns)]]])};
+}
+G.arbreCond=function(r,lv,cl,c){
+ const t=meteoTree(r,lv,c);const pk=plante(r,c),P=PLANTES[pk];const ans=mul(t.p,t.q);const sm=t.mode==="pct"?"dec":t.mode;
+ const traps=[trap(t.q,`Ça, c'est ${M("P_{"+t.Lw+"}("+t.Lm+")")} : la probabilité <b>sachant</b> qu'il y a eu ${t.w}. On veut ${t.w} <b>et</b> ${adj(t.m,1)}.`),trap(add(t.p,t.q),"Le long d'un chemin, on multiplie."),trap(mul(t.np,t.s),"Tu as suivi le mauvais chemin.")];
+ return Q({notion:"arbreCond",gen:"arbreCond",prompt:`Malik note la météo : ${t.Lw} : « il y a ${WTXT[t.w]} », ${t.Lm} : « ${P.le} est ${adj(t.m,P.f)} ». Quelle est la probabilité ${M(`P(${t.Lw}\\cap ${t.Lm})`)} qu'il y ait ${WTXT[t.w]} <b>et</b> que ${P.le} soit ${adj(t.m,P.f)} ?`,
+  visual:treeVis(t),ans,traps,mode:t.mode,corr:M(`P(${t.Lw}\\cap ${t.Lm})=P(${t.Lw})\\times P_{${t.Lw}}(${t.Lm})=${show(t.p,sm)}\\times ${show(t.q,sm)}=${allForms(ans,t.mode)}`),
+  draw:{plant:pk,out:[{muts:[t.m],p:val(t.p)*val(t.q)+val(t.np)*val(t.s)},{muts:[],p:1-(val(t.p)*val(t.q)+val(t.np)*val(t.s))}]}});
+};
+G.totale=function(r,lv,cl,c){
+ const t=meteoTree(r,Math.max(1,lv),c);const pk=plante(r,c),P=PLANTES[pk];const a1=mul(t.p,t.q),a2=mul(t.np,t.s);const ans=add(a1,a2);const sm="dec";
+ const traps=[trap(a1,`Tu n'as gardé qu'un chemin : un${P.f?"e":""} ${P.n} peut aussi être ${adj(t.m,P.f)} <b>sans</b> ${t.w}.`),trap(add(t.q,t.s),"Il faut pondérer : multiplie d'abord chaque probabilité par celle de sa branche."),trap(F(t.q.n*t.s.d+t.s.n*t.q.d,2*t.q.d*t.s.d),"La moyenne simple ne convient pas : les deux branches n'ont pas le même poids."),trap(mul(t.p,add(t.q,t.s)),"Le 2e chemin passe par "+M("\\overline{"+t.Lw+"}")+", de probabilité "+M(show(t.np,sm))+".")];
+ return Q({notion:"totale",gen:"totale",prompt:`${t.Lw} : « il y a ${WTXT[t.w]} », ${t.Lm} : « ${P.le} est ${adj(t.m,P.f)} ». D'après l'arbre de Malik, quelle est la probabilité ${M(`P(${t.Lm})`)} que ${P.le} soit ${adj(t.m,P.f)} ?`,
+  visual:treeVis(t),ans,traps,mode:"dec",
+  corr:`Deux chemins mènent à ${t.Lm} :<br>${M(`P(${t.Lm})=P(${t.Lw})P_{${t.Lw}}(${t.Lm})+P(\\overline{${t.Lw}})P_{\\overline{${t.Lw}}}(${t.Lm})`)}<br>${M(`=${show(t.p,sm)}\\times ${show(t.q,sm)}+${show(t.np,sm)}\\times ${show(t.s,sm)}=${show(a1,sm)}+${show(a2,sm)}=${allForms(ans,"dec")}`)}`,
+  draw:{plant:pk,out:[{muts:[t.m],p:val(ans)},{muts:[],p:1-val(ans)}]}});
+};
+G.condTree=function(r,lv,cl,c){ // retrouver P_A(B) à partir de P(A) et P(A ∩ B)
+ const t=meteoTree(r,2,c);const pk=plante(r,c),P=PLANTES[pk];const x=mul(t.p,t.q);const sm="dec";
+ const traps=[trap(mul(x,t.p),"On ne multiplie pas : "+M("P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}")+"."),trap(x,"Ça, c'est "+M("P("+t.Lw+"\\cap "+t.Lm+")")+", donnée dans l'énoncé.")];
+ return Q({notion:"arbreCond",gen:"condTree",prompt:`Malik a noté : ${M(`P(${t.Lw})=${show(t.p,sm)}`)} (${t.w}) et ${M(`P(${t.Lw}\\cap ${t.Lm})=${show(x,sm)}`)} (${t.w} <b>et</b> ${P.n} ${adj(t.m,P.f)}). Quelle probabilité doit-il écrire sur la branche ${t.Lw} → ${t.Lm}, c'est-à-dire ${M(`P_{${t.Lw}}(${t.Lm})`)} ?`,
+  visual:{type:"arbre",html:arbre([[t.Lw,ptxt(t.p,sm)],[t.Lw+"̄",ptxt(t.np,sm)]],[[[t.Lm,"?"],[t.Lm+"̄",""]],[[t.Lm,""],[t.Lm+"̄",""]]])},ans:t.q,traps,mode:"dec",
+  corr:M(`P(${t.Lw}\\cap ${t.Lm})=P(${t.Lw})\\times P_{${t.Lw}}(${t.Lm})`)+" donc<br>"+M(`P_{${t.Lw}}(${t.Lm})=\\dfrac{P(${t.Lw}\\cap ${t.Lm})}{P(${t.Lw})}=\\dfrac{${show(x,sm)}}{${show(t.p,sm)}}=${allForms(t.q,"dec")}`),draw:{plant:pk}});
+};
+/* ======================================================================
+   PLAN : notions par saison (2 journées de 3 questions + Foire de 3)
+   ====================================================================== */
+const PLAN={
+ "3e":[
+  [["issues","contraire","contraire"],["issues","contraire","incompat"],["issues","contraire","incompat"]],
+  [["issues","incompat","union"],["issues","union","union"],["incompat","union","contraire"]],
+  [["arbreAvec","nini","maispas"],["arbreAvec","inter","union"],["nini","maispas","arbreAvec"]],
+  [["arbreSans","auMoins","union"],["arbreSans","nini","auMoins"],["union","arbreSans","inter"]]],
+ "2de":[
+  [["issues","notation","union"],["arbreAvec","contraire","nini"],["notation","union","maispas"]],
+  [["issues","tableau","tableau"],["arbreSans","tableauUnion","notation"],["tableau","tableauUnion","nini"]],
+  [["arbreAvec","cond","cond"],["arbreSans","condInv","tableauUnion"],["cond","condInv","union"]],
+  [["arbreCond","totale","union"],["auMoins","arbreCond","condTree"],["totale","cond","inter"]]]
+};
+// version courte : 1 journée (la 1re) + Foire de 2 questions
+function plan(cl,lv,season,day,slot){
+ let g=PLAN[cl][season][day][slot];
+ if(g==="totale"&&lv===0)g="arbreCond";
+ if(g==="condTree"&&lv<2)g="cond";
+ if(g==="inter"&&lv===0)g=cl==="3e"?"nini":"union";
+ if(lv===2&&cl==="3e"&&season>=2&&day===1&&slot===2)g="venn3";
+ return g;
+}
+function make(cl,lv,season,day,slot,seed,ctx){
+ const g=plan(cl,lv,season,day,slot);const r=rng(seed*7919+season*1009+day*101+slot*13+(ctx&&ctx.salt||0));
+ const q=G[g](r,lv,cl,Object.assign({season},ctx||{}));q.gen=q.gen||g;return q;
+}
+/* ---------- vérification d'une réponse ---------- */
+function check(q,input){
+ if(q.kind==="qcm"){const i=+input;if(i===q.ok)return {res:"ok"};return {res:"faux",msg:T((q.msgs&&q.msgs[i])||"Ce n'est pas la bonne réponse.")};}
+ const p=parse(input);
+ if(!p)return {res:"invalide",msg:"Écris une fraction (3/4), un nombre décimal (0,75) ou un pourcentage (75 %)."};
+ const ex=val(q.ans),v=p.v;
+ if(Math.abs(v-ex)<1e-9)return {res:"ok"};
+ if(p.kind!=="pct"&&v>1&&Math.abs(v/100-ex)<1e-9)return {res:"presque",msg:"Une probabilité est comprise entre 0 et 1. Si tu penses en pourcentage, ajoute le symbole « % »."};
+ if(Math.abs(v-ex)<0.006&&!(p.kind==="frac"))return {res:"presque",msg:"C'est une valeur approchée : donne la valeur <b>exacte</b> (par exemple une fraction)."};
+ for(const t of q.traps||[])if(Math.abs(v-t.v)<1e-9)return {res:"faux",msg:T(t.msg)};
+ if(v>1||v<0)return {res:"faux",msg:"Une probabilité est toujours comprise entre 0 et 1."};
+ return {res:"faux",msg:"Ce n'est pas la bonne valeur. Relis l'énoncé et repère bien l'événement demandé."};
+}
+function answerText(q){if(q.kind==="qcm")return q.ok;const a=q.ans;return a.d===1?String(a.n):a.n+"/"+a.d;}
+return {rng,shuffle,F,val,fmt,dec,pct,texF,allForms,M,T,parse,NOTIONS,PLANTES,MUTS,RARE,COLORS,SECOND,G,PLAN,plan,make,check,answerText,adj,mutLabel,cap};
+})();
+
+
+/* ======================================================================
+   Mutation Garden — graphismes (diorama « figurines », style A validé)
+   ====================================================================== */
+var ART=(function(){
+"use strict";
+let uid=0;const U=p=>p+(uid++).toString(36); // compteur jamais remis à zéro (scène + portraits)
+let D=[],cache={};
+function hex(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+function toHex(a){return "#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");}
+const sh=(h,f)=>toHex(hex(h).map(v=>f>=0?v+(255-v)*f:v*(1+f)));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return toHex(A.map((v,i)=>v+(B[i]-v)*t));};
+const f1=v=>(Math.round(v*10)/10);
+function lg(stops,x1,y1,x2,y2){x1=x1||0;y1=y1||0;x2=x2==null?0:x2;y2=y2==null?1:y2;const k="l"+JSON.stringify(stops)+x1+y1+x2+y2;if(cache[k])return cache[k];const id=U("l");
+ D.push(`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops.map(([o,c,op])=>`<stop offset="${o}" stop-color="${c}"${op!=null?` stop-opacity="${op}"`:""}/>`).join("")}</linearGradient>`);return cache[k]=`url(#${id})`;}
+function rg(stops,cx,cy,r){cx=cx==null?.5:cx;cy=cy==null?.5:cy;r=r||.5;const k="r"+JSON.stringify(stops)+cx+cy+r;if(cache[k])return cache[k];const id=U("r");
+ D.push(`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o,c,op])=>`<stop offset="${o}" stop-color="${c}"${op!=null?` stop-opacity="${op}"`:""}/>`).join("")}</radialGradient>`);return cache[k]=`url(#${id})`;}
+let FB={};
+function filters(){const a=U("fa"),b=U("fb"),c=U("fc"),d=U("fd");FB={s1:`url(#${a})`,s3:`url(#${b})`,s8:`url(#${c})`,s14:`url(#${d})`};
+ D.push(`<filter id="${a}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="${b}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="${c}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter><filter id="${d}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>`);}
+function begin(){D=[];cache={};filters();}
+/* ---------- projection isométrique ---------- */
+const UU=13,ZU=14,OX=480,OY=112,N=30;
+function P(x,y,z){return [OX+(x-y)*UU,OY+(x+y)*UU/2-(z||0)*ZU];}
+const pts=a=>a.map(p=>P(p[0],p[1],p[2]).map(f1).join(",")).join(" ");
+function star(x,y,r,fill,op){let d="";for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rr=i%2?r*.28:r;d+=(i?"L":"M")+f1(x+Math.cos(a)*rr)+","+f1(y+Math.sin(a)*rr);}return `<path d="${d}Z" fill="${fill}" opacity="${op==null?1:op}"/>`;}
+function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+/* ---------- saisons ---------- */
+const SEA=[
+ {sky:["#a9dcf5","#dff1f6","#f5eedc"],grass:["#9ee07a","#7ccc5c","#64b748"],tuft:["#5aab3e","#a6e386"],leaf:"#4fae3a",blossom:"#ffb3cf",hill:"#bfe3b4"},
+ {sky:["#7ccaf2","#cdeefa","#fff4d6"],grass:["#b6e06a","#94cc4c","#7cb63c"],tuft:["#6aa83a","#cdea8a"],leaf:"#3f9a32",hill:"#c9e39a"},
+ {sky:["#d7c9b0","#efe3cf","#f6ead8"],grass:["#c9c46a","#b0ae52","#9a9a46"],tuft:["#8a8a3a","#d9cf7a"],leaf:"#e0782a",leaf2:"#c9482a",hill:"#d9c99a"},
+ {sky:["#b9cbdc","#dde7ef","#f2f5f8"],grass:["#ffffff","#eef4f8","#d9e5ee"],tuft:["#c9d9e6","#ffffff"],leaf:null,hill:"#e6eef4"}];
+/* ---------- positions ---------- */
+const BEDS=[[3,3],[3,13],[14,3]];
+function bedSpots(i){const [bx,by]=BEDS[i];const o=[];for(let j=0;j<2;j++)for(let k=0;k<3;k++)o.push([bx+1.6+k*2.4,by+1.6+j*2.5]);return o;}
+const SPOTS={sacha:[18,17],iris:[21.8,14.3],nina:[13.6,20.6],malik:[22.6,19.6],tim:[16.2,20.2],ondine:[10.6,19.8],azadeh:[15.2,23.4],entry:[12.5,29.5],
+ bedFront:[[7.2,10.4],[11.2,16],[17.8,10.4]],pique:[15,21.5],foireSacha:[13,21.2],foireOndine:[18.2,19.4],foireAzadeh:[16.4,24.2],coin:[[7,6,4],[7,16,4],[18,6,4]]};
+/* ======================================================================
+   DÉCOR
+   ====================================================================== */
+function sky(st){
+ const S=SEA[st.season];let s="";
+ let c=S.sky;if(st.time==="nuit")c=["#1a2440","#2c3a5e","#46557a"];else if(st.time==="soir")c=["#f2a66a","#f6c896","#f7dcb8"];
+ if(st.weather==="orage")c=["#4a5566","#6a7686","#8a96a4"];else if(st.weather==="pluie"&&st.time!=="nuit")c=["#8aa4b8","#b8cad6","#d8e2e8"];else if(st.weather==="brume"&&st.time!=="nuit")c=["#c8ccd0","#dcdfe2","#eceeef"];
+ s+=`<rect width="960" height="540" fill="${lg([[0,c[0]],[.55,c[1]],[1,c[2]]])}"/>`;
+ if(st.time==="nuit"||st.weather==="lune"){const r=rnd(7);for(let i=0;i<60;i++)s+=`<circle cx="${f1(r()*960)}" cy="${f1(r()*260)}" r="${f1(.6+r()*1.3)}" fill="#fff" opacity="${f1(.4+r()*.6)}" class="${i%5?"":"scint"}"/>`;
+  s+=`<circle cx="790" cy="80" r="60" fill="${rg([[0,"#fffbe0",.6],[1,"#fffbe0",0]])}"/><circle cx="790" cy="80" r="30" fill="${rg([[0,"#fffef4"],[.8,"#f2ecc8"],[1,"#d8d2ae"]],.4,.4,.7)}"/><circle cx="780" cy="72" r="5" fill="#e2dbb5"/><circle cx="798" cy="90" r="4" fill="#e2dbb5"/>`;}
+ else if(st.weather!=="orage"&&st.weather!=="pluie"&&st.weather!=="brume"&&st.weather!=="neige"){const hot=st.weather==="canicule";
+  s+=`<circle cx="560" cy="66" r="${hot?110:72}" fill="${rg([[0,hot?"#fff2b0":"#fff7c9"],[.4,hot?"#ffd36a":"#ffeaa0",.8],[1,"#ffeaa0",0]])}"/>`;
+  if(hot)s+=`<circle cx="560" cy="66" r="26" fill="#fff6c8"/>`;}
+ // nuages
+ const cl=st.weather==="orage"?"#5a6472":st.weather==="pluie"?"#aebccb":"#ffffff";const op=st.time==="nuit"?.25:.85;
+ [[200,70,90,22],[260,58,60,20],[660,50,110,24],[720,40,60,20],[880,110,70,18],[110,120,60,16]].forEach(([x,y,rx,ry],i)=>{if(st.weather==="canicule"&&i>2)return;s+=`<ellipse class="nuage" cx="${x}" cy="${y}" rx="${rx*(st.weather==="orage"||st.weather==="pluie"?1.5:1)}" ry="${ry*(st.weather==="orage"?1.6:1)}" fill="${cl}" opacity="${op}" filter="${FB.s3}"/>`;});
+ // collines
+ let hill=SEA[st.season].hill;if(st.time==="nuit")hill="#3a4a5e";
+ s+=`<path d="M0,260 C150,200 300,240 420,220 C560,195 700,240 960,210 L960,540 L0,540Z" fill="${hill}" filter="${FB.s3}"/>`;
+ return s;
+}
+function box(x,y,z,w,d,h,col,opt){
+ opt=opt||{};const r=opt.r==null?6:opt.r;const op=opt.op==null?1:opt.op;
+ const L=lg([[0,sh(col,.05)],[1,sh(col,-.18)]]),R=lg([[0,sh(col,-.15)],[1,sh(col,-.35)]]),T=lg([[0,sh(col,.3)],[1,sh(col,.12)]],0,0,1,1);
+ const fl=(p,f,s)=>`<polygon points="${pts(p)}" fill="${f}" stroke="${s}" stroke-width="${r}" stroke-linejoin="round" opacity="${op}"/>`;
+ return fl([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],L,sh(col,-.05))+fl([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],R,sh(col,-.25))+(opt.noTop?"":fl([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],opt.top||T,sh(col,.22)));
+}
+function platform(st){
+ const S=SEA[st.season];let s="";
+ s+=`<polygon points="${pts([[1,N+2,-4],[N+2,N+2,-4],[N+2,1,-4],[N/2,N/2,-4]])}" fill="#2a3a20" opacity=".25" filter="${FB.s8}"/>`;
+ const top0=st.season===3?"#e8f0f6":S.grass[1];
+ const sideL=lg([[0,top0],[.12,top0],[.13,"#9b6a42"],[.55,"#86583a"],[.56,"#7a4f33"],[1,"#5e3c27"]]);
+ const sideR=lg([[0,sh(top0,-.12)],[.12,sh(top0,-.12)],[.13,"#845838"],[.55,"#71492f"],[.56,"#66432c"],[1,"#4d3121"]]);
+ s+=`<polygon points="${pts([[0,N,0],[N,N,0],[N,N,-4],[0,N,-4]])}" fill="${sideL}" stroke="#86583a" stroke-width="10" stroke-linejoin="round"/><polygon points="${pts([[N,0,0],[N,N,0],[N,N,-4],[N,0,-4]])}" fill="${sideR}" stroke="#71492f" stroke-width="10" stroke-linejoin="round"/>`;
+ s+=`<polygon points="${pts([[0,N,0],[N,N,0],[N,N,-4],[0,N,-4]])}" fill="${sideL}"/><polygon points="${pts([[N,0,0],[N,N,0],[N,N,-4],[N,0,-4]])}" fill="${sideR}"/>`;
+ const rc=rnd(5);for(let i=0;i<26;i++){const t=rc(),z=-1.4-rc()*2.3;const p=i%2?P(t*N,N,z):P(N,t*N,z);s+=`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(3+rc()*3)}" ry="${f1(2+rc()*1.5)}" fill="${i%2?"#a07a58":"#8f6b4c"}" opacity=".8"/>`;}
+ s+=`<polygon points="${pts([[0,0,0],[N,0,0],[N,N,0],[0,N,0]])}" fill="${S.grass[1]}" stroke="${S.grass[1]}" stroke-width="10" stroke-linejoin="round"/>`;
+ s+=`<polygon points="${pts([[0,0,0],[N,0,0],[N,N,0],[0,N,0]])}" fill="${rg([[0,S.grass[0]],[.7,S.grass[1]],[1,S.grass[2]]],.45,.4,.7)}"/>`;
+ const rt=rnd(11);
+ for(let i=0;i<170;i++){const x=rt()*N,y=rt()*N;const p=P(x,y);s+=`<path d="M${f1(p[0]-3)},${f1(p[1])} q2,-6 3,-1 q1,-6 3,1" stroke="${rt()<.5?S.tuft[0]:S.tuft[1]}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;}
+ if(st.season===2){const rl=rnd(23);for(let i=0;i<60;i++){const p=P(rl()*N,rl()*N);s+=`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="3.2" ry="1.8" transform="rotate(${Math.round(rl()*180)} ${f1(p[0])} ${f1(p[1])})" fill="${rl()<.5?"#e0782a":"#c9482a"}" opacity=".85"/>`;}}
+ // chemin
+ const stoneF=rg([[0,"#f3e9d2"],[.7,"#e0d2b2"],[1,"#c9b892"]],.4,.35,.7);
+ const stones=[];for(let y=12;y<N;y+=2.2)stones.push([12.5,y]);for(let x=14.5;x<N;x+=2.2)stones.push([x,11]);for(let x=2;x<12;x+=2.2)stones.push([x,11.2]);
+ stones.forEach(([x,y])=>{const p=P(x,y);s+=`<ellipse cx="${f1(p[0])}" cy="${f1(p[1]+2)}" rx="13" ry="6.5" fill="#3d6a2a" opacity=".2" filter="${FB.s1}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="12" ry="6" fill="${st.season===3?"#f4f7fa":stoneF}"/>`;});
+ return s;
+}
+/* ---------- objets triés en profondeur ---------- */
+function bed(i,b,st){
+ const [bx,by]=BEDS[i];const w=8,d=6,h=1.6;let s="";
+ const c=P(bx+w/2,by+d/2);
+ s+=`<ellipse cx="${f1(c[0]+8)}" cy="${f1(c[1]+24)}" rx="70" ry="28" fill="#2f5a1e" opacity=".22" filter="${FB.s3}"/>`;
+ s+=box(bx,by,0,w,d,h,"#c98f58",{r:7,noTop:false});
+ for(let k=1;k<3;k++){const z=h*k/3;s+=`<polyline points="${pts([[bx,by+d,z],[bx+w,by+d,z],[bx+w,by,z]])}" fill="none" stroke="#9e6a3c" stroke-width="1" opacity=".55"/>`;}
+ const soil=b&&b.state==="herbes"?rg([[0,"#5a5a2a"],[1,"#3a3a1a"]],.5,.4,.7):rg([[0,"#7a5034"],[1,"#553522"]],.5,.4,.7);
+ s+=`<polygon points="${pts([[bx+.7,by+.7,h],[bx+w-.7,by+.7,h],[bx+w-.7,by+d-.7,h],[bx+.7,by+d-.7,h]])}" fill="${soil}" stroke="#4a2e1c" stroke-width="3" stroke-linejoin="round"/>`;
+ if(st.season===3)s+=`<polygon points="${pts([[bx+.2,by+.2,h],[bx+w-.2,by+.2,h],[bx+w-.2,by+d-.2,h],[bx+.2,by+d-.2,h]])}" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" opacity=".9"/>`;
+ const rr=rnd(bx*31+by);for(let k=0;k<36;k++){const p=P(bx+1+rr()*(w-2),by+1+rr()*(d-2),h);s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(.8+rr()*1.2)}" fill="${rr()<.5?"#8c6142":"#3f2717"}"/>`;}
+ if(st.focusBed===i)s+=`<polygon class="focus" points="${pts([[bx-.3,by-.3,h+.05],[bx+w+.3,by-.3,h+.05],[bx+w+.3,by+d+.3,h+.05],[bx-.3,by+d+.3,h+.05]])}" fill="none" stroke="#fff6a0" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"/>`;
+ // plantes
+ const sp=bedSpots(i);
+ if(b&&b.state!=="herbes"&&b.plants)b.plants.forEach((pl,k)=>{if(!pl||k>=sp.length)return;const p=P(sp[k][0],sp[k][1],h);s+=plantSVG(pl,p[0],p[1],st);});
+ if(b&&b.state==="herbes")s+=weeds(bx,by,w,d,h,st,i);
+ if(b&&b.label){const p=P(bx+w-1.2,by+d+.2,h+1.6);s+=`<g transform="translate(${f1(p[0])},${f1(p[1])})"><rect x="-4" y="0" width="3" height="26" fill="#9a6a42"/><rect x="-16" y="-14" width="30" height="18" rx="4" fill="#fffaf0" stroke="#c9a96e"/><text x="-1" y="0" font-size="12" font-weight="700" text-anchor="middle" fill="#3a5a2a">${b.label}</text></g>`;}
+ return s;
+}
+function weeds(bx,by,w,d,h,st,i){
+ let s="";const r=rnd(bx*7+by*3+5);
+ for(let k=0;k<26;k++){const p=P(bx+1+r()*(w-2),by+1+r()*(d-2),h);const hh=10+r()*16;const c=r()<.5?"#3f6a22":"#5a7a2a";
+  s+=`<path d="M${f1(p[0]-5)},${f1(p[1])} L${f1(p[0]-2)},${f1(p[1]-hh)} L${f1(p[0])},${f1(p[1]-3)} L${f1(p[0]+3)},${f1(p[1]-hh*.8)} L${f1(p[0]+5)},${f1(p[1])}Z" fill="${c}"/>`;
+  if(k%7===0)s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1]-hh)}" r="3" fill="${st.season===2?"#e0c040":"#f2f2a0"}"/>`;}
+ const p=P(bx+w/2+.5,by+d-1.2,h);const kind=["limace","pucerons","limace","campagnol"][st.season];
+ s+=pest(kind,p[0],p[1]);
+ return s;
+}
+function pest(kind,x,y){
+ if(kind==="limace")return `<g class="limace"><ellipse cx="${f1(x)}" cy="${f1(y-4)}" rx="15" ry="6" fill="${rg([[0,"#d9b86a"],[1,"#9a7a34"]],.4,.3,.8)}"/><circle cx="${f1(x-13)}" cy="${f1(y-8)}" r="6" fill="#c9a85a"/><path d="M${f1(x-15)},${f1(y-13)} l-3,-7 M${f1(x-11)},${f1(y-13)} l1,-7" stroke="#8a6a2a" stroke-width="1.6" stroke-linecap="round"/><circle cx="${f1(x-18)}" cy="${f1(y-20)}" r="1.6" fill="#3a2a10"/><circle cx="${f1(x-10)}" cy="${f1(y-20)}" r="1.6" fill="#3a2a10"/><path d="M${f1(x-15)},${f1(y-6)} q2,2 4,0" stroke="#5a3a10" stroke-width="1" fill="none"/></g>`;
+ if(kind==="pucerons"){let s="";for(let i=0;i<14;i++)s+=`<circle cx="${f1(x-14+(i*7)%28)}" cy="${f1(y-10-(i*5)%16)}" r="2.6" fill="#7acc3a" stroke="#4a8a1a" stroke-width=".8"/>`;return s;}
+ return `<g><ellipse cx="${f1(x)}" cy="${f1(y-6)}" rx="12" ry="8" fill="${rg([[0,"#a89a8a"],[1,"#6a5e52"]],.4,.3,.8)}"/><circle cx="${f1(x-11)}" cy="${f1(y-9)}" r="6" fill="#9a8c7c"/><circle cx="${f1(x-13)}" cy="${f1(y-15)}" r="3" fill="#c9a8a0"/><circle cx="${f1(x-15)}" cy="${f1(y-9)}" r="1.5" fill="#2a1a10"/><path d="M${f1(x+11)},${f1(y-4)} q8,2 10,-4" stroke="#c9a8a0" stroke-width="1.5" fill="none"/></g>`;
+}
+/* ---------- plantes et mutations ---------- */
+const BASE={radis:"#e0405a",carotte:"#f08a1e",laitue:"#8bd45c",tomate:"#e5452f",fraise:"#d8324a",potiron:"#f29a2e",tournesol:"#ffc81e",aubergine:"#7a3fa0",melon:"#c8d97a",pasteque:"#3f9a4a",pitaya:"#e85aa0",lanterne:"#35c9c0"};
+const RAINBOW=[[0,"#ff5d6d"],[.25,"#ffa83a"],[.45,"#ffe04a"],[.65,"#5fd36a"],[.82,"#4aa8ff"],[1,"#9a6bff"]];
+function fruitFill(base,m){
+ if(m.includes("arc"))return lg(RAINBOW,0,0,1,1);
+ let c=base;if(m.includes("doree"))c="#f6b91b";else if(m.includes("argentee"))c="#c3ccd8";
+ if(m.includes("givree"))c=mix(c,"#d8f0ff",.45);
+ return rg([[0,sh(c,.55)],[.45,c],[1,sh(c,-.35)]],.38,.32,.75);
+}
+const leaf=(cx,cy,rx,ry,rot,col)=>`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}" transform="rotate(${Math.round(rot)} ${f1(cx)} ${f1(cy)})" fill="${lg([[0,sh(col||"#4fae3a",.3)],[1,sh(col||"#4fae3a",-.2)]])}"/>`;
+function plantSVG(pl,sx,sy,st){
+ const m=pl.muts||[];let k=(m.includes("geante")?1.55:1)*1.2;const stage=pl.stage==null?1:pl.stage;
+ let s="";const g=[];
+ s+=`<ellipse cx="${f1(sx)}" cy="${f1(sy+1)}" rx="${f1(9*k)}" ry="${f1(4*k)}" fill="#2a1608" opacity=".35" filter="${FB.s1}"/>`;
+ if(stage<.35){return s+`<ellipse cx="${f1(sx)}" cy="${f1(sy-1)}" rx="6" ry="3" fill="#6a4428"/>`+(stage>.1?leaf(sx-3,sy-5,4,1.8,-40,"#6ac04a")+leaf(sx+3,sy-5,4,1.8,40,"#6ac04a"):"");}
+ if(stage<.9)k*=.45+.5*stage;
+ const lc=m.includes("givree")?"#8cc4b4":m.includes("doree")&&pl.pk==="laitue"?"#e8c84a":"#4fae3a";
+ const fill=fruitFill(BASE[pl.pk]||"#e5452f",m);const ripe=stage>=.9;
+ let fx=sx,fy=sy-20*k,fr=8*k; // centre du fruit principal (pour les effets)
+ // halos (derrière)
+ if(ripe){if(m.includes("solaire"))s+=`<circle cx="${f1(fx)}" cy="${f1(sy-18*k)}" r="${f1(24*k)}" fill="${rg([[0,"#ffb04a",.7],[1,"#ffb04a",0]])}"/>`;
+  if(m.includes("lumineuse")||pl.pk==="lanterne")s+=`<circle class="lueur" cx="${f1(fx)}" cy="${f1(sy-22*k)}" r="${f1(26*k)}" fill="${rg([[0,"#7af0e6",.75],[1,"#7af0e6",0]])}"/>`;
+  if(m.includes("electrique"))s+=`<circle cx="${f1(fx)}" cy="${f1(sy-18*k)}" r="${f1(22*k)}" fill="${rg([[0,"#b08aff",.6],[1,"#b08aff",0]])}"/>`;
+  if(m.includes("doree"))s+=`<circle cx="${f1(fx)}" cy="${f1(sy-20*k)}" r="${f1(20*k)}" fill="${rg([[0,"#fff4b0",.9],[1,"#fff4b0",0]])}"/>`;}
+ const stem=(h,c)=>`<path d="M${f1(sx)},${f1(sy)} q-3,${f1(-h*.5)} 1,${f1(-h)}" stroke="${c||"#3f8f2c"}" stroke-width="${f1(3*Math.min(k,1.3))}" fill="none" stroke-linecap="round"/>`;
+ const sphere=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}"/><ellipse cx="${f1(x-r*.35)}" cy="${f1(y-r*.4)}" rx="${f1(r*.25)}" ry="${f1(r*.15)}" fill="#fff" opacity=".5"/>`;
+ switch(pl.pk){
+  case "tomate":s+=stem(26*k)+leaf(sx-8*k,sy-12*k,8*k,3.5*k,-30,lc)+leaf(sx+8*k,sy-16*k,8*k,3.5*k,25,lc);if(ripe){s+=sphere(sx+1,sy-22*k,8*k)+sphere(sx-7*k,sy-12*k,5*k);fy=sy-22*k;}break;
+  case "fraise":s+=leaf(sx-7*k,sy-4*k,7*k,3.5*k,-15,lc)+leaf(sx+7*k,sy-5*k,7*k,3.5*k,15,lc)+leaf(sx,sy-8*k,6*k,3.5*k,90,lc);
+   if(ripe){const cx=sx,cy=sy-12*k,q=k;s+=`<path d="M${f1(cx-8*q)},${f1(cy-5*q)} C${f1(cx-9*q)},${f1(cy+6*q)} ${f1(cx-2*q)},${f1(cy+12*q)} ${f1(cx)},${f1(cy+13*q)} C${f1(cx+2*q)},${f1(cy+12*q)} ${f1(cx+9*q)},${f1(cy+6*q)} ${f1(cx+8*q)},${f1(cy-5*q)} C${f1(cx+4*q)},${f1(cy-9*q)} ${f1(cx-4*q)},${f1(cy-9*q)} ${f1(cx-8*q)},${f1(cy-5*q)}Z" fill="${fill}"/>`;
+    [[-3,0],[2,-2],[3,4],[-1,6],[5,-3],[-5,-3]].forEach(([a,b])=>s+=`<circle cx="${f1(cx+a*q)}" cy="${f1(cy+b*q)}" r="${f1(.8*q)}" fill="#fff6b0"/>`);s+=leaf(cx-3*q,cy-8*q,4*q,1.6*q,-25,"#2f8a27")+leaf(cx+3*q,cy-8*q,4*q,1.6*q,25,"#2f8a27");fy=cy;}break;
+  case "radis":[-25,0,25].forEach(a=>s+=leaf(sx+a/5*k,sy-12*k,3*k,9*k,a,lc));if(ripe){s+=sphere(sx,sy-3*k,6.5*k);fy=sy-3*k;}break;
+  case "carotte":s+=`<ellipse cx="${f1(sx)}" cy="${f1(sy-2*k)}" rx="${f1(5*k)}" ry="${f1(3.5*k)}" fill="${ripe?fill:"#e9a060"}"/>`;[-20,0,20].forEach(a=>s+=leaf(sx+a/4*k,sy-12*k,2.2*k,9*k,a,lc));fy=sy-3*k;break;
+  case "laitue":{const col=m.includes("doree")?"#f2cf4a":m.includes("argentee")?"#cfd8e2":m.includes("givree")?"#bfe6f7":"#8bd45c";
+   [[-7,-3,9],[7,-3,9],[0,-6,10],[0,-10,7]].forEach(([a,b,r])=>s+=`<ellipse cx="${f1(sx+a*k)}" cy="${f1(sy+b*k)}" rx="${f1(r*k)}" ry="${f1(r*.75*k)}" fill="${m.includes("arc")?fill:rg([[0,sh(col,.45)],[.6,col],[1,sh(col,-.25)]],.4,.3,.8)}"/>`);fy=sy-8*k;fr=10*k;break;}
+  case "potiron":s+=leaf(sx-12*k,sy-3*k,9*k,4*k,-10,lc);if(ripe){[-7,7,0].forEach(a=>s+=`<ellipse cx="${f1(sx+a*k)}" cy="${f1(sy-9*k)}" rx="${f1(9*k)}" ry="${f1(9.5*k)}" fill="${fill}"/>`);s+=`<rect x="${f1(sx-1.5)}" y="${f1(sy-21*k)}" width="3" height="${f1(5*k)}" rx="1.5" fill="#5a7a2a"/>`;fy=sy-10*k;fr=12*k;}else s+=leaf(sx+8,sy-6,7,3,20,lc);break;
+  case "tournesol":s+=stem(50*k)+leaf(sx-10*k,sy-20*k,10*k,4.5*k,-25,lc)+leaf(sx+10*k,sy-30*k,10*k,4.5*k,25,lc);
+   if(ripe){const pc=m.includes("arc")?null:m.includes("doree")?"#ffd84a":m.includes("argentee")?"#dfe6ee":m.includes("givree")?"#d8f0ff":"#ffc81e";for(let i=0;i<14;i++){const a=i*Math.PI*2/14;s+=leaf(sx+Math.cos(a)*12*k,sy-56*k+Math.sin(a)*11*k,7*k,3.2*k,a*180/Math.PI,pc||["#ff5d6d","#ffa83a","#ffe04a","#5fd36a","#4aa8ff","#9a6bff"][i%6]);}
+    s+=`<circle cx="${f1(sx)}" cy="${f1(sy-56*k)}" r="${f1(8.5*k)}" fill="${rg([[0,"#9a6232"],[1,"#5a3417"]],.4,.35,.7)}"/>`;fy=sy-56*k;fr=14*k;}break;
+  case "aubergine":s+=stem(24*k)+leaf(sx-8*k,sy-14*k,8*k,3.5*k,-30,lc)+leaf(sx+8*k,sy-18*k,7*k,3*k,25,lc);if(ripe){s+=`<ellipse cx="${f1(sx+4*k)}" cy="${f1(sy-12*k)}" rx="${f1(5.5*k)}" ry="${f1(11*k)}" transform="rotate(-18 ${f1(sx+4*k)} ${f1(sy-12*k)})" fill="${fill}"/><ellipse cx="${f1(sx+1*k)}" cy="${f1(sy-21*k)}" rx="${f1(4*k)}" ry="${f1(2.5*k)}" fill="#3f7a2a"/>`;fy=sy-12*k;}break;
+  case "melon":s+=leaf(sx-11*k,sy-3*k,8*k,3.5*k,-10,lc)+leaf(sx+11*k,sy-4*k,8*k,3.5*k,15,lc);if(ripe){s+=sphere(sx,sy-10*k,10*k);s+=`<path d="M${f1(sx-8*k)},${f1(sy-12*k)} q8,${f1(-6*k)} 16,0 M${f1(sx-7*k)},${f1(sy-6*k)} q7,${f1(-4*k)} 14,0 M${f1(sx)},${f1(sy-20*k)} v${f1(19*k)}" stroke="#fffbe0" stroke-width=".9" fill="none" opacity=".7"/>`;fy=sy-10*k;fr=10*k;}break;
+  case "pasteque":s+=leaf(sx-13*k,sy-3*k,8*k,3.5*k,-10,lc);if(ripe){s+=`<ellipse cx="${f1(sx)}" cy="${f1(sy-9*k)}" rx="${f1(15*k)}" ry="${f1(10*k)}" fill="${fill}"/>`;if(!m.some(x=>["doree","arc","argentee"].includes(x)))[-8,-2,4,10].forEach(a=>s+=`<path d="M${f1(sx+a*k)},${f1(sy-18*k)} q${f1(-3*k)},${f1(9*k)} 0,${f1(18*k)}" stroke="#1f6a2a" stroke-width="${f1(2.4*k)}" fill="none" opacity=".8"/>`);fy=sy-9*k;fr=13*k;}break;
+  case "pitaya":s+=stem(18*k,"#4f9a3a");if(ripe){s+=`<ellipse cx="${f1(sx)}" cy="${f1(sy-20*k)}" rx="${f1(8*k)}" ry="${f1(10*k)}" fill="${fill}"/>`;[[-8,-22,-60],[8,-24,60],[-6,-13,-120],[6,-14,120],[0,-30,0]].forEach(([a,b,r])=>s+=leaf(sx+a*k,sy+b*k,4*k,1.6*k,r,"#6ac04a"));fy=sy-20*k;}break;
+  case "lanterne":s+=`<path d="M${f1(sx)},${f1(sy)} q8,${f1(-20*k)} -2,${f1(-34*k)}" stroke="#2f6a5a" stroke-width="2.5" fill="none"/>`;if(ripe){s+=`<rect x="${f1(sx-8*k)}" y="${f1(sy-32*k)}" width="${f1(16*k)}" height="${f1(20*k)}" rx="${f1(7*k)}" fill="${m.some(x=>["doree","arc","argentee"].includes(x))?fill:rg([[0,"#e8fffb"],[.5,"#7af0e6"],[1,"#1f9a94"]],.4,.35,.8)}"/><rect x="${f1(sx-4*k)}" y="${f1(sy-35*k)}" width="${f1(8*k)}" height="${f1(4*k)}" rx="1.5" fill="#2f6a5a"/>`;fy=sy-22*k;fr=10*k;}break;
+  default:s+=stem(20*k);
+ }
+ // effets devant
+ if(ripe){
+  if(m.includes("doree"))s+=star(fx+12*k,fy-10*k,7*k,"#fffbe6")+star(fx-11*k,fy-2*k,4.5*k,"#fff1a6")+star(fx+4*k,fy+12*k,3.5*k,"#fff8d0");
+  if(m.includes("arc"))s+=star(fx+12*k,fy-10*k,6*k,"#ffffff")+star(fx-11*k,fy+2*k,4*k,"#ffe0ff");
+  if(m.includes("argentee"))s+=`<path d="M${f1(fx-fr*.6)},${f1(fy+fr*.2)} L${f1(fx+fr*.2)},${f1(fy-fr*.7)}" stroke="#fff" stroke-width="2" opacity=".8"/>`+star(fx+10*k,fy-9*k,5*k,"#ffffff");
+  if(m.includes("mouillee"))[[-10,-4],[9,-10],[4,8],[-6,10]].forEach(([a,b])=>s+=`<path d="M${f1(fx+a*k)},${f1(fy+b*k-4)} q3,4 0,6 q-3,-2 0,-6Z" fill="#6ab8f2" opacity=".9"/>`);
+  if(m.includes("electrique"))s+=`<path class="eclair" d="M${f1(fx-14*k)},${f1(fy-12*k)} l5,5 l-3,1 l6,7 M${f1(fx+12*k)},${f1(fy-14*k)} l-4,6 l4,0 l-5,8" stroke="#fff27a" stroke-width="2" fill="none" stroke-linejoin="round"/>`;
+  if(m.includes("givree"))[[-10,-8],[9,-12],[2,6],[12,3]].forEach(([a,b])=>{const x=fx+a*k,y=fy+b*k,r=3.2;s+=`<path d="M${f1(x-r)},${f1(y)} h${2*r} M${f1(x)},${f1(y-r)} v${2*r} M${f1(x-r*.7)},${f1(y-r*.7)} l${f1(1.4*r)},${f1(1.4*r)} M${f1(x+r*.7)},${f1(y-r*.7)} l${f1(-1.4*r)},${f1(1.4*r)}" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`;});
+  if(m.includes("pollinisee"))s+=[[-9,-6],[8,-9],[3,7],[-4,9],[11,2]].map(([a,b])=>`<circle cx="${f1(fx+a*k)}" cy="${f1(fy+b*k)}" r="1.6" fill="#ffd21a"/>`).join("")+bee(fx+14*k,fy-16*k,.8);
+  if(m.includes("solaire"))s+=[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${f1(fx+Math.cos(a)*(fr+4))},${f1(fy+Math.sin(a)*(fr+4))} l${f1(Math.cos(a)*5)},${f1(Math.sin(a)*5)}" stroke="#ffb04a" stroke-width="1.8" stroke-linecap="round"/>`;}).join("");
+  if(m.includes("lumineuse"))s+=star(fx-10*k,fy-12*k,4*k,"#e8fffb")+star(fx+11*k,fy+4*k,3*k,"#e8fffb");
+ }
+ if(pl.fane){const a=pl.fane>1?14:7;return `<g transform="rotate(${a} ${f1(sx)} ${f1(sy)})" style="filter:saturate(${pl.fane>1?.25:.55}) sepia(${pl.fane>1?.6:.3})">${s}</g>`;}
+ if(pl.pop)return `<g class="pousse" style="transform-origin:${f1(sx)}px ${f1(sy)}px">${s}</g>`;
+ return s;
+}
+function bee(x,y,k){k=k||1;return `<g class="abeille"><ellipse cx="${f1(x-3*k)}" cy="${f1(y-5*k)}" rx="${f1(4*k)}" ry="${f1(3*k)}" fill="#fff" opacity=".8"/><ellipse cx="${f1(x+2*k)}" cy="${f1(y-6*k)}" rx="${f1(4*k)}" ry="${f1(3*k)}" fill="#fff" opacity=".8"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(5.5*k)}" ry="${f1(4*k)}" fill="${rg([[0,"#ffe46a"],[1,"#f2b10f"]],.4,.3,.8)}"/><path d="M${f1(x-1*k)},${f1(y-4*k)} v${f1(8*k)} M${f1(x+2*k)},${f1(y-3.5*k)} v${f1(7*k)}" stroke="#3a2a10" stroke-width="1.3"/></g>`;}
+function sphereT(x,y,r,col,gl){return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${rg([[0,sh(col,gl==null?.4:gl)],[.45,col],[1,sh(col,-.35)]],.38,.32,.75)}"/>`;}
+function tree(x,y,s,st,seed){
+ const p=P(x,y);const S=SEA[st.season];let o=`<ellipse cx="${f1(p[0]+6)}" cy="${f1(p[1]+3)}" rx="${f1(28*s)}" ry="${f1(11*s)}" fill="#2f5a1e" opacity=".28" filter="${FB.s3}"/>`;
+ o+=`<rect x="${f1(p[0]-4*s)}" y="${f1(p[1]-40*s)}" width="${f1(8*s)}" height="${f1(40*s)}" rx="${f1(4*s)}" fill="${lg([[0,"#9a6a42"],[1,"#6a4428"]],0,0,1,0)}"/>`;
+ const blobs=[[0,-58,26],[-14,-48,17],[15,-46,18],[3,-76,17]];
+ if(st.season===3){o+=`<path d="M${f1(p[0])},${f1(p[1]-36*s)} l${f1(-16*s)},${f1(-24*s)} M${f1(p[0])},${f1(p[1]-44*s)} l${f1(14*s)},${f1(-26*s)} M${f1(p[0])},${f1(p[1]-40*s)} l${f1(2*s)},${f1(-36*s)} M${f1(p[0]-9*s)},${f1(p[1]-50*s)} l${f1(-9*s)},${f1(-4*s)}" stroke="#6a4428" stroke-width="${f1(3*s)}" stroke-linecap="round"/>`;
+  [[-16,-60],[14,-70],[2,-76]].forEach(([a,b])=>o+=`<ellipse cx="${f1(p[0]+a*s)}" cy="${f1(p[1]+b*s)}" rx="${f1(6*s)}" ry="${f1(2.5*s)}" fill="#fff"/>`);return o;}
+ const r=rnd(seed||3);
+ blobs.forEach(([a,b,rr])=>{const c=st.season===2?(r()<.5?S.leaf:S.leaf2):S.leaf;o+=sphereT(p[0]+a*s,p[1]+b*s,rr*s,c,.4);});
+ if(st.season===0)for(let i=0;i<12;i++)o+=`<circle cx="${f1(p[0]+(r()-.5)*56*s)}" cy="${f1(p[1]-(46+r()*42)*s)}" r="${f1(2.6*s)}" fill="${S.blossom}"/>`;
+ if(st.season===1)for(let i=0;i<6;i++)o+=sphereT(p[0]+(r()-.5)*44*s,p[1]-(48+r()*34)*s,3.2*s,"#e5452f",.5);
+ return o;
+}
+function serre(st){
+ let s="";const c=P(25,2.5);const glow=st.serre||0;
+ s+=`<ellipse cx="${f1(c[0]+10)}" cy="${f1(c[1]+26)}" rx="62" ry="22" fill="#2f5a1e" opacity=".25" filter="${FB.s3}"/>`;
+ s+=box(22,0,0,6,5,.5,"#e9e1d0",{r:4});
+ if(glow>0)s+=`<circle cx="${f1(c[0])}" cy="${f1(c[1]-30)}" r="${f1(70+70*glow)}" fill="${rg([[0,"#fff2a0",.95*glow],[.5,"#ffe27a",.45*glow],[1,"#fff2a0",0]])}"/>`;
+ s+=box(22,0,.5,6,5,4.5,glow>0?mix("#bfe8f5","#fff2b0",glow):"#bfe8f5",{r:3,op:.55});
+ s+=`<polygon points="${pts([[22,0,5],[28,0,5],[28,2.5,7],[22,2.5,7]])}" fill="#d9f3fb" opacity=".75" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="${pts([[22,2.5,7],[28,2.5,7],[28,5,5],[22,5,5]])}" fill="${st.season===3?"#ffffff":"#a9dbec"}" opacity=".85" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="${pts([[28,0,5],[28,2.5,7],[28,5,5]])}" fill="#9fd0e2" opacity=".85" stroke="#fff" stroke-width="2"/>`;
+ for(let x=22;x<=28;x+=2)s+=`<polyline points="${pts([[x,5,.5],[x,5,5]])}" stroke="#fff" stroke-width="2.2" fill="none"/>`;
+ for(let y=0;y<=5;y+=2.5)s+=`<polyline points="${pts([[28,y,.5],[28,y,5]])}" stroke="#fff" stroke-width="2.2" fill="none"/>`;
+ s+=`<polygon points="${pts([[23,5,1],[24,5,1],[25.5,5,4.5],[24.5,5,4.5]])}" fill="#fff" opacity=".45"/>`;
+ [[23.5,4.2],[26,4.2]].forEach(([x,y])=>{const p=P(x,y,1.2);s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1]-8)}" r="9" fill="${glow>0?"#ffd84a":"#5fb848"}" opacity=".7"/>`;});
+ if(glow>0)for(let i=0;i<6;i++){const p=P(22.5+i,5,3+(i%2));s+=`<circle class="scint" cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.4" fill="#fffbe0"/>`;}
+ return s;
+}
+function cabanon(st){
+ let s="";const c=P(27.5,19);
+ s+=`<ellipse cx="${f1(c[0]+10)}" cy="${f1(c[1]+20)}" rx="44" ry="16" fill="#2f5a1e" opacity=".25" filter="${FB.s3}"/>`;
+ s+=box(26,17,0,3,4,3.2,"#7aa0b8",{r:4});
+ s+=`<polygon points="${pts([[25.7,16.7,3.2],[29.3,16.7,3.2],[29.3,19,4.6],[25.7,19,4.6]])}" fill="#c9482a" stroke="#c9482a" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts([[25.7,19,4.6],[29.3,19,4.6],[29.3,21.3,3.2],[25.7,21.3,3.2]])}" fill="${st.season===3?"#ffffff":"#a8381e"}" stroke="${st.season===3?"#ffffff":"#a8381e"}" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<polygon points="${pts([[26.8,21,0],[28,21,0],[28,21,2.2],[26.8,21,2.2]])}" fill="#5a7a90"/>`;
+ // girouette + anémomètre
+ const t=P(27.5,19,4.6);
+ s+=`<rect x="${f1(t[0]-1)}" y="${f1(t[1]-34)}" width="2" height="34" fill="#555"/><g class="girouette" style="transform-origin:${f1(t[0])}px ${f1(t[1]-30)}px"><path d="M${f1(t[0]-14)},${f1(t[1]-30)} h28 l-6,-4 M${f1(t[0]+14)},${f1(t[1]-30)} l-6,4 M${f1(t[0]-14)},${f1(t[1]-30)} l-4,-5 v10Z" stroke="#333" stroke-width="2" fill="#333"/></g>`;
+ s+=`<g class="anemo" style="transform-origin:${f1(t[0])}px ${f1(t[1]-40)}px"><path d="M${f1(t[0]-9)},${f1(t[1]-40)} h18 M${f1(t[0])},${f1(t[1]-44)} v8" stroke="#666" stroke-width="1.5"/><circle cx="${f1(t[0]-9)}" cy="${f1(t[1]-40)}" r="3" fill="#e5452f"/><circle cx="${f1(t[0]+9)}" cy="${f1(t[1]-40)}" r="3" fill="#e5452f"/></g>`;
+ return s;
+}
+function foire(st){
+ let s="";
+ const stall=(x,y,c1)=>{let o=box(x,y,0,3,2,1.6,"#c98f58",{r:4});o+=`<polygon points="${pts([[x-.3,y-.3,3.4],[x+3.3,y-.3,3.4],[x+3.3,y+2.6,2.6],[x-.3,y+2.6,2.6]])}" fill="${c1}"/>`;
+  for(let i=0;i<4;i++)o+=`<polygon points="${pts([[x-.3+i*.9,y+2.6,2.6],[x+.15+i*.9,y+2.6,2.6],[x+.15+i*.9,y+2.6,2.1],[x-.3+i*.9,y+2.6,2.1]])}" fill="${i%2?"#ffffff":c1}"/>`;
+  for(let i=0;i<4;i++){const p=P(x+.5+i*.7,y+1,1.6);o+=sphereT(p[0],p[1]-4,4.5,["#e5452f","#f29a2e","#f6b91b","#7ac04a"][i]);}
+  o+=`<rect x="${f1(P(x,y+2.6)[0]-1)}" y="${f1(P(x,y+2.6,2.6)[1])}" width="2" height="${f1(2.6*ZU)}" fill="#8a5a36"/><rect x="${f1(P(x+3,y+2.6)[0]-1)}" y="${f1(P(x+3,y+2.6,2.6)[1])}" width="2" height="${f1(2.6*ZU)}" fill="#8a5a36"/>`;return o;};
+ s+=stall(6,22.5,"#e5452f")+stall(21,20.5,"#3c8fe0");
+ // guirlande de fanions
+ const a=P(4,19,5.5),b=P(24,18,5.5);let d=`M${f1(a[0])},${f1(a[1])} Q${f1((a[0]+b[0])/2)},${f1(Math.max(a[1],b[1])+50)} ${f1(b[0])},${f1(b[1])}`;
+ s+=`<path d="${d}" stroke="#7a5a3a" stroke-width="1.4" fill="none"/>`;
+ for(let i=1;i<14;i++){const t=i/14;const x=(1-t)*(1-t)*a[0]+2*(1-t)*t*(a[0]+b[0])/2+t*t*b[0];const y=(1-t)*(1-t)*a[1]+2*(1-t)*t*(Math.max(a[1],b[1])+50)+t*t*b[1];s+=`<path d="M${f1(x-6)},${f1(y)} h12 l-6,12Z" fill="${["#e5452f","#f6b91b","#3c8fe0","#7ac04a","#b06bff"][i%5]}"/>`;}
+ // table du jury
+ s+=box(14.6,25.4,0,3.4,1.4,1.4,"#fff8ea",{r:3});
+ const r=P(16.2,26,1.4);s+=`<circle cx="${f1(r[0]-14)}" cy="${f1(r[1]-6)}" r="6" fill="#f6b91b"/><path d="M${f1(r[0]-17)},${f1(r[1])} l-2,10 l4,-3 l4,3 l-2,-10Z" fill="#e5452f"/><circle cx="${f1(r[0]+12)}" cy="${f1(r[1]-6)}" r="6" fill="#c3ccd8"/><path d="M${f1(r[0]+9)},${f1(r[1])} l-2,10 l4,-3 l4,3 l-2,-10Z" fill="#3c8fe0"/>`;
+ return s;
+}
+function arbrePossibles(st){
+ const p=P(6.5,23.5);let s=`<circle cx="${f1(p[0])}" cy="${f1(p[1]-90)}" r="120" fill="${rg([[0,"#fff6c0",.8],[1,"#fff6c0",0]])}"/>`;
+ s+=`<ellipse cx="${f1(p[0]+8)}" cy="${f1(p[1]+4)}" rx="46" ry="16" fill="#2f5a1e" opacity=".3" filter="${FB.s3}"/>`;
+ s+=`<path d="M${f1(p[0]-9)},${f1(p[1])} C${f1(p[0]-6)},${f1(p[1]-40)} ${f1(p[0]-14)},${f1(p[1]-60)} ${f1(p[0]-4)},${f1(p[1]-90)} L${f1(p[0]+6)},${f1(p[1]-90)} C${f1(p[0]+10)},${f1(p[1]-60)} ${f1(p[0]+6)},${f1(p[1]-40)} ${f1(p[0]+9)},${f1(p[1])}Z" fill="${lg([[0,"#a87a52"],[1,"#6a4428"]],0,0,1,0)}"/>`;
+ [[0,-110,40],[-30,-92,28],[30,-90,30],[-12,-140,26],[18,-132,24]].forEach(([a,b,r])=>s+=sphereT(p[0]+a,p[1]+b,r,st.season===3?"#5fb8a0":"#4fae3a",.45));
+ const cols=["#f6b91b","#e5452f","#3c8fe0","#b06bff","#7cc8ea","#ff8a1e","#35c9c0","#d8324a"];const r=rnd(99);
+ for(let i=0;i<18;i++){const x=p[0]+(r()-.5)*90,y=p[1]-(80+r()*80);s+=sphereT(x,y,5.5,cols[i%8],.6)+(i%3===0?star(x+6,y-6,4,"#fff"):"");}
+ return s;
+}
+function velo(x,y){ // vélo-cargo de Nina
+ const p=P(x,y);let s=`<ellipse cx="${f1(p[0])}" cy="${f1(p[1]+2)}" rx="34" ry="8" fill="#21401a" opacity=".3" filter="${FB.s3}"/>`;
+ const wh=(cx,cy)=>`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="11" fill="none" stroke="#2a2a2a" stroke-width="3"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="2" fill="#555"/>`;
+ s+=wh(p[0]-22,p[1]-10)+wh(p[0]+24,p[1]-10);
+ s+=`<path d="M${f1(p[0]-22)},${f1(p[1]-10)} L${f1(p[0]-6)},${f1(p[1]-28)} L${f1(p[0]+10)},${f1(p[1]-10)} M${f1(p[0]-6)},${f1(p[1]-28)} l-6,-8 h8" stroke="#2f7a5a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ s+=`<rect x="${f1(p[0]+4)}" y="${f1(p[1]-40)}" width="34" height="24" rx="4" fill="${lg([[0,"#e9c98a"],[1,"#c9a060"]])}"/><text x="${f1(p[0]+21)}" y="${f1(p[1]-24)}" font-size="7.5" font-weight="700" text-anchor="middle" fill="#7a4a1a">GRAINES</text>`;
+ ["#e5452f","#7ac04a","#f6b91b","#b06bff"].forEach((c,i)=>s+=`<rect x="${f1(p[0]+6+i*8)}" y="${f1(p[1]-48)}" width="7" height="10" rx="1.5" fill="${c}"/>`);
+ return s;
+}
+function pique(x,y,emo){
+ const p=P(x,y);const sx=p[0],sy=p[1];let s=`<g class="pique"><ellipse cx="${f1(sx+2)}" cy="${f1(sy+2)}" rx="16" ry="6" fill="#21401a" opacity=".3" filter="${FB.s3}"/>`;
+ for(let i=0;i<9;i++){const a=Math.PI*(1.05+i*.11);s+=`<path d="M${f1(sx+Math.cos(a)*8)},${f1(sy-8+Math.sin(a)*6)} l${f1(Math.cos(a)*9)},${f1(Math.sin(a)*9-2)} l${f1(Math.cos(a+.5)*3)},${f1(Math.sin(a+.5)*3)}Z" fill="#6e4a2e"/>`;}
+ s+=`<ellipse cx="${f1(sx)}" cy="${f1(sy-7)}" rx="13" ry="9" fill="${rg([[0,"#a87a52"],[1,"#6a4428"]],.4,.3,.8)}"/><ellipse cx="${f1(sx-12)}" cy="${f1(sy-5)}" rx="6" ry="4.5" fill="${rg([[0,"#f6dcb8"],[1,"#d9b38a"]],.4,.3,.8)}"/><circle cx="${f1(sx-17)}" cy="${f1(sy-5)}" r="1.8" fill="#2a1a10"/><circle cx="${f1(sx-11)}" cy="${f1(sy-7)}" r="1.5" fill="#2a1a10"/>`;
+ if(emo==="joie")s+=star(sx+6,sy-24,5,"#ffd84a");
+ return s+"</g>";
+}
+/* ======================================================================
+   PERSONNAGES
+   ====================================================================== */
+const CH={
+ sacha:{nom:"Sacha",skin:"#c98d62",hair:"#3a2418",hs:"court",top:"#f6e3a3",over:"#3b6fd6",legs:"#3b6fd6",shoes:"#3a3f4c",hat:"bob",hatc:"#ffd54a",carry:"arrosoir",bg:["#e3f4d6","#b9e09f"],scarf:"#e5452f"},
+ sacha2:{nom:"Sacha",skin:"#e8b48f",hair:"#8a3b1e",hs:"chignon2",glasses:1,top:"#fff3e0",over:"#3f9a5a",legs:"#3f9a5a",shoes:"#5a3a2a",hat:"bandana",hatc:"#f08a2e",carry:"arrosoir",bg:["#fdeccf","#f6cf9a"],scarf:"#3c8fe0"},
+ iris:{nom:"Dr Iris Mendel",skin:"#f0c6a4",hair:"#eeeeee",hs:"chignon",top:"#3f8f5a",legs:"#5a5a66",shoes:"#6a4a3a",glasses:1,old:1,carry:"carnet",bg:["#e3f4d6","#b9e09f"],scarf:"#b06bff"},
+ nina:{nom:"Nina Sachet",skin:"#8d5a3b",hair:"#2a1a12",hs:"afro",top:"#f2b632",apron:"#3f7fbf",legs:"#2f3a4a",shoes:"#b85a3a",carry:"sachet",bg:["#fff1cc","#f6d77a"],scarf:"#e5452f"},
+ malik:{nom:"Malik Girouette",skin:"#b07850",hair:"#1e1612",hs:"court2",beard:1,top:"#f2c21b",legs:"#3a4a5a",shoes:"#2a2a2a",hat:"bonnet",hatc:"#2f6fb0",carry:"anemometre",bg:["#dcecf8","#a9cdea"],scarf:"#2f6fb0"},
+ ondine:{nom:"Ondine Verger",skin:"#f3d2b8",hair:"#c0562a",hs:"tresse",top:"#ffffff",apron:"#8a5cc4",legs:"#4a4a6a",shoes:"#6a3a2a",carry:"panier",bg:["#efe2fb","#cfb6ef"],scarf:"#8a5cc4"},
+ tim:{nom:"Tim",skin:"#7a4a2e",hair:"#1a1010",hs:"boucles",top:"#e5452f",stripes:1,legs:"#3a5a9a",shoes:"#f2f2f2",kid:1,bg:["#ffe2dc","#f6b2a6"],scarf:"#f6b91b"},
+ azadeh:{nom:"Mme Azadeh Fleuron",skin:"#d9a27c",hair:"#1a1414",hs:"carre",top:"#8a2a3a",legs:"#2a2a3a",shoes:"#1a1a1a",carry:"clipboard",rosette:1,bg:["#f6e0e4","#e2aab6"],scarf:"#f6b91b"}
+};
+function eyes(cx,cy,s,o,emo){
+ let r="";const e=o.eye||"#2a1e18";
+ [-7.5,7.5].forEach(dx=>{const x=cx+dx*s,y=cy+3*s;
+  if(emo==="joie")r+=`<path d="M${f1(x-3.4*s)},${f1(y+1*s)} q${f1(3.4*s)},${f1(-5*s)} ${f1(6.8*s)},0" stroke="${e}" stroke-width="${f1(2*s)}" fill="none" stroke-linecap="round"/>`;
+  else if(emo==="grimace")r+=`<path d="M${f1(x-3*s)},${f1(y-2*s)} l${f1(6*s*(dx<0?1:-1)*-1+6*s*(dx<0?1:0))},${f1(2*s)}" stroke="${e}" stroke-width="0"/>`+`<path d="M${f1(x+(dx<0?-3:3)*s)},${f1(y-2.5*s)} L${f1(x+(dx<0?2.5:-2.5)*s)},${f1(y)} L${f1(x+(dx<0?-3:3)*s)},${f1(y+2.5*s)}" stroke="${e}" stroke-width="${f1(1.8*s)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  else if(emo==="concentre")r+=`<ellipse cx="${f1(x)}" cy="${f1(y+.8*s)}" rx="${f1(3*s)}" ry="${f1(2.2*s)}" fill="${e}"/><rect x="${f1(x-3.6*s)}" y="${f1(y-2.6*s)}" width="${f1(7.2*s)}" height="${f1(2.6*s)}" fill="${o.skin}"/><path d="M${f1(x-3.6*s)},${f1(y)} h${f1(7.2*s)}" stroke="${e}" stroke-width="${f1(1.2*s)}"/>`;
+  else if(emo==="surprise")r+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3.8*s)}" fill="#fff"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2.4*s)}" fill="${e}"/><circle cx="${f1(x+.9*s)}" cy="${f1(y-1*s)}" r="${f1(.9*s)}" fill="#fff"/>`;
+  else{r+=`<ellipse cx="${f1(x)}" cy="${f1(y+(emo==="triste"?1:0)*s)}" rx="${f1(3.2*s)}" ry="${f1((emo==="triste"?3.4:4.2)*s)}" fill="${e}"/><circle cx="${f1(x+1.1*s)}" cy="${f1(y-1.4*s)}" r="${f1(1.3*s)}" fill="#fff"/>`;}
+ });
+ // sourcils
+ const bc=o.hair==="#eeeeee"?"#a8a098":sh(o.hair,-.1);
+ const br={neutre:[0,0],joie:[-1.5,0],surprise:[-3.5,0],grimace:[1,1],triste:[0,-1],concentre:[1.2,.6]}[emo]||[0,0];
+ [-1,1].forEach(d=>{const x=cx+d*7.5*s,y=cy-3.5*s+br[0]*s;const tilt=br[1]*d;r+=`<path d="M${f1(x-3.5*s)},${f1(y+(emo==="triste"?-tilt:tilt)*2*s*(d<0?1:-1)*-1)} L${f1(x+3.5*s)},${f1(y-(emo==="triste"?-tilt:tilt)*2*s*(d<0?1:-1)*-1)}" stroke="${bc}" stroke-width="${f1(1.6*s)}" stroke-linecap="round"/>`;});
+ if(emo==="triste")r+=`<path class="larme" d="M${f1(cx+9*s)},${f1(cy+7*s)} q${f1(1.5*s)},${f1(3*s)} 0,${f1(4*s)} q${f1(-1.5*s)},${f1(-1*s)} 0,${f1(-4*s)}Z" fill="#6ab8f2"/>`;
+ return r;
+}
+function mouth(cx,cy,s,emo){
+ const y=cy+10*s;
+ if(emo==="joie")return `<path d="M${f1(cx-5.5*s)},${f1(y-1*s)} q${f1(5.5*s)},${f1(8*s)} ${f1(11*s)},0Z" fill="#9a3a34"/><path d="M${f1(cx-3*s)},${f1(y+2.2*s)} q${f1(3*s)},${f1(2*s)} ${f1(6*s)},0" fill="#f2848a"/>`;
+ if(emo==="surprise")return `<ellipse cx="${f1(cx)}" cy="${f1(y+1*s)}" rx="${f1(2.6*s)}" ry="${f1(3.4*s)}" fill="#7a2a24"/>`;
+ if(emo==="grimace")return `<rect x="${f1(cx-5*s)}" y="${f1(y-1.5*s)}" width="${f1(10*s)}" height="${f1(4.5*s)}" rx="${f1(1.5*s)}" fill="#fff" stroke="#7a3a2a" stroke-width="${f1(1*s)}"/><path d="M${f1(cx-5*s)},${f1(y+.7*s)} h${f1(10*s)} M${f1(cx-1.7*s)},${f1(y-1.5*s)} v${f1(4.5*s)} M${f1(cx+1.7*s)},${f1(y-1.5*s)} v${f1(4.5*s)}" stroke="#b08a80" stroke-width="${f1(.6*s)}"/>`;
+ if(emo==="triste")return `<path d="M${f1(cx-4*s)},${f1(y+2.5*s)} q${f1(4*s)},${f1(-4*s)} ${f1(8*s)},0" stroke="#7a3a2a" stroke-width="${f1(1.7*s)}" fill="none" stroke-linecap="round"/>`;
+ if(emo==="concentre")return `<path d="M${f1(cx-3*s)},${f1(y+.5*s)} h${f1(6*s)}" stroke="#7a3a2a" stroke-width="${f1(1.7*s)}" stroke-linecap="round"/>`;
+ return `<path d="M${f1(cx-4.5*s)},${f1(y)} q${f1(4.5*s)},${f1(5*s)} ${f1(9*s)},0" stroke="#7a3a2a" stroke-width="${f1(1.7*s)}" fill="none" stroke-linecap="round"/>`;
+}
+function head(cx,cy,o,s,emo){
+ const R=20*s;let h="";const hc=o.hair,HG=rg([[0,sh(hc,.3)],[1,hc]],.4,.2,.9);
+ // derrière
+ if(o.hs==="chignon")h+=`<circle cx="${f1(cx+4*s)}" cy="${f1(cy-R*.95)}" r="${f1(8*s)}" fill="${rg([[0,"#ffffff"],[1,"#cfcfcf"]],.4,.3,.8)}"/>`;
+ if(o.hs==="chignon2")h+=`<circle cx="${f1(cx)}" cy="${f1(cy-R*1.05)}" r="${f1(8.5*s)}" fill="${HG}"/>`;
+ if(o.hs==="afro")h+=`<circle cx="${f1(cx)}" cy="${f1(cy-5*s)}" r="${f1(R*1.4)}" fill="${HG}"/>`;
+ if(o.hs==="tresse")h+=`<path d="M${f1(cx+R*.6)},${f1(cy)} q${f1(12*s)},${f1(14*s)} ${f1(6*s)},${f1(34*s)}" stroke="${hc}" stroke-width="${f1(7*s)}" fill="none" stroke-linecap="round"/>`+[0,1,2].map(i=>`<circle cx="${f1(cx+R*.6+9*s-i*1*s)}" cy="${f1(cy+10*s+i*8*s)}" r="${f1(3.6*s)}" fill="${sh(hc,-.1)}"/>`).join("");
+ if(o.hs==="carre")h+=`<path d="M${f1(cx-R*1.1)},${f1(cy+R*.7)} L${f1(cx-R*1.1)},${f1(cy-R*.3)} Q${f1(cx)},${f1(cy-R*1.6)} ${f1(cx+R*1.1)},${f1(cy-R*.3)} L${f1(cx+R*1.1)},${f1(cy+R*.7)}Z" fill="${HG}"/>`;
+ h+=`<circle cx="${f1(cx)}" cy="${f1(cy+1*s)}" r="${f1(R+1.5*s)}" fill="${sh(hc,-.1)}"/>`;
+ h+=`<rect x="${f1(cx-3*s)}" y="${f1(cy+R*.7)}" width="${f1(6*s)}" height="${f1(8*s)}" fill="${sh(o.skin,-.15)}"/>`;
+ h+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(R)}" fill="${rg([[0,sh(o.skin,.25)],[.6,o.skin],[1,sh(o.skin,-.2)]],.4,.35,.75)}"/>`;
+ // devant
+ if(o.hs==="chignon")h+=`<path d="M${f1(cx-R)},${f1(cy-2*s)} C${f1(cx-R)},${f1(cy-R*1.3)} ${f1(cx+R)},${f1(cy-R*1.3)} ${f1(cx+R)},${f1(cy-2*s)} C${f1(cx+10*s)},${f1(cy-12*s)} ${f1(cx-6*s)},${f1(cy-14*s)} ${f1(cx-R)},${f1(cy-2*s)}Z" fill="${rg([[0,"#ffffff"],[1,"#d4d4d4"]],.4,.2,.9)}"/>`;
+ else if(o.hs==="afro")h+=`<path d="M${f1(cx-R)},${f1(cy-1*s)} C${f1(cx-R)},${f1(cy-R*1.1)} ${f1(cx+R)},${f1(cy-R*1.1)} ${f1(cx+R)},${f1(cy-1*s)} C${f1(cx+8*s)},${f1(cy-10*s)} ${f1(cx-8*s)},${f1(cy-10*s)} ${f1(cx-R)},${f1(cy-1*s)}Z" fill="${HG}"/>`;
+ else if(o.hs==="boucles")h+=[[-14,-8],[-8,-15],[0,-17],[8,-15],[14,-8],[-17,0],[17,0]].map(([a,b])=>`<circle cx="${f1(cx+a*s)}" cy="${f1(cy+b*s)}" r="${f1(6.5*s)}" fill="${HG}"/>`).join("");
+ else if(o.hs==="carre")h+=`<path d="M${f1(cx-R)},${f1(cy+2*s)} C${f1(cx-R)},${f1(cy-R*1.25)} ${f1(cx+R)},${f1(cy-R*1.25)} ${f1(cx+R)},${f1(cy+2*s)} L${f1(cx+R*.8)},${f1(cy-6*s)} Q${f1(cx)},${f1(cy-8*s)} ${f1(cx-R*.5)},${f1(cy-12*s)} L${f1(cx-R*.85)},${f1(cy-2*s)}Z" fill="${HG}"/>`;
+ else if(o.hs==="tresse"||o.hs==="chignon2")h+=`<path d="M${f1(cx-R)},${f1(cy)} C${f1(cx-R)},${f1(cy-R*1.25)} ${f1(cx+R)},${f1(cy-R*1.25)} ${f1(cx+R)},${f1(cy)} C${f1(cx+12*s)},${f1(cy-10*s)} ${f1(cx+2*s)},${f1(cy-13*s)} ${f1(cx-3*s)},${f1(cy-9*s)} C${f1(cx-8*s)},${f1(cy-12*s)} ${f1(cx-14*s)},${f1(cy-8*s)} ${f1(cx-R)},${f1(cy)}Z" fill="${HG}"/>`;
+ else if(o.hs==="court2")h+=`<path d="M${f1(cx-R)},${f1(cy-1*s)} C${f1(cx-R)},${f1(cy-R*1.2)} ${f1(cx+R)},${f1(cy-R*1.2)} ${f1(cx+R)},${f1(cy-1*s)} L${f1(cx+R*.8)},${f1(cy-9*s)} L${f1(cx-R*.8)},${f1(cy-9*s)}Z" fill="${HG}"/>`;
+ else h+=`<path d="M${f1(cx-R)},${f1(cy+2*s)} C${f1(cx-R-2*s)},${f1(cy-R*1.2)} ${f1(cx+R+2*s)},${f1(cy-R*1.2)} ${f1(cx+R)},${f1(cy+2*s)} L${f1(cx+12*s)},${f1(cy-8*s)} L${f1(cx+5*s)},${f1(cy-4*s)} L${f1(cx-2*s)},${f1(cy-10*s)} L${f1(cx-9*s)},${f1(cy-5*s)} L${f1(cx-14*s)},${f1(cy-9*s)}Z" fill="${HG}"/>`;
+ if(o.beard)h+=`<path d="M${f1(cx-R*.92)},${f1(cy+2*s)} Q${f1(cx-R*.8)},${f1(cy+R*1.05)} ${f1(cx)},${f1(cy+R*1.08)} Q${f1(cx+R*.8)},${f1(cy+R*1.05)} ${f1(cx+R*.92)},${f1(cy+2*s)} Q${f1(cx+R*.6)},${f1(cy+R*.55)} ${f1(cx)},${f1(cy+R*.5)} Q${f1(cx-R*.6)},${f1(cy+R*.55)} ${f1(cx-R*.92)},${f1(cy+2*s)}Z" fill="${hc}"/>`;
+ h+=eyes(cx,cy,s,o,emo);
+ if(o.glasses)[-7.5,7.5].forEach(dx=>h+=`<circle cx="${f1(cx+dx*s)}" cy="${f1(cy+3*s)}" r="${f1(6.3*s)}" fill="#fff" fill-opacity=".12" stroke="#7a5a3a" stroke-width="${f1(1.4*s)}"/>`);
+ [-12,12].forEach(dx=>h+=`<ellipse cx="${f1(cx+dx*s)}" cy="${f1(cy+9*s)}" rx="${f1(3.6*s)}" ry="${f1(2.2*s)}" fill="#ff8f7f" opacity="${emo==="joie"?.75:.45}"/>`);
+ h+=o.beard?mouth(cx,cy+1*s,s,emo).replace(/#7a3a2a/g,"#f2d0c0"):mouth(cx,cy,s,emo);
+ if(o.old)h+=`<path d="M${f1(cx-13*s)},${f1(cy-1*s)} q2,-2 4,0 M${f1(cx+9*s)},${f1(cy-1*s)} q2,-2 4,0" stroke="${sh(o.skin,-.3)}" stroke-width="${f1(.8*s)}" fill="none"/>`;
+ // chapeaux
+ if(o.hat==="bob"){h+=`<ellipse cx="${f1(cx)}" cy="${f1(cy-R*.55)}" rx="${f1(R*1.35)}" ry="${f1(R*.38)}" fill="${lg([[0,sh(o.hatc,.2)],[1,sh(o.hatc,-.2)]])}"/><path d="M${f1(cx-R*.9)},${f1(cy-R*.55)} C${f1(cx-R*.9)},${f1(cy-R*1.55)} ${f1(cx+R*.9)},${f1(cy-R*1.55)} ${f1(cx+R*.9)},${f1(cy-R*.55)}Z" fill="${rg([[0,sh(o.hatc,.35)],[1,sh(o.hatc,-.1)]],.4,.3,.8)}"/><path d="M${f1(cx-R*.88)},${f1(cy-R*.7)} Q${f1(cx)},${f1(cy-R*.55)} ${f1(cx+R*.88)},${f1(cy-R*.7)}" stroke="#e0623a" stroke-width="${f1(3*s)}" fill="none"/>`;}
+ if(o.hat==="bandana")h+=`<path d="M${f1(cx-R*1.02)},${f1(cy-R*.25)} C${f1(cx-R)},${f1(cy-R*1.1)} ${f1(cx+R)},${f1(cy-R*1.1)} ${f1(cx+R*1.02)},${f1(cy-R*.25)} Q${f1(cx)},${f1(cy-R*.55)} ${f1(cx-R*1.02)},${f1(cy-R*.25)}Z" fill="${lg([[0,sh(o.hatc,.2)],[1,sh(o.hatc,-.2)]])}"/><circle cx="${f1(cx-R*.4)}" cy="${f1(cy-R*.75)}" r="${f1(1.4*s)}" fill="#fff"/><circle cx="${f1(cx+R*.3)}" cy="${f1(cy-R*.8)}" r="${f1(1.4*s)}" fill="#fff"/><path d="M${f1(cx+R)},${f1(cy-R*.35)} l${f1(7*s)},${f1(4*s)} l${f1(-2*s)},${f1(6*s)}Z" fill="${o.hatc}"/>`;
+ if(o.hat==="bonnet")h+=`<path d="M${f1(cx-R*1.02)},${f1(cy-R*.3)} C${f1(cx-R)},${f1(cy-R*1.5)} ${f1(cx+R)},${f1(cy-R*1.5)} ${f1(cx+R*1.02)},${f1(cy-R*.3)}Z" fill="${rg([[0,sh(o.hatc,.3)],[1,o.hatc]],.4,.3,.8)}"/><rect x="${f1(cx-R*1.05)}" y="${f1(cy-R*.48)}" width="${f1(R*2.1)}" height="${f1(R*.3)}" rx="${f1(R*.15)}" fill="${sh(o.hatc,-.15)}"/><circle cx="${f1(cx)}" cy="${f1(cy-R*1.22)}" r="${f1(4.5*s)}" fill="#fff"/>`;
+ return h;
+}
+function figure(o,sx,sy,emo,s,walk,season){
+ s=s||1;if(o.kid)s*=.78;let g="";
+ const gr=c=>lg([[0,sh(c,.22)],[1,sh(c,-.25)]],0,0,1,0);
+ const ph=walk==null?0:Math.sin(walk*Math.PI*2)*4;
+ [[-6,ph],[6,-ph]].forEach(([dx,dy])=>{g+=`<rect x="${f1(sx+dx*s-4.5*s)}" y="${f1(sy-34*s+Math.min(0,dy))}" width="${f1(9*s)}" height="${f1(30*s)}" rx="${f1(4.5*s)}" fill="${gr(o.legs)}"/><ellipse cx="${f1(sx+dx*s-1*s)}" cy="${f1(sy-3*s+Math.min(0,dy))}" rx="${f1(7*s)}" ry="${f1(4.5*s)}" fill="${gr(o.shoes)}"/>`;});
+ g+=`<rect x="${f1(sx+13*s)}" y="${f1(sy-62*s)}" width="${f1(8*s)}" height="${f1(26*s)}" rx="${f1(4*s)}" fill="${gr(o.top)}" transform="rotate(-12 ${f1(sx+17*s)} ${f1(sy-60*s)})"/>`;
+ g+=`<path d="M${f1(sx-15*s)},${f1(sy-34*s)} C${f1(sx-17*s)},${f1(sy-52*s)} ${f1(sx-14*s)},${f1(sy-64*s)} ${f1(sx)},${f1(sy-64*s)} C${f1(sx+14*s)},${f1(sy-64*s)} ${f1(sx+17*s)},${f1(sy-52*s)} ${f1(sx+15*s)},${f1(sy-34*s)} Z" fill="${gr(o.top)}"/>`;
+ if(o.stripes)[-56,-48,-40].forEach(y=>g+=`<rect x="${f1(sx-15*s)}" y="${f1(sy+y*s)}" width="${f1(30*s)}" height="${f1(3*s)}" fill="#fff" opacity=".85"/>`);
+ if(o.over){g+=`<path d="M${f1(sx-14*s)},${f1(sy-32*s)} L${f1(sx-12*s)},${f1(sy-50*s)} L${f1(sx+12*s)},${f1(sy-50*s)} L${f1(sx+14*s)},${f1(sy-32*s)} Z" fill="${gr(o.over)}"/><path d="M${f1(sx-10*s)},${f1(sy-50*s)} L${f1(sx-8*s)},${f1(sy-62*s)} M${f1(sx+10*s)},${f1(sy-50*s)} L${f1(sx+8*s)},${f1(sy-62*s)}" stroke="${sh(o.over,-.1)}" stroke-width="${f1(3.5*s)}" stroke-linecap="round"/><rect x="${f1(sx-5*s)}" y="${f1(sy-46*s)}" width="${f1(10*s)}" height="${f1(7*s)}" rx="${f1(2*s)}" fill="${sh(o.over,.15)}"/>`;}
+ else if(o.apron){g+=`<path d="M${f1(sx-11*s)},${f1(sy-26*s)} L${f1(sx-10*s)},${f1(sy-56*s)} L${f1(sx+10*s)},${f1(sy-56*s)} L${f1(sx+11*s)},${f1(sy-26*s)} Z" fill="${gr(o.apron)}"/><rect x="${f1(sx-8*s)}" y="${f1(sy-40*s)}" width="${f1(7*s)}" height="${f1(6*s)}" rx="1" fill="${sh(o.apron,.2)}"/><rect x="${f1(sx+1*s)}" y="${f1(sy-40*s)}" width="${f1(7*s)}" height="${f1(6*s)}" rx="1" fill="${sh(o.apron,.2)}"/>`;}
+ else g+=`<path d="M${f1(sx)},${f1(sy-62*s)} L${f1(sx)},${f1(sy-36*s)}" stroke="${sh(o.top,-.25)}" stroke-width="${f1(1.5*s)}"/>`+[-48,-42].map(b=>`<circle cx="${f1(sx+2.5*s)}" cy="${f1(sy+b*s)}" r="${f1(1.3*s)}" fill="#f3e7c8"/>`).join("");
+ if(o.rosette)g+=`<circle cx="${f1(sx-8*s)}" cy="${f1(sy-54*s)}" r="${f1(4*s)}" fill="#f6b91b"/><path d="M${f1(sx-10*s)},${f1(sy-51*s)} l-1,6 l3,-2 l3,2 l-1,-6Z" fill="#e5452f"/>`;
+ if(season===3)g+=`<path d="M${f1(sx-12*s)},${f1(sy-63*s)} Q${f1(sx)},${f1(sy-57*s)} ${f1(sx+12*s)},${f1(sy-63*s)} L${f1(sx+12*s)},${f1(sy-59*s)} Q${f1(sx)},${f1(sy-52*s)} ${f1(sx-12*s)},${f1(sy-59*s)}Z" fill="${o.scarf||"#e5452f"}"/><rect x="${f1(sx+3*s)}" y="${f1(sy-58*s)}" width="${f1(5*s)}" height="${f1(14*s)}" rx="2" fill="${sh(o.scarf||"#e5452f",-.1)}"/>`;
+ g+=`<rect x="${f1(sx-22*s)}" y="${f1(sy-62*s)}" width="${f1(8*s)}" height="${f1(26*s)}" rx="${f1(4*s)}" fill="${gr(o.top)}" transform="rotate(10 ${f1(sx-18*s)} ${f1(sy-60*s)})"/><circle cx="${f1(sx-22*s)}" cy="${f1(sy-36*s)}" r="${f1(4.6*s)}" fill="${o.skin}"/>`;
+ const ax=sx+20*s,ay=sy-30*s;
+ if(o.carry==="arrosoir")g+=`<path d="M${f1(ax+4*s)},${f1(ay+2*s)} l14,${f1(-10*s)}" stroke="#3c8fe0" stroke-width="${f1(3.5*s)}" stroke-linecap="round"/><rect x="${f1(ax-9*s)}" y="${f1(ay-2*s)}" width="${f1(16*s)}" height="${f1(16*s)}" rx="${f1(4*s)}" fill="${gr("#4aa8ff")}"/><path d="M${f1(ax-7*s)},${f1(ay-2*s)} q6,${f1(-10*s)} 12,0" stroke="#2d7fd0" stroke-width="${f1(2.5*s)}" fill="none"/>`;
+ if(o.carry==="panier")g+=`<path d="M${f1(ax-8*s)},${f1(ay)} q${f1(8*s)},${f1(-14*s)} ${f1(16*s)},0" stroke="#8a5a2a" stroke-width="${f1(2*s)}" fill="none"/><path d="M${f1(ax-10*s)},${f1(ay)} h${f1(20*s)} l${f1(-3*s)},${f1(12*s)} h${f1(-14*s)}Z" fill="${gr("#c9904a")}"/>`+sphereT(ax-4*s,ay-2*s,4*s,"#e5452f")+sphereT(ax+4*s,ay-2*s,4*s,"#f6b91b");
+ if(o.carry==="sachet")g+=`<rect x="${f1(ax-7*s)}" y="${f1(ay-6*s)}" width="${f1(14*s)}" height="${f1(18*s)}" rx="${f1(2*s)}" fill="#e9d3a8"/><rect x="${f1(ax-5*s)}" y="${f1(ay-1*s)}" width="${f1(10*s)}" height="${f1(7*s)}" fill="#7ac04a"/>`;
+ if(o.carry==="carnet")g+=`<rect x="${f1(ax-6*s)}" y="${f1(ay-4*s)}" width="${f1(12*s)}" height="${f1(16*s)}" rx="${f1(1.5*s)}" fill="#b85a3a" transform="rotate(-8 ${f1(ax)} ${f1(ay)})"/>`;
+ if(o.carry==="clipboard")g+=`<rect x="${f1(ax-7*s)}" y="${f1(ay-6*s)}" width="${f1(14*s)}" height="${f1(18*s)}" rx="${f1(1.5*s)}" fill="#c9a06a"/><rect x="${f1(ax-5*s)}" y="${f1(ay-3*s)}" width="${f1(10*s)}" height="${f1(13*s)}" fill="#fff"/><rect x="${f1(ax-3*s)}" y="${f1(ay-8*s)}" width="${f1(6*s)}" height="${f1(3*s)}" fill="#888"/>`;
+ if(o.carry==="anemometre")g+=`<rect x="${f1(ax-1*s)}" y="${f1(ay-22*s)}" width="${f1(2*s)}" height="${f1(26*s)}" fill="#666"/><g class="anemo" style="transform-origin:${f1(ax)}px ${f1(ay-22*s)}px"><path d="M${f1(ax-8*s)},${f1(ay-22*s)} h${f1(16*s)}" stroke="#666" stroke-width="1.5"/><circle cx="${f1(ax-8*s)}" cy="${f1(ay-22*s)}" r="${f1(3*s)}" fill="#e5452f"/><circle cx="${f1(ax+8*s)}" cy="${f1(ay-22*s)}" r="${f1(3*s)}" fill="#e5452f"/></g>`;
+ g+=`<circle cx="${f1(sx+18*s)}" cy="${f1(sy-36*s)}" r="${f1(4.6*s)}" fill="${o.skin}"/>`;
+ g+=head(sx,sy-82*s,o,s,emo||"neutre");
+ return g;
+}
+function figuresSVG(st){
+ begin();let s="";
+ const list=(st.figs||[]).slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ for(const f of list){
+  const o=CH[f.key];if(!o)continue;const p=P(f.x,f.y);
+  s+=`<ellipse cx="${f1(p[0]+4)}" cy="${f1(p[1]+2)}" rx="20" ry="8" fill="#21401a" opacity=".33" filter="${FB.s3}"/>`;
+  s+=`<g class="${f.walk!=null?"":"bob"}">${figure(o,p[0],p[1],f.emo||"neutre",f.s||1,f.walk,st.season)}</g>`;
+  if(f.bubble)s+=bubble(p[0],p[1]-(o.kid?95:122),f.bubble);
+ }
+ if(st.pique)s+=pique(st.pique[0],st.pique[1],st.piqueEmo);
+ if(st.velo)s+=velo(st.velo[0],st.velo[1]);
+ return `<defs>${D.join("")}</defs>`+s;
+}
+function bubble(x,y,t){return `<g class="bulle"><rect x="${f1(x-14)}" y="${f1(y-26)}" width="28" height="24" rx="10" fill="#fff" stroke="#c9d8c0"/><path d="M${f1(x-4)},${f1(y-3)} l4,7 l3,-7Z" fill="#fff"/><text x="${f1(x)}" y="${f1(y-9)}" font-size="15" text-anchor="middle">${t}</text></g>`;}
+/* ---------- météo (calque animé en CSS) ---------- */
+function weather(st){
+ let s="";const w=st.weather;const r=rnd(13);
+ if(st.time==="nuit")s+=`<rect width="960" height="540" fill="#0a1430" opacity=".38" style="mix-blend-mode:multiply"/>`;
+ if(st.time==="soir")s+=`<rect width="960" height="540" fill="#ff9a4a" opacity=".16"/>`;
+ if(w==="pluie"||w==="orage"){let d="";for(let i=0;i<150;i++){const x=r()*1000-20,y=r()*560-20;d+=`M${f1(x)},${f1(y)} l-4,12 `;}
+  s+=`<g class="pluie"><path d="${d}" stroke="#d8ecff" stroke-width="1.3" opacity=".7" stroke-linecap="round"/></g>`;
+  if(w==="orage")s+=`<rect class="flash" width="960" height="540" fill="#fff" opacity="0"/><path class="foudre" opacity="0" d="M640,20 l-24,60 l18,-4 l-26,70 l40,-86 l-18,4 l20,-44Z" fill="#fff6a8"/>`+`<rect width="960" height="540" fill="#1a2030" opacity=".2"/>`;}
+ if(w==="neige"||(st.season===3&&w==="lune")){let d="";for(let i=0;i<110;i++){const x=r()*960,y=r()*540;d+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.2+r()*2)}"/>`;}s+=`<g class="neige" fill="#fff" opacity=".9">${d}</g>`;}
+ if(w==="canicule")s+=`<rect width="960" height="540" fill="#ffb04a" opacity=".12"/><g class="chaleur" opacity=".25">${[0,1,2,3].map(i=>`<path d="M${120+i*220},420 q20,-20 0,-40 q-20,-20 0,-40" stroke="#fff" stroke-width="3" fill="none"/>`).join("")}</g>`;
+ if(w==="vent"){let d="";for(let i=0;i<22;i++){const x=r()*960,y=60+r()*420;d+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="4" ry="2.2" fill="${i%2?"#e0782a":"#c9482a"}" transform="rotate(${Math.round(r()*180)} ${f1(x)} ${f1(y)})"/>`;}s+=`<g class="vent">${d}</g>`;}
+ if(w==="brume")s+=`<g class="brume">${[[200,330,260,30],[650,260,300,34],[420,420,320,28],[820,400,220,26]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" filter="${FB.s14}"/>`).join("")}</g>`;
+ if(w==="soleil"&&st.season===0)s+=bee(300,250,1)+bee(620,200,1);
+ if(st.fireworks)s+=`<g class="feux">${[[220,90,"#ffd84a"],[480,60,"#ff6a8a"],[720,100,"#7ad0ff"],[360,140,"#b48cff"],[820,60,"#7ae08a"]].map(([x,y,c],i)=>`<g style="animation-delay:${i*.45}s;transform-origin:${x}px ${y}px">${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${x}" y1="${y}" x2="${f1(x+Math.cos(a)*34)}" y2="${f1(y+Math.sin(a)*34)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;}).join("")}</g>`).join("")}</g>`;
+ if(st.lanternes)s+=[[180,250],[300,200],[560,190],[760,240]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="${rg([[0,"#ffd84a",.9],[1,"#ffd84a",0]])}"/><rect x="${x-5}" y="${y-7}" width="10" height="14" rx="4" fill="#ffcf4a"/>`).join("");
+ return s;
+}
+/* ---------- scène complète ---------- */
+function scene(st){
+ begin();
+ let s=sky(st)+platform(st);
+ const items=[];const add=(k,f)=>items.push([k,f]);
+ const nb=st.nbBeds||2;
+ for(let i=0;i<3;i++){const b=(st.beds||[])[i];if(i<nb)add(BEDS[i][0]+BEDS[i][1]-1,()=>bed(i,b,st));else if(i===2)add(BEDS[i][0]+BEDS[i][1]-1,()=>{const [bx,by]=BEDS[i];return `<polygon points="${pts([[bx,by,0],[bx+8,by,0],[bx+8,by+6,0],[bx,by+6,0]])}" fill="#6a4a2a" opacity=".25"/>`+[0,1,2].map(k=>{const p=P(bx+1+k*3,by+3);return `<rect x="${f1(p[0]-2)}" y="${f1(p[1]-16)}" width="4" height="16" fill="#c9a06a"/>`;}).join("");});}
+ add(24,()=>serre(st));
+ add(26+17,()=>cabanon(st));
+ add(23,()=>tree(1,22,1.05,st,3));add(36,()=>tree(26.5,9.5,1.15,st,5));add(3,()=>tree(1,2,.8,st,7));
+ for(let x=1;x<22;x+=2.2)add(x-1,()=>{const p=P(x,0);return `<rect x="${f1(p[0]-2.5)}" y="${f1(p[1]-20)}" width="5" height="20" rx="2.5" fill="${lg([[0,"#fff8ea"],[1,"#e3d4b4"]],0,0,1,0)}"/>`+(st.season===3?`<ellipse cx="${f1(p[0])}" cy="${f1(p[1]-20)}" rx="4" ry="2" fill="#fff"/>`:"");});
+ const rf=rnd(7);
+ if(st.season<2)for(let i=0;i<30;i++){const x=.6+rf()*28.5,y=9+rf()*20;if((x>=2&&x<=12&&y>=12&&y<=20)||(x>=15&&y>=13&&x<=24&&y<=22)||Math.abs(x-12.5)<1.2||Math.abs(y-11)<1.2||(x>25&&y>16&&y<22))continue;
+  const c=["#ff8fb5","#ffffff","#ffd23a","#b99bff"][i%4];add(x+y,()=>{const p=P(x,y);return `<path d="M${f1(p[0])},${f1(p[1])} v-7" stroke="#3f8f2c" stroke-width="1.4"/>`+[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return `<circle cx="${f1(p[0]+Math.cos(r)*2.6)}" cy="${f1(p[1]-8+Math.sin(r)*2.6)}" r="2.2" fill="${c}"/>`;}).join("")+`<circle cx="${f1(p[0])}" cy="${f1(p[1]-8)}" r="1.6" fill="#ffb300"/>`;});}
+ if(st.season===2)[[9,24],[20,26],[3,19]].forEach(([x,y],i)=>add(x+y,()=>{const p=P(x,y);return sphereT(p[0],p[1]-9,10,["#f29a2e","#e5782a","#f2b02e"][i],.4)+`<rect x="${f1(p[0]-1.5)}" y="${f1(p[1]-21)}" width="3" height="5" fill="#5a7a2a"/>`;}));
+ if(st.season===3)[[8,25],[22,27]].forEach(([x,y])=>add(x+y,()=>{const p=P(x,y);return sphereT(p[0],p[1]-10,12,"#ffffff",.2)+sphereT(p[0],p[1]-28,8,"#ffffff",.2)+`<circle cx="${f1(p[0]-3)}" cy="${f1(p[1]-30)}" r="1.3" fill="#222"/><circle cx="${f1(p[0]+3)}" cy="${f1(p[1]-30)}" r="1.3" fill="#222"/><path d="M${f1(p[0])},${f1(p[1]-27)} l7,2 l-7,1Z" fill="#f08a1e"/>`;}));
+ if(st.foire)add(40,()=>foire(st));
+ if(st.arbre)add(30,()=>arbrePossibles(st));
+ items.sort((a,b)=>a[0]-b[0]);for(const [,f] of items)s+=f();
+ const bg=s;const defs=D.join("");
+ const fg=figuresSVG(st);
+ begin();const wx=weather(st);const defs2=D.join("");
+ return `<svg viewBox="0 0 960 540" class="dio" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>${defs}${defs2}</defs>${bg}<g id="figL">${fg}</g><g id="wxL">${wx}</g></svg>`;
+}
+/* ---------- portraits ---------- */
+function portrait(key,emo,season){
+ const o=CH[key]||CH.sacha;emo=emo||"neutre";begin();const cid=U("cp");
+ let b=`<rect width="100" height="100" rx="18" fill="${rg([[0,o.bg[0]],[1,o.bg[1]]],.5,.35,.8)}"/>`;
+ let g="";const top=o.top;
+ g+=`<path d="M14,112 C16,86 34,78 50,78 C66,78 84,86 86,112Z" fill="${lg([[0,sh(top,.2)],[1,sh(top,-.2)]],0,0,1,0)}"/>`;
+ if(o.stripes)[88,96].forEach(y=>g+=`<rect x="18" y="${y}" width="64" height="4" fill="#fff" opacity=".85"/>`);
+ if(o.over)g+=`<path d="M30,112 L33,92 L67,92 L70,112Z" fill="${o.over}"/><path d="M36,92 L38,80 M64,92 L62,80" stroke="${sh(o.over,-.1)}" stroke-width="5" stroke-linecap="round"/>`;
+ if(o.apron)g+=`<path d="M36,112 L37,88 L63,88 L64,112Z" fill="${o.apron}"/>`;
+ if(o.rosette)g+=`<circle cx="36" cy="90" r="5" fill="#f6b91b"/><path d="M33,94 l-1,7 l4,-2 l4,2 l-1,-7Z" fill="#e5452f"/>`;
+ if(season===3)g+=`<path d="M32,80 Q50,90 68,80 L68,86 Q50,96 32,86Z" fill="${o.scarf}"/>`;
+ g+=`<rect x="46" y="70" width="8" height="12" fill="${sh(o.skin,-.15)}"/>`;
+ g+=head(50,48,o,1.45,emo);
+ return `<svg class="pt emo-${emo}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>${D.join("")}<clipPath id="${cid}"><rect width="100" height="100" rx="18"/></clipPath></defs><g clip-path="url(#${cid})">${b}<g class="pt-in">${g}</g></g></svg>`;
+}
+function piquePortrait(){begin();return `<svg class="pt" viewBox="0 0 100 100"><defs>${(()=>{const s=pique(0,0);return D.join("")})()}</defs><rect width="100" height="100" rx="18" fill="#e9f2d9"/><g transform="translate(20,-40) scale(2.6)">${pique(0,0).replace(/<ellipse[^>]*opacity=".3"[^>]*\/>/,"")}</g></svg>`;}
+/* ---------- miniatures de plantes (herbier) ---------- */
+function plantCard(pk,muts){begin();const s=plantSVG({pk,muts,stage:1},40,70,{season:0});return `<svg viewBox="0 0 80 80" class="pc"><defs>${D.join("")}</defs><ellipse cx="40" cy="70" rx="22" ry="6" fill="#7a5034"/>${s}</svg>`;}
+return {scene,figuresSVG,portrait,piquePortrait,plantCard,P,SPOTS,BEDS,bedSpots,CH,SEA};
+})();
+
+/* ======================================================================
+   Mutation Garden — musiques et bruitages (Web Audio, aucun fichier)
+   ====================================================================== */
+var SND=(function(){
+"use strict";
+let ctx=null,master,musBus,sfxBus,ambBus,musFilter,comp,lim;
+let musicOn=true,soundOn=true;
+let style=null,tempo=96,intensity=0,timer=null,nextT=0,step=0,spb16=16;
+let prog=null,lastProg=-1,motif=null,lastMotif=-1;
+let ambNodes=[],ambTimer=null,ambKind=null;
+function init(){
+ if(ctx)return true;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ ctx=new AC();
+ lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+ master=ctx.createGain();master.gain.value=soundOn?0.9:0;master.connect(lim);lim.connect(ctx.destination);
+ musFilter=ctx.createBiquadFilter();musFilter.type="lowpass";musFilter.frequency.value=16000;
+ musBus=ctx.createGain();musBus.gain.value=musicOn?0.5:0;musBus.connect(musFilter);musFilter.connect(master);
+ comp=ctx.createDynamicsCompressor();comp.threshold.value=-26;comp.ratio.value=8;comp.attack.value=.003;comp.release.value=.15;
+ sfxBus=ctx.createGain();sfxBus.gain.value=0.3;sfxBus.connect(comp);comp.connect(master);
+ ambBus=ctx.createGain();ambBus.gain.value=0.09;ambBus.connect(sfxBus);
+ return true;
+}
+function resume(){if(!init())return;if(ctx.state==="suspended")ctx.resume();}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+/* ---------------- instruments ---------------- */
+function env(g,t,a,d,s,r,peak,len){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(peak*s,0.0001),t+a+d);g.gain.setValueAtTime(Math.max(peak*s,0.0001),t+len);g.gain.exponentialRampToValueAtTime(0.0001,t+len+r);}
+function tone(bus,type,freq,t,len,vol,opt){
+ opt=opt||{};const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(opt.glide)o.frequency.exponentialRampToValueAtTime(opt.glide,t+len);
+ if(opt.det)o.detune.value=opt.det;
+ const g=ctx.createGain();
+ if(opt.lp){const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(opt.lp,t);if(opt.lpEnv)f.frequency.exponentialRampToValueAtTime(opt.lpEnv,t+len);f.Q.value=opt.q||1;o.connect(f);f.connect(g);}else o.connect(g);
+ env(g,t,opt.a||.005,opt.d||.1,opt.s==null?.6:opt.s,opt.r||.08,vol,len);
+ g.connect(bus);o.start(t);o.stop(t+len+(opt.r||.08)+.05);
+}
+let noiseBuf=null;
+function noise(){if(noiseBuf)return noiseBuf;const n=ctx.sampleRate*1.5;noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return noiseBuf;}
+function nz(bus,t,len,vol,type,freq,q){const s=ctx.createBufferSource();s.buffer=noise();const f=ctx.createBiquadFilter();f.type=type||"highpass";f.frequency.value=freq||6000;f.Q.value=q||1;const g=ctx.createGain();env(g,t,.001,len*.6,.2,len*.4,vol,len*.3);s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+len+.1);}
+function kick(t,v){const o=ctx.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);const g=ctx.createGain();env(g,t,.002,.12,.01,.05,v,.05);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.3);}
+function snare(t,v){nz(musBus,t,.12,v,"bandpass",2000,.8);}
+function hat(t,v){nz(musBus,t,.03,v,"highpass",8000);}
+function shaker(t,v){nz(musBus,t,.06,v,"bandpass",7000,1.2);}
+function sleigh(t,v){for(let i=0;i<3;i++)nz(musBus,t+i*.02,.05,v,"bandpass",9000,4);}
+function pluck(t,m,len,v){tone(musBus,"triangle",mtof(m),t,len,v,{a:.003,d:.18,s:.15,r:.12,lp:3200});tone(musBus,"sine",mtof(m+12),t,len*.4,v*.25,{a:.003,d:.1,s:.05,r:.1});}
+function marimba(t,m,v){tone(musBus,"sine",mtof(m),t,.05,v,{a:.002,d:.35,s:.02,r:.2});tone(musBus,"sine",mtof(m)*4,t,.02,v*.18,{a:.002,d:.06,s:.02,r:.05});}
+function glock(t,m,v){tone(musBus,"sine",mtof(m),t,.02,v,{a:.002,d:.7,s:.05,r:.6});tone(musBus,"sine",mtof(m)*2.76,t,.02,v*.25,{a:.002,d:.25,s:.05,r:.2});}
+function accordion(t,notes,len,v){for(const m of notes){tone(musBus,"square",mtof(m),t,len,v,{a:.05,d:.1,s:.8,r:.1,lp:1400,det:6});tone(musBus,"sawtooth",mtof(m),t,len,v*.5,{a:.05,d:.1,s:.8,r:.1,lp:1200,det:-6});}}
+function bass(t,m,len,v){tone(musBus,"triangle",mtof(m),t,len,v,{a:.005,d:.15,s:.5,r:.08,lp:700});}
+function pad(t,notes,len,v){for(const m of notes){tone(musBus,"sawtooth",mtof(m),t,len,v,{a:.5,d:.5,s:.8,r:.8,lp:900,det:7});tone(musBus,"sawtooth",mtof(m),t,len,v*.7,{a:.5,d:.5,s:.8,r:.8,lp:900,det:-7});}}
+function lead(t,m,len,v,type){tone(musBus,type||"triangle",mtof(m),t,len,v,{a:.02,d:.15,s:.6,r:.12,lp:2600,det:3});}
+function flute(t,m,len,v){tone(musBus,"sine",mtof(m),t,len,v,{a:.06,d:.1,s:.8,r:.15});tone(musBus,"triangle",mtof(m),t,len,v*.25,{a:.06,d:.1,s:.7,r:.1,lp:2000});}
+function brass(t,notes,len,v){for(const m of notes)tone(musBus,"sawtooth",mtof(m),t,len,v,{a:.03,d:.1,s:.7,r:.1,lp:1800,lpEnv:900});}
+/* ---------------- grilles et motifs ---------------- */
+const PROGS={
+ printemps:[[[48,52,55,60],[53,57,60,65],[55,59,62,67],[48,52,55,60]],[[48,52,55,60],[57,60,64,69],[53,57,60,65],[55,59,62,67]],[[53,57,60,65],[48,52,55,60],[50,53,57,62],[55,59,62,67]]],
+ ete:[[[55,59,62,67],[48,52,55,60],[50,54,57,62],[55,59,62,67]],[[55,59,62,67],[52,55,59,64],[48,52,55,60],[50,54,57,62]],[[48,52,55,60],[50,54,57,62],[55,59,62,67],[52,55,59,64]]],
+ automne:[[[50,54,57,62],[47,50,54,59],[43,47,50,55],[45,49,52,57]],[[50,54,57,62],[43,47,50,55],[45,49,52,57],[50,54,57,62]],[[47,50,54,59],[43,47,50,55],[50,54,57,62],[45,49,52,57]]],
+ hiver:[[[51,55,58,63],[48,51,55,60],[44,48,51,56],[46,50,53,58]],[[51,55,58,63],[44,48,51,56],[46,50,53,58],[51,55,58,63]]],
+ foire:[[[53,57,60,65],[48,52,55,60],[53,57,60,65],[48,52,55,60]],[[53,57,60,65],[58,62,65,70],[48,52,55,60],[53,57,60,65]]],
+ intro:[[[48,52,55,60],[53,57,60,65],[45,48,52,57],[55,59,62,67]]],
+ fin:[[[53,57,60,65],[58,62,65,70],[50,53,57,62],[48,52,55,60]],[[58,62,65,70],[53,57,60,65],[48,52,55,60],[53,57,60,65]]],
+ perdu:[[[45,48,52],[41,45,48],[43,47,50],[40,43,47]]]
+};
+const MOTIFS={ // demi-tons au-dessus de la fondamentale, par croche ; null = silence
+ printemps:[[12,null,16,19,null,16,12,null],[19,null,17,16,null,14,12,null],[12,14,16,null,19,null,16,null],[null,24,null,19,16,null,12,null]],
+ ete:[[12,16,19,null,16,19,24,null],[19,null,19,21,19,16,null,12],[12,null,14,16,null,19,16,14]],
+ automne:[[12,null,16,19,null,16],[19,17,16,null,14,null],[12,16,19,24,null,19]],
+ hiver:[[24,null,null,19,null,null,16,null],[19,null,24,null,23,null,19,null],[12,null,16,null,19,null,24,null]],
+ foire:[[12,12,16,19,null,19,16,null],[24,null,19,16,19,null,12,null]],
+ intro:[[12,null,null,16,null,19,null,null]],fin:[[12,16,19,24,null,19,24,null],[24,null,23,21,19,null,16,null]],perdu:[[12,null,11,null,7,null,null,null]]
+};
+function pickNo(arr,last){if(arr.length<2)return 0;let i;do{i=Math.floor(Math.random()*arr.length);}while(i===last);return i;}
+function newSection(){const P=PROGS[style]||PROGS.printemps;const i=pickNo(P,lastProg);lastProg=i;prog=P[i];const M=MOTIFS[style]||MOTIFS.printemps;const j=pickNo(M,lastMotif);lastMotif=j;motif=Math.random()<.78?M[j]:null;}
+/* ---------------- séquenceur ---------------- */
+function schedule(){
+ if(!ctx||!style)return;
+ const spb=60/(tempo*(1+intensity*0.1));const s16=spb/4;
+ while(nextT<ctx.currentTime+0.15){
+  const t=nextT,st=step%spb16;const barIdx=Math.floor(step/spb16);
+  if(st===0&&barIdx%4===0)newSection();
+  const ch=prog[barIdx%4];const root=ch[0];
+  const sw=(style==="ete"||style==="printemps")&&st%2===1?s16*.22:0;const tt=t+sw;
+  if(style==="printemps"){
+   if(st===0||st===8)bass(tt,root-12,s16*3,.28);if(st===6||st===14)bass(tt,root-5,s16*2,.2);
+   if([0,3,6,10,12].includes(st))pluck(tt,ch[1+(st%3)]+12,s16*1.4,.07);
+   if(st%4===2)shaker(tt,.03);
+   if(st===0)kick(tt,.16);
+   if(st===8&&barIdx%2===1)glock(tt,ch[2]+24,.05);
+  } else if(style==="ete"){
+   if([0,7,10].includes(st))kick(tt,.26);if(st===4||st===12)snare(tt,.1);if(st%2===0)hat(tt,.025);
+   if([0,6,8,14].includes(st))bass(tt,root-12+(st>=8?7:0),s16*2,.3);
+   if([2,6,10,14].includes(st))pluck(tt,ch[1]+12,s16,.05),pluck(tt+.012,ch[2]+12,s16,.045),pluck(tt+.024,ch[3]+12,s16,.04);
+   if(st%4===0)marimba(tt,ch[(st/4)%4]+24,.06);
+  } else if(style==="automne"){ // valse 3/4 (12 doubles croches)
+   if(st===0)bass(tt,root-12,spb*.9,.3);
+   if(st===4||st===8)accordion(tt,ch.slice(1),spb*.6,.018);
+   if(st%2===0&&st>0)pluck(tt,ch[(st/2)%4]+12,s16*1.6,.04); // harpe
+  } else if(style==="hiver"){
+   if(st===0)pad(tt,ch.map(m=>m+12),spb*4,.014);
+   if(st===0)bass(tt,root-12,spb*3.6,.18);
+   if(st%4===0)glock(tt,ch[(st/4)%4]+24,.045);
+   if(st%8===4)sleigh(tt,.02);
+  } else if(style==="foire"){
+   if(st%4===0)bass(tt,root-12+(st%8===4?7:0),s16*1.6,.32);
+   if(st%4===2)brass(tt,ch.slice(1).map(m=>m+12),s16*1.2,.02);
+   if(st===0||st===8)kick(tt,.25);if(st===4||st===12)snare(tt,.1);
+   hat(tt,st%2?.015:.03);
+  } else if(style==="intro"){
+   if(st===0)pad(tt,ch.map(m=>m+12),spb*4,.016);
+   if(st%4===0)pluck(tt,ch[(st/4)%4]+12,s16*2,.05);
+  } else if(style==="fin"){
+   if(st%4===0)bass(tt,root-12+[0,4,7,5][st/4],spb*.9,.3);
+   if(st===0||st===8)kick(tt,.28);if(st===4||st===12)snare(tt,.12);hat(tt,.025);
+   if(st%8===0)glock(tt,ch[2]+24,.06);if(st%4===2)brass(tt,ch.slice(1).map(m=>m+12),s16,.018);
+  } else if(style==="perdu"){
+   if(st===0)pad(tt,ch.map(m=>m+12),spb*4,.025);if(st===0)bass(tt,root-12,spb*3.6,.2);
+  }
+  // mélodie : croches
+  const half=spb16===12?6:8;
+  if(motif&&st%2===0&&style!=="perdu"){const deg=motif[(st/2)|0];if(deg!=null&&!(barIdx%4===3&&st>half)){
+   if(style==="hiver")glock(tt,root+deg+12,.05);else if(style==="automne")flute(tt,root+deg+12,s16*1.8,.045);else if(style==="ete")marimba(tt,root+deg+12,.07);else lead(tt,root+deg+12,s16*1.6,style==="foire"?.04:.04,style==="foire"?"square":"triangle");}}
+  if(style==="perdu"&&st%4===0&&motif){const deg=motif[(st/2)|0];if(deg!=null)lead(tt,root+deg+12,spb*.9,.03,"triangle");}
+  nextT+=s16;step++;
+ }
+}
+function play(s){
+ if(!init())return;resume();
+ if(style===s)return;
+ style=s;tempo={printemps:100,ete:112,automne:132,hiver:76,foire:124,intro:84,fin:128,perdu:62}[s]||96;
+ spb16=s==="automne"?12:16;
+ step=0;nextT=ctx.currentTime+.08;newSection();
+ if(!timer)timer=setInterval(schedule,25);
+}
+function stop(){style=null;}
+function setIntensity(x){intensity=Math.max(0,Math.min(1,x));}
+function soir(on){if(!ctx)return;musFilter.frequency.setTargetAtTime(on?1300:16000,ctx.currentTime,.4);}
+/* ---------------- ambiances ---------------- */
+function ambiance(kind){
+ if(!init())return;
+ for(const n of ambNodes){try{n.stop();}catch(e){}}ambNodes=[];clearInterval(ambTimer);ambTimer=null;ambKind=kind;
+ if(!kind)return;
+ const loop=(type,freq,q,vol)=>{const s=ctx.createBufferSource();s.buffer=noise();s.loop=true;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=ctx.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(ambBus);s.start();ambNodes.push(s);return g;};
+ if(kind==="pluie"||kind==="orage")loop("bandpass",1400,.6,kind==="orage"?.55:.35);
+ if(kind==="vent"){const g=loop("lowpass",420,.8,.45);const lfo=ctx.createOscillator();lfo.frequency.value=.15;const lg=ctx.createGain();lg.gain.value=.25;lfo.connect(lg);lg.connect(g.gain);lfo.start();ambNodes.push(lfo);}
+ if(kind==="neige"||kind==="brume")loop("lowpass",380,.6,.22);
+ if(kind==="canicule")loop("bandpass",4800,6,.12);
+ ambTimer=setInterval(()=>{if(!ctx||!soundOn)return;const t=ctx.currentTime+.05;
+  if(kind==="soleil"||kind==="pluie"&&Math.random()<.3){if(Math.random()<.55){const f=2200+Math.random()*1600;tone(ambBus,"sine",f,t,.06,.5,{glide:f*1.3,d:.05,s:.3});tone(ambBus,"sine",f*1.1,t+.1,.05,.4,{glide:f*.9,d:.05,s:.3});}}
+  if(kind==="orage"&&Math.random()<.18){nz(ambBus,t,1.6,1.4,"lowpass",220);tone(ambBus,"sine",70,t,.8,.9,{glide:40,d:.6,s:.3});}
+  if(kind==="lune"&&Math.random()<.6){for(let i=0;i<3;i++)tone(ambBus,"sine",4200,t+i*.06,.02,.25,{d:.02,s:.2});}
+  if(kind==="canicule"&&Math.random()<.4){for(let i=0;i<6;i++)nz(ambBus,t+i*.05,.04,.5,"bandpass",5200,8);}
+ },900);
+}
+/* ---------------- bruitages ---------------- */
+function sfx(name){
+ if(!ctx||!soundOn)return;const t=ctx.currentTime+.01;const B=sfxBus;
+ switch(name){
+  case"clic":tone(B,"sine",900,t,.02,.12,{d:.03,s:.1});break;
+  case"juste":[784,988,1175].forEach((f,i)=>tone(B,"triangle",f,t+i*.07,.09,.18,{d:.1,s:.5}));break;
+  case"faux":tone(B,"triangle",300,t,.18,.22,{glide:200,d:.15,s:.4});break;
+  case"presque":tone(B,"triangle",520,t,.08,.18);tone(B,"triangle",520,t+.12,.08,.18);break;
+  case"piece":[1568,2093].forEach((f,i)=>tone(B,"square",f,t+i*.06,.06,.1,{lp:5000,d:.05,s:.4}));break;
+  case"recolte":tone(B,"sine",420,t,.05,.3,{glide:900,d:.08,s:.2});nz(B,t,.12,.2,"bandpass",1800,1);break;
+  case"mutation":[0,4,7,12,16,19,24].forEach((d,i)=>tone(B,"sine",mtof(76+d),t+i*.05,.05,.12,{d:.3,s:.1,r:.3}));break;
+  case"fane":tone(B,"triangle",500,t,.5,.15,{glide:180,d:.3,s:.4});break;
+  case"perte":tone(B,"sawtooth",160,t,.6,.12,{glide:90,lp:600,d:.3,s:.5});nz(B,t,.4,.15,"lowpass",500);break;
+  case"plante":nz(B,t,.08,.25,"lowpass",400);tone(B,"sine",180,t,.08,.25,{glide:90,d:.06,s:.1});break;
+  case"pousse":[523,659,784].forEach((f,i)=>tone(B,"sine",f,t+i*.09,.05,.1,{d:.2,s:.1}));break;
+  case"achat":nz(B,t,.25,.2,"highpass",3000);[1047,1319,1568].forEach((f,i)=>tone(B,"sine",f,t+.1+i*.08,.1,.18,{d:.3,s:.1,r:.3}));break;
+  case"vente":tone(B,"square",1850,t,.05,.12,{lp:4000});tone(B,"sine",2093,t+.1,.05,.22,{d:.35,s:.1,r:.4});tone(B,"sine",2637,t+.18,.05,.22,{d:.4,s:.1,r:.5});break;
+  case"jour":[523,659,784,1047].forEach((f,i)=>tone(B,"triangle",f,t+i*.12,.12,.16));break;
+  case"ruban":[523,659,784,1047,784,1047].forEach((f,i)=>tone(B,"square",f,t+i*.1,.09,.08,{lp:2400}));break;
+  case"velo":for(let i=0;i<2;i++)tone(B,"sine",2400,t+i*.15,.04,.2,{d:.15,s:.1});break;
+  case"vie":[659,784,1047].forEach((f,i)=>tone(B,"triangle",f,t+i*.09,.1,.18));break;
+  case"tonnerre":nz(B,t,1.4,.5,"lowpass",250);break;
+  case"feu":nz(B,t,.6,.3,"lowpass",900);tone(B,"sine",180,t,.1,.25,{glide:60,d:.4,s:.1});break;
+ }
+}
+function setMusic(on){musicOn=on;if(musBus)musBus.gain.setTargetAtTime(on?.5:0,ctx.currentTime,.05);}
+function setSound(on){soundOn=on;if(master)master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.05);}
+return {init,resume,play,stop,setIntensity,soir,ambiance,sfx,setMusic,setSound,get musicOn(){return musicOn;},get soundOn(){return soundOn;},get style(){return style;}};
+})();
+
+/* ======================================================================
+   Mutation Garden — déroulé du jeu
+   ====================================================================== */
+(function(){
+"use strict";
+const VERSION="Version 1 · 29/11/2026";
+const $=id=>document.getElementById(id);
+const pan=$("pan");
+const COEF=[1,1.5,2.5],MAXP=[3,2,1],NIV=["Jeune pousse","Main verte","Botaniste"],NIVIC=["🌱","🌿","🌳"];
+const SAISONS=["Printemps","Été","Automne","Hiver"];
+const FOIRES=["Fête des Semis","Foire aux Géants","Concours des Courges","Grand Concours d'hiver"];
+const METEO=[["soleil","pluie"],["canicule","orage"],["vent","brume"],["neige","lune"]];
+const FMETEO=["soleil","soleil","soleil","neige"];
+const MUSIQUE=["printemps","ete","automne","hiver"];
+const TIERS=[["radis","carotte","laitue","tomate","fraise"],["potiron","tournesol","aubergine","melon"],["pasteque","pitaya"],["lanterne"]];
+const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}},del:k=>{try{localStorage.removeItem(k);}catch(e){}}};
+const TEST=location.hash==="#test";
+const AUTO=()=>TEST&&!window.MGslow;
+const wait=ms=>new Promise(r=>setTimeout(r,TEST?Math.min(ms,20):ms));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ---------------- répliques (tirées sans remise) ---------------- */
+const BANK={
+ irisOk:["Parfait ! Tu as l'œil du botaniste.","Exactement. Les probabilités ne mentent pas.","Bravo, raisonnement impeccable.","C'est ça ! Mendel aurait été fier de toi.","Très bien, on récolte !","Juste ! Tu prends le coup de main.","Impeccable. Le hasard n'a plus de secret pour toi.","Oui ! Belle maîtrise.","Bien vu. On passe à la cueillette !","Voilà une réponse qui pousse droit !","C'est exactement ce que j'aurais écrit.","Excellent, rien à redire."],
+ irisCorr:["Pas de souci, on reprend calmement :","Regarde, on décortique ensemble :","Je te montre, c'est plus simple qu'il n'y paraît :","On revient à la racine du problème :","Allez, petite leçon de jardinage mathématique :","Pas grave ! Voici le raisonnement :"],
+ irisA:["La parcelle A est prête. Avant de cueillir, une petite question :","Regarde ces belles pousses ! Dis-moi d'abord :","Avant la récolte, vérifions ton intuition :","On ne cueille pas au hasard… enfin si, justement ! Alors :","Voici le bilan de la parcelle. Réfléchis bien :","Mes notes de génétique disent ceci. Ta mission :"],
+ irisB:["Passons à la parcelle B !","Deuxième parcelle, deuxième énigme :","La parcelle B attend sa récolte :","Encore une, et la journée est bouclée :"],
+ sachaOk:["Et une récolte de plus !","Ça pousse !","Le potager me sourit.","Les probabilités, c'est ma spécialité !","Je commence à comprendre ce jardin.","Allez, on continue !"],
+ sachaKo:["Oups… je me suis emmêlé les racines.","Mince, il faut que je relise l'étiquette.","Pas mon meilleur calcul…","Je reprends ça tranquillement."],
+ nina:["Bonjour ! Graines toutes fraîches de ce matin !","Coucou ! J'ai pédalé vite, j'ai des nouveautés.","Salut ! Mon vélo-cargo déborde de sachets.","Bonjour bonjour ! Qui veut des graines ?","Me revoilà ! Il me reste un sachet surprise."],
+ ninaOk:["Bien joué ! Je te laisse le sachet, cadeau.","Exact ! Tu as l'œil, toi.","Parfait, j'aurais parié la même chose.","Bravo ! Tu peux garder ces graines."],
+ ninaKo:["Pas grave, ce n'est qu'un jeu de devinettes !","Raté, mais on reste copains·copines !","Ah, le hasard est taquin aujourd'hui."],
+ timDefi:["Défi ! J'ai une question qui me trotte dans la tête :","Hé ! Je parie que tu ne sais pas répondre à ça :","Sacha ! Sacha ! Écoute ma question :","J'ai inventé une énigme dans mon cahier :"],
+ timOk:["Trop fort ! Comment tu fais ?","Waouh, je note ça dans mon cahier !","Ouais ! Tu m'apprendras ?","Ça marche à tous les coups !"],
+ timKo:["Hé hé, je t'ai eu·e !","Pas grave, moi non plus je ne savais pas !","On cherche ensemble la prochaine fois ?"],
+ ondine:["Bonne chance ! Que la meilleure plante gagne.","J'ai bichonné mes plants toute la saison, tu vas voir !","Je suis nerveuse… et toi ?","Allez, on montre au jury ce qu'on sait faire !"],
+ ondineWin:["Bravo, c'est mérité ! Tu me donneras ton secret ?","Félicitations ! La prochaine fois, je ne te laisserai pas filer.","Superbe ! Ton potager est magnifique."],
+ ondineLose:["Hé hé, cette fois c'est pour moi ! À charge de revanche.","On était au coude à coude ! La prochaine sera la tienne.","Pas de chance pour toi cette fois, mais quel beau duel !"],
+ azadehOk:["Réponse exacte. Le jury apprécie !","Parfait, c'est noté sur ma fiche.","Remarquable ! Voilà une candidature sérieuse.","Exactement ce que le jury attendait.","Bravo, aucune hésitation."],
+ malikOk:["Pile ce que disent mes relevés !","Bien vu ! Ma station météo est d'accord.","Exact ! Tu ferais une super météorologue… ou un super météorologue !"],
+ azadeh:["Question du jury :","Le jury souhaite vérifier une chose :","Voyons si vous connaissez votre potager :","Pour départager les candidates et candidats :"],
+ pest:{0:"Une limace s'est invitée et des mauvaises herbes envahissent la parcelle !",1:"Des pucerons ont pris d'assaut la parcelle, et les mauvaises herbes en profitent !",2:"Une limace et des mauvaises herbes ont envahi la parcelle !",3:"Un campagnol a creusé ses galeries sous la parcelle !"}
+};
+let pools={};
+function line(k){if(!pools[k]||!pools[k].length)pools[k]=PR.shuffle(Math.random,BANK[k]);return pools[k].pop();}
+const MALIK={
+ soleil:["Grand soleil ce matin ! Les abeilles sont de sortie : les plantes « pollinisées » seront nombreuses.","Ciel bleu, vent faible : journée idéale pour jardiner !"],
+ pluie:["Averses toute la journée ! Avec la pluie, la mutation « mouillée » devient bien plus probable.","Pluie fine annoncée. Mes pluviomètres débordent… et vos plantes vont se mouiller !"],
+ canicule:["Alerte canicule ! Au soleil de plomb, la mutation « solaire » va fleurir.","Il fait une chaleur… Pensez à arroser, et guettez les plantes « solaires » !"],
+ orage:["Orage en approche ! Les éclairs rendent certaines plantes « électriques ».","Ciel noir à l'ouest… Mon baromètre plonge. Attention aux mutations « électriques » !"],
+ vent:["Coup de vent d'automne ! Accrochez vos chapeaux, les feuilles s'envolent.","Grand vent ce matin : ma girouette ne sait plus où donner de la tête !"],
+ brume:["Brume épaisse ce matin… On y voit à peine, mais les plantes adorent l'humidité.","Brouillard sur les jardins ! Avancez prudemment entre les allées."],
+ neige:["Il neige ! Le gel rend certaines plantes « givrées ».","Première neige de l'hiver : mes thermomètres sont sous zéro. Bonjour la mutation « givrée » !"],
+ lune:["Ce soir, pleine lune ! Les plantes « lumineuses » vont briller dans la nuit.","Nuit claire et pleine lune : un temps parfait pour les mutations « lumineuses »."]
+};
+const SAISON_TXT=[
+ "Le printemps s'éveille aux Jardins des Quatre-Vents. Les premières graines n'attendent que toi !",
+ "L'été arrive ! Bonne nouvelle : une troisième parcelle est désormais à toi.",
+ "L'automne colore les jardins. Les courges grossissent et les feuilles s'envolent.",
+ "L'hiver est là. Dernière saison avant le Grand Concours… et la Grande Serre qui attend."];
+/* ---------------- boutique ---------------- */
+const SHOP=[
+ {k:"t1",ic:"🌻",n:"Graines rares ■",d:"Potiron, tournesol, aubergine, melon : de nouvelles plantes, mieux payées à la vente.",p:30,tier:1},
+ {k:"t2",ic:"🍉",n:"Graines épiques ⬟",d:"Pastèque et pitaya. Il faut d'abord les graines rares.",p:50,tier:2,req:"t1"},
+ {k:"t3",ic:"🏮",n:"Lanterne-de-lune ★",d:"La plante légendaire des Quatre-Vents. Il faut d'abord les graines épiques.",p:70,tier:3,req:"t2"},
+ {k:"arrosoir",ic:"🚿",n:"Arrosoir doré",d:"Augmente un peu les chances de « dorée » lors des récoltes.",p:25},
+ {k:"engrais",ic:"🧪",n:"Engrais bio",d:"Augmente un peu les chances de « géante » lors des récoltes.",p:20},
+ {k:"ruche",ic:"🐝",n:"Ruche",d:"+1 pièce à chaque récolte réussie.",p:22},
+ {k:"panier",ic:"🧺",n:"Panier en osier",d:"Ventes du soir +20 %.",p:15},
+ {k:"epouvantail",ic:"🛡️",n:"Épouvantail",d:"Une fois par saison, il chasse le nuisible : pas de parcelle perdue.",p:35},
+ {k:"lanterne",ic:"🪔",n:"Lanternes de jardin",d:"Plus de mutations « lumineuses » en hiver, et le jardin brille le soir.",p:18}];
+const TOOLK=SHOP.map(x=>x.k);
+const PRIX=[1,1,2,3,4];
+/* ---------------- état ---------------- */
+let S=null,cur=null,busy=false,scn=null,calcAide=LS.get("mutationGarden_calcAide")==="1";
+function newState(cl,lv,ver,look){return {cl,lv,ver,look,season:0,day:0,parcels:MAXP[lv],coins:12,earned:0,tools:{},tier:0,rubans:0,nQ:0,nOK:0,nWrong:0,nFirst:0,streak:0,seed:1+Math.floor(Math.random()*65000),reprises:0,miss:{},scare:-1,herbJ:[]};}
+const nDays=()=>S.ver==="courte"?1:2;
+const nFoireQ=()=>S.ver==="courte"?2:3;
+/* ---------------- herbier (conservé d'une partie à l'autre) ---------------- */
+let HERB=new Set();try{HERB=new Set(JSON.parse(LS.get("mutationGarden_herbier")||"[]"));}catch(e){}
+function herbAdd(pk,muts){const k=muts.length?muts.map(m=>pk+":"+m):[pk+":"];let nw=[];for(const x of k)if(!HERB.has(x)){HERB.add(x);nw.push(x);}if(nw.length)LS.set("mutationGarden_herbier",JSON.stringify([...HERB]));return nw;}
+/* ---------------- code de reprise ---------------- */
+const ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const FIELDS=[["v",2],["cl",1],["lv",2],["ver",1],["look",1],["season",2],["day",2],["parcels",2],["coins",10],["earned",10],["tools",9],["rubans",3],["nQ",7],["nOK",7],["nWrong",8],["nFirst",7],["seed",16],["reprises",4]];
+function crc8(bits){let c=0;for(const b of bits){const x=((c>>7)&1)^b;c=((c<<1)&255);if(x)c^=0x07;}return c;}
+function encode(st){
+ const val={v:1,cl:st.cl==="2de"?1:0,lv:st.lv,ver:st.ver==="courte"?1:0,look:st.look==="sacha2"?1:0,season:st.season,day:st.day,parcels:st.parcels,coins:Math.min(1023,st.coins),earned:Math.min(1023,st.earned),tools:TOOLK.reduce((a,k,i)=>a|(st.tools[k]?1<<i:0),0),rubans:Math.min(7,st.rubans),nQ:Math.min(127,st.nQ),nOK:Math.min(127,st.nOK),nWrong:Math.min(255,st.nWrong),nFirst:Math.min(127,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises)};
+ const bits=[];for(const [k,n] of FIELDS)for(let i=n-1;i>=0;i--)bits.push((val[k]>>i)&1);
+ const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);
+ while(bits.length%5)bits.push(0);
+ let s="";for(let i=0;i<bits.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*2+bits[i+j];s+=ALPH[v];}
+ return "MG-"+s.match(/.{1,5}/g).join("-");
+}
+function decode(code){
+ let s=String(code||"").toUpperCase().replace(/^MG/,"").replace(/[\s-]/g,"").replace(/[IL]/g,"1").replace(/O/g,"0").replace(/U/g,"V");
+ const bits=[];for(const ch of s){const v=ALPH.indexOf(ch);if(v<0)return null;for(let j=4;j>=0;j--)bits.push((v>>j)&1);}
+ const total=FIELDS.reduce((a,f)=>a+f[1],0);if(bits.length<total+8)return null;
+ const data=bits.slice(0,total),c=bits.slice(total,total+8).reduce((a,b)=>a*2+b,0);
+ if(crc8(data)!==c)return null;
+ const val={};let p=0;for(const [k,n] of FIELDS){let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];val[k]=v;}
+ if(val.v!==1||val.lv>2||val.parcels<1||val.parcels>MAXP[val.lv]||val.day>2||(val.ver&&val.day>1))return null;
+ const st=newState(val.cl?"2de":"3e",val.lv,val.ver?"courte":"longue",val.look?"sacha2":"sacha");
+ Object.assign(st,{season:val.season,day:val.day,parcels:val.parcels,coins:val.coins,earned:val.earned,rubans:val.rubans,nQ:val.nQ,nOK:val.nOK,nWrong:val.nWrong,nFirst:val.nFirst,seed:val.seed||1,reprises:val.reprises});
+ TOOLK.forEach((k,i)=>{if(val.tools&(1<<i))st.tools[k]=1;});
+ st.tier=st.tools.t3?3:st.tools.t2?2:st.tools.t1?1:0;
+ return st;
+}
+function saveLocal(){if(!S)return;S.code=encode(S);LS.set("mutationGarden_sauvegarde",JSON.stringify(S));if(!TEST)toast("💾 Partie sauvegardée");}
+/* ---------------- interface : HUD, toasts ---------------- */
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200);}
+function hud(){
+ if(!S){$("hJour").textContent="Mutation Garden";$("hVies").innerHTML="";$("hCoins").textContent="";$("hRub").textContent="";$("bPause").hidden=true;$("bCalc").hidden=true;return;}
+ $("hJour").textContent=SAISONS[Math.min(3,S.season)]+" · "+(S.day<nDays()?"Jour "+(S.day+1):"Foire");
+ let v="";for(let i=0;i<MAXP[S.lv];i++)v+=i<S.parcels?"🌱":"<span class='vide'>🌱</span>";$("hVies").innerHTML=v;$("hVies").title="Parcelles saines (vies)";
+ $("hCoins").textContent="🪙 "+S.coins;$("hRub").textContent=S.rubans?"🎀 "+S.rubans:"";$("bPause").hidden=false;$("bCalc").hidden=!calcAide;
+}
+function sonBtns(){$("bMus").classList.toggle("off",!SND.musicOn);$("bSon").classList.toggle("off",!SND.soundOn);}
+$("bMus").onclick=()=>{SND.init();SND.setMusic(!SND.musicOn);LS.set("mutationGarden_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
+$("bSon").onclick=()=>{SND.init();SND.setSound(!SND.soundOn);LS.set("mutationGarden_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
+{const v=LS.get("mutationGarden_son");if(v){SND.setMusic(v[0]==="1");SND.setSound(v[1]==="1");}sonBtns();}
+$("bPause").onclick=()=>pause();
+$("bCalc").onclick=()=>$("calc").classList.toggle("on");
+/* ---------------- diorama ---------------- */
+function draw(st){scn=st;$("dio").innerHTML=ART.scene(st);}
+function drawFigs(){const g=document.getElementById("figL");if(g&&scn)g.innerHTML=ART.figuresSVG(scn);}
+function fig(key){return scn&&scn.figs?scn.figs.find(f=>f.key===key):null;}
+function emo(key,e,ms){const f=fig(key);if(!f)return;f.emo=e;drawFigs();if(ms){clearTimeout(f._t);f._t=setTimeout(()=>{if(f.emo===e){f.emo="neutre";drawFigs();}},ms);}}
+function tween(f,to,ms){
+ return new Promise(res=>{
+  if(!f)return res();
+  if(TEST){f.x=to[0];f.y=to[1];f.walk=null;drawFigs();return res();}
+  const x0=f.x,y0=f.y,t0=performance.now();
+  (function fr(now){const k=Math.min(1,(now-t0)/ms);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f.x=x0+(to[0]-x0)*e;f.y=y0+(to[1]-y0)*e;f.walk=k<1?(now-t0)/500:null;drawFigs();if(k<1)requestAnimationFrame(fr);else res();})(t0);
+ });}
+function titre(t,sub,ms){const e=$("titre");e.innerHTML=`<span>${t}${sub?`<small>${sub}</small>`:""}</span>`;e.classList.add("on");return wait(ms||1800).then(()=>e.classList.remove("on"));}
+function scrPos(x,y,z){const p=ART.P(x,y,z||0);return [p[0]/9.6,p[1]/5.4];}
+function coinsFx(n,at){
+ if(n<=0)return Promise.resolve();
+ const pp=scrPos(at[0],at[1],at[2]||4);const fx=$("fx");const els=[];
+ for(let i=0;i<n;i++){const c=document.createElement("div");c.className="coin";c.textContent="✿";
+  const ang=-Math.PI/2+(i-(n-1)/2)*0.45;const r=7+Math.random()*3;
+  c.style.left=(pp[0]+Math.cos(ang)*r)+"%";c.style.top=(pp[1]+Math.sin(ang)*r*1.4)+"%";c.style.animationDelay=(i*60)+"ms";
+  c.style.setProperty("--dx",(-pp[0]*0.9+30)+"vw");c.style.setProperty("--dy","-40vh");
+  fx.appendChild(c);els.push(c);}
+ return new Promise(res=>{let left=n;const take=c=>{if(c.got)return;c.got=1;c.classList.add("got");SND.sfx("piece");setTimeout(()=>c.remove(),600);if(--left===0)res();};
+  els.forEach(c=>c.onclick=()=>take(c));setTimeout(()=>els.forEach((c,i)=>setTimeout(()=>take(c),i*70)),TEST?10:2400);});
+}
+function chip(x,y,z,text,col){const p=scrPos(x,y,z);const c=document.createElement("div");c.className="chip";c.style.left=p[0]+"%";c.style.top=p[1]+"%";c.style.color=col||"#2f6a3a";c.innerHTML=text;$("fx").appendChild(c);setTimeout(()=>c.remove(),2700);}
+/* ---------------- calculatrice ---------------- */
+(function(){const g=$("calcG");const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","C","⌫","+","="];
+ g.innerHTML=K.map(k=>`<button class="${"÷×−+".includes(k)?"o":k==="="?"e":k==="C"?"c":""}">${k}</button>`).join("");
+ const inp=$("calcIn"),res=$("calcRes");
+ function evalc(s){s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s/g,"");let i=0;
+  function num(){let m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
+  function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}return num();}
+  function mul(){let v=fac();while(s[i]==="*"||s[i]==="/"){const o=s[i++];const w=fac();v=o==="*"?v*w:v/w;}return v;}
+  function add(){let v=mul();while(s[i]==="+"||s[i]==="-"){const o=s[i++];const w=mul();v=o==="+"?v+w:v-w;}return v;}
+  const v=add();if(i<s.length)throw 0;return v;}
+ function calc(){try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+PR.fmt(Math.round(v*1e8)/1e8):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}}
+ g.onclick=e=>{const k=e.target.textContent;if(e.target.tagName!=="BUTTON")return;
+  if(k==="C"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();else inp.value+=k;inp.focus();};
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();calc();}if(e.key==="Escape"){inp.value="";res.textContent="";}e.stopPropagation();});
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷");});
+ $("calcX").onclick=()=>$("calc").classList.remove("on");
+})();
+/* ---------------- dialogues ---------------- */
+const me=()=>S?S.look:"sacha";
+function nomDe(k){return k==="pique"?"Pique":ART.CH[k]?ART.CH[k].nom:k;}
+function accord(t){return String(t).replace(/(\p{L})·(\p{L}+)/gu,"$1");}
+function dlg(who,e,text){
+ const pt=who==="pique"?ART.piquePortrait():ART.portrait(who,e||"neutre",S?Math.min(3,S.season):0);
+ return `<div class="dlg"><div class="ptw">${pt}</div><div class="bub"><span class="nm">${nomDe(who)}</span>${text}</div></div>`;}
+function say(who,e,text,btn,extra){
+ return new Promise(res=>{
+  pan.innerHTML=dlg(who,e,text)+(extra||"")+`<div class="btns"><button class="b pri" id="suite">${btn||"Suite →"}</button></div>`;
+  const b=$("suite");b.focus({preventScroll:true});b.onclick=()=>{SND.sfx("clic");res();};
+  const cp=$("cp");if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(S.code);toast("Code copié !");}catch(e){}};
+  if(AUTO())setTimeout(res,5);
+ });}
+/* ---------------- question ---------------- */
+function rappelVisible(tries){return S.lv===0||(S.lv===1&&tries>=1)||(S.lv===2&&tries>=2);}
+function ask(q,ctx){
+ return new Promise(res=>{
+  cur={q,ctx,tries:0,t0:performance.now(),done:false,res};
+  window.MG&&(window.MG.q=q);
+  const N=PR.NOTIONS[q.notion]||["",""];
+  let h="";
+  if(ctx.intro)h+=dlg(ctx.who,ctx.emo||"neutre",ctx.intro);
+  h+=`<div class="qcard"><span class="tries" id="tries"></span><span class="prompt">${q.prompt}</span>`;
+  if(q.visual&&q.visual.html)h+=`<div class="vis">${q.visual.html}</div>`;
+  h+=`<div class="rap ${rappelVisible(0)?"on":""}" id="rap">📘 <b>${N[0]}</b> — ${PR.T(N[1])}</div>`;
+  if(q.kind==="qcm")h+=`<div class="qcm">${q.choices.map((c,i)=>`<button class="b" data-i="${i}">${i+1}. ${c}</button>`).join("")}</div>`;
+  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse" placeholder="ex. 3/4"><button class="b pri" id="valid">Valider</button><span class="u">fraction, décimal ou %</span></div>`;
+   h+=`<div class="pad" id="pad">${["7","8","9","/","⌫","4","5","6",",","C","1","2","3","%","","0"].map(k=>k?`<button class="${k==="C"||k==="⌫"?"c":"/,%".includes(k)?"op":""}">${k}</button>`:"<span></span>").join("")}<button class="ok" style="grid-column:span 4">OK</button></div>`;}
+  if(ctx.ondine)h+=ctx.ondine;
+  h+=`</div><div class="fb" id="fb"></div><div id="after"></div>`;
+  pan.innerHTML=h;
+  triesUI();
+  if(q.kind==="qcm")pan.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>submit(b.dataset.i,b));
+  else{const inp=$("rep");
+   if(matchMedia("(pointer:coarse)").matches)inp.setAttribute("inputmode","none");
+   inp.focus({preventScroll:true});
+   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit(inp.value);}});
+   $("valid").onclick=()=>submit(inp.value);
+   $("pad").onclick=e=>{if(e.target.tagName!=="BUTTON")return;const k=e.target.textContent;SND.sfx("clic");
+    if(k==="OK")return submit(inp.value);if(k==="C")inp.value="";else if(k==="⌫")inp.value=inp.value.slice(0,-1);else inp.value+=k;};}
+ });
+}
+function triesUI(){const t=$("tries");if(!t||!cur)return;let h="Essais ";for(let i=0;i<3;i++)h+=`<i class="${i<cur.tries?"used":""}"></i>`;t.innerHTML=h;}
+function setFane(bed,lvl){if(!scn||bed==null||!scn.beds[bed]||!scn.beds[bed].plants)return;scn.beds[bed].plants.forEach(p=>{if(p)p.fane=lvl;});draw(scn);}
+function submit(v,btn){
+ if(!cur||cur.done||busy)return;
+ const q=cur.q;const r=PR.check(q,v);const fb=$("fb");
+ if(r.res==="invalide"){fb.className="fb mid";fb.innerHTML=r.msg;return;}
+ if(r.res==="presque"){fb.className="fb mid";fb.innerHTML="🤏 "+r.msg;SND.sfx("presque");return;}
+ if(r.res==="ok"){cur.done=true;if(btn)btn.classList.add("good");return success();}
+ cur.tries++;S.nWrong++;triesUI();SND.sfx("faux");if(btn){btn.classList.add("bad");btn.disabled=true;}
+ emo(me(),"grimace",1500);
+ if(cur.ctx.bed!=null&&cur.tries<3){setFane(cur.ctx.bed,cur.tries);SND.sfx("fane");}
+ if(cur.tries<3){fb.className="fb ko";fb.innerHTML="❌ "+r.msg+(cur.tries===1&&cur.ctx.bed!=null?" <i>(la plante commence à faner…)</i>":"")+(cur.tries===2?" <b>Dernier essai !</b>":"");
+  if(rappelVisible(cur.tries))$("rap").classList.add("on");
+  const inp=$("rep");if(inp){inp.select();inp.focus({preventScroll:true});}
+  return;}
+ cur.done=true;return fail(r.msg);
+}
+/* tirage réel des mutations */
+function sampleOut(q){
+ const W=scn?scn.weather:"soleil";
+ let out=q.draw&&q.draw.out;
+ if(!out){const met={soleil:S.season===0?"pollinisee":null,pluie:"mouillee",canicule:"solaire",orage:"electrique",vent:null,brume:"mouillee",neige:"givree",lune:"lumineuse"}[W];
+  out=null;const r=Math.random();let m=[];if(r<.1)m.push("doree");else if(r<.13)m.push("arc");else if(r<.18)m.push("argentee");if(Math.random()<.15&&S.season!==3)m.push("geante");if(met&&Math.random()<.25)m.push(met);return bonus(m);}
+ let r=Math.random(),acc=0;for(const o of out){acc+=o.p;if(r<acc)return bonus(o.muts.slice());}
+ return bonus([]);
+}
+function bonus(m){
+ const col=m.some(x=>["doree","arc","argentee"].includes(x));
+ if(S.tools.arrosoir&&!col&&Math.random()<.06)m.push("doree");
+ if(S.tools.engrais&&!m.includes("geante")&&S.season!==3&&Math.random()<.06)m.push("geante");
+ if(S.tools.lanterne&&S.season===3&&!m.includes("lumineuse")&&Math.random()<.12)m.push("lumineuse");
+ return m;
+}
+function prixPlante(pk,muts){let p=PRIX[PR.PLANTES[pk].r];for(const m of muts)p*=PR.MUTS[m].x;return Math.max(1,Math.round(p));}
+async function harvest(bed,q){
+ const b=scn.beds[bed];if(!b||!b.plants)return "";
+ const sp=ART.bedSpots(bed);let html=`<div class="recolte">`;let anyMut=false;let nwAll=[];let cnt={};
+ b.plants.forEach((pl,k)=>{if(!pl)return;pl.fane=0;pl.muts=sampleOut(q);if(pl.muts.length)anyMut=true;
+  const nw=herbAdd(pl.pk,pl.muts);nwAll=nwAll.concat(nw);const price=prixPlante(pl.pk,pl.muts);S.dayStats.sales+=price;S.dayStats.plants++;
+  const key=pl.muts.length?pl.muts.map(m=>PR.adj(m,PR.PLANTES[pl.pk].f)).join(" + "):"sans mutation";cnt[key]=(cnt[key]||0)+1;
+  html+=`<div class="pl ${nw.length?"new":""}">${ART.plantCard(pl.pk,pl.muts)}${pl.muts.length?pl.muts.map(m=>PR.mutLabel(m,PR.PLANTES[pl.pk].f)).join(" ")+"":"normale"}${nw.length?"<br><b style='color:#c98a00'>Nouveau !</b>":""}</div>`;});
+ html+=`</div>`;
+ draw(scn);SND.sfx(anyMut?"mutation":"recolte");
+ b.plants.forEach((pl,k)=>{if(pl&&pl.muts.length)setTimeout(()=>chip(sp[k][0],sp[k][1],4.5,"✨ "+pl.muts.map(m=>PR.mutLabel(m,PR.PLANTES[pl.pk].f)).join(" "),PR.MUTS[pl.muts[0]].c),k*180);});
+ S.herbJ=S.herbJ.concat(nwAll);S.dayStats.newHerb+=nwAll.length;
+ const resume=Object.entries(cnt).map(([k,n])=>`${n} ${k}`).join(", ");
+ return `<p class="small"><b>Ta récolte :</b> ${resume}.${nwAll.length?` <b>${nwAll.length} nouvelle${nwAll.length>1?"s":""} carte${nwAll.length>1?"s":""}</b> dans l'herbier !`:""}</p>`+html;
+}
+async function success(){
+ const q=cur.q,ctx=cur.ctx;
+ S.nQ++;S.nOK++;if(cur.tries===0){S.nFirst++;S.streak++;}else S.streak=0;
+ const el=(performance.now()-cur.t0)/1000;
+ let n=[5,3,2][cur.tries];const extra=[];
+ if(el<45){n+=2;extra.push("rapidité +2");}
+ if(S.streak>=3){n+=1;extra.push("série +1");}
+ if(ctx.bed!=null&&S.tools.ruche){n+=1;extra.push("ruche +1");}
+ S.coins+=n;S.earned+=n;if(S.dayStats)S.dayStats.coins+=n;
+ if(ctx.foire)ctx.foire.me+=[3,2,1][cur.tries];
+ SND.sfx("juste");emo(me(),"joie",2500);if(ctx.who&&ctx.who!==me())emo(ctx.who,"joie",2500);
+ const fb=$("fb");fb.className="fb ok";
+ fb.innerHTML=`✅ <b>${nomDe(ctx.who||"iris")} :</b> « ${accord(ctx.okLine||line("irisOk"))} »<br><span class="small">+${n} pièces${extra.length?" ("+extra.join(", ")+")":""}</span>`;
+ pan.querySelectorAll(".pad button,#valid,.qcm button").forEach(b=>b.disabled=true);
+ let rec="";if(ctx.bed!=null){await wait(300);rec=await harvest(ctx.bed,q);}
+ if(ctx.seedGift){const pk=q.draw&&q.draw.seed;if(pk){rec=`<p class="small">🎁 Nina t'offre le sachet : graines de ${PR.PLANTES[pk].n} pour la saison !</p>`;}}
+ const after=$("after");after.innerHTML=rec+`<div class="btns"><button class="b pri" id="suite">Suite →</button><button class="b ghost" id="voir">Voir la correction</button></div>`;
+ $("voir").onclick=()=>{$("voir").remove();after.insertAdjacentHTML("beforeend",`<div class="corr">${q.corr}</div>`);};
+ hud();
+ const at=ctx.bed!=null?ART.SPOTS.coin[ctx.bed]:[15,18,5];
+ const p=coinsFx(n,at);
+ await new Promise(r=>{$("suite").onclick=r;$("suite").focus({preventScroll:true});if(AUTO())setTimeout(r,5);});
+ await p;
+ cur.res({ok:true,tries:cur.tries});
+}
+async function fail(msg){
+ const q=cur.q,ctx=cur.ctx;
+ S.nQ++;S.streak=0;S.miss[q.notion]=(S.miss[q.notion]||0)+1;
+ emo(me(),"triste",3000);
+ const fb=$("fb");fb.className="fb ko";fb.innerHTML="❌ "+msg;
+ let cons="";
+ if(ctx.risk){
+  if(S.tools.epouvantail&&S.scare!==S.season){S.scare=S.season;cons=`🛡️ Ton épouvantail chasse le nuisible : la parcelle est sauvée (une fois par saison). La récolte est perdue.`;if(ctx.bed!=null&&scn.beds[ctx.bed])scn.beds[ctx.bed].plants=[];draw(scn);}
+  else{S.parcels--;SND.sfx("perte");if(ctx.bed!=null&&scn.beds[ctx.bed]){scn.beds[ctx.bed].state="herbes";draw(scn);}if(ctx.foire)ctx.foire.lost=true;S.dayStats&&(S.dayStats.lost++);
+   cons=`🐌 ${BANK.pest[S.season]} <b>Une parcelle saine de moins.</b>`;}
+ } else if(ctx.bed!=null&&scn.beds[ctx.bed]){scn.beds[ctx.bed].plants=[];draw(scn);}
+ if(ctx.seedGift)cons="Nina garde son sachet surprise… pour cette fois ! (Pas de parcelle perdue au marché.)";
+ const after=$("after");
+ after.innerHTML=dlg("iris","neutre",`${line("irisCorr")}<div class="corr">${q.corr}</div>`)+(cons?`<p>${cons}</p>`:"")+`<div class="btns"><button class="b pri" id="suite">Compris →</button></div>`;
+ pan.querySelectorAll(".pad button,#valid,.qcm button").forEach(b=>b.disabled=true);
+ hud();
+ await new Promise(r=>{$("suite").onclick=r;$("suite").focus({preventScroll:true});if(AUTO())setTimeout(r,5);});
+ cur.res({ok:false,tries:3});
+}
+/* ---------------- questions du plan ---------------- */
+function plantsCtx(r){
+ const all=[];for(let t=0;t<=S.tier;t++)all.push(...TIERS[t]);
+ if(S.tier>0&&r<.55){const top=TIERS[S.tier].concat(S.tier>1?TIERS[S.tier-1]:[]);return top.length>=3?top:top.concat(TIERS[0].slice(0,3));}
+ return all;
+}
+function makeQ(slot,salt){
+ const day=S.day<nDays()?S.day:2;
+ const r=PR.rng(S.seed+S.season*31+day*7+slot)();
+ return PR.make(S.cl,S.lv,S.season,day,slot,S.seed,{plants:plantsCtx(r),salt:salt||0});
+}
+/* ---------------- déroulé ---------------- */
+function baseScene(extra){
+ const st=Object.assign({season:S.season,weather:METEO[S.season][Math.min(S.day,1)],time:"jour",nbBeds:S.season>=1?3:2,beds:[{plants:[]},{plants:[]},{plants:deco()}],figs:[{key:me(),x:ART.SPOTS.sacha[0],y:ART.SPOTS.sacha[1],emo:"neutre"},{key:"iris",x:ART.SPOTS.iris[0],y:ART.SPOTS.iris[1],emo:"neutre"}],pique:ART.SPOTS.pique,lanternes:false},extra||{});
+ return st;
+}
+function deco(){const pk=TIERS.slice(0,S.tier+1).flat();const r=PR.rng(S.seed+S.season*5+S.day);return [0,1,2,3,4,5].map(()=>({pk:pk[Math.floor(r()*pk.length)],muts:r()<.3?[pick(["doree","geante","arc"])]:[],stage:1}));}
+async function runGame(){
+ while(S.season<4){
+  if(S.day===0)await seasonIntro();
+  let r;
+  if(S.day<nDays())r=await runDay();else r=await runFoire();
+  if(r==="perdu")return;
+  if(S.day>=nDays()){S.season++;S.day=0;}else S.day++;
+ }
+ await victory();
+}
+async function seasonIntro(){
+ SND.play(MUSIQUE[S.season]);
+ draw(baseScene({beds:[{plants:[]},{plants:[]},{plants:deco()}]}));
+ await titre(SAISONS[S.season],["Les premières pousses","Chaleur et orages","Vent et brume","Neige et pleine lune"][S.season],2000);
+ await say("iris",S.season===3?"concentre":"joie",SAISON_TXT[S.season]);
+}
+async function runDay(){
+ hud();S.dayStats={coins:0,sales:0,plants:0,newHerb:0,lost:0};
+ saveLocal();
+ const W=METEO[S.season][S.day];
+ const st=baseScene({weather:W});draw(st);
+ SND.play(MUSIQUE[S.season]);SND.soir(false);SND.ambiance(W);
+ SND.sfx("jour");
+ await titre(SAISONS[S.season]+" · Jour "+(S.day+1),{soleil:"☀️ Soleil",pluie:"🌧️ Pluie",canicule:"🔥 Canicule",orage:"⛈️ Orage",vent:"🍂 Grand vent",brume:"🌫️ Brume",neige:"❄️ Neige",lune:"🌕 Pleine lune"}[W],1800);
+ // bulletin de Malik + code
+ st.figs.push({key:"malik",x:ART.SPOTS.malik[0],y:ART.SPOTS.malik[1],emo:"neutre"});drawFigs();
+ await say("malik","neutre",pick(MALIK[W]),"Au marché →",S.ver==="longue"?`<p class="small">Code de reprise (pour continuer sur un autre ordinateur) :</p><span class="code">${S.code}</span> <button class="b ghost" id="cp">Copier</button>`:"");
+ st.figs=st.figs.filter(f=>f.key!=="malik");drawFigs();
+ // marché de Nina
+ await marche();
+ // plantation
+ const qa=makeQ(1),qb=makeQ(2);
+ const pa=(qa.draw&&qa.draw.plant)||pick(plantsCtx(.9)),pb=(qb.draw&&qb.draw.plant)||pick(plantsCtx(.2));
+ st.beds[0]={plants:Array.from({length:6},()=>({pk:pa,muts:[],stage:0}))};st.beds[1]={plants:Array.from({length:6},()=>({pk:pb,muts:[],stage:0}))};
+ await grow(st,[0,1]);
+ // récolte A
+ st.focusBed=0;draw(st);const s0=fig(me());await tween(s0,ART.SPOTS.bedFront[0],1000);
+ let r=await ask(qa,{who:"iris",emo:"neutre",intro:line("irisA"),risk:true,bed:0});
+ st.focusBed=null;draw(st);
+ if(S.parcels<=0)return defeat();
+ // récolte B (Iris, Tim ou Malik)
+ let who="iris",intro=line("irisB"),okLine=null;
+ if(["arbreCond","totale","condTree"].includes(qb.gen))who="malik",intro="Mes relevés météo peuvent t'aider pour la parcelle B :";
+ else if(S.day===1||qb.gen==="auMoins"||(S.ver==="courte"&&S.season%2===1)){who="tim";intro=line("timDefi");okLine=line("timOk");}
+ if(who!=="iris")st.figs.push({key:who,x:ART.SPOTS[who][0],y:ART.SPOTS[who][1],emo:"neutre"});
+ st.focusBed=1;draw(st);await tween(fig(me()),ART.SPOTS.bedFront[1],1000);
+ if(who==="malik")okLine=line("malikOk");
+ r=await ask(qb,{who,emo:who==="tim"?"joie":"neutre",intro,risk:true,bed:1,okLine});
+ if(!r.ok&&who==="tim")emo("tim","triste",2000);
+ st.focusBed=null;st.figs=st.figs.filter(f=>f.key!=="tim"&&f.key!=="malik");draw(st);
+ if(S.parcels<=0)return defeat();
+ await soir(st);
+ return "ok";
+}
+async function grow(st,beds){
+ SND.sfx("plante");
+ const s=fig(me());if(s){await tween(s,ART.SPOTS.bedFront[0],900);}
+ for(const k of [.15,.4,.65,1]){beds.forEach(b=>st.beds[b].plants.forEach(p=>p.stage=k));draw(st);SND.sfx("pousse");await wait(450);}
+}
+async function marche(){
+ const st=scn;const nina={key:"nina",x:ART.SPOTS.entry[0],y:ART.SPOTS.entry[1],emo:"joie"};st.figs.push(nina);st.velo=[11,24.5];drawFigs();SND.sfx("velo");
+ await tween(nina,ART.SPOTS.nina,1400);
+ await shop();
+ const q=makeQ(0);
+ const r=await ask(q,{who:"nina",emo:"joie",intro:line("nina")+" Mon <b>sachet surprise</b> est pour toi si tu réponds juste !",risk:false,seedGift:true,okLine:line("ninaOk")});
+ emo("nina",r.ok?"joie":"surprise",1500);
+ if(r.ok){S.coins+=2;hud();}
+ await tween(nina,ART.SPOTS.entry,1200);st.figs=st.figs.filter(f=>f!==nina);st.velo=null;draw(st);
+}
+function shop(){
+ return new Promise(res=>{
+  function render(){
+   let h=dlg("nina","joie",`Tu as <b>🪙 ${S.coins}</b> pièces. Que veux-tu acheter ?`)+`<div class="shop">`;
+   for(const u of SHOP){const own=!!S.tools[u.k];const lock=u.req&&!S.tools[u.req];
+    h+=`<div class="it ${own?"owned":""}"><span class="ic">${u.ic}</span><span class="tx"><b>${u.n}</b><br>${u.d}</span>${own?`<span class="small">✔ acquis</span>`:`<span class="pr">🪙 ${u.p}</span><button class="b" data-k="${u.k}" ${S.coins<u.p||lock?"disabled":""}>Acheter</button>`}</div>`;}
+   h+=`</div><div class="btns"><button class="b pri" id="suite">Merci, Nina →</button></div>`;
+   pan.innerHTML=h;
+   pan.querySelectorAll(".shop button[data-k]").forEach(b=>b.onclick=()=>{const u=SHOP.find(x=>x.k===b.dataset.k);if(S.coins<u.p)return;S.coins-=u.p;S.tools[u.k]=1;if(u.tier)S.tier=Math.max(S.tier,u.tier);SND.sfx("achat");hud();toast(u.ic+" "+u.n+" !");render();});
+   $("suite").onclick=()=>{SND.sfx("clic");res();};if(AUTO())setTimeout(res,5);
+  }
+  render();
+ });
+}
+async function soir(st){
+ SND.soir(true);st.time="soir";st.lanternes=!!S.tools.lanterne||HERB.size>=15;st.beds[0].plants=[];st.beds[1].plants=[];draw(st);
+ const bonusP=S.tools.panier?Math.round(S.dayStats.sales*.2):0;const ventes=S.dayStats.sales+bonusP;
+ S.coins+=ventes;hud();if(ventes)SND.sfx("vente");
+ await new Promise(res=>{
+  pan.innerHTML=`<h2>🌇 Fin de journée</h2><div class="bilan"><div><span>Plantes récoltées</span><b>${S.dayStats.plants}</b></div><div><span>Ventes au stand${bonusP?" (panier +20 %)":""}</span><b>🪙 ${ventes}</b></div><div><span>Pièces gagnées en répondant</span><b>🪙 ${S.dayStats.coins}</b></div><div><span>Nouvelles cartes d'herbier</span><b>${S.dayStats.newHerb}</b></div><div><span>Parcelles saines</span><b>${"🌱".repeat(S.parcels)}</b></div></div>`+
+   (S.dayStats.lost?"":`<p>🌟 Aucune plante perdue aujourd'hui, bravo !</p>`)+`<div class="btns"><button class="b pri" id="suite">${S.day+1<nDays()?"Au lit, à demain →":"En route pour la foire →"}</button><button class="b ghost" id="herb">📗 Herbier</button></div>`;
+  $("herb").onclick=herbier;$("suite").onclick=res;if(AUTO())setTimeout(res,5);});
+}
+async function runFoire(){
+ hud();S.dayStats={coins:0,sales:0,plants:0,newHerb:0,lost:0};
+ saveLocal();
+ const W=FMETEO[S.season];
+ const st=baseScene({weather:W,foire:true,figs:[{key:me(),x:ART.SPOTS.foireSacha[0],y:ART.SPOTS.foireSacha[1],emo:"neutre"},{key:"ondine",x:ART.SPOTS.foireOndine[0],y:ART.SPOTS.foireOndine[1],emo:"joie"},{key:"azadeh",x:ART.SPOTS.foireAzadeh[0],y:ART.SPOTS.foireAzadeh[1],emo:"neutre"},{key:"iris",x:ART.SPOTS.iris[0],y:ART.SPOTS.iris[1],emo:"joie"},{key:"tim",x:ART.SPOTS.tim[0]+2,y:ART.SPOTS.tim[1]+3,emo:"joie"}]});
+ draw(st);SND.play("foire");SND.ambiance(W==="neige"?"neige":null);SND.sfx("ruban");
+ await titre(FOIRES[S.season],S.season===3?"La finale !":"Concours de saison",2000);
+ await say("azadeh","joie",`Bienvenue à la ${FOIRES[S.season]} ! Chaque candidate et chaque candidat présente sa plus belle parcelle. Le jury pose ${nFoireQ()} questions : le meilleur ruban gagne !`);
+ await say("ondine","joie",line("ondine"));
+ const F={me:0,ond:0,lost:false};const nq=nFoireQ();
+ for(let i=0;i<nq;i++){
+  const q=makeQ(i);const pk=(q.draw&&(q.draw.plant||q.draw.seed))||pick(plantsCtx(.5));
+  st.beds[0]={plants:Array.from({length:6},()=>({pk,muts:[],stage:1}))};st.focusBed=0;draw(st);
+  const ondPts=[3,3,3,3,3,2,2,2,1,0][Math.floor(Math.random()*10)]-(S.lv===0?1:0);F.ond+=Math.max(0,ondPts);
+  const bar=(lab,v,cls)=>`<div class="ond"><span style="width:70px">${lab}</span><span class="bar ${cls||""}"><i style="width:${Math.min(100,v/(nq*3)*100)}%"></i></span><b>${v}</b></div>`;
+  const r=await ask(q,{who:"azadeh",emo:"neutre",okLine:line("azadehOk"),intro:`${line("azadeh")} <span class="small">(question ${i+1} / ${nq})</span>`,risk:true,bed:0,foire:F,ondine:bar("Toi",F.me,"me")+bar("Ondine",F.ond-Math.max(0,ondPts))});
+  st.focusBed=null;
+  if(S.parcels<=0)return defeat();
+  emo("ondine",ondPts>=2?"joie":"grimace",1500);
+ }
+ const gagne=F.me>=F.ond;
+ st.beds[0].plants=[];draw(st);
+ if(gagne){S.rubans++;SND.sfx("ruban");emo(me(),"joie",3000);emo("ondine","surprise",2500);}else{emo("ondine","joie",3000);}
+ let bon="";
+ const vf=S.dayStats.sales+(S.tools.panier?Math.round(S.dayStats.sales*.2):0);if(vf){S.coins+=vf;bon+=`<p>🧺 Les plantes présentées au jury sont vendues : <b>+${vf} pièces</b>.</p>`;}
+ if(!F.lost&&S.parcels<MAXP[S.lv]){S.parcels++;SND.sfx("vie");bon+=`<p>🌱 Aucune plante perdue pendant la foire : <b>une parcelle refleurit</b> !</p>`;}
+ hud();
+ await say(gagne?"azadeh":"ondine",gagne?"joie":"joie",gagne?`Le jury décerne le <b>ruban d'or 🎀</b> à Sacha ! (${F.me} points contre ${F.ond} pour Ondine.)<br>${accord(line("ondineWin"))}`:`Ruban d'or pour Ondine (${F.ond} points contre ${F.me}). ${line("ondineLose")} <br><i>Sacha reçoit le ruban d'argent.</i>`,S.season<3?"Saison suivante →":"Résultats →",bon);
+ return "ok";
+}
+/* ---------------- fin de partie ---------------- */
+function precision(){const t=S.nOK+S.nWrong;return t?S.nOK/t:0;}
+function score(win){return Math.round((S.earned*50+S.rubans*200+(win?1000:0)+S.parcels*200)*COEF[S.lv]*(0.5+0.5*precision()));}
+async function victory(){LS.del("mutationGarden_sauvegarde");await playScene("fin");endScreen(true);}
+async function defeat(){LS.del("mutationGarden_sauvegarde");S.parcels=0;await playScene("perdu");endScreen(false);return "perdu";}
+function endScreen(win){
+ const sc=score(win);const key="mutationGarden_record_"+S.cl+"_"+S.lv+"_"+S.ver;const old=+(LS.get(key)||0);const rec=sc>old;if(rec)LS.set(key,sc);
+ const miss=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).map(([k])=>PR.NOTIONS[k]?PR.NOTIONS[k][0]:k);
+ SND.play(win?"fin":"perdu");SND.ambiance(null);
+ hud();$("bPause").hidden=true;
+ pan.innerHTML=`<h1>${win?"🎉 La Grande Serre brille !":"🌧️ Le jardin s'endort…"}</h1><p>${win?"Ton herbier a rallumé la Grande Serre des Quatre-Vents. Les jardins n'avaient jamais été aussi beaux !":"Les mauvaises herbes ont gagné cette saison. Mais Iris l'a dit : le printemps revient toujours !"}</p>
+ <div class="bilan"><div><span>Classe · niveau · version</span><b>${S.cl} · ${NIV[S.lv]} (×${PR.fmt(COEF[S.lv])}) · ${S.ver}</b></div><div><span>Saisons terminées</span><b>${win?4:Math.min(4,S.season)} / 4</b></div><div><span>Pièces gagnées en répondant</span><b>🪙 ${S.earned} × 50</b></div><div><span>Rubans d'or</span><b>🎀 ${S.rubans} × 200</b></div><div><span>Parcelles saines</span><b>${S.parcels} × 200</b></div>${win?`<div><span>Grande Serre rallumée</span><b>+1 000</b></div>`:""}<div><span>Précision</span><b>${Math.round(precision()*100)} %</b></div><div><span>Score</span><b style="font-size:20px">${sc.toLocaleString("fr-FR")}</b></div><div><span>Record (${S.cl}, ${NIV[S.lv]}, ${S.ver})</span><b>${Math.max(sc,old).toLocaleString("fr-FR")}${rec?" 🏆 Nouveau record !":""}</b></div><div><span>Herbier</span><b>${HERB.size} cartes</b></div>${S.reprises?`<div><span>Reprises</span><b>${S.reprises}</b></div>`:""}</div>
+ ${miss.length?`<h3>Notions à revoir</h3><ul class="liste">${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:`<p>Aucune notion ratée : bravo !</p>`}
+ <div class="btns"><button class="b pri" id="rejouer">Rejouer</button><button class="b ghost" id="herb">📗 Herbier</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
+ <p class="mention">Gameplay librement inspiré de <i>Grow a Garden</i> (Roblox). Personnages, graphismes, musiques et textes originaux.</p>`;
+ $("rejouer").onclick=()=>{S=null;accueil();};$("herb").onclick=herbier;
+ window.MG&&(window.MG.fin={win,score:sc});
+}
+/* ---------------- herbier ---------------- */
+function herbier(){
+ const ov=$("ov");ov.hidden=false;const all=TIERS.flat();const M=Object.keys(PR.MUTS);
+ const tot=all.length*(M.length+1);
+ let h=`<h2>📗 Herbier des mutations</h2><p class="small">${HERB.size} / ${tot} cartes. L'herbier est conservé dans ce navigateur d'une partie à l'autre. 15 cartes : les lanternes s'allument le soir au jardin.</p>`;
+ for(const pk of all){const P=PR.PLANTES[pk];const got=["",...M].filter(m=>HERB.has(pk+":"+m));
+  h+=`<h3>${PR.cap(P.n)} <span class="small">${PR.RARE[P.r]} · ${got.length} / ${M.length+1}</span></h3><div class="herb">`+["",...M].map(m=>`<div class="c ${HERB.has(pk+":"+m)?"":"no"}">${ART.plantCard(pk,m?[m]:[])}${m?PR.mutLabel(m,P.f):"normale"}</div>`).join("")+`</div>`;}
+ h+=`<div class="btns"><button class="b pri" id="hx">Fermer</button></div>`;
+ $("ovBox").innerHTML=h;$("hx").onclick=()=>ov.hidden=true;
+}
+/* ---------------- pause ---------------- */
+function pause(){
+ if(!S)return;const ov=$("ov");ov.hidden=false;
+ $("ovBox").innerHTML=`<h2>⏸ Pause</h2><p>${SAISONS[Math.min(3,S.season)]} · ${S.cl} · ${NIV[S.lv]} · version ${S.ver}</p>`+(S.ver==="longue"?`<p class="small">Code de reprise (début de journée) :</p><span class="code">${S.code||encode(S)}</span><p class="small">Avec ce code, tu reprends au début de la journée en cours, sur n'importe quel ordinateur (accueil → « J'ai un code de reprise »).</p>`:`<p class="small">Version courte : la partie reprend automatiquement dans ce navigateur.</p>`)+
+ `<label><input type="checkbox" id="pcalc" ${calcAide?"checked":""}> Afficher la calculatrice</label>
+ <div class="btns"><button class="b pri" id="preprendre">Reprendre</button><button class="b ghost" id="pherb">📗 Herbier</button><button class="b ghost" id="pquit">← Quitter la partie</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>`;
+ $("pcalc").onchange=e=>{calcAide=e.target.checked;LS.set("mutationGarden_calcAide",calcAide?"1":"0");hud();};
+ $("preprendre").onclick=()=>{ov.hidden=true;};$("pherb").onclick=herbier;
+ $("pquit").onclick=()=>{ov.hidden=true;location.hash="";location.reload();};
+}
+/* ---------------- scènes animées ---------------- */
+function readMs(t){return Math.max(4000,Math.min(6500,1600+t.replace(/<[^>]+>/g,"").length*42));}
+async function playScene(name){
+ let skip=false,stepRes=null;
+ const ctl=(who,e,text)=>{pan.innerHTML=`<div class="scene-ctl"><button class="b" id="snext">Suite</button><button class="b ghost" id="sskip">Passer</button></div>`+(who?dlg(who,e,text):`<p class="narr">${text}</p>`);
+  $("sskip").onclick=()=>{skip=true;if(stepRes)stepRes();};$("snext").onclick=()=>{if(stepRes)stepRes();};};
+ const step=(who,e,text,ms)=>{if(skip)return Promise.resolve();ctl(who,e,text);return new Promise(r=>{stepRes=r;setTimeout(r,TEST?5:(ms||readMs(text)));}).then(()=>{stepRes=null;});};
+ const look=S?S.look:choix.look;
+ if(name==="intro"){
+  const st={season:0,weather:"soleil",time:"jour",nbBeds:2,beds:[{state:"herbes"},{state:"herbes"}],figs:[{key:"iris",x:ART.SPOTS.iris[0],y:ART.SPOTS.iris[1],emo:"neutre"}],pique:ART.SPOTS.pique};
+  SND.play("intro");SND.ambiance("soleil");draw(st);
+  await step(null,"","Fin mars, aux Jardins partagés des Quatre-Vents. Au fond du terrain, la Grande Serre est éteinte depuis des années…");
+  const s={key:look,x:ART.SPOTS.entry[0],y:ART.SPOTS.entry[1],emo:"surprise"};st.figs.push(s);
+  const w=tween(s,ART.SPOTS.sacha,2400);
+  await step(look,"surprise","Bonjour ! On m'a dit que la parcelle n°11 était libre… Oh. Il y a du travail !");await w;
+  await step("iris","joie","Bienvenue ! Je suis Iris Mendel, généticienne des plantes à la retraite. Cette parcelle est à toi pour quatre saisons.");
+  await step("iris","neutre","On raconte que la Grande Serre se rallumera le jour où quelqu'un présentera au Grand Concours d'hiver un herbier plein de mutations.");
+  st.beds=[{plants:[]},{plants:[]}];draw(st);SND.sfx("plante");
+  const n={key:"nina",x:ART.SPOTS.entry[0],y:ART.SPOTS.entry[1],emo:"joie"};st.figs.push(n);st.velo=[11,24.5];drawFigs();SND.sfx("velo");
+  const w2=tween(n,ART.SPOTS.nina,2000);
+  await step("nina","joie","Et moi, c'est Nina ! Ma Graineterie ambulante passe chaque matin. Graines communes, rares… et même légendaires !");await w2;
+  const o={key:"ondine",x:ART.SPOTS.entry[0],y:ART.SPOTS.entry[1],emo:"joie"};st.figs.push(o);tween(o,[9,25],1800);
+  await step("ondine","joie","Coucou, voisine ou voisin ! Ondine, parcelle n°12. Rendez-vous à la Fête des Semis : que la plus belle plante gagne !");
+  await step("iris","joie","Regarde cette graine dorée. Une mutation, ce n'est pas de la magie : c'est une <b>probabilité</b>. Apprends à les calculer, et ton jardin fera des merveilles.");
+  await step(look,"joie","Alors au travail ! Le Potager des Possibles ouvre ses portes !");
+  if(!skip)await titre("Mutation Garden","Le Potager des Possibles",2200);
+  LS.set("mutationGarden_intro","1");
+ }
+ if(name==="fin"){
+  const st={season:3,weather:"lune",time:"nuit",nbBeds:3,serre:0,lanternes:true,beds:[{plants:[{pk:"lanterne",muts:["lumineuse"]},{pk:"laitue",muts:["givree"]},{pk:"lanterne",muts:[]},{pk:"tomate",muts:["doree"]},{pk:"fraise",muts:["arc"]},{pk:"potiron",muts:["geante"]}]},{plants:[{pk:"melon",muts:["argentee"]},{pk:"radis",muts:["givree"]}]},{plants:[]}],
+   figs:[{key:look,x:17.5,y:17.5,emo:"joie"},{key:"iris",x:21.8,y:14.3,emo:"joie"},{key:"ondine",x:13.5,y:25.5,emo:"joie"},{key:"tim",x:16.5,y:21.5,emo:"joie"},{key:"azadeh",x:19.5,y:24.5,emo:"joie"},{key:"nina",x:10.5,y:28,emo:"joie"},{key:"malik",x:23.5,y:20.5,emo:"joie"}],pique:[14,21],piqueEmo:"joie"};
+  SND.play("fin");SND.ambiance("lune");draw(st);
+  await step(null,"","Nuit de pleine lune. Tout le quartier s'est réuni autour de la parcelle n°11 pour le Grand Concours.");
+  await step("azadeh","joie","Mesdames et messieurs, le jury a compté les mutations de cet herbier. Il est complet comme jamais !");
+  if(!skip&&!TEST){for(let k=1;k<=20;k++){st.serre=k/20;draw(st);await wait(70);}}else{st.serre=1;draw(st);}
+  SND.sfx("mutation");
+  await step("iris","surprise","Regardez ! La Grande Serre… elle se rallume !");
+  st.arbre=true;st.fireworks=1;draw(st);SND.sfx("feu");
+  await step("tim","joie","Et là, un arbre qui pousse avec TOUTES les mutations ! C'est l'Arbre des Possibles !");
+  await step("ondine","joie","Bravo, champion·ne ! L'an prochain, on fait équipe : nos deux parcelles réunies !");
+  await step(look,"joie","Merci à toutes et à tous ! Finalement, le hasard… ça se cultive.");
+  await step(null,"","FIN — merci d'avoir cultivé le Potager des Possibles ! (Gameplay librement inspiré de Grow a Garden, Roblox.)",4500);
+ }
+ if(name==="perdu"){
+  const st={season:Math.min(3,S.season),weather:"pluie",time:"soir",nbBeds:S.season>=1?3:2,beds:[{state:"herbes"},{state:"herbes"},{state:"herbes"}],figs:[{key:look,x:ART.SPOTS.sacha[0],y:ART.SPOTS.sacha[1],emo:"triste"}],pique:[15,18]};
+  SND.play("perdu");SND.ambiance("pluie");draw(st);SND.sfx("perte");
+  await step(look,"triste","Les mauvaises herbes ont tout envahi… Je n'ai plus une seule parcelle saine.");
+  const i={key:"iris",x:ART.SPOTS.entry[0],y:ART.SPOTS.entry[1],emo:"triste"};st.figs.push(i);const w=tween(i,ART.SPOTS.iris,2000);
+  await step("pique","","Pique fonce sur la limace la plus proche… et la raccompagne gentiment hors du jardin.");await w;
+  await step("iris","neutre","Ne te décourage pas. On désherbe, on relit nos notes de probabilités… Le printemps revient toujours !");
+ }
+}
+/* ---------------- accueil ---------------- */
+let choix={cl:LS.get("mutationGarden_classe")||"3e",look:"sacha",ver:"longue"};
+const NOTIONS_CL={"3e":"<b>Notions abordées en 3e :</b> expérience aléatoire, issues, équiprobabilité, événement contraire, événements incompatibles, réunion « A ou B » avec $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$, « ni… ni », « … mais pas … », diagramme de Venn, arbres pondérés à 2 épreuves (avec et sans remise), « au moins un ».",
+ "2de":"<b>Notions abordées en 2de :</b> tout le programme de 3e (contraire, incompatibles, réunion et intersection, diagrammes de Venn, arbres avec et sans remise), plus : notations $A\\cap B$, $A\\cup B$, $\\overline{A}$, tableau à double entrée, probabilité conditionnelle $P_A(B)$, arbre pondéré avec conditionnelles, $P(A\\cap B)=P(A)\\times P_A(B)$, probabilités totales."};
+function accueil(){
+ S=null;hud();$("calc").classList.remove("on");
+ const st={season:0,weather:"soleil",time:"jour",nbBeds:2,beds:[{plants:["tomate","tomate","fraise","tomate","fraise","tomate"].map((pk,i)=>({pk,muts:i===1?["doree"]:i===2?["arc"]:i===3?["geante"]:[],stage:1}))},{plants:["radis","carotte","laitue","radis","laitue","carotte"].map((pk,i)=>({pk,muts:i===4?["pollinisee"]:[],stage:1}))}],
+  figs:[{key:choix.look,x:ART.SPOTS.sacha[0],y:ART.SPOTS.sacha[1],emo:"joie"},{key:"iris",x:ART.SPOTS.iris[0],y:ART.SPOTS.iris[1],emo:"neutre"}],pique:ART.SPOTS.pique};
+ SND.ambiance(null);draw(st);
+ const sv=LS.get("mutationGarden_sauvegarde");let save=null;try{save=sv?JSON.parse(sv):null;}catch(e){}
+ const rec=lv=>{const v=LS.get("mutationGarden_record_"+choix.cl+"_"+lv+"_"+choix.ver);return v?` · record ${(+v).toLocaleString("fr-FR")}`:"";};
+ let h=`<h1>Mutation Garden</h1><p class="small" style="margin-top:0">Le Potager des Possibles · Probabilités</p>
+ <p>Quatre saisons pour faire revivre la parcelle n°11 ! Plante, récolte et fais <b>muter</b> tes légumes : dorés, géants, arc-en-ciel, givrés… Avant chaque récolte, calcule la bonne probabilité.</p>`;
+ if(save&&save.cl)h+=`<div class="qcard"><b>Partie en cours :</b> ${save.cl} · ${NIV[save.lv]} · version ${save.ver} · ${SAISONS[Math.min(3,save.season)]}<div class="btns"><button class="b pri" id="reprendre">Reprendre</button><button class="b ghost" id="effacer">Effacer</button></div></div>`;
+ h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de"].map(c=>`<button class="b ${choix.cl===c?"sel":""}" data-cl="${c}">${c}</button>`).join("")}</div><div class="notions">📚 ${PR.T(NOTIONS_CL[choix.cl])}</div>
+ <h3>2. Ton apparence</h3><div class="look">${["sacha","sacha2"].map(k=>`<button class="b ${choix.look===k?"sel":""}" data-look="${k}" aria-label="Apparence">${ART.portrait(k,"joie")}</button>`).join("")}</div>
+ <h3>3. Durée</h3><div class="btns"><button class="b ${choix.ver==="longue"?"sel":""}" data-ver="longue">🌳 Version longue <span class="small" style="color:inherit">(36 questions, 40 à 60 min, code de sauvegarde)</span></button><button class="b ${choix.ver==="courte"?"sel":""}" data-ver="courte">🌱 Version courte <span class="small" style="color:inherit">(20 questions, 20 à 30 min)</span></button></div>
+ <h3>4. Ton niveau</h3>
+ ${[0,1,2].map(lv=>`<button class="b lvl" data-lv="${lv}"><b>${NIVIC[lv]} ${NIV[lv]}</b> · ${"🌱".repeat(MAXP[lv])} · ×${PR.fmt(COEF[lv])}<span class="d">${["Petites fractions (1/2, 1/4, 1/10), 10 %, 25 %, 50 % ; rappel de cours toujours affiché.","Pourcentages et décimaux, « ni… ni », sans remise ; rappel après une erreur.","Calculs costauds : 12,5 %, grandes fractions, intersection à retrouver ; rappel après deux erreurs."][lv]}${rec(lv)}</span></button>`).join("")}
+ <label style="display:block;margin:8px 0"><input type="checkbox" id="cbCalc" ${calcAide?"checked":""}> Afficher la calculatrice pendant la partie</label>
+ <div class="btns"><button class="b ghost" id="code">🔑 J'ai un code de reprise</button><button class="b ghost" id="herb">📗 Herbier (${HERB.size})</button><button class="b ghost" id="intro">🎬 Revoir l'intro</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
+ <p class="mention">Gameplay librement inspiré de <i>Grow a Garden</i> (Roblox). Personnages, graphismes, musiques et textes originaux.<br>${VERSION}</p>`;
+ pan.innerHTML=h;
+ pan.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{choix.cl=b.dataset.cl;LS.set("mutationGarden_classe",choix.cl);accueil();});
+ pan.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{choix.look=b.dataset.look;accueil();});
+ pan.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{choix.ver=b.dataset.ver;accueil();});
+ pan.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
+ $("cbCalc").onchange=e=>{calcAide=e.target.checked;LS.set("mutationGarden_calcAide",calcAide?"1":"0");};
+ $("code").onclick=codeDialog;$("herb").onclick=herbier;
+ $("intro").onclick=async()=>{SND.init();SND.resume();await playScene("intro");accueil();};
+ if($("reprendre"))$("reprendre").onclick=()=>{SND.init();SND.resume();S=Object.assign(newState(save.cl,save.lv,save.ver,save.look),save);S.reprises=(S.reprises||0)+1;S.miss=S.miss||{};S.herbJ=[];go();};
+ if($("effacer"))$("effacer").onclick=()=>{LS.del("mutationGarden_sauvegarde");accueil();};
+}
+function codeDialog(){
+ const ov=$("ov");ov.hidden=false;
+ $("ovBox").innerHTML=`<h2>🔑 Code de reprise</h2><p>Recopie le code affiché au début d'une journée (les tirets et les majuscules n'ont pas d'importance).</p><input id="cdin" style="font:inherit;font-size:18px;width:100%;padding:8px;border:2px solid #3f8f4a;border-radius:10px" placeholder="MG-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"><div class="fb" id="cdfb"></div><div class="btns"><button class="b pri" id="cdok">Reprendre</button><button class="b ghost" id="cdx">Annuler</button></div>`;
+ $("cdin").focus();
+ const ok=()=>{const st=decode($("cdin").value);if(!st){const f=$("cdfb");f.className="fb ko";f.textContent="Code invalide : vérifie chaque caractère.";return;}
+  ov.hidden=true;SND.init();SND.resume();S=st;S.reprises++;go();};
+ $("cdok").onclick=ok;$("cdin").addEventListener("keydown",e=>{if(e.key==="Enter")ok();});$("cdx").onclick=()=>ov.hidden=true;
+}
+async function start(lv){
+ SND.init();SND.resume();
+ S=newState(choix.cl,lv,choix.ver,choix.look);
+ if(!LS.get("mutationGarden_intro")&&!TEST)await playScene("intro");
+ go();
+}
+function go(){runGame();}
+/* ---------------- clavier ---------------- */
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="INPUT")return;
+ if(cur&&!cur.done&&cur.q.kind==="qcm"&&/^[1-4]$/.test(e.key)){const b=pan.querySelector(`.qcm button[data-i="${+e.key-1}"]`);if(b&&!b.disabled)b.click();}
+ if(e.key==="Escape"&&S&&$("ov").hidden)pause();
+});
+/* ---------------- crochets de test et démarrage ---------------- */
+window.MG={get S(){return S;},q:null,encode,decode,
+ answer(v){if(cur&&!cur.done){if(cur.q.kind==="qcm"){const b=pan.querySelector(`.qcm button[data-i="${v}"]`);submit(String(v),b);}else submit(String(v));}},
+ good(){const qq=cur&&cur.q;if(!qq)return;this.answer(PR.answerText(qq));},
+ bad(){const qq=cur&&cur.q;if(!qq)return;this.answer(qq.kind==="qcm"?(qq.ok+1)%qq.choices.length:"0,999");},
+ get pending(){return !!(cur&&!cur.done);},start:(cl,lv,ver)=>{choix.cl=cl;choix.ver=ver||"longue";start(lv);}};
+const h=location.hash;
+if(h==="#intro"){S=null;(async()=>{document.body.addEventListener("click",()=>{SND.init();SND.resume();},{once:true});await playScene("intro");accueil();})();}
+else if(h==="#fin"||h==="#perdu"){S=newState("3e",1,"longue","sacha");S.season=h==="#fin"?4:2;S.earned=140;S.nOK=30;S.nWrong=7;S.rubans=3;S.parcels=h==="#fin"?2:0;
+ document.body.addEventListener("click",()=>{SND.init();SND.resume();},{once:true});
+ (async()=>{await playScene(h.slice(1));endScreen(h==="#fin");})();}
+else accueil();
+})();
+
+</script>
+</body>
+</html>
