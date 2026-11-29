@@ -296,7 +296,7 @@ var ST = (function () {
   function parseNum(s) {
     s = String(s == null ? '' : s).trim().toLowerCase()
       .replace(/[\s  ]/g, '').replace(/[−–—]/g, '-')
-      .replace(/(%|°|cm|kg|pv|éclats?)$/g, '').replace(/,/g, '.');
+      .replace(/(%|°c|°|cm|kg|pv|éclats?)$/g, '').replace(/,/g, '.');
     if (/^[-+]?\d+(\.\d+)?\/[-+]?\d+(\.\d+)?$/.test(s)) { var p = s.split('/'); var d = parseFloat(p[1]); return d === 0 ? NaN : parseFloat(p[0]) / d; }
     if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
     return NaN;
@@ -417,7 +417,7 @@ var ST = (function () {
   // diagramme circulaire ; angles en degrés
   function pie(angles, labels, o) {
     o = o || {};
-    var W = 330, H = 190, cx = 95, cy = 95, r = 80, a0 = -90, s = svgOpen(W, H);
+    var W = o.texts ? 370 : 330, H = 190, cx = 95, cy = 95, r = 80, a0 = -90, s = svgOpen(W, H);
     for (var i = 0; i < angles.length; i++) {
       var a1 = a0 + angles[i], la = angles[i] > 180 ? 1 : 0;
       var x0 = cx + r * Math.cos(a0 * Math.PI / 180), y0 = cy + r * Math.sin(a0 * Math.PI / 180);
@@ -433,8 +433,8 @@ var ST = (function () {
     }
     for (i = 0; i < labels.length; i++) {
       var ly = 24 + i * 30;
-      if (typeof labels[i] === 'number') s += '<g transform="translate(200,' + (ly - 12) + ') scale(0.9)"><g fill="' + RAR[labels[i]].col + '" stroke="#1d2433" stroke-width="1.6">' + rarPath(labels[i], 10, 10, 8.4) + '</g></g><text x="224" y="' + (ly + 2) + '" fill="#2a3346">' + RAR[labels[i]].nom + '</text>';
-      else s += '<rect x="202" y="' + (ly - 9) + '" width="14" height="14" fill="' + o.colors[i] + '" stroke="#1d2433"/><text x="224" y="' + (ly + 2) + '" fill="#2a3346">' + labels[i] + '</text>';
+      if (typeof labels[i] === 'number') s += '<g transform="translate(200,' + (ly - 12) + ') scale(0.9)"><g fill="' + RAR[labels[i]].col + '" stroke="#1d2433" stroke-width="1.6">' + rarPath(labels[i], 10, 10, 8.4) + '</g></g><text x="224" y="' + (ly + 2) + '" fill="#2a3346">' + RAR[labels[i]].nom + (o.texts ? ' : <tspan font-weight="bold">' + o.texts[i] + '</tspan>' : '') + '</text>';
+      else s += '<rect x="202" y="' + (ly - 9) + '" width="14" height="14" fill="' + o.colors[i] + '" stroke="#1d2433"/><text x="224" y="' + (ly + 2) + '" fill="#2a3346">' + labels[i] + (o.texts ? ' : <tspan font-weight="bold">' + o.texts[i] + '</tspan>' : '') + '</text>';
     }
     return s + '</svg>';
   }
@@ -476,6 +476,21 @@ var ST = (function () {
     for (i = 0; i < fcc.length; i++) s += '<circle cx="' + X(bounds[i + 1]).toFixed(1) + '" cy="' + Y(fcc[i]).toFixed(1) + '" r="2.6" fill="#d2462f"/>';
     s += '<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#1d2433"/><line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + (T + ph) + '" y2="' + (T + ph) + '" stroke="#1d2433"/>';
     s += '<text x="' + (W - Rr) + '" y="' + (H - 2) + '" text-anchor="end" fill="#2a3346" font-size="10">' + (o.xlab || '') + '</text>';
+    return s + '</svg>';
+  }
+  function lineChart(labels, vals, o) {
+    var W = 340, H = 210, L = 34, B = 26, T = 12, Rr = 14, s = svgOpen(W, H), v;
+    var minor = o.minor, major = o.major, top = Math.ceil((Math.max.apply(null, vals) + minor) / major) * major, bot = 0;
+    var pw = W - L - Rr, ph = H - B - T;
+    function Y(v) { return T + ph - (v - bot) / (top - bot) * ph; }
+    for (v = bot; v <= top + 1e-9; v += minor) s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="' + (Math.abs((v - bot) / major - Math.round((v - bot) / major)) < 1e-9 ? '#b8c2d4' : '#e6ebf2') + '"/>';
+    for (v = bot; v <= top + 1e-9; v += major) s += '<text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#2a3346">' + fmt(v) + '</text>';
+    var n = vals.length, gx = pw / (n - 1 + 0.6), pts = [];
+    for (var i = 0; i < n; i++) { var x = L + gx * (i + 0.3); pts.push(x.toFixed(1) + ',' + Y(vals[i]).toFixed(1)); s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#eef1f6"/><text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#2a3346">' + labels[i] + '</text>'; }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#d2462f" stroke-width="2.2" stroke-linejoin="round"/>';
+    pts.forEach(function (p) { var q = p.split(','); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" fill="#fff" stroke="#d2462f" stroke-width="2"/>'; });
+    s += '<line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#1d2433"/><line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + (T + ph) + '" y2="' + (T + ph) + '" stroke="#1d2433"/>';
+    if (o.ylab) s += '<text x="4" y="10" fill="#2a3346" font-size="10">' + o.ylab + '</text>';
     return s + '</svg>';
   }
   function serie(vals) { return '<div class="serie">' + vals.map(function (v) { return '<span>' + fmt(v) + '</span>'; }).join('') + '</div>'; }
@@ -988,6 +1003,86 @@ var ST = (function () {
     };
   };
 
+  // graphique en ligne : lecture puis moyenne / médiane / étendue
+  var LCTX = [{ t: 'Nombre de visiteurs de l\'étal de Lina', y: 'visiteurs', u: '' }, { t: 'Nombre de Statémons recensés chaque jour sur la route', y: 'Statémons', u: '' }, { t: 'Température relevée chaque midi', y: '°C', u: '°C' }, { t: 'Nombre de cartes échangées chaque jour au port', y: 'cartes', u: '' }];
+  function dgPush(d, v, m) { d.push({ v: v, m: m }); }
+  G.ligne = function (L, c) {
+    var mode = c.mode || pick(L === 0 ? ['lire', 'moyenne', 'mediane', 'moyenne', 'mediane'] : ['moyenne', 'mediane', 'etendue', 'moyenne', 'mediane']);
+    var days = L === 2 ? ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7', 'J8'] : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+    var n = days.length, st = L === 0 ? 1 : L === 1 ? 2 : 5, lo = L === 0 ? 2 : L === 1 ? 4 : 10, hi = L === 0 ? 18 : L === 1 ? 40 : 120, v, t;
+    for (t = 0; t < 800; t++) {
+      v = []; for (var i = 0; i < n; i++) v.push(st * rnd(Math.ceil(lo / st), Math.floor(hi / st)));
+      if (mode === 'moyenne' && L === 0 && !isInt(mean(v))) continue;
+      if (mode === 'moyenne' && L === 1 && !exactAt(mean(v), 1) && Math.random() < 0.7) continue;
+      if (mode === 'mediane' && Math.abs(median(v) - (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2)) < 1e-9) continue;
+      if (Math.max.apply(null, v) === Math.min.apply(null, v)) continue;
+      break;
+    }
+    var cx = c.ctx || pick(L === 2 ? LCTX.filter(function (z) { return z.u !== '°C'; }) : LCTX), vis = lineChart(days, v, { minor: st, major: st * 2, ylab: cx.y });
+    var q = { notion: mode === 'etendue' ? 'ete' : mode === 'lire' ? 'eff' : mode === 'mediane' ? 'med' : 'moy', type: 'num', visual: vis, unit: cx.u, prec: 0, timeBase: 70 };
+    var lst = v.join(' ; ');
+    if (mode === 'lire') {
+      var k = rnd(0, n - 1); q.answer = v[k]; q.hint = 'On lit l\'ordonnée du point situé au-dessus de « ' + days[k] + ' ».';
+      q.prompt = cx.t + ' (graphique ci-dessous). Quelle valeur lis-tu pour <b>' + days[k] + '</b>&nbsp;?';
+      q.diag = [{ v: v[k] + st, m: 'Compte bien les graduations : une petite graduation vaut ' + st + '.' }, { v: v[k] - st, m: 'Compte bien les graduations : une petite graduation vaut ' + st + '.' }];
+      q.correction = cor(['Le point au-dessus de « ' + days[k] + ' » est à la hauteur <b>' + v[k] + '</b>.']); q.timeBase = 30;
+    } else if (mode === 'moyenne') {
+      var m = mean(v), r1 = !exactAt(m, 1);
+      q.answer = r1 ? rd(m, 1) : m; q.tol = r1 ? 0.051 : null; q.prec = exactAt(m, 0) ? 0 : 1; q.round = r1; q.roundTxt = 'au dixième'; q.hint = 'Lis chaque valeur sur le graphique. ' + R.moy;
+      q.prompt = cx.t + '. Lis les ' + n + ' valeurs sur le graphique, puis calcule leur <b>moyenne</b>' + (r1 ? ' (arrondie au dixième)' : '') + '.';
+      q.diag = [{ v: sum(v), m: 'Tu as la somme : divise-la par le nombre de valeurs (' + n + ').' }, { v: median(v), m: 'Ça, c\'est la médiane. La moyenne, c\'est la somme divisée par ' + n + '.' }, { v: (Math.max.apply(null, v) + Math.min.apply(null, v)) / 2, m: 'La moyenne n\'est pas le milieu entre la plus petite et la plus grande valeur : additionne les ' + n + ' valeurs.' }];
+      q.correction = cor(['Valeurs lues : ' + lst + '.', 'Somme : ' + sum(v) + ' ; moyenne : ' + sum(v) + ' ÷ ' + n + ' = <b>' + fmt(m, 3) + '</b>' + (r1 ? ' ≈ ' + fmt(rd(m, 1)) : '') + '.']);
+    } else if (mode === 'mediane') {
+      var s2 = sorted(v), me = median(v);
+      q.answer = me; q.prec = isInt(me) ? 0 : 1; q.hint = 'Lis les valeurs, puis range-les. ' + R.med;
+      q.prompt = cx.t + '. Lis les ' + n + ' valeurs sur le graphique, puis donne leur <b>médiane</b>.';
+      q.diag = [{ v: n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2, m: 'Tu as pris la valeur du milieu de la semaine sans ranger les valeurs. Range-les d\'abord dans l\'ordre croissant.' }, { v: mean(v), m: 'Ça, c\'est la moyenne. La médiane partage les valeurs rangées en deux moitiés.' }];
+      if (n % 2 === 0) { dgPush(q.diag, s2[n / 2 - 1], 'Il y a ' + n + ' valeurs : prends la moyenne des DEUX valeurs du milieu.'); dgPush(q.diag, s2[n / 2], 'Il y a ' + n + ' valeurs : prends la moyenne des DEUX valeurs du milieu.'); }
+      q.correction = cor(['Valeurs rangées : ' + s2.join(' ; ') + '.', n % 2 ? 'La médiane est la ' + ((n + 1) / 2) + '<sup>e</sup> valeur : <b>' + fmt(me) + '</b>.' : 'Médiane = (' + s2[n / 2 - 1] + ' + ' + s2[n / 2] + ') ÷ 2 = <b>' + fmt(me) + '</b>.']);
+    } else {
+      var mx = Math.max.apply(null, v), mn = Math.min.apply(null, v);
+      q.answer = mx - mn; q.hint = R.ete;
+      q.prompt = cx.t + '. D\'après le graphique, quelle est l\'<b>étendue</b> des valeurs relevées&nbsp;?';
+      q.diag = [{ v: mx, m: 'C\'est la plus grande valeur. Étendue = plus grande − plus petite.' }, { v: v[n - 1] - v[0], m: 'Ne prends pas le dernier jour moins le premier : cherche le point le plus haut et le plus bas.' }];
+      q.correction = cor(['Point le plus haut : ' + mx + ' ; le plus bas : ' + mn + '.', 'Étendue = ' + mx + ' − ' + mn + ' = <b>' + (mx - mn) + '</b>.']); q.timeBase = 40;
+    }
+    return q;
+  };
+  // diagramme circulaire en % → effectif
+  var TYP = [['Position', '#e0803a'], ['Dispersion', '#3a98e0'], ['Répartition', '#4fb460'], ['Évolution', '#b45ae0']];
+  G.pieEff = function (L, c) {
+    var sets = L === 0 ? [[50, 25, 15, 10], [40, 30, 20, 10], [50, 20, 20, 10], [30, 25, 25, 20]] : L === 1 ? [[35, 30, 20, 15], [45, 25, 20, 10], [30, 30, 25, 15], [40, 35, 15, 10]] : [[37.5, 27.5, 22.5, 12.5], [42.5, 32.5, 15, 10], [35, 32.5, 20, 12.5]];
+    var P, N, t;
+    for (t = 0; t < 200; t++) { P = shuffle(pick(sets)); N = pick(L === 0 ? [20, 40, 60, 100, 200] : L === 1 ? [40, 60, 80, 120, 200] : [40, 80, 120, 160, 200, 400]); if (P.every(function (p) { return isInt(N * p / 100); })) break; }
+    var k = rnd(0, 3), ans = N * P[k] / 100;
+    return {
+      notion: 'pct', type: 'num', answer: ans, prec: 0, unit: '', timeBase: 40,
+      prompt: 'Le Recenseur a classé les <b>' + N + ' Statémons</b> de l\'île par type. D\'après le diagramme circulaire, combien sont de type <b>' + TYP[k][0] + '</b>&nbsp;?',
+      visual: pie(P.map(function (p) { return p * 3.6; }), TYP.map(function (x) { return x[0]; }), { colors: TYP.map(function (x) { return x[1]; }), texts: P.map(function (p) { return pc(p, 1); }) }),
+      hint: 'Le diagramme donne des fréquences en %. ' + R.pct,
+      diag: [{ v: P[k], m: fmt(P[k]) + ' est le pourcentage. Applique-le à l\'effectif total : ' + N + ' × ' + fmt(P[k]) + ' ÷ 100.' }, { v: N * P[k], m: 'N\'oublie pas de diviser par 100.' }, { v: P[k] * 3.6, m: 'C\'est l\'angle du secteur. On demande un nombre de Statémons.' }],
+      correction: cor([fmt(P[k]) + ' % de ' + N + ' = ' + N + ' × ' + fmt(P[k]) + ' ÷ 100 = <b>' + fmt(ans) + '</b> Statémons.'])
+    };
+  };
+  // boosters présentés en diagramme circulaire (%) → nombre de cartes
+  G.pieBooster = function (L, c) {
+    var b, t, ok = [];
+    for (t = 0; t < 300; t++) {
+      b = booster(pick(L === 0 ? [4, 5, 10] : L === 1 ? [8, 4, 10] : [8, 16, 10]));
+      ok = b.c.map(function (n, k) { return { k: k, f: n / b.N * 100 }; }).filter(function (o) { return o.f * 3.6 >= 25; });
+      if (ok.length && b.c.every(function (n) { return exactAt(n / b.N * 100, 1); })) break;
+    }
+    var o = pick(ok), k = o.k, f = o.f, n = b.c[k];
+    return {
+      notion: 'pct', type: 'num', answer: n, prec: 0, unit: '', timeBase: 40, b: b,
+      prompt: 'Tu as ouvert <b>' + b.packs + ' boosters</b> de 5 cartes. Le Recenseur affiche leurs raretés en diagramme circulaire. Combien de cartes sont ' + rarLab(k) + '&nbsp;?',
+      visual: pie(b.c.map(function (x) { return x / b.N * 360; }), [0, 1, 2, 3, 4], { texts: b.c.map(function (x) { return pc(x / b.N * 100, 1); }) }),
+      hint: 'Effectif = fréquence × effectif total. Ici, l\'effectif total est ' + b.packs + ' × 5.',
+      diag: [{ v: f, m: 'C\'est la fréquence en %. Applique-la au nombre total de cartes (' + b.packs + ' × 5 = ' + b.N + ').' }, { v: f * b.packs / 100, m: 'Le total n\'est pas le nombre de boosters : chaque booster contient 5 cartes (' + b.N + ' cartes en tout).' }, { v: f * 5 / 100, m: 'Applique le pourcentage aux ' + b.N + ' cartes, pas aux 5 cartes d\'un booster.' }],
+      correction: cor(['Nombre de cartes : ' + b.packs + ' × 5 = ' + b.N + '.', fmt(f, 1) + ' % de ' + b.N + ' = ' + b.N + ' × ' + fmt(f, 1) + ' ÷ 100 = <b>' + n + '</b> cartes.'])
+    };
+  };
+
   // ---------- programme par classe ----------
   var ARENE = {
     '3e': [['freq', 'auMoins', 'batons'], ['angle', 'angleLu', 'freq'], ['moyenne', 'mediane'], ['etendue', 'comparer', 'moyenne'], ['appliquer', 'calculerPct'], ['augdim']],
@@ -997,7 +1092,6 @@ var ST = (function () {
     '3e': ['Effectifs et fréquences', 'Diagramme circulaire', 'Moyenne et médiane', 'Étendue et comparaison', 'Pourcentages', 'Augmenter et diminuer'],
     '2de': ['Effectifs et fréquences', 'Effectifs et fréquences cumulés', 'Moyenne pondérée et médiane', 'Histogramme et dispersion', 'Coefficient et taux', 'Évolutions successives et réciproques']
   };
-  var BOOSTER = { '3e': ['freq', 'auMoins', 'batons', 'angle'], '2de': ['freq', 'auMoins', 'ecc', 'fcc', 'batons'] };
 
   function make(name, L, ctx) {
     var q = G[name](L, ctx || {});
@@ -1006,27 +1100,39 @@ var ST = (function () {
     q.answerTxt = q.type === 'qcm' ? q.choices[q.answer] : (q.sign && q.answer > 0 ? '+' : '') + fmt(q.answer, q.prec != null ? Math.max(q.prec, 0) + (q.round ? 0 : 3) : 3) + (q.unit ? NB + q.unit : '');
     return q;
   }
-  // question du combat d'arène
+  // plans de combat : 3 attaques par arène (une liste = tirage au sort) ; moyenne / médiane réparties partout
+  var PLAN = {
+    '3e': [[['freq'], ['batons', 'pieEff', 'auMoins'], ['moyenne', 'ligne']], [['angle'], ['angleLu', 'pieEff'], ['mediane', 'ligne']], [['moyenne'], ['mediane'], ['ligne']], [['etendue', 'ligne'], ['comparer'], ['mediane', 'moyenne']], [['appliquer'], ['calculerPct', 'pieEff'], ['moyenne', 'ligne']], [['augdim'], ['augdim', 'appliquer'], ['mediane', 'ligne']]],
+    '2de': [[['freq'], ['auMoins', 'pieEff'], ['moyenne', 'mediane']], [['ecc'], ['fcc', 'courbe'], ['mediane', 'ligne']], [['ponderee'], ['medianeTab'], ['ligne', 'moyenne']], [['histo'], ['comparer'], ['histo', 'courbe']], [['coef'], ['taux'], ['ponderee', 'ligne']], [['successives'], ['reciproque'], ['medianeTab', 'mediane']]]
+  };
+  var LIGUE = {
+    '3e': ['moyenne', 'mediane', 'ligne', 'angle', 'pieEff', 'angleLu', 'freq', 'comparer', 'appliquer', 'calculerPct', 'augdim', 'etendue'],
+    '2de': ['ponderee', 'medianeTab', 'ligne', 'courbe', 'histo', 'fcc', 'pieEff', 'coef', 'taux', 'successives', 'reciproque', 'mediane']
+  };
+  var CAPT = {
+    '3e': [['batons', 'freq', 'pieEff'], ['angleLu', 'pieEff'], ['moyenne', 'mediane'], ['etendue', 'moyenne', 'ligne'], ['mediane', 'ligne'], ['moyenne', 'mediane', 'ligne'], ['moyenne', 'mediane']],
+    '2de': [['histo'], ['courbe', 'histo'], ['ponderee', 'mediane'], ['histo'], ['ligne', 'medianeTab'], ['histo', 'courbe'], ['ponderee', 'medianeTab']]
+  };
+  var BOOSTER = { '3e': ['freq', 'auMoins', 'pieBooster', 'angle', 'batons', 'pieBooster'], '2de': ['fcc', 'ecc', 'auMoins', 'pieBooster', 'freq'] };
+  var last = {};
+  function pickNew(kind, pool) { var p = pool.filter(function (n) { return (last[kind] || []).indexOf(n) < 0; }); if (!p.length) p = pool; var n = pick(p); last[kind] = ((last[kind] || []).concat([n])).slice(-Math.min(3, pool.length - 1)); return n; }
+  function resetLast() { last = {}; }
+  // question du combat d'arène (idx = numéro de l'attaque)
   function combat(cls, arena, L, ctx, idx) {
-    var pool = arena < 6 ? ARENE[cls][arena] : [].concat.apply([], ARENE[cls]);
-    var name = pool[(idx + (ctx.seed || 0)) % pool.length];
-    if (arena === 6) name = pick(pool);
-    return make(name, L, ctx);
+    if (arena >= 6) return make(pickNew('ligue', LIGUE[cls]), L, ctx);
+    var slot = PLAN[cls][arena][idx % 3];
+    return make(slot.length > 1 ? pickNew('slot' + arena + '_' + (idx % 3), slot) : slot[0], L, ctx);
   }
-  // question de capture (route) : notion de l'arène
-  function capture(cls, arena, L, ctx) {
-    var pool = arena < 6 ? ARENE[cls][arena] : [].concat.apply([], ARENE[cls]);
-    pool = pool.filter(function (n) { return n !== 'comparer'; });
-    return make(pick(pool), L, ctx);
-  }
+  // question de capture (route)
+  function capture(cls, arena, L, ctx) { return make(pickNew('capt', CAPT[cls][Math.min(arena, 6)]), L, ctx); }
+  // question d'un habitant (graphique en ligne : moyenne ou médiane)
+  function habitant(cls, L, ctx) { ctx = ctx || {}; ctx.mode = ctx.mode || pick(['moyenne', 'mediane']); ctx.ctx = { t: 'Nombre de visiteurs de mon étal cette semaine', y: 'visiteurs', u: '' }; return make('ligne', L, ctx); }
+  // duel amical contre Théo (2 questions)
+  function duel(cls, L, i) { return make(pick(i === 0 ? (cls === '3e' ? ['angleLu', 'pieEff', 'angle'] : ['fcc', 'courbe', 'ecc']) : (cls === '3e' ? ['moyenne', 'mediane'] : ['ponderee', 'mediane'])), L, {}); }
   function boosterQ(cls, arena, L, ctx) {
-    var pool = BOOSTER[cls].slice();
-    if (cls === '2de' && arena < 1) pool = ['freq', 'auMoins', 'batons'];
-    if (cls === '3e' && arena < 1) pool = ['freq', 'auMoins', 'batons'];
-    var name = pick(pool);
-    if (ctx.prefer && pool.indexOf(ctx.prefer) >= 0 && Math.random() < 0.5) name = ctx.prefer;
-    var b = booster(name === 'angle' ? pick(L === 0 ? [4, 6, 8, 12] : L === 1 ? [8, 9, 12] : [7, 11, 13]) : name === 'batons' ? (L === 0 ? pick([4, 5]) : L === 1 ? pick([6, 8]) : pick([10, 12])) : packsFor(L, name !== 'freq'));
-    if (name === 'angle') { var q = make('angle', L, ctx); return q; }
+    var name = pickNew('boo', BOOSTER[cls]);
+    if (name === 'angle' || name === 'pieBooster') return make(name, L, ctx);
+    var b = booster(name === 'batons' ? (L === 0 ? pick([4, 5]) : L === 1 ? pick([6, 8]) : pick([10, 12])) : packsFor(L, name !== 'freq'));
     ctx.b = b; return make(name, L, ctx);
   }
   // question d'évolution (taux)
@@ -1051,7 +1157,7 @@ var ST = (function () {
 
   return {
     rnd: rnd, pick: pick, shuffle: shuffle, sum: sum, mean: mean, median: median, fmt: fmt, pc: pc, rd: rd, parseNum: parseNum, check: check,
-    G: G, make: make, combat: combat, capture: capture, boosterQ: boosterQ, evolution: evolution, prix: prix, booster: booster,
+    G: G, make: make, combat: combat, capture: capture, habitant: habitant, duel: duel, resetLast: resetLast, boosterQ: boosterQ, evolution: evolution, prix: prix, booster: booster,
     ARENE: ARENE, NOTION_NOM: NOTION_NOM, RAR: RAR, rarIcon: rarIcon, R: R, bars: bars, histo: histo, pie: pie, courbe: courbe, table: table
   };
 })();
@@ -1472,6 +1578,7 @@ var CHARS = (function () {
     oscar: { nom: 'Oscar', skin: '#e9b99a', hair: '#c0622b', style: 'bonnet', outfit: '#d63b30', acc: ['barbe'], acol: '#2f4f8a', pants: '#2f3346' },
     ama: { nom: 'Ama', skin: '#5e3b25', hair: '#17120f', style: 'ras', outfit: '#8a5a32', acc: ['lunettesF', 'tablier'], acol: '#ff9a3c', pants: '#3a2f2a' },
     felix: { nom: 'Félix', skin: '#e2b893', hair: '#eeeeee', style: 'blanc', outfit: '#d9c79c', acc: ['lunettes', 'barbe'], acol: '#8a6a3a', pants: '#8a7a5a' },
+    lina: { nom: 'Lina', skin: '#e8b894', hair: '#cfcfd8', style: 'chignon', outfit: '#c8553d', acc: ['lunettesR'], acol: '#f2c94c', pants: '#4a3a5a' },
     aurore: { nom: 'Aurore', skin: '#ecc9b0', hair: '#d9dbe6', style: 'long', outfit: '#25316b', acc: ['cape'], acol: '#ffd23f', pants: '#1c2350' }
   };
   Object.keys(C).forEach(function (k) { var c = C[k]; c.key = k; c.skinS = sh(c.skin, 0.8); c.hairS = sh(c.hair, 0.72); c.hairL = sh(c.hair, 1.25); c.outS = sh(c.outfit, 0.75); c.brow = c.style === 'blanc' ? '#9a9a9a' : sh(c.hair, 0.6); if (c.style === 'hijab') c.brow = '#2a1e1a'; });
@@ -1638,7 +1745,7 @@ var CHARS = (function () {
 /* Statémon — portraits « style récent » en SVG (animé en aplats, illustration, chibi 3D) */
 var ANIME = (function () {
   'use strict';
-  var EYE = { camilleA: '#6a4a2a', camilleB: '#2f7a4a', tabula: '#4a2e1e', theo: '#3f8a3a', basile: '#3a2a20', nour: '#5a3a24', yuna: '#2a2440', oscar: '#2f6aa8', ama: '#3a2414', felix: '#5a7aa0', aurore: '#7a5ad0' };
+  var EYE = { camilleA: '#6a4a2a', camilleB: '#2f7a4a', tabula: '#4a2e1e', theo: '#3f8a3a', basile: '#3a2a20', nour: '#5a3a24', yuna: '#2a2440', oscar: '#2f6aa8', ama: '#3a2414', felix: '#5a7aa0', aurore: '#7a5ad0', lina: '#6a5a8a' };
   var uid = 0;
   function mix(a, b, t) { return PX.mix(a, b, t); }
   function dk(c, t) { return mix(c, '#2a1a30', t == null ? 0.55 : t); }
@@ -1858,47 +1965,147 @@ var WORLD = (function () {
     if (ligue) { for (var k = 0; k < 4; k++) { R(x, a + 6 + k * (w - 16) / 3, b - 12, 2, 14, '#3a3550'); R(x, a + 4 + k * (w - 16) / 3, b - 14, 6, 3, '#fff3a0'); } }
   }
   // ---------- routes ----------
-  var LAY = {
-    // waypoints du joueur (pieds) : départ, herbes, Recensoir, arène
-    start: [-10, 103], grass: [64, 72], grassPath: [64, 103], shop: [136, 84], shopPath: [136, 103], arena: [202, 84], arenaPath: [202, 103]
-  };
+  // ---------- villes : une disposition par arène ----------
   var ARCOL = [['#d65a3a', '#9e3a22', '1'], ['#3a9ad6', '#22649e', '2'], ['#e0a419', '#a87610', '3'], ['#5aa86a', '#3a7a4a', '4'], ['#c05ae0', '#8a3aa8', '5'], ['#6a6f8f', '#45495f', '6'], ['#d9a520', '#8a6a10', '★']];
+  var DOOR = [202, 84];
+  function pathT(x, B, r, tx, ty, tw, th) { for (var j = 0; j < th; j++) for (var i = 0; i < tw; i++) pathTile(x, (tx + i) * 16, (ty + j) * 16, B, r); }
+  function tallT(x, B, r, tx, ty, tw, th) { for (var j = 0; j < th; j++) for (var i = 0; i < tw; i++) tallTile(x, (tx + i) * 16, (ty + j) * 16, B, r); }
+  function water(x, a, b, w, h, r) { R(x, a, b, w, h, '#3d8fd0'); for (var i = 0; i < w * h / 160; i++) R(x, a + Math.floor(r() * (w - 6)), b + Math.floor(r() * (h - 2)), 6, 1, '#7fc0f0'); }
+  function shore(x, a, b, w) { R(x, a, b - 3, w, 3, '#f0d9a0'); R(x, a, b, w, 1, '#ffffff'); }
+  function treesRow(x, B, y, x0, x1) { for (var tx = Math.floor(x0 / 16); tx * 16 < x1; tx++) tree(x, tx * 16 + (tx % 2 ? -4 : 0), y + (tx % 2) * 3, B); }
+  function stall(x, a, b) {
+    R(x, a + 2, b + 12, 44, 16, '#1d1b2a'); R(x, a + 3, b + 13, 42, 14, '#a8743e'); R(x, a + 3, b + 13, 42, 3, '#c9945a');
+    for (var i = 0; i < 6; i++) { R(x, a + 6 + i * 7, b + 9, 5, 6, ['#e05a4a', '#3b7fd9', '#3fae5a', '#f2c94c', '#9b4fd3', '#ffffff'][i]); R(x, a + 6 + i * 7, b + 9, 5, 1, '#1d1b2a'); }
+    R(x, a, b - 2, 48, 9, '#1d1b2a'); for (i = 0; i < 6; i++) R(x, a + 1 + i * 8, b - 1, 8, 7, i % 2 ? '#ffffff' : '#e05a4a');
+    for (i = 0; i < 6; i++) { R(x, a + 1 + i * 8, b + 6, 8, 2, i % 2 ? '#e8e8e8' : '#b83a2e'); }
+    R(x, a + 2, b + 6, 2, 22, '#6e4a2c'); R(x, a + 44, b + 6, 2, 22, '#6e4a2c');
+  }
+  function fountain(x, cx, cy) {
+    x.fillStyle = '#1d1b2a'; x.beginPath(); x.ellipse(cx, cy, 19, 9, 0, 0, 7); x.fill();
+    x.fillStyle = '#c9c3b6'; x.beginPath(); x.ellipse(cx, cy, 18, 8, 0, 0, 7); x.fill();
+    x.fillStyle = '#4aa3e0'; x.beginPath(); x.ellipse(cx, cy, 14, 5.5, 0, 0, 7); x.fill();
+    R(x, cx - 2, cy - 12, 4, 10, '#c9c3b6'); R(x, cx - 2, cy - 12, 1, 10, '#ffffff');
+  }
+  function windmill(x, a, b) {
+    x.fillStyle = '#1d1b2a'; x.beginPath(); x.moveTo(a - 1, b + 45); x.lineTo(a + 5, b - 1); x.lineTo(a + 23, b - 1); x.lineTo(a + 29, b + 45); x.fill();
+    x.fillStyle = '#efe6d2'; x.beginPath(); x.moveTo(a, b + 44); x.lineTo(a + 6, b); x.lineTo(a + 22, b); x.lineTo(a + 28, b + 44); x.fill();
+    x.fillStyle = '#d6c8a8'; x.beginPath(); x.moveTo(a + 18, b); x.lineTo(a + 22, b); x.lineTo(a + 28, b + 44); x.lineTo(a + 21, b + 44); x.fill();
+    x.fillStyle = '#b83a2e'; x.beginPath(); x.moveTo(a + 2, b + 2); x.lineTo(a + 14, b - 10); x.lineTo(a + 26, b + 2); x.fill();
+    R(x, a + 10, b + 32, 8, 12, '#6e4a2c'); R(x, a + 11, b + 14, 6, 6, '#8fd3ff');
+  }
+  function lighthouse(x, a, b) {
+    R(x, a - 1, b + 8, 24, 78, '#1d1b2a');
+    for (var i = 0; i < 6; i++) R(x, a, b + 9 + i * 13, 22, 13, i % 2 ? '#ffffff' : '#d63b30');
+    R(x, a + 15, b + 9, 7, 77, 'rgba(0,0,0,0.12)');
+    R(x, a + 2, b - 2, 18, 10, '#1d1b2a'); R(x, a + 4, b, 14, 7, '#fff3a0');
+    x.fillStyle = '#1d1b2a'; x.beginPath(); x.moveTo(a, b - 1); x.lineTo(a + 11, b - 10); x.lineTo(a + 22, b - 1); x.fill();
+    R(x, a + 8, b + 72, 7, 14, '#3a3550');
+  }
+  function rockwall(x, a, b, w, h, B) {
+    R(x, a, b, w, h, '#6a6f78');
+    for (var i = 0; i < w; i += 12) for (var j = 0; j < h; j += 10) { R(x, a + i + (j % 20 ? 6 : 0), b + j, 11, 9, '#7c818a'); R(x, a + i + (j % 20 ? 6 : 0), b + j, 11, 1, '#9aa0a8'); }
+    R(x, a, b + h - 3, w, 3, '#4a4f58');
+    if (B.snow) { R(x, a, b, w, 4, '#f4f8fb'); for (i = 0; i < w; i += 9) R(x, a + i, b + 4, 5, 2, '#f4f8fb'); }
+  }
+  function cave(x, cx, by) { x.fillStyle = '#3a3f48'; x.beginPath(); x.ellipse(cx, by, 16, 22, 0, Math.PI, 0); x.fill(); x.fillStyle = '#0c0e14'; x.beginPath(); x.ellipse(cx, by, 12, 18, 0, Math.PI, 0); x.fill(); R(x, cx - 16, by - 1, 32, 2, '#3a3f48'); }
+  function rails(x, cx, y0, y1) { R(x, cx - 5, y0, 2, y1 - y0, '#5a5f68'); R(x, cx + 3, y0, 2, y1 - y0, '#5a5f68'); for (var y = y0; y < y1; y += 5) R(x, cx - 7, y, 14, 2, '#7a5232'); }
+  function lantern(x, a, b) { R(x, a, b, 2, 12, '#3a3550'); R(x, a - 2, b - 5, 6, 6, '#1d1b2a'); R(x, a - 1, b - 4, 4, 4, '#ffd27a'); }
+  function boat(x, a, b) { x.fillStyle = '#1d1b2a'; x.beginPath(); x.moveTo(a - 1, b); x.lineTo(a + 23, b); x.lineTo(a + 19, b + 7); x.lineTo(a + 3, b + 7); x.fill(); x.fillStyle = '#c9753a'; x.beginPath(); x.moveTo(a, b + 1); x.lineTo(a + 22, b + 1); x.lineTo(a + 18, b + 6); x.lineTo(a + 4, b + 6); x.fill(); R(x, a + 10, b - 14, 1, 15, '#5a3a22'); x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(a + 11, b - 13); x.lineTo(a + 19, b - 2); x.lineTo(a + 11, b - 2); x.fill(); }
+  function stairs(x, a, b, w, h) { R(x, a - 1, b, w + 2, h, '#1d1b2a'); for (var y = 0; y < h; y += 4) { R(x, a, b + y, w, 3, '#bdb6a8'); R(x, a, b + y + 3, w, 1, '#8a8478'); } }
+  var LAYOUTS = [
+    { ville: 'Bourg-Origine', start: [-10, 103], npcs: [{ key: 'lina', x: 136, y: 82, dir: 'bas' }],
+      ev: [{ t: 'capture', go: [[64, 103], [64, 72]], back: [[64, 103]] }, { t: 'npc', who: 'lina', go: [[136, 103], [136, 100]], face: 'haut' }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 12, 5, 1, 1); tallT(x, B, r, 2, 3, 4, 3);
+        treesRow(x, B, -26, -16, 256); treesRow(x, B, -8, -16, 256);
+        stall(x, 112, 52); fountain(x, 92, 134);
+        house(x, 120, 116, 36, 40, '#f4efe2', '#3b7fd9', '#22549e', null);
+        treesRow(x, B, 130, -16, 64); treesRow(x, B, 150, -16, 64); treesRow(x, B, 130, 168, 256); treesRow(x, B, 150, 168, 256);
+        for (var i = 0; i < 8; i++) flower(x, 70 + (i * 13) % 50, 118 + (i * 7) % 30, ['#ff6f6f', '#ffffff', '#ffd23f'][i % 3]);
+      } },
+    { ville: 'Moulinville', start: [-10, 103], npcs: [{ key: 'theo', x: 128, y: 103, dir: 'gauche' }],
+      ev: [{ t: 'duel', go: [[96, 103]], face: 'droite' }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 12, 5, 1, 1);
+        treesRow(x, B, -26, 48, 256); treesRow(x, B, -8, 60, 256);
+        water(x, 104, -16, 18, 192, r); R(x, 103, -16, 1, 192, '#2a6aa8'); R(x, 122, -16, 1, 192, '#2a6aa8');
+        R(x, 98, 93, 30, 22, '#1d1b2a'); for (var i = 0; i < 7; i++) R(x, 99 + i * 4, 94, 3, 20, '#b0834e'); R(x, 98, 93, 30, 2, '#6e4a2c'); R(x, 98, 113, 30, 2, '#6e4a2c');
+        windmill(x, 20, 26);
+        house(x, 136, 36, 32, 40, '#f4efe2', '#7a4bc4', '#4f2e8a', null);
+        for (var y = 118; y < 158; y += 6) for (var k = -8; k < 96; k += 4) flower(x, k + (y % 12 ? 2 : 0), y, ['#ff6f9f', '#ffd23f', '#ffffff', '#ff8a3a'][Math.floor((y - 118) / 6) % 4]);
+        treesRow(x, B, 130, 128, 256); treesRow(x, B, 150, 128, 256);
+      },
+      anim: function (x, t) { var cx = 34, cy = 34; x.fillStyle = '#5a3a22'; for (var i = 0; i < 4; i++) { var a = t * 1.2 + i * Math.PI / 2; x.save(); x.translate(cx, cy); x.rotate(a); x.fillRect(-1, 0, 3, 22); x.fillStyle = '#f4efe2'; x.fillRect(2, 6, 6, 15); x.fillStyle = '#5a3a22'; x.restore(); } x.fillStyle = '#1d1b2a'; x.fillRect(cx - 2, cy - 2, 4, 4); for (var j = 0; j < 6; j++) { x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(106 + (j * 5) % 14, ((j * 37 + t * 30) % 192) - 16, 3, 1); } } },
+    { ville: 'Port-Médian', start: [-10, 103], sign: [86, 82],
+      ev: [{ t: 'fish', go: [[64, 103], [64, 146]], face: 'bas', back: [[64, 103]] }, { t: 'shop', go: [[136, 103], [136, 84]], back: [[136, 103]] }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 8, 5, 1, 1); pathT(x, B, r, 12, 5, 1, 1);
+        treesRow(x, B, -26, -16, 256); treesRow(x, B, -8, -16, 256);
+        water(x, -8, 118, 256, 58, r); shore(x, -8, 118, 256);
+        R(x, 55, 110, 18, 44, '#1d1b2a'); for (var y = 111; y < 153; y += 4) R(x, 56, y, 16, 3, '#b0834e'); R(x, 44, 140, 40, 14, '#1d1b2a'); for (y = 141; y < 153; y += 4) R(x, 45, y, 38, 3, '#b0834e');
+        boat(x, 100, 138); boat(x, 182, 148);
+        house(x, 10, 40, 40, 44, '#f4efe2', '#2a7ab8', '#1a4f80', null);
+        house(x, 116, 36, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
+      },
+      anim: function (x, t) { x.fillStyle = 'rgba(255,255,255,0.3)'; for (var i = 0; i < 12; i++) x.fillRect(((i * 37 + t * 8) % 260) - 10, 124 + (i * 7) % 48, 5, 1); } },
+    { ville: 'Cap du Phare', start: [-10, 103], sign: [36, 82],
+      ev: [{ t: 'capture', go: [[80, 103], [80, 60]], back: [[80, 103]] }, { t: 'shop', go: [[148, 103], [148, 84]], back: [[148, 103]] }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 9, 5, 1, 1); pathT(x, B, r, 12, 5, 1, 1); tallT(x, B, r, 3, 2, 4, 3);
+        treesRow(x, B, -26, 40, 256); treesRow(x, B, -8, 40, 256);
+        water(x, -8, 128, 256, 48, r); R(x, -8, 120, 256, 9, '#7c818a'); R(x, -8, 120, 256, 2, '#9aa0a8'); R(x, -8, 128, 256, 1, '#4a4f58');
+        lighthouse(x, 6, 4);
+        house(x, 128, 36, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
+      },
+      anim: function (x, t) { var a = t * 1.5; x.fillStyle = 'rgba(255,243,160,0.22)'; x.beginPath(); x.moveTo(17, 7); x.lineTo(17 + Math.cos(a) * 120, 7 + Math.sin(a) * 18 - 6); x.lineTo(17 + Math.cos(a) * 120, 7 + Math.sin(a) * 18 + 10); x.fill(); x.fillStyle = 'rgba(255,255,255,0.3)'; for (var i = 0; i < 10; i++) x.fillRect(((i * 41 + t * 8) % 260) - 10, 134 + (i * 7) % 38, 5, 1); } },
+    { ville: 'Mine-du-Taux', start: [-10, 103],
+      ev: [{ t: 'cave', go: [[56, 103], [56, 64]], back: [[56, 103]] }, { t: 'shop', go: [[136, 103], [136, 84]], back: [[136, 103]] }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 8, 5, 1, 1); pathT(x, B, r, 12, 5, 1, 1);
+        treesRow(x, B, -26, 104, 256); treesRow(x, B, -8, 104, 256);
+        rockwall(x, -8, -16, 112, 78, B); cave(x, 56, 61); rails(x, 56, 62, 96);
+        house(x, 116, 36, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
+        R(x, 180, 8, 6, 18, '#3a3550'); R(x, 216, 4, 6, 22, '#3a3550');
+        treesRow(x, B, 130, -16, 256); treesRow(x, B, 150, -16, 256);
+      },
+      anim: function (x, t) { for (var i = 0; i < 8; i++) { var k = (t * 0.6 + i / 8) % 1; x.fillStyle = 'rgba(200,200,210,' + (0.5 * (1 - k)) + ')'; x.beginPath(); x.arc(183 + Math.sin(k * 6 + i) * 3 + (i % 2) * 36, 6 - k * 30, 2 + k * 5, 0, 7); x.fill(); } } },
+    { ville: 'Temple-des-Taux', start: [120, 178], sign: [64, 82],
+      ev: [{ t: 'capture', go: [[120, 103], [184, 103], [184, 78]], back: [[184, 103]] }, { t: 'shop', go: [[36, 103], [36, 96]], back: [[36, 103]] }, { t: 'arena', go: [[120, 103], [120, 66]] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, 1, 6, 12, 1); treesRow(x, B, -26, -16, 80); treesRow(x, B, -8, -16, 80); treesRow(x, B, -26, 160, 256); treesRow(x, B, -8, 160, 256);
+        tallT(x, B, r, 10, 4, 4, 2);
+        stairs(x, 112, 62, 16, 114);
+        arena(x, 90, 8, 60, 56, ARCOL[5][0], ARCOL[5][1], ARCOL[5][2], false);
+        house(x, 16, 50, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
+        [[102, 72], [134, 72], [102, 110], [134, 110], [102, 146], [134, 146]].forEach(function (p) { lantern(x, p[0], p[1]); });
+        treesRow(x, B, 130, -16, 96); treesRow(x, B, 150, -16, 96); treesRow(x, B, 130, 144, 256); treesRow(x, B, 150, 144, 256);
+      },
+      noArena: true,
+      anim: function (x, t) { [[103, 69], [135, 69], [103, 107], [135, 107], [103, 143], [135, 143]].forEach(function (p, i) { x.fillStyle = 'rgba(255,210,120,' + (0.18 + 0.1 * Math.sin(t * 6 + i)) + ')'; x.beginPath(); x.arc(p[0], p[1], 8, 0, 7); x.fill(); }); } },
+    { ville: 'Plateau du Recensement', start: [-10, 103],
+      ev: [{ t: 'shop', go: [[136, 103], [136, 84]], back: [[136, 103]] }, { t: 'arena', go: [[202, 103], DOOR] }],
+      draw: function (x, B, r) {
+        pathT(x, B, r, -1, 6, 17, 1); pathT(x, B, r, 8, 5, 1, 1); pathT(x, B, r, 12, 5, 1, 1);
+        treesRow(x, B, -26, -16, 256); treesRow(x, B, -8, -16, 256);
+        for (var ty = 3; ty < 6; ty++) for (var tx = 2; tx < 6; tx++) { R(x, tx * 16, ty * 16, 16, 16, '#4f7a5a'); flower(x, tx * 16 + 4, ty * 16 + 5, '#ff8fb0'); flower(x, tx * 16 + 10, ty * 16 + 9, '#ffffff'); }
+        house(x, 116, 36, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
+        treesRow(x, B, 130, -16, 256); treesRow(x, B, 150, -16, 256);
+      } }
+  ];
   var bgCache = {};
   function routeBg(ai) {
     if (bgCache['r' + ai]) return bgCache['r' + ai];
-    var B = BIOME[ai], c = PX.canvas(256, 192), x = c.getContext('2d'), r = rng(1234 + ai * 77);
+    var B = BIOME[ai], Lo = LAYOUTS[ai], c = PX.canvas(256, 192), x = c.getContext('2d'), r = rng(1234 + ai * 77);
     for (var ty = 0; ty < 12; ty++) for (var tx = 0; tx < 16; tx++) grassTile(x, tx * 16, ty * 16, B, r);
     x.translate(8, 16);
-    for (ty = 0; ty < 10; ty++) for (tx = 0; tx < 15; tx++) grassTile(x, tx * 16, ty * 16, B, r);
-    for (tx = -1; tx < 16; tx++) pathTile(x, tx * 16 - 8, 96, B, r);
-    // chemin principal + accès
-    for (tx = 0; tx < 15; tx++) pathTile(x, tx * 16, 96, B, r);
-    pathTile(x, 128, 80, B, r); pathTile(x, 192, 80, B, r); pathTile(x, 200, 80, B, r);
-    R(x, -8, 96, 256, 1, B.pd); R(x, -8, 111, 256, 1, B.pd);
-    // hautes herbes (ou parterres à la Ligue)
-    if (!B.ligue) { for (ty = 3; ty < 6; ty++) for (tx = 2; tx < 6; tx++) tallTile(x, tx * 16, ty * 16, B, r); }
-    else { for (ty = 3; ty < 6; ty++) for (tx = 2; tx < 6; tx++) { R(x, tx * 16, ty * 16, 16, 16, '#4f7a5a'); flower(x, tx * 16 + 4, ty * 16 + 5, '#ff8fb0'); flower(x, tx * 16 + 10, ty * 16 + 9, '#ffffff'); } }
-    // mer / lave / neige
-    if (B.sea) { R(x, 0, 128, 240, 32, '#3d8fd0'); for (var i = 0; i < 40; i++) R(x, Math.floor(r() * 230), 132 + Math.floor(r() * 26), 6, 1, '#7fc0f0'); R(x, 0, 126, 240, 3, '#f0d9a0'); R(x, 0, 128, 240, 1, '#ffffff'); }
-    if (B.lava) { for (i = 0; i < 6; i++) { var lx = Math.floor(r() * 220), ly = 120 + Math.floor(r() * 30); R(x, lx, ly, 10, 2, '#ff6a2a'); R(x, lx + 2, ly, 5, 1, '#ffd23f'); } }
-    // fleurs
-    for (i = 0; i < 18; i++) { var fx = Math.floor(r() * 232), fy = 16 + Math.floor(r() * 110); if ((fy > 90 && fy < 114) || (fx > 28 && fx < 100 && fy > 44 && fy < 98) || fx > 108) continue; flower(x, fx, fy, B.snow ? '#ffffff' : ['#ff6f6f', '#ffffff', '#ffd23f'][i % 3]); }
-    // arbres en bordure haute
-    for (tx = -1; tx < 17; tx++) tree(x, tx * 16 + (tx % 2 ? -4 : 0), -26 + (tx % 2) * 3, B);
-    for (tx = -1; tx < 16; tx++) tree(x, tx * 16 + (tx % 2 ? 0 : 4), -8 + (tx % 2) * 3, B);
-    for (tx = 0; tx < 2; tx++) tree(x, 4 + tx * 14, 40 + tx * 18, B);
-    if (B.sea) { R(x, -8, 128, 256, 48, '#3d8fd0'); for (i = 0; i < 50; i++) R(x, -8 + Math.floor(r() * 250), 132 + Math.floor(r() * 42), 6, 1, '#7fc0f0'); R(x, -8, 126, 256, 3, '#f0d9a0'); R(x, -8, 128, 256, 1, '#ffffff'); }
-    if (!B.sea) { for (tx = -1; tx < 17; tx++) tree(x, tx * 16 - 4 + (tx % 2) * 6, 130 + (tx % 3), B); for (tx = -1; tx < 17; tx++) tree(x, tx * 16 + (tx % 2) * 6, 150 + (tx % 2) * 2, B); }
-    // panneau
-    R(x, 20, 82, 14, 10, '#1d1b2a'); R(x, 21, 83, 12, 8, '#c8955a'); R(x, 26, 91, 2, 5, '#6e4a2c'); PX.text(x, String(ai < 6 ? ai + 1 : 'L'), 25, 83, '#1d1b2a');
-    // Recensoir
-    house(x, 116, 36, 40, 44, '#f4efe2', '#e05a4a', '#a83a2e', { t: 'R', bg: '#ffffff', fg: '#e05a4a' });
-    // arène
-    var ac = ARCOL[ai];
-    arena(x, 172, 24, 60, 56, ac[0], ac[1], ac[2], B.ligue);
+    Lo.draw(x, B, r);
+    if (B.lava) { for (var i = 0; i < 6; i++) { var lx = Math.floor(r() * 220), ly = 116 + Math.floor(r() * 10); R(x, lx, ly, 10, 2, '#ff6a2a'); R(x, lx + 2, ly, 5, 1, '#ffd23f'); } }
+    var sg = Lo.sign || [20, 82]; R(x, sg[0], sg[1], 14, 10, '#1d1b2a'); R(x, sg[0] + 1, sg[1] + 1, 12, 8, '#c8955a'); R(x, sg[0] + 6, sg[1] + 9, 2, 5, '#6e4a2c'); PX.text(x, String(ai < 6 ? ai + 1 : 'L'), sg[0] + 5, sg[1] + 1, '#1d1b2a');
+    if (!Lo.noArena) { var ac = ARCOL[ai]; arena(x, 172, 24, 60, 56, ac[0], ac[1], ac[2], B.ligue); }
     x.setTransform(1, 0, 0, 1, 0, 0);
     bgCache['r' + ai] = c; return c;
   }
+  function routeAnim(ai, x, t) { var Lo = LAYOUTS[ai]; if (Lo.anim) Lo.anim(x, t); }
   // ---------- carte de l'archipel ----------
   var NODES = [[48, 112], [76, 84], [112, 116], [130, 74], [172, 106], [194, 64], [216, 30]];
   var START = [22, 130];
@@ -2046,7 +2253,7 @@ var WORLD = (function () {
       for (var k = 0; k < 6; k++) { x.fillStyle = 'rgba(214,206,240,0.28)'; x.beginPath(); x.arc(p[0] + Math.sin(t * 0.7 + k * 2 + i) * 8, p[1] + Math.cos(t * 0.5 + k) * 6, 12 + k % 3 * 3, 0, 7); x.fill(); }
     }
   }
-  return { BIOME: BIOME, LAY: LAY, NODES: NODES, START: START, ARCOL: ARCOL, routeBg: routeBg, mapBg: mapBg, drawNodes: drawNodes, battleBg: battleBg, hpBox: hpBox, msgBox: msgBox, rr: rr, full: full, wipe: wipe, card: card, cardBack: cardBack, pack: pack, weather: weather, brume: brume, mapFog: mapFog, shape: shape, R: R, rng: rng };
+  return { BIOME: BIOME, LAYOUTS: LAYOUTS, routeAnim: routeAnim, NODES: NODES, START: START, ARCOL: ARCOL, routeBg: routeBg, mapBg: mapBg, drawNodes: drawNodes, battleBg: battleBg, hpBox: hpBox, msgBox: msgBox, rr: rr, full: full, wipe: wipe, card: card, cardBack: cardBack, pack: pack, weather: weather, brume: brume, mapFog: mapFog, shape: shape, R: R, rng: rng };
 })();
 
 /* Statémon — musique chiptune et bruitages (Web Audio, aucun fichier) */
@@ -2204,7 +2411,7 @@ var AUDIO = (function () {
 /* Statémon — déroulé du jeu */
 (function () {
   'use strict';
-  var VERSION = 3, VDATE = '29/11/2026';
+  var VERSION = 4, VDATE = '29/11/2026';
   MONS.setStyle('dsA');
   function $(id) { return document.getElementById(id); }
   var cv = $('cv'), X = cv.getContext('2d'), PAN = $('pan');
@@ -2375,7 +2582,7 @@ var AUDIO = (function () {
   // ---------- questions ----------
   function ask(q, o) {
     o = o || {}; var r = RUN;
-    CUR = q;
+    CUR = q; if (TEST) (window._gens = window._gens || []).push(q.gen);
     return new Promise(function (res) {
       var att = 0, t0 = performance.now(), locked = false;
       var h = '';
@@ -2463,17 +2670,22 @@ var AUDIO = (function () {
   function lead() { return S.team[S.leadIdx] || S.team[0]; }
   function brumeDens() { return S ? Math.max(0, 0.75 - S.badges * 0.11) : 0.7; }
   function RouteScene(ai) {
-    this.ai = ai; this.bg = WORLD.routeBg(ai); this.p = { x: WORLD.LAY.start[0], y: WORLD.LAY.start[1], dir: 'droite', fr: 0 }; this.bang = 0; this.wipe = 0; this.npc = null; this.flash = 0; this.fogMul = 1;
+    var Lo = WORLD.LAYOUTS[ai];
+    this.ai = ai; this.bg = WORLD.routeBg(ai); this.p = { x: Lo.start[0], y: Lo.start[1], dir: Lo.start[1] > 160 ? 'haut' : 'droite', fr: 0 }; this.bang = 0; this.wipe = 0; this.flash = 0; this.fogMul = 1; this.dark = 0; this.rod = null;
+    this.npcs = (Lo.npcs || []).map(function (n) { return { key: n.key, x: n.x, y: n.y, dir: n.dir, fr: 0, vis: true }; });
   }
   RouteScene.prototype.legacy = true;
   RouteScene.prototype.draw = function (x, t) {
     x.drawImage(this.bg, -8, -16);
     if (this.ai === 6 || (this.ai >= 0 && WORLD.BIOME[this.ai].sea)) { x.fillStyle = 'rgba(255,255,255,0.25)'; for (var i = 0; i < 8; i++) x.fillRect(((i * 37 + t * 8) % 250) - 5, 134 + (i * 7) % 24, 5, 1); }
-    var drawP = function (who, p) { var w = CHARS.walker(who, p.dir, p.fr); x.drawImage(w, Math.round(p.x - 8), Math.round(p.y - 21)); };
-    if (this.npc) drawP(this.npc.key, this.npc);
+    WORLD.routeAnim(this.ai, x, t);
+    var drawP = function (who, p) { var w = CHARS.walker(who, p.dir === 'gauche' ? 'droite' : p.dir, p.fr); if (p.dir === 'gauche') w = PX.flip(w); x.drawImage(w, Math.round(p.x - 8), Math.round(p.y - 21)); };
+    this.npcs.forEach(function (n) { if (n.vis) drawP(n.key, n); });
     drawP(S ? S.avatar : CFG.avatar, this.p);
+    if (this.rod) { var p0 = this.p, by = p0.y + 12 + Math.sin(t * 5) * 1.5 + (this.rod.bite ? 3 : 0); x.strokeStyle = '#2a2433'; x.lineWidth = 1; x.beginPath(); x.moveTo(p0.x + 6, p0.y - 12); x.lineTo(p0.x + 9, by); x.stroke(); WORLD.R(x, Math.round(p0.x + 8), Math.round(by), 3, 2, '#e2453c'); WORLD.R(x, Math.round(p0.x + 8), Math.round(by) + 2, 3, 1, '#ffffff'); }
     if (this.bang > 0) { var bx = Math.round(this.p.x - 4), by = Math.round(this.p.y - 34); WORLD.R(x, bx - 1, by - 1, 10, 11, '#1d1b2a'); WORLD.R(x, bx, by, 8, 9, '#ffffff'); WORLD.R(x, bx + 3, by + 1, 2, 5, '#e2453c'); WORLD.R(x, bx + 3, by + 7, 2, 1, '#e2453c'); }
     if (this.extra) this.extra(x, t);
+    if (this.dark > 0) { x.save(); x.fillStyle = 'rgba(8,8,18,' + (0.9 * this.dark) + ')'; x.beginPath(); x.rect(-8, -16, 256, 192); x.arc(this.p.x, this.p.y - 10, 26, 0, 7); x.fill('evenodd'); x.restore(); }
     this.flash = Math.max(0, this.flash - 0.03);
     if (this.ai === 5 && Math.random() < 0.004) { this.flash = 0.8; AUDIO.sfx('tonnerre'); }
     WORLD.weather(x, this.ai, t, this.flash);
@@ -2482,7 +2694,7 @@ var AUDIO = (function () {
   };
   async function walkTo(sc, tx, ty) {
     var p = sc.p, sx = p.x, sy = p.y, d = Math.hypot(tx - sx, ty - sy); if (d < 1) return;
-    p.dir = Math.abs(ty - sy) > Math.abs(tx - sx) ? (ty < sy ? 'haut' : 'bas') : 'droite';
+    p.dir = Math.abs(ty - sy) > Math.abs(tx - sx) ? (ty < sy ? 'haut' : 'bas') : (tx < sx ? 'gauche' : 'droite');
     var lastStep = -1;
     await tween(d / 48 * 1000, function (k) { p.x = sx + (tx - sx) * k; p.y = sy + (ty - sy) * k; var st = Math.floor(k * d / 8); p.fr = k >= 1 ? 0 : (st % 2 ? 1 : 2); if (st !== lastStep && st % 2 === 0) { lastStep = st; AUDIO.sfx('pas'); } });
     p.fr = 0;
@@ -2500,6 +2712,7 @@ var AUDIO = (function () {
   function BattleScene(ai) { this.ai = ai; this.bg = WORLD.battleBg(ai); this.en = null; this.pl = null; this.msg = []; this.tr = null; this.flash = 0; this.wipe = 0; this.beam = 0; this.card = null; this.white = 0; }
   BattleScene.prototype.draw = function (x, t) {
     x.drawImage(this.bg, 0, 0);
+    if (this.cave) { x.fillStyle = 'rgba(20,16,30,0.62)'; x.fillRect(0, 0, 256, 192); x.fillStyle = 'rgba(255,210,140,0.12)'; x.beginPath(); x.ellipse(192, 96, 70, 40, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(70, 172, 90, 40, 0, 0, 7); x.fill(); }
     var e = this.en, p = this.pl;
     if (this.tr) { var fs = CHARS.full(this.tr.key, 'neutre', 0, 1.5); x.drawImage(fs, Math.round(this.tr.x - 24), 14); }
     if (e && e.vis) {
@@ -2575,6 +2788,7 @@ var AUDIO = (function () {
       while (sc.en.hp > 0.01) {
         mon = lead();
         msg(sc, 'QUE DOIT FAIRE ' + MONS.BY[mon.key].nom + ' ?');
+        if (def.maxQ && qi >= def.maxQ) { sc.en.hp = 0; break; }
         var q = def.q(qi++);
         var res = await ask(q, { who: 'tabula', emo: 'determine', title: '⚔ Attaque — ' + def.where, onWrong: async function (att) { msg(sc, MONS.BY[sc.en.key].nom + ' ' + draw('rip', RIPOSTE).toUpperCase() + ' !'); await attackAnim(sc, 'en'); var m = lead(); await hpTo(m, 'hp', att >= 3 ? 0 : Math.max(m.st.pv * 0.12, m.hp - m.st.pv * 0.34)); } });
         if (res.ok) {
@@ -2587,6 +2801,7 @@ var AUDIO = (function () {
           await wait(700);
           if (sc.en.hp <= 0.01) { msg(sc, MONS.BY[sc.en.key].nom + ' EST K.O. !'); await faint(sc, 'en'); await wait(400); }
         } else {
+          if (def.friendly) { msg(sc, 'ENTRAÎNEMENT : AUCUN CŒUR PERDU.'); await say(def.champ, 'joie', rp(['Pas grave ! Relis la correction, on continue.', 'C\'est pour ça qu\'on s\'entraîne ! On continue ?'])); continue; }
           msg(sc, MONS.BY[mon.key].nom + ' EST K.O. !');
           await faint(sc, 'pl');
           loseHeart();
@@ -2599,9 +2814,10 @@ var AUDIO = (function () {
       }
     }
     collectAll();
+    if (sc.en && sc.en.vis) await faint(sc, 'en');
     sc.tr = { key: def.champ, x: 260 };
     await tween(500, function (k) { sc.tr.x = 260 - 80 * ease(k); });
-    msg(sc, 'TU AS BATTU ' + nameOf(def.champ) + ' !');
+    msg(sc, def.friendly ? 'FIN DE L\'ENTRAÎNEMENT AVEC ' + nameOf(def.champ) + ' !' : 'TU AS BATTU ' + nameOf(def.champ) + ' !');
     AUDIO.play('fin');
     for (i = 0; i < def.post.length; i++) await say(def.champ, def.post[i][0], def.post[i][1]);
     S.team.forEach(function (m) { m.hp = m.st.pv; });
@@ -2610,15 +2826,15 @@ var AUDIO = (function () {
   function nextLead() { if (S.team.length > 1) S.leadIdx = (S.leadIdx + 1) % S.team.length; }
 
   // ---------- capture sur la route ----------
-  async function capture(ai, rsc) {
+  async function capture(ai, rsc, mode) {
     var pool = AR[ai].wild.filter(function (k) { return !S.dex[MONS.BY[k].id]; }); if (!pool.length) pool = AR[ai].wild;
     var key = rp(pool), m = MONS.BY[key];
-    rsc.bang = 1; AUDIO.sfx('rencontre'); await wait(700); rsc.bang = 0;
-    var sc = new BattleScene(ai); setScene(sc); AUDIO.play('sauvage');
+    rsc.bang = 1; if (rsc.rod) rsc.rod.bite = true; AUDIO.sfx('rencontre'); await wait(700); rsc.bang = 0;
+    var sc = new BattleScene(ai); sc.cave = mode === 'cave'; setScene(sc); AUDIO.play('sauvage');
     sc.en = { key: key, lv: 3 + ai * 5, hp: 10, max: 10, vis: false };
     await transIn(sc);
     await sendOut(sc, 'en', key);
-    msg(sc, 'UN ' + m.nom + ' SAUVAGE APPARAÎT !');
+    msg(sc, mode === 'fish' ? 'UN ' + m.nom + ' A MORDU À L\'HAMEÇON !' : mode === 'cave' ? 'UN ' + m.nom + ' SURGIT DE L\'OMBRE !' : 'UN ' + m.nom + ' SAUVAGE APPARAÎT !');
     await sendOut(sc, 'pl', lead().key);
     msg(sc, 'RECENSE-LE AVEC TON RECENSEUR !');
     var q = ST.capture(S.cls, ai, S.L, {});
@@ -2698,7 +2914,8 @@ var AUDIO = (function () {
     var q = ST.boosterQ(S.cls, ai, S.L, {});
     var b = q.b || ST.booster(4);
     var sc = new BoosterScene(b); setScene(sc);
-    await say('tabula', 'joie', ai === 0 ? 'Bienvenue au Recensoir ! Ici, on ouvre des boosters de 5 cartes. Je te suis en visio, Camille !' : rp(['Le Recensoir t\'offre ' + b.packs + ' boosters. Ouvre-les !', 'Nouveaux boosters en arrivage : ' + b.packs + ' paquets de 5 cartes.', 'Voici ' + b.packs + ' boosters tout frais !']));
+    var first = !S.sawShop; S.sawShop = true;
+    await say('tabula', 'joie', first ? 'Bienvenue au Recensoir ! Ici, on ouvre des boosters de 5 cartes. Je te suis en visio, Camille !' : rp(['Le Recensoir t\'offre ' + b.packs + ' boosters. Ouvre-les !', 'Nouveaux boosters en arrivage : ' + b.packs + ' paquets de 5 cartes.', 'Voici ' + b.packs + ' boosters tout frais !']));
     await choose('<h2>🎴 ' + b.packs + ' boosters de 5 cartes</h2><p>Ouvre-les, puis réponds à la question sur leurs raretés pour les ajouter au Statédex.</p>', [{ label: 'Ouvrir les boosters ✂', cls: 'pri' }]);
     await openBoosters(sc);
     var res = await ask(q, { who: 'tabula', emo: 'neutre', title: '🎴 Analyse des boosters' });
@@ -2796,31 +3013,33 @@ var AUDIO = (function () {
     var notion = ai < 6 ? ST.NOTION_NOM[S.cls][ai] : 'Toutes les notions';
     var champ = ai < 6 ? nameOf(AR[ai].champ) : 'Théo, puis Aurore';
     await choose('<h2>' + (ai < 6 ? '🏟 Arène ' + (ai + 1) + ' — ' + esc(arNom(ai)) : '🏆 Ligue du Recensement') + '</h2>' +
-      '<p><b>Lieu :</b> ' + WORLD.BIOME[ai].nom + '<br><b>Notion :</b> ' + notion + '<br><b>' + (ai < 6 ? 'Champion·ne' : 'Adversaires') + ' :</b> ' + champ + '</p>' +
+      '<p><b>Ville :</b> ' + WORLD.LAYOUTS[ai].ville + ' (' + WORLD.BIOME[ai].nom + ')<br><b>Notion :</b> ' + notion + '<br><b>' + (ai < 6 ? 'Champion·ne' : 'Adversaires') + ' :</b> ' + champ + '</p>' +
       '<p class="small">💾 Code de sauvegarde (à noter ou photographier pour reprendre sur un autre ordinateur) :</p><p><span class="code">' + code + '</span></p>', [{ label: 'En route ▶', cls: 'pri' }]);
   }
 
   // ---------- une arène complète ----------
+  async function walkPath(rs, pts) { for (var i = 0; i < pts.length; i++) await walkTo(rs, pts[i][0], pts[i][1]); }
+  function routeMusic(ai) { AUDIO.play('route' + Math.min(3, Math.floor(ai / 2))); }
   async function arena(ai) {
     S.arena = ai; hud();
     await mapScreen(ai);
-    var rs = new RouteScene(ai); setScene(rs);
-    AUDIO.play('route' + Math.min(3, Math.floor(ai / 2)));
-    var L = WORLD.LAY;
-    if (ai < 6) {
-      await walkTo(rs, L.grassPath[0], L.grassPath[1]);
-      await walkTo(rs, L.grass[0], L.grass[1]);
-      await capture(ai, rs);
-      setScene(rs); AUDIO.play('route' + Math.min(3, Math.floor(ai / 2)));
-      await walkTo(rs, L.grassPath[0], L.grassPath[1]);
+    var Lo = WORLD.LAYOUTS[ai], rs = new RouteScene(ai); setScene(rs);
+    routeMusic(ai);
+    if (ai === 0) await say('tabula', 'joie', 'Bienvenue à Bourg-Origine ! Les hautes herbes, l\'étal de Lina, puis l\'arène de Basile. Bonne route !');
+    for (var e = 0; e < Lo.ev.length; e++) {
+      var ev = Lo.ev[e];
+      await walkPath(rs, ev.go);
+      if (ev.face) rs.p.dir = ev.face;
+      if (ev.t === 'arena') break;
+      if (ev.t === 'capture') await capture(ai, rs);
+      else if (ev.t === 'fish') { rs.rod = { bite: false }; await say('tabula', 'neutre', 'Le ponton du port ! Lance ta ligne : les Statémons du coin adorent mordre au crépuscule.'); await wait(1200); await capture(ai, rs, 'fish'); rs.rod = null; }
+      else if (ev.t === 'cave') { await tween(700, function (k) { rs.dark = k; }); await say('tabula', 'determine', 'Il fait tout noir dans la mine… Avance doucement, quelque chose bouge !'); await capture(ai, rs, 'cave'); rs.dark = 0; }
+      else if (ev.t === 'npc') await habitant(ai, rs, ev);
+      else if (ev.t === 'duel') await duelTheo(ai, rs);
+      else if (ev.t === 'shop') await recensoir(ai);
+      setScene(rs); routeMusic(ai);
+      if (ev.back) await walkPath(rs, ev.back);
     }
-    await walkTo(rs, L.shopPath[0], L.shopPath[1]);
-    await walkTo(rs, L.shop[0], L.shop[1]);
-    await recensoir(ai);
-    setScene(rs); AUDIO.play('route' + Math.min(3, Math.floor(ai / 2)));
-    await walkTo(rs, L.shopPath[0], L.shopPath[1]);
-    await walkTo(rs, L.arenaPath[0], L.arenaPath[1]);
-    await walkTo(rs, L.arena[0], L.arena[1]);
     AUDIO.sfx('porte');
     if (ai < 6) {
       var A = AR[ai], lvl = 6 + ai * 5;
@@ -2854,6 +3073,29 @@ var AUDIO = (function () {
       S.badges = 7; S.won = true;
     }
   }
+  async function habitant(ai, rs, ev) {
+    await say('lina', 'joie', 'Bonjour, petite recrue ! Je suis Lina, je tiens l\'étal de cartes de Bourg-Origine depuis quarante ans.');
+    await say('lina', 'neutre', 'Chaque soir, je note mes visiteurs. Tu m\'aides à faire mes comptes de la semaine ?');
+    var q = ST.habitant(S.cls, S.L);
+    var res = await ask(q, { who: 'lina', emo: 'neutre', title: '📈 Les comptes de Lina' });
+    if (res.ok) { burst(res.n, rs.npcs[0] ? rs.npcs[0].x : 136, 70); await say('lina', 'joie', rp(['Merci ! Tiens, quelques éclats pour ta peine.', 'Parfait, mes comptes sont justes ! Prends ces éclats.'])); }
+    else await say('lina', 'neutre', 'Ce n\'est pas grave, la correction m\'a aidée aussi. Bonne chance contre Basile !');
+    collectAll();
+  }
+  async function duelTheo(ai, rs) {
+    await say('theo', 'joie', 'Camille ! Avant l\'arène de Nour, un petit match d\'entraînement sur le pont ? Promis, aucun cœur en jeu.');
+    var tk = MONS.next(MONS.BY[S.theoStarter]) ? MONS.next(MONS.BY[S.theoStarter]).key : S.theoStarter;
+    await battle(ai, {
+      champ: 'theo', titre: 'THÉO', music: 'combat0', where: 'Entraînement avec Théo', friendly: true, maxQ: 2,
+      pre: [['determine', 'Montre-moi ce que tu as appris depuis le labo !']],
+      post: [['joie', rp(['Bien joué ! On se retrouve à la Ligue. Le premier arrivé offre les boosters !', 'Tu progresses vite… Je file m\'entraîner encore. À la Ligue !'])]],
+      team: [{ key: tk, hits: 2, lv: 9 }],
+      q: function (i) { return ST.duel(S.cls, S.L, i); }
+    });
+    setScene(rs);
+    var th = rs.npcs[0];
+    if (th) { th.dir = 'droite'; var sx = th.x; await tween(1200, function (k) { th.x = sx + 140 * k; th.fr = Math.floor(k * 12) % 2 + 1; }); th.vis = false; }
+  }
   async function badgeAnim(ai) {
     var sc = new EvoScene(ai); setScene(sc); sc.rays = 1;
     var col = WORLD.ARCOL[ai];
@@ -2867,6 +3109,7 @@ var AUDIO = (function () {
   // ---------- état de partie ----------
   function mkMon(key, lv) { var m = MONS.BY[key]; return { key: key, st: Object.assign({}, m.st), hp: m.st.pv, lv: lv, rates: [] }; }
   function newGame() {
+    ST.resetLast();
     S = { cls: CFG.cls, L: CFG.L, avatar: CFG.avatar, starter: 'poucentin', theoStarter: 'cumulin', team: [], leadIdx: 0, arena: 0, badges: 0, hearts: NIV[CFG.L].coeurs, maxH: NIV[CFG.L].coeurs, eclats: 0, gained: 0, answered: 0, correct: 0, first: 0, serie: 0, reprises: 0, dex: [], seed: Math.floor(Math.random() * 3), won: false, calcOn: CFG.calc };
     for (var i = 1; i <= 26; i++) S.dex[i] = DEX[i];
   }
@@ -3136,14 +3379,14 @@ var AUDIO = (function () {
   }
   var NOTIONS = {
     '3e': { ar: ['Effectifs, fréquences (en %), diagramme en bâtons', 'Diagramme circulaire : angles et fréquences', 'Moyenne et médiane', 'Étendue, comparer deux séries', 'Appliquer un pourcentage, calculer un pourcentage', 'Augmenter ou diminuer de t %'],
-      evo: 'augmenter ou diminuer une valeur de t %', boo: 'effectifs, fréquences, diagrammes en bâtons et circulaires' },
+      evo: 'augmenter ou diminuer une valeur de t %', boo: 'effectifs, fréquences, angles et diagrammes circulaires' },
     '2de': { ar: ['Effectifs, fréquences, diagramme en bâtons', 'Effectifs et fréquences cumulés (ECC, FCC), courbe des FCC', 'Moyenne pondérée, médiane', 'Histogramme, étendue, comparer deux séries', 'Coefficient multiplicateur, taux d\'évolution', 'Évolutions successives et réciproques'],
-      evo: 'coefficient multiplicateur, taux d\'évolution, évolutions successives et réciproques', boo: 'fréquences, effectifs et fréquences cumulés' }
+      evo: 'coefficient multiplicateur, taux d\'évolution, évolutions successives et réciproques', boo: 'fréquences, effectifs et fréquences cumulés, diagrammes circulaires' }
   };
   function notionsHTML(cls) {
     var n = NOTIONS[cls];
     return '<div class="notions"><b>📚 Notions abordées en ' + cls + '</b><ol>' + n.ar.map(function (t, i) { return '<li><span>Arène ' + (i + 1) + '</span> ' + t + '</li>'; }).join('') + '<li><span>Ligue</span> toutes les notions</li></ol>' +
-      '<p>✨ <b>Évolutions des Statémons :</b> ' + n.evo + '.<br>🎴 <b>Boosters :</b> ' + n.boo + '.</p></div>';
+      '<p>🔁 <b>Dans chaque ville :</b> moyenne, médiane et lecture de graphiques (courbes, diagrammes circulaires' + (cls === '2de' ? ', histogrammes' : '') + ').<br>✨ <b>Évolutions des Statémons :</b> ' + n.evo + '.<br>🎴 <b>Boosters</b> (dès l\'arène 3) : ' + n.boo + '.</p></div>';
   }
   function codeDialog() {
     openOv('<h2>🔑 Reprendre avec un code</h2><p>Tape le code noté à la fin d\'une partie ou au début d\'une arène.</p><p><input id="cIn" style="font-size:20px;width:100%;padding:6px;font-family:monospace;text-transform:uppercase" placeholder="XXXX-XXXX-XXXX-…"></p><p id="cMsg" class="small"></p><div class="btns"><button class="b pri" id="cOk">Valider</button><button class="b" id="cNo">Annuler</button></div>');
