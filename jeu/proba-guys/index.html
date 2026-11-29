@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Proba Guys — Le Grand Show du Hasard</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+@font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif;color:#2b1a55}
+body{min-height:100vh;background:radial-gradient(circle at 20% 0%,#5a1fa8,#2b0f63 45%,#140634)}
+button{font-family:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;color:#f3e9ff;font-size:15px}
+.top a{color:#ffd23f;text-decoration:none;font-weight:600}.top a:hover{text-decoration:underline}
+.top .t{margin-left:auto;opacity:.75;font-size:13px}
+#app{display:flex;gap:16px;max-width:1400px;margin:0 auto 16px;padding:0 14px;align-items:flex-start}
+#scrw{flex:1.45;min-width:0;position:sticky;top:8px}
+#hud{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:linear-gradient(90deg,#ff3d9a,#7a3cff);color:#fff;border-radius:18px 18px 0 0;padding:6px 10px;font-weight:600;font-size:16px}
+#hud .sp{flex:1}
+#hud .hb{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.22);border-radius:12px;padding:2px 10px;white-space:nowrap}
+#hud button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:4px 9px;font-size:15px;cursor:pointer}
+#hud button.off{opacity:.4}#hud button:hover{background:rgba(255,255,255,.32)}
+.jet{letter-spacing:1px}.jet .vide{opacity:.25;filter:grayscale(1)}
+#scr{position:relative;border-radius:0 0 18px 18px;overflow:hidden;background:#1a0b52;aspect-ratio:16/9;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 3px rgba(127,249,255,.35)}
+#cv{display:block;width:100%;height:100%}
+#fx{position:absolute;inset:0;pointer-events:none}
+.pail{position:absolute;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;pointer-events:auto;cursor:pointer;animation:pop .45s ease-out both;filter:drop-shadow(0 0 8px #fff6a0)}
+.pail svg{width:100%;height:100%}
+.pail.got{animation:fly .6s ease-in forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.35) rotate(180deg);opacity:0}}
+#bSkip{position:absolute;right:12px;top:12px;background:rgba(10,4,30,.75);color:#fff;border:2px solid #7ff9ff;border-radius:12px;padding:6px 14px;font-size:15px;cursor:pointer;z-index:3}
+#toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(10,4,30,.85);color:#7ff9ff;border-radius:12px;padding:6px 14px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+#pan{flex:1;min-width:330px;max-width:580px;background:#fff8ff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 3px #ffd0ec}
+#dlg{display:flex;gap:10px;align-items:flex-end;min-height:112px}
+#por{width:92px;flex:none;align-self:flex-end}
+#por svg{width:100%;display:block}
+#bul{flex:1;background:linear-gradient(180deg,#2b0f63,#3a1f99);color:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:16.5px;line-height:1.35;min-height:70px;position:relative;box-shadow:inset 0 0 0 2px rgba(127,249,255,.4)}
+#spk{display:block;color:#ffd23f;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+.e-joie{animation:hop .6s ease-in-out infinite}.e-grimace{animation:shake .25s linear infinite}.e-triste{animation:slump 2s ease-in-out infinite}.e-surpris{animation:pop .4s}.e-concentre{animation:breathe 2s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes slump{0%,100%{transform:translateY(2px) scaleY(.97)}50%{transform:translateY(5px) scaleY(.94)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+#qz{margin-top:12px}
+#qhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:600}
+#qhead span{background:#efe3ff;color:#5a1fa8;border-radius:10px;padding:2px 9px}
+#qhead #qtries{margin-left:auto;background:#ffe9f4;color:#d6246e;letter-spacing:2px}
+#qtext{font-size:16.5px;line-height:1.45;margin:8px 0}
+#qtext .katex,#corr .katex,#raptxt .katex{font-size:1.06em}
+#qfig{text-align:center;margin:6px 0}
+#qfig svg.fig{max-width:100%;max-height:250px}
+.blank{cursor:pointer}
+table.tab{border-collapse:collapse;margin:4px auto;font-size:15px;background:#fff}
+table.tab th,table.tab td{border:2px solid #c9a8ff;padding:5px 9px;text-align:center}
+table.tab th{background:#efe3ff;color:#4a1f99}
+table.tab td b.trou{color:#d6246e;font-size:18px}
+#rap{background:#eef8ff;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:14.5px}
+#rap summary{cursor:pointer;font-weight:600;color:#1d5fa8}
+#fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.fld{display:flex;align-items:center;gap:6px;font-weight:600}
+.fld label{color:#5a1fa8;font-size:16px}
+.fld input{width:112px;font:600 18px "Fredoka",sans-serif;padding:7px 9px;border:3px solid #c9a8ff;border-radius:12px;color:#2b1a55;background:#fff}
+.fld input:focus{outline:none;border-color:#ff3d9a;box-shadow:0 0 0 4px rgba(255,61,154,.18)}
+.fld.ok input{border-color:#2fbf5a;background:#eafff0}.fld.ko input{border-color:#ff5a5f;background:#fff0f0}
+#qcm{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+#qcm button{font-size:16px;padding:10px 12px;border-radius:14px;border:3px solid #c9a8ff;background:linear-gradient(180deg,#fff,#f3eaff);cursor:pointer;text-align:left;font-weight:600;color:#3a1f99}
+#qcm button:hover{border-color:#ff3d9a}#qcm button.ko{border-color:#ff5a5f;opacity:.6}#qcm button.ok{border-color:#2fbf5a;background:#eafff0}
+#pad{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0}
+#pad button{font-size:17px;padding:7px 0;border-radius:10px;border:0;background:#efe3ff;color:#3a1f99;font-weight:700;cursor:pointer}
+#pad button:active{transform:scale(.95)}#pad button.w{background:#ffe0ef;color:#c0185a}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.btn{font-size:17px;font-weight:700;padding:9px 18px;border:0;border-radius:14px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff5fa8,#e0187a);box-shadow:0 4px 0 #a0105a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a0105a}
+.btn.b2{background:linear-gradient(180deg,#8f6bff,#5a1fa8);box-shadow:0 4px 0 #3a0f80}
+.btn.b3{background:linear-gradient(180deg,#5ce0ff,#1d8fc4);box-shadow:0 4px 0 #0f5a80}
+.btn:disabled{opacity:.5;cursor:default}
+#fb{min-height:24px;font-size:15.5px;line-height:1.4;margin:6px 0;padding:0 2px}
+#fb.ko{color:#c0185a}#fb.ok{color:#1d8a45;font-weight:600}#fb.soft{color:#b06a00}
+#corr{margin-top:10px;background:#fff6dc;border:3px solid #ffd23f;border-radius:16px;padding:10px 12px;font-size:15.5px;line-height:1.5}
+#corr h3{margin:0 0 4px;color:#b06a00;font-size:17px}
+#calc{margin-top:10px;background:#f1f6ff;border-radius:14px;padding:8px 10px;border:2px solid #bcd6ff}
+#calc .row{display:flex;gap:6px;align-items:center}
+#calc input{flex:1;font:600 17px "Fredoka",sans-serif;padding:6px 8px;border:2px solid #bcd6ff;border-radius:10px}
+#calcR{font-size:15px;margin-top:4px;color:#1d5fa8;min-height:20px}
+#calc .kb{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px}
+#calc .kb button{border:0;border-radius:8px;background:#dce9ff;padding:6px 0;font-weight:700;color:#1d5fa8;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(14,4,40,.82);display:flex;align-items:flex-start;justify-content:center;z-index:20;overflow:auto;padding:20px 10px}
+.ov[hidden]{display:none}
+.card{background:#fff8ff;border-radius:24px;max-width:980px;width:100%;padding:18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 4px #ffd0ec}
+.logo{text-align:center;margin:0 0 6px}
+.logo h1{margin:0;font-size:clamp(36px,6vw,62px);font-weight:700;letter-spacing:1px;background:linear-gradient(180deg,#ffe066,#ff9a3d 55%,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a1fa8)}
+.logo p{margin:0;color:#7a3cff;font-weight:600;font-size:18px}
+.vers{text-align:center;font-size:12px;color:#8a7aa8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.box{background:#f6efff;border-radius:16px;padding:10px 12px}
+.box h3{margin:0 0 6px;font-size:16px;color:#5a1fa8}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix button{border:3px solid #d8c4ff;background:#fff;border-radius:14px;padding:7px 12px;font-size:15px;font-weight:600;color:#3a1f99;cursor:pointer;text-align:left}
+.choix button small{display:block;font-weight:400;color:#7a6a99;font-size:12px}
+.choix button.sel{border-color:#ff3d9a;background:#ffe9f4}
+.choix button:disabled{opacity:.45;cursor:not-allowed}
+#notions{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+#look{display:flex;gap:12px;align-items:center}
+#lookPrev{width:110px;flex:none}#lookPrev svg{width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.sw button{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d8c4ff;cursor:pointer}
+.sw button.sel{box-shadow:0 0 0 3px #ff3d9a}
+.small{font-size:12.5px;color:#7a6a99}
+select{font:inherit;padding:4px 6px;border-radius:10px;border:2px solid #d8c4ff}
+.mention{font-size:12.5px;color:#7a6a99;text-align:center;margin-top:10px}
+.big{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.back{display:inline-block;margin-top:8px;color:#7a3cff;font-weight:600;text-decoration:none}
+#codeIn{font:600 16px "Fredoka",sans-serif;padding:6px 8px;border:2px solid #d8c4ff;border-radius:10px;width:260px;text-transform:uppercase}
+.code{font:700 20px ui-monospace,Consolas,monospace;letter-spacing:1px;background:#1a0b52;color:#7ff9ff;border-radius:10px;padding:6px 12px;display:inline-block;user-select:all}
+.res{font-size:16px;line-height:1.6}
+.res td{padding:2px 10px}
+@media (max-width:1000px){#app{flex-direction:column}#scrw{position:relative;top:0;width:100%}#pan{max-width:none;width:100%}.grid2{grid-template-columns:1fr}}
+@media (max-width:520px){#hud{font-size:14px}#hud .hb{padding:2px 6px}#bul{font-size:15px}#por{width:70px}.fld input{width:96px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="t">Proba Guys · Probabilités · 3e – 2de</span></div>
+<div id="app">
+ <div id="scrw">
+  <div id="hud"><span class="hb" id="hManche">Proba Guys</span><span class="hb" title="Paillettes">✨ <b id="hPa">0</b></span><span class="hb jet" id="hJet" title="Jetons de repêchage"></span><span class="hb" id="hCour" title="Couronnes de manche">👑 0</span><span class="sp"></span><button id="bCalc" title="Calculatrice">🧮</button><button id="bMus" title="Musique">🎵</button><button id="bSon" title="Tout le son">🔊</button><button id="bPause" title="Pause">⏸</button></div>
+  <div id="scr"><canvas id="cv" aria-label="Le plateau du Grand Show du Hasard"></canvas><div id="fx"></div><button id="bSkip" hidden>Passer ▶▶</button><div id="toast"></div></div>
+ </div>
+ <div id="pan">
+  <div id="dlg"><div id="por"></div><div id="bul"><b id="spk"></b><span id="say">Bienvenue au Grand Show du Hasard !</span></div></div>
+  <div id="qz" hidden>
+   <div id="qhead"><span id="qobs"></span><span id="qstep"></span><span id="qtries"></span></div>
+   <div id="qtext"></div>
+   <div id="qfig"></div>
+   <details id="rap"><summary>📘 Rappel de cours</summary><div id="raptxt"></div></details>
+   <div id="fields"></div>
+   <div id="qcm"></div>
+   <div id="pad"></div>
+   <div id="fb"></div>
+   <div class="acts"><button class="btn" id="bVal">Valider ✔</button></div>
+  </div>
+  <div id="corr" hidden><h3>📺 Correction d'Omar</h3><div id="corrtxt"></div><div class="acts"><button class="btn b2" id="bCompris">Compris !</button></div></div>
+  <div id="calc" hidden><div class="row"><b>🧮</b><input id="calcIn" placeholder="ex. 2/5*3/4 + 0,1" autocomplete="off"><button class="btn b3" id="calcGo" style="padding:6px 10px">=</button><button id="calcX" class="btn b2" style="padding:6px 10px" title="Fermer">✕</button></div><div id="calcR"></div><div class="kb"></div></div>
+ </div>
+</div>
+
+<div class="ov" id="ovAccueil">
+ <div class="card">
+  <div class="logo"><h1>PROBA GUYS</h1><p>Le Grand Show du Hasard</p></div>
+  <div class="vers" id="vers"></div>
+  <div class="grid2">
+   <div>
+    <div class="box"><h3>1. Ta classe</h3><div class="choix" id="cCls"><button data-v="3e">3e</button><button data-v="2de">2de</button></div></div>
+    <div class="box" style="margin-top:10px"><h3>2. Ta partie</h3><div class="choix" id="cMode"><button data-v="court">Partie courte<small>3 manches + finale · ≈ 22 questions · 20 à 30 min</small></button><button data-v="long">Partie longue<small>5 manches + finale + questions bonus · ≈ 50 questions · 45 à 70 min</small></button></div></div>
+    <div class="box" style="margin-top:10px"><h3>3. Ton niveau</h3><div class="choix" id="cNiv"><button data-v="0">✨ Paillette<small>×1 · 3 jetons de repêchage</small></button><button data-v="1">⭐ Étoile<small>×1,5 · 2 jetons</small></button><button data-v="2">🌟 Superstar<small>×2,5 · 1 jeton</small></button></div>
+     <div class="small" id="record" style="margin-top:6px"></div></div>
+    <div class="box" style="margin-top:10px"><h3>📚 Notions abordées en <span id="nCls">3e</span></h3><ul id="notions"></ul></div>
+   </div>
+   <div>
+    <div class="box"><h3>4. Ta Dragée <span class="small" id="vestTot"></span></h3>
+     <div id="look"><div id="lookPrev"></div><div style="flex:1">
+      <div class="small">Couleur</div><div class="sw" id="lCol"></div>
+      <div class="small">Motif</div><div class="choix" id="lPat" style="gap:4px"></div>
+      <div class="small" style="margin-top:4px">Costume (vestiaire)</div><select id="lCos"></select>
+      <div class="small" style="margin-top:4px">Nom de scène</div><div><b id="lNom"></b> <button id="lDe" class="btn b2" style="padding:3px 9px;font-size:14px" title="Tirer un autre nom">🎲</button></div>
+     </div></div>
+     <div class="small" style="margin-top:6px">Les costumes se débloquent avec les couronnes gagnées au fil des parties.</div>
+    </div>
+    <div class="box" style="margin-top:10px"><label><input type="checkbox" id="optCalc"> Afficher la calculatrice (résultats en fractions exactes)</label></div>
+    <div class="box" style="margin-top:10px"><h3>🔑 Reprendre une partie</h3><div id="repAuto"></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input id="codeIn" placeholder="PG-XXXX-XXXX-XXXX-XXXXX"><button class="btn b3" id="bCode" style="padding:6px 12px">Reprendre</button></div><div class="small" id="codeMsg"></div></div>
+   </div>
+  </div>
+  <div class="big"><button class="btn" id="bGo" style="font-size:21px;padding:12px 30px">▶ Lancer l'émission</button><button class="btn b2" id="bIntro">🎬 Revoir l'intro</button></div>
+  <div class="mention">Jeu librement inspiré de <em>Fall Guys</em> : émission, personnages, musiques et dialogues originaux.</div>
+  <div style="text-align:center"><a class="back" href="../jeu.html">← Retour aux jeux</a></div>
+ </div>
+</div>
+
+<div class="ov" id="ovPause" hidden>
+ <div class="card" style="max-width:560px">
+  <h2 style="margin:0 0 8px;color:#5a1fa8">⏸ Pause</h2>
+  <p>Code de reprise (début de la manche en cours) :<br><span class="code" id="pCode"></span></p>
+  <p class="small">Recopie-le pour reprendre la partie sur un autre ordinateur : la manche recommencera depuis le début.</p>
+  <div class="big"><button class="btn" id="bReprendre">▶ Reprendre</button><button class="btn b2" id="bQuit">← Quitter la partie</button></div>
+  <div style="text-align:center"><a class="back" href="../jeu.html">← Retour aux jeux</a></div>
+ </div>
+</div>
+
+<div class="ov" id="ovFin" hidden>
+ <div class="card" style="max-width:700px">
+  <div class="logo"><h1 id="fTitre" style="font-size:44px">Résultat</h1><p id="fSous"></p></div>
+  <div id="fRes" class="res"></div>
+  <div class="big"><button class="btn" id="bRejouer">↻ Rejouer</button><button class="btn b2" id="bMenu">⚙ Changer de réglages</button></div>
+  <div class="mention">Jeu librement inspiré de <em>Fall Guys</em> : émission, personnages, musiques et dialogues originaux.</div>
+  <div style="text-align:center"><a class="back" href="../jeu.html">← Retour aux jeux</a></div>
+ </div>
+</div>
+<script>
+// ===== Proba Guys — moteur de questions (testable sous Node) =====
+const PB = (function(){
+'use strict';
+// ---------- hasard reproductible ----------
+function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;
+function setRng(r){R=r;}
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// ---------- fractions exactes ----------
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function F(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d);return{n:n/g,d:d/g};}
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),
+ mul=(a,b)=>F(a.n*b.n,a.d*b.d), div=(a,b)=>F(a.n*b.d,a.d*b.n), eq=(a,b)=>a.n*b.d===b.n*a.d,
+ one=F(1), num=a=>a.n/a.d, cmp=(a,b)=>a.n*b.d-b.n*a.d;
+const comp=a=>sub(one,a);
+function isDec(f){let d=f.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;}
+function decStr(f){ // écriture décimale exacte (si possible)
+ if(!isDec(f))return null;let k=0,p=1;while((f.n*p)%f.d!==0){p*=10;k++;}
+ const v=Math.round(f.n*p/f.d);let s=String(Math.abs(v)).padStart(k+1,'0');
+ if(k)s=s.slice(0,s.length-k)+','+s.slice(s.length-k);return(v<0?'-':'')+s;}
+// valeur affichée : {f, m:'frac'|'dec'|'pct'}
+const V=(f,m='frac')=>({f,m});
+function tx(v){ // KaTeX
+ if(v.f===undefined)v=V(v);
+ const f=v.f;
+ if(v.m==='dec'&&isDec(f))return decStr(f).replace(',','{,}');
+ if(v.m==='pct'&&isDec(F(f.n*100,f.d)))return decStr(F(f.n*100,f.d)).replace(',','{,}')+'\\,\\%';
+ if(f.d===1)return String(f.n);
+ return '\\frac{'+f.n+'}{'+f.d+'}';}
+function plain(v){if(v.f===undefined)v=V(v);const f=v.f;
+ if(v.m==='dec'&&isDec(f))return decStr(f);
+ if(v.m==='pct'&&isDec(F(f.n*100,f.d)))return decStr(F(f.n*100,f.d))+' %';
+ return f.d===1?String(f.n):f.n+'/'+f.d;}
+// toutes les écritures exactes d'une valeur (pour la correction)
+function allForms(f){let s='$'+tx(V(f))+'$';if(isDec(f)&&f.d!==1){s+=' = $'+tx(V(f,'dec'))+'$';s+=' = $'+tx(V(f,'pct'))+'$';}return s;}
+const $=s=>'$'+s+'$';
+// ---------- analyse de la réponse ----------
+function parseNum(s){s=s.trim().replace(/\s+/g,'').replace(/\./g,',');if(!/^-?\d+(,\d+)?$/.test(s))return null;
+ const neg=s[0]==='-';if(neg)s=s.slice(1);const [a,b='']=s.split(',');const n=parseInt(a+b,10),d=Math.pow(10,b.length);return{f:F(neg?-n:n,d),dec:b.length};}
+function parseAns(str){
+ if(str==null)return null;let s=String(str).trim().replace(/−/g,'-').replace(/÷/g,'/').replace(/\s+/g,'');
+ if(!s)return null;let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1);}
+ let r;
+ if(s.includes('/')){const p=s.split('/');if(p.length!==2)return null;const a=parseNum(p[0]),b=parseNum(p[1]);if(!a||!b||b.f.n===0)return null;r={f:div(a.f,b.f),dec:-1};}
+ else{const a=parseNum(s);if(!a)return null;r=a;}
+ if(pct){r.f=mul(r.f,F(1,100));r.dec=r.dec>=0?r.dec+2:-1;}
+ return r;}
+// ---------- correction d'un champ ----------
+function checkField(fd,str){
+ const p=parseAns(str);
+ if(!p)return{ok:false,soft:true,msg:'Je n\'ai pas compris ta réponse : écris une fraction (3/4), un décimal (0,75) ou un pourcentage (75 %).'};
+ if(fd.int){ if(p.f.d===1&&p.f.n===fd.ans.n&&fd.ans.d===1)return{ok:true};
+   for(const t of fd.traps||[])if(eq(p.f,t.f))return{ok:false,msg:t.msg};
+   return{ok:false,msg:fd.gen||'Ce n\'est pas le bon effectif.'};}
+ if(eq(p.f,fd.ans))return{ok:true};
+ const x=num(p.f),y=num(fd.ans);
+ if(fd.tol&&p.dec>=0&&Math.abs(x-y)<=fd.tol+1e-9)return{ok:true};
+ if(p.dec>0&&!isDec(fd.ans)&&Math.abs(x-y)<0.006)return{ok:false,soft:true,presque:true,msg:'Presque ! '+plain(V(p.f,'dec'))+' n\'est qu\'une valeur approchée : donne la valeur exacte, sous forme de fraction.'};
+ if(p.dec>0&&isDec(fd.ans)&&Math.abs(x-y)<0.006&&Math.abs(x-y)>0)return{ok:false,soft:true,presque:true,msg:'Presque ! Vérifie les derniers chiffres : la valeur exacte s\'écrit avec un nombre fini de décimales.'};
+ for(const t of fd.traps||[])if(t.f&&eq(p.f,t.f))return{ok:false,msg:t.msg};
+ if(x<0||x>1)return{ok:false,msg:'Une probabilité est toujours comprise entre 0 et 1 : ta réponse ne peut pas convenir.'};
+ if(eq(p.f,comp(fd.ans)))return{ok:false,msg:'Tu as trouvé la probabilité de l\'événement contraire ! Relis bien ce qu\'on demande.'};
+ if(p.f.n!==0&&eq(F(p.f.d,p.f.n),fd.ans))return{ok:false,msg:'Ta fraction est à l\'envers : en haut les issues favorables, en bas toutes les issues.'};
+ return{ok:false,msg:fd.gen||'Ce n\'est pas ça. Reprends calmement les données.'};}
+
+// ---------- outils de texte ----------
+const COUL={rouge:'#ff5a5f',bleu:'#4ab3ff',jaune:'#ffd23f',vert:'#4fd86b',violet:'#a46bff',orange:'#ff9a3d',rose:'#ff6fb5'};
+const NOMC={rouge:'rouge',bleu:'bleu',jaune:'jaune',vert:'vert',violet:'violet',orange:'orange',rose:'rose'};
+const FEM={rouge:'rouge',bleu:'bleue',jaune:'jaune',vert:'verte',violet:'violette',orange:'orange',rose:'rose'};
+const plur=(n,s,p)=>n+' '+(n>1?(p||s+'s'):s);
+const RAP={
+ equi:'En situation d\'équiprobabilité : $P(A)=\\dfrac{\\text{nombre d\'issues favorables}}{\\text{nombre total d\'issues}}$.',
+ contraire:'Événement contraire : $P(\\overline{A})=1-P(A)$.',
+ angle:'Sur une roue, la probabilité d\'un secteur est proportionnelle à son angle : $P=\\dfrac{\\text{angle}}{360}$.',
+ loi:'La somme des probabilités de toutes les issues vaut 1.',
+ arbre:'Sur un arbre : les branches issues d\'un même nœud ont pour somme 1, et la probabilité d\'un chemin est le <b>produit</b> des probabilités rencontrées.',
+ arbreSomme:'La probabilité d\'un événement formé de plusieurs chemins est la <b>somme</b> des probabilités de ces chemins (chacune obtenue par un produit).',
+ sansRemise:'Sans remise : au 2e tirage, il reste un objet de moins dans le sac, et la composition a changé.',
+ union:'$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$. Si $A$ et $B$ sont incompatibles, $P(A\\cap B)=0$.',
+ inter:'$A\\cap B$ : « $A$ <b>et</b> $B$ » ; $A\\cup B$ : « $A$ <b>ou</b> $B$ (ou les deux) ».',
+ cond:'$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : on se restreint aux issues où $A$ est réalisé.',
+ condTab:'Dans un tableau, $P_A(B)$ = effectif de « $A$ et $B$ » divisé par l\'effectif <b>total de $A$</b> (pas par l\'effectif total).',
+ produitCond:'$P(A\\cap B)=P(A)\\times P_A(B)$ : on multiplie le long du chemin.',
+ totale:'$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$ : on additionne les chemins qui mènent à $B$.',
+ auMoins:'« Au moins un » est le contraire de « aucun » : $P(\\text{au moins un})=1-P(\\text{aucun})$.'
+};
+// ---------- générateurs de probabilités « simples » par niveau ----------
+function pSimple(L){ // fraction de porte k/n
+ if(L===0)return pick([[1,2],[1,3],[2,3],[1,4],[3,4]]);
+ if(L===1)return pick([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[1,5],[4,5],[1,6],[5,6]]);
+ return pick([[2,5],[3,5],[4,5],[3,7],[2,7],[5,7],[3,8],[5,8],[7,8],[2,9],[4,9],[5,6],[3,10],[7,10]]);}
+function pDec(L){ // probabilité décimale
+ if(L===0)return pick([F(1,2),F(1,4),F(3,4)]);
+ if(L===1)return pick([F(2,10),F(3,10),F(4,10),F(6,10),F(7,10),F(8,10),F(1,4),F(3,4)]);
+ return pick([F(15,100),F(35,100),F(45,100),F(65,100),F(85,100),F(12,100),F(4,10),F(7,10),F(55,100)]);}
+
+// ---------- arbre ----------
+// node : {lab, v:V|null, blank:'id'|null, ch:[...]}
+function nd(lab,v,ch,blank){return{lab,v,ch:ch||[],blank:blank||null};}
+function field(id,label,ans,traps,extra){return Object.assign({id,label,ans,traps:traps||[]},extra||{});}
+const T=(f,msg)=>({f,msg});
+const TRAP_SOMME1='Les probabilités des branches issues d\'un même nœud doivent avoir pour somme 1.';
+
+// =================== OBSTACLES ===================
+// Chaque générateur renvoie {type, nom, scene:{...}, steps:[step]}
+// step : {q, fig, fields:[...] | qcm:{choix:[...], ok:i, msgs:{}}, rappel, corr, t}
+
+// ---- Rangée de portes ----
+function genPortes(cls,L){
+ const nom='Rangée de portes';
+ if(L<2){
+  const [k,n]=pSimple(L);const contr=L===1&&R()<.5;
+  const ans=contr?F(n-k,n):F(k,n);
+  const cols=shuffle(['rouge','bleu','jaune','vert','violet','orange','rose']).slice(0,n);
+  return{type:'portes',nom,scene:{rows:[{n,k,cols}]},steps:[{
+   q:`Une rangée de <b>${n} portes</b> barre la piste : <b>${plur(k,'porte s\'ouvre','portes s\'ouvrent')}</b>, les autres sont fausses (on rebondit dessus !). Tu fonces dans une porte choisie au hasard.<br>Quelle est la probabilité que ta porte ${contr?'<b>ne s\'ouvre pas</b>':'<b>s\'ouvre</b>'} ?`,
+   fig:{kind:'doors',rows:[{n,k,cols}]},
+   fields:[field('a','P',ans,[T(F(k,n-k===0?1:n-k),'Attention : on divise par le nombre <b>total</b> de portes, pas par le nombre de fausses portes.'),T(F(n,k),'Ta fraction est à l\'envers : issues favorables en haut, total en bas.')],{gen:'Compte les issues favorables puis divise par le nombre total de portes.'})],
+   rappel:contr?RAP.contraire:RAP.equi,
+   corr:`Les ${n} portes ont la même chance d'être choisies : c'est une situation d'équiprobabilité.<br>`+(contr?`$P(\\text{s'ouvre})=\\frac{${k}}{${n}}$, donc $P(\\text{ne s'ouvre pas})=1-\\frac{${k}}{${n}}=\\frac{${n-k}}{${n}}$.`:`Issues favorables : ${k} ; issues possibles : ${n}. Donc $P=\\frac{${k}}{${n}}$.`)+` Réponse : ${allForms(ans)}.`,t:40}]};
+ }
+ // Superstar : portes de deux couleurs, union / intersection
+ const n=ri(6,9),r=ri(2,n-3),b=n-r;const ro=ri(1,r-1>0?r-1:1),bo=ri(1,Math.max(1,b-1));
+ const k=ro+bo;const mode=pick(['ou','et','ou']);
+ const ans=mode==='et'?F(ro,n):F(r+k-ro,n);
+ const cols=shuffle(Array(r).fill('rouge').concat(Array(b).fill('bleu')));
+ return{type:'portes',nom,scene:{rows:[{n,k,cols}]},steps:[{
+  q:`Rangée de <b>${n} portes</b> : ${r} rouges, dont ${plur(ro,'s\'ouvre','s\'ouvrent').replace(/^\d+ /,ro+' ')} ; ${b} bleues, dont ${bo} ${bo>1?'s\'ouvrent':'s\'ouvre'}. Tu choisis une porte au hasard.<br>On note $R$ « la porte est rouge » et $O$ « la porte s'ouvre ». Calcule $P(R${mode==='et'?'\\cap':'\\cup'} O)$.`,
+  fig:{kind:'doors',rows:[{n,k,cols}],legend:`${r} rouges (${ro} s'ouvrent) · ${b} bleues (${bo} s'ouvrent)`},
+  fields:[field('a',mode==='et'?'P(R∩O)':'P(R∪O)',ans,[T(F(r+k,n),'Tu as compté deux fois les portes rouges qui s\'ouvrent : pense à retirer $P(R\\cap O)$.'),T(mul(F(r,n),F(k,n)),'On ne multiplie pas ici : compte directement les portes qui conviennent.'),T(F(ro,r),'Attention, on divise par le nombre total de portes ('+n+').'),T(mode==='et'?F(r+k-ro,n):F(ro,n),mode==='et'?'« $R\\cap O$ » veut dire rouge <b>et</b> qui s\'ouvre.':'« $R\\cup O$ » veut dire rouge <b>ou</b> qui s\'ouvre (ou les deux).')])],
+  rappel:RAP.union+' '+RAP.inter,
+  corr:mode==='et'?`$R\\cap O$ : portes rouges <b>et</b> qui s'ouvrent : il y en a ${ro}. $P(R\\cap O)=\\frac{${ro}}{${n}}$.`:`$P(R)=\\frac{${r}}{${n}}$, $P(O)=\\frac{${k}}{${n}}$, $P(R\\cap O)=\\frac{${ro}}{${n}}$.<br>$P(R\\cup O)=\\frac{${r}}{${n}}+\\frac{${k}}{${n}}-\\frac{${ro}}{${n}}=\\frac{${r+k-ro}}{${n}}$. Réponse : ${allForms(ans)}.`,t:70}]};
+}
+
+// ---- Roue géante ----
+function genRoue(cls,L,variant){
+ const nom='Roue géante';
+ if(cls==='2de'&&variant==='loi'){
+  const cs=shuffle(['rouge','bleu','jaune','vert']);
+  if(L<2){
+   let ps=L===0?pick([[F(1,2),F(1,4),F(1,4)],[F(1,4),F(1,2),F(1,4)],[F(1,3),F(1,3),F(1,3)],[F(1,2),F(1,3),F(1,6)]]):pick([[F(3,10),F(45,100),F(25,100)],[F(2,10),F(35,100),F(45,100)],[F(15,100),F(5,10),F(35,100)],[F(4,10),F(25,100),F(35,100)]]);
+   ps=shuffle(ps);const m=L===0?'frac':'dec';const ans=ps[2];
+   const sum=add(ps[0],ps[1]);
+   return{type:'roue',nom,scene:{sectors:ps.map((p,i)=>({c:cs[i],a:num(p)*360}))},steps:[{
+    q:`La roue géante décide de ton bonus. Elle s'arrête sur trois couleurs avec les probabilités suivantes : $P(\\text{${NOMC[cs[0]]}})=${tx(V(ps[0],m))}$ et $P(\\text{${NOMC[cs[1]]}})=${tx(V(ps[1],m))}$.<br>Quelle est la probabilité qu'elle s'arrête sur le <b>${NOMC[cs[2]]}</b> ?`,
+    fig:{kind:'wheel',sectors:ps.map((p,i)=>({c:cs[i],a:num(p)*360,lab:i<2?tx(V(p,m)):'?'}))},
+    fields:[field('a','P',ans,[T(sum,'Tu as additionné les probabilités connues : il faut ensuite les retirer de 1.')])],
+    rappel:RAP.loi,corr:`Les probabilités des trois issues ont pour somme 1 : $P(\\text{${NOMC[cs[2]]}})=1-${tx(V(ps[0],m))}-${tx(V(ps[1],m))}=${tx(V(ans,m))}$.`,t:40}]};
+  }
+  // L2 : P(c3) = 2 × P(c4)
+  const a=pick([F(1,5),F(3,10),F(1,4),F(2,5)]),b=pick([F(1,10),F(1,4),F(3,20),F(1,5)]);
+  let rest=sub(one,add(a,b));if(cmp(rest,F(0))<=0)rest=F(3,10);
+  const x=div(rest,F(3)),bb=sub(one,add(a,rest));
+  const ps=[a,bb,mul(x,F(2)),x];
+  return{type:'roue',nom,scene:{sectors:ps.map((p,i)=>({c:cs[i],a:num(p)*360}))},steps:[{
+   q:`La roue a quatre couleurs. $P(\\text{${NOMC[cs[0]]}})=${tx(V(a,'dec'))}$, $P(\\text{${NOMC[cs[1]]}})=${tx(V(bb,isDec(bb)?'dec':'frac'))}$, et le ${NOMC[cs[2]]} est <b>deux fois plus probable</b> que le ${NOMC[cs[3]]}.<br>Calcule $P(\\text{${NOMC[cs[3]]}})$.`,
+   fig:{kind:'wheel',sectors:ps.map((p,i)=>({c:cs[i],a:num(p)*360,lab:i<2?tx(V(p,isDec(p)?'dec':'frac')):(i===2?'2x':'x')}))},
+   fields:[field('a','P',x,[T(rest,'Ce que tu as trouvé, c\'est la probabilité du '+NOMC[cs[2]]+' <b>et</b> du '+NOMC[cs[3]]+' réunis ($3x$).'),T(div(rest,F(2)),'Si le '+NOMC[cs[3]]+' vaut $x$, le '+NOMC[cs[2]]+' vaut $2x$ : ensemble ils font $3x$.'),T(mul(x,F(2)),'Ça, c\'est la probabilité du '+NOMC[cs[2]]+'.')])],
+   rappel:RAP.loi,corr:`Notons $x=P(\\text{${NOMC[cs[3]]}})$ ; alors $P(\\text{${NOMC[cs[2]]}})=2x$. La somme vaut 1 : $${tx(V(a,'dec'))}+${tx(V(bb,isDec(bb)?'dec':'frac'))}+2x+x=1$, donc $3x=${tx(V(rest,isDec(rest)?'dec':'frac'))}$ et $x=${tx(V(x))}$. Réponse : ${allForms(x)}.`,t:90}]};
+ }
+ if(L===0||variant==='egal'){
+  const n=L===0?pick([4,6]):pick([6,8]);const c=pick(['rouge','bleu','jaune','vert']);const k=ri(1,n-1);
+  const others=['rouge','bleu','jaune','vert'].filter(x=>x!==c);
+  const sec=shuffle(Array(k).fill(c).concat(Array.from({length:n-k},(_,i)=>others[i%3])));
+  return{type:'roue',nom,scene:{sectors:sec.map(cc=>({c:cc,a:360/n}))},steps:[{
+   q:`La roue géante a <b>${n} secteurs identiques</b> ; ${plur(k,'secteur est','secteurs sont')} ${NOMC[c]}${k>1?'s':''}. Si elle s'arrête sur le ${NOMC[c]}, la passerelle se déploie !<br>Quelle est la probabilité que la roue s'arrête sur le ${NOMC[c]} ?`,
+   fig:{kind:'wheel',sectors:sec.map(cc=>({c:cc,a:360/n}))},
+   fields:[field('a','P',F(k,n),[T(F(k,n-k),'On divise par le nombre <b>total</b> de secteurs ('+n+').'),T(F(1,n),'Il y a '+k+' secteurs '+NOMC[c]+' : compte-les tous.')])],
+   rappel:RAP.equi,corr:`Les ${n} secteurs sont identiques : équiprobabilité. ${k} secteurs favorables sur ${n} : $P=\\frac{${k}}{${n}}$. Réponse : ${allForms(F(k,n))}.`,t:35}]};
+ }
+ if(L===1){ // angles
+  const sets=[[90,90,180],[120,120,120],[60,120,180],[90,120,150],[30,150,180],[60,90,210],[45,135,180],[72,108,180]];
+  const ang=shuffle(pick(sets));const cs=shuffle(['rouge','bleu','jaune']);const i=ri(0,2);const ans=F(ang[i],360);
+  return{type:'roue',nom,scene:{sectors:ang.map((a,j)=>({c:cs[j],a}))},steps:[{
+   q:`Cette roue n'a pas des secteurs de même taille : les angles sont indiqués sur la figure.<br>Quelle est la probabilité qu'elle s'arrête sur le <b>${NOMC[cs[i]]}</b> ?`,
+   fig:{kind:'wheel',sectors:ang.map((a,j)=>({c:cs[j],a,lab:a+'°'})),angles:true},
+   fields:[field('a','P',ans,[T(F(1,3),'Les secteurs n\'ont pas la même taille : ce n\'est pas une situation d\'équiprobabilité entre les 3 couleurs.'),T(F(ang[i],100),'Un tour complet fait 360°, pas 100.')])],
+   rappel:RAP.angle,corr:`Le secteur ${NOMC[cs[i]]} mesure ${ang[i]}° sur 360° : $P=\\frac{${ang[i]}}{360}=${tx(V(ans))}$. Réponse : ${allForms(ans)}.`,t:50}]};
+ }
+ // L2 : numéros, union
+ const n=8;const sec=shuffle(['rouge','bleu','rouge','jaune','bleu','vert','rouge','jaune']).map((c,i)=>({c,a:45,lab:String(i+1)}));
+ const ka=pick([['pair',x=>x%2===0],['impair',x=>x%2===1],['multiple de 3',x=>x%3===0]]);const A=ka[1];const thr=ri(4,7);const B=x=>x>=thr;
+ let a=0,b=0,ab=0,u=0;for(let x=1;x<=8;x++){if(A(x))a++;if(B(x))b++;if(A(x)&&B(x))ab++;if(A(x)||B(x))u++;}
+ return{type:'roue',nom,scene:{sectors:sec},steps:[{
+  q:`La roue a 8 secteurs identiques numérotés de 1 à 8. $A$ : « le numéro est ${ka[0]} » ; $B$ : « le numéro est supérieur ou égal à ${thr} ».<br>Calcule $P(A\\cup B)$.`,
+  fig:{kind:'wheel',sectors:sec},
+  fields:[field('a','P(A∪B)',F(u,8),[T(F(a+b,8),'Les numéros de $A$ supérieurs ou égaux à '+thr+' sont comptés deux fois : retire $P(A\\cap B)$.'),T(F(ab,8),'Ça, c\'est $P(A\\cap B)$ (« et »). On veut « ou ».'),T(mul(F(a,8),F(b,8)),'Pour « ou », on ne multiplie pas.')])],
+  rappel:RAP.union,corr:`$A=\\{${[1,2,3,4,5,6,7,8].filter(A).join(';')}\\}$, $B=\\{${Array.from({length:9-thr},(_,i)=>thr+i).join(';')}\\}$, $A\\cap B$ contient ${ab} numéros.<br>$P(A\\cup B)=\\frac{${a}}{8}+\\frac{${b}}{8}-\\frac{${ab}}{8}=\\frac{${u}}{8}$. Réponse : ${allForms(F(u,8))}.`,t:70}]};
+}
+
+// ---- Hexa-chute ----
+function genHexa(cls,L,variant){
+ const nom='Hexa-chute';
+ if(variant==='inter'){ // 2de : couleurs et étoiles
+  const N=L===0?pick([10,12]):pick([16,20,24]);let r,e,re;do{r=ri(Math.floor(N/3),Math.floor(N/2)+1);e=ri(3,Math.floor(N/2));re=ri(1,Math.min(r,e)-1>0?Math.min(r,e)-1:1);}while(r+e-re>=N);
+  if(L<2){
+   const mode=L===0?'et':pick(['ou','ou','et']);const ans=mode==='et'?F(re,N):F(r+e-re,N);
+   return{type:'hexa',nom,scene:{N,falls:0,pink:r,star:e,both:re},steps:[{
+    q:`Le Hexa-Plongeon compte <b>${N} plateformes</b> : ${r} sont roses (les autres bleues), ${e} portent une étoile, et ${re} sont à la fois roses <b>et</b> étoilées. Tu atterris au hasard sur une plateforme.<br>$R$ : « elle est rose » ; $E$ : « elle porte une étoile ». Calcule $P(R${mode==='et'?'\\cap':'\\cup'} E)$.`,
+    fig:{kind:'hex',N,pink:r,star:e,both:re},
+    fields:[field('a',mode==='et'?'P(R∩E)':'P(R∪E)',ans,[T(F(r+e,N),'Les plateformes roses étoilées sont comptées deux fois : retire $P(R\\cap E)$.'),T(mul(F(r,N),F(e,N)),'On ne multiplie pas : compte les plateformes qui conviennent.'),T(mode==='et'?F(r+e-re,N):F(re,N),mode==='et'?'« $\\cap$ » signifie <b>et</b>.':'« $\\cup$ » signifie <b>ou</b>.')])],
+    rappel:RAP.union+' '+RAP.inter,corr:mode==='et'?`$R\\cap E$ : roses <b>et</b> étoilées : ${re} plateformes sur ${N}. Réponse : ${allForms(ans)}.`:`$P(R\\cup E)=\\frac{${r}}{${N}}+\\frac{${e}}{${N}}-\\frac{${re}}{${N}}=\\frac{${r+e-re}}{${N}}$. Réponse : ${allForms(ans)}.`,t:60}]};
+  }
+  const pa=pick([F(4,10),F(45,100),F(35,100),F(5,10)]),pb=pick([F(3,10),F(25,100),F(4,10)]),pab=pick([F(1,10),F(15,100),F(2,10)]);
+  const u=sub(add(pa,pb),pab);const inv=R()<.5;
+  return{type:'hexa',nom,scene:{N:20,falls:0,pink:9,star:7,both:3},steps:[{
+   q:inv?`Sur le Hexa-Plongeon, $P(R)=${tx(V(pa,'dec'))}$, $P(E)=${tx(V(pb,'dec'))}$ et $P(R\\cup E)=${tx(V(u,'dec'))}$.<br>Calcule $P(R\\cap E)$.`:`Sur le Hexa-Plongeon, $P(R)=${tx(V(pa,'dec'))}$, $P(E)=${tx(V(pb,'dec'))}$ et $P(R\\cap E)=${tx(V(pab,'dec'))}$.<br>Calcule $P(R\\cup E)$.`,
+   fig:{kind:'hex',N:20,pink:9,star:7,both:3,noCount:true},
+   fields:[field('a',inv?'P(R∩E)':'P(R∪E)',inv?pab:u,inv?[T(sub(u,add(pa,pb)),'Attention au signe !'),T(add(add(pa,pb),u),'Isole $P(R\\cap E)$ dans la formule.')]:[T(add(pa,pb),'Tu as oublié de retirer $P(R\\cap E)$.'),T(add(add(pa,pb),pab),'On <b>retire</b> $P(R\\cap E)$, on ne l\'ajoute pas.'),T(mul(pa,pb),'Pour « ou », on ne multiplie pas.')])],
+   rappel:RAP.union,corr:inv?`$P(R\\cup E)=P(R)+P(E)-P(R\\cap E)$ donc $P(R\\cap E)=P(R)+P(E)-P(R\\cup E)=${tx(V(pa,'dec'))}+${tx(V(pb,'dec'))}-${tx(V(u,'dec'))}=${tx(V(pab,'dec'))}$.`:`$P(R\\cup E)=${tx(V(pa,'dec'))}+${tx(V(pb,'dec'))}-${tx(V(pab,'dec'))}=${tx(V(u,'dec'))}$.`,t:70}]};
+ }
+ if(L===2&&variant!=='simple'){ // deux sauts : au moins une chute
+  const p=pick([F(1,5),F(1,4),F(3,10),F(2,5),F(1,10)]),q=comp(p);const m=pick(['frac','dec']);
+  const none=mul(q,q),ans=comp(none);
+  return{type:'hexa',nom,scene:{N:10,falls:Math.round(num(p)*10)},steps:[{
+   q:`À chaque saut, la plateforme sur laquelle tu atterris s'effondre avec la probabilité $${tx(V(p,m))}$, indépendamment des sauts précédents. Tu dois faire <b>deux sauts</b>.<br>Complète l'arbre ($T$ : « tomber », $D$ : « rester debout »).`,
+   fig:{kind:'tree',root:'',ch:[nd('T',V(p,m),[nd('T',V(p,m)),nd('D',null,[],'b')]),nd('D',null,[nd('T',V(p,m)),nd('D',null,[],'c')],'a')]},
+   fields:[field('a','a',q,[T(p,TRAP_SOMME1)]),field('b','b',q,[T(p,TRAP_SOMME1)]),field('c','c',q,[T(p,TRAP_SOMME1)])],
+   rappel:RAP.arbre,corr:`Les branches d'un même nœud ont pour somme 1 : $P(D)=1-${tx(V(p,m))}=${tx(V(q,m))}$ partout.`,t:60},
+  {q:`Quelle est la probabilité de tomber <b>au moins une fois</b> en deux sauts ?`,
+   fig:{kind:'tree',root:'',ch:[nd('T',V(p,m),[nd('T',V(p,m)),nd('D',V(q,m))]),nd('D',V(q,m),[nd('T',V(p,m)),nd('D',V(q,m))])]},
+   fields:[field('a','P',ans,[T(add(p,p),'On n\'additionne pas les probabilités des deux sauts : passe par l\'événement contraire « ne jamais tomber ».'),T(mul(p,p),'Ça, c\'est tomber <b>deux</b> fois. « Au moins une fois » contient aussi les chemins avec une seule chute.'),T(none,'Ça, c\'est la probabilité de ne <b>jamais</b> tomber : il reste à passer au contraire.'),T(add(mul(p,q),mul(q,p)),'Tu as compté « exactement une chute » : il manque le chemin $T$–$T$.')])],
+   rappel:RAP.auMoins,corr:`« Au moins une chute » est le contraire de « aucune chute » (chemin $D$–$D$) : $P(D\\cap D)=${tx(V(q,m))}\\times${tx(V(q,m))}=${tx(V(none,isDec(none)?m:'frac'))}$.<br>Donc $P=1-${tx(V(none,isDec(none)?m:'frac'))}=${tx(V(ans,isDec(ans)?m:'frac'))}$.`,t:90}]};
+ }
+ // contraire simple
+ if(L===0||(L===1&&R()<.5)){
+  const N=L===0?pick([4,6,8,10]):pick([8,10,12,15,20]);let k=L===0?pick([N/2,N/4,1,N-1].filter(x=>Number.isInteger(x)&&x>0&&x<N)):ri(2,N-2);
+  const ans=F(N-k,N);
+  return{type:'hexa',nom,scene:{N,falls:k},steps:[{
+   q:`Le sol est fait de <b>${N} plateformes</b> hexagonales. Dans 3 secondes, <b>${plur(k,'plateforme va','plateformes vont')} s'effondrer</b> dans le slime ! Tu sautes au hasard sur une plateforme.<br>Quelle est la probabilité de <b>rester debout</b> ?`,
+   fig:{kind:'hex',N,falls:k},
+   fields:[field('a','P',ans,[T(F(k,N),'Ça, c\'est la probabilité de <b>tomber</b>. On demande de rester debout.'),T(F(N-k,k),'On divise par le nombre <b>total</b> de plateformes.')])],
+   rappel:RAP.contraire,corr:`$P(\\text{tomber})=\\frac{${k}}{${N}}$, donc $P(\\text{rester debout})=1-\\frac{${k}}{${N}}=\\frac{${N-k}}{${N}}$. Réponse : ${allForms(ans)}.`,t:35}]};
+ }
+ const p=pDec(L===2?2:1);const pct=R()<.5;const ans=comp(p);
+ return{type:'hexa',nom,scene:{N:12,falls:Math.max(1,Math.round(num(p)*12))},steps:[{
+  q:`Ici, chaque plateforme s'effondre avec ${pct?'une probabilité de <b>'+plain(V(p,'pct'))+'</b>':'la probabilité <b>$'+tx(V(p,'dec'))+'$</b>'} au moment où tu atterris dessus.<br>Quelle est la probabilité que ta plateforme <b>tienne bon</b> ?`,
+  fig:{kind:'hex',N:12,falls:-1},
+  fields:[field('a','P',ans,[T(p,'Ça, c\'est la probabilité qu\'elle s\'effondre.')])],
+  rappel:RAP.contraire,corr:`« Tenir bon » est le contraire de « s'effondrer » : $P=1-${tx(V(p,'dec'))}=${tx(V(ans,'dec'))}$ (soit ${plain(V(ans,'pct'))}).`,t:35}]};
+}
+
+// ---- Double porte (arbre à 2 épreuves indépendantes) ----
+function genDouble(cls,L,variant){
+ const nom='Double porte';
+ let [k1,n1]=pSimple(L),[k2,n2]=pSimple(L);
+ const useDec=L>=1&&R()<.4;
+ let p1=F(k1,n1),p2=F(k2,n2);
+ if(useDec){p1=pDec(L);p2=pDec(L);n1=10;n2=10;k1=Math.round(num(p1)*10);k2=Math.round(num(p2)*10);}
+ const m=useDec?'dec':'frac';const q1=comp(p1),q2=comp(p2);
+ const v=x=>V(x,m);
+ const desc=useDec?`À la 1re rangée, une porte choisie au hasard s'ouvre avec la probabilité $${tx(v(p1))}$ ; à la 2e rangée, avec la probabilité $${tx(v(p2))}$.`:`1re rangée : <b>${k1} porte${k1>1?'s':''} sur ${n1}</b> s'ouvre${k1>1?'nt':''} ; 2e rangée : <b>${k2} porte${k2>1?'s':''} sur ${n2}</b> s'ouvre${k2>1?'nt':''}. Tu choisis à chaque fois une porte au hasard.`;
+ const scene={rows:[{n:Math.min(n1,6),k:Math.min(k1,5)},{n:Math.min(n2,6),k:Math.min(k2,5)}]};
+ // blancs selon niveau
+ let blanks=L===0?['q1']:(L===1?['q1',pick(['q2a','p2b'])]:['q1','q2a','q2b']);
+ if(variant==='full')blanks=['q1','q2a','q2b'];
+ const B=id=>blanks.includes(id);
+ const map={q1:'a',q2a:'b',p2b:'c',q2b:'c'};
+ const tree=()=>({kind:'tree',root:'',ch:[nd('O_1',v(p1),[nd('O_2',v(p2)),nd('F_2',B('q2a')?null:v(q2),[],B('q2a')?'b':null)]),nd('F_1',B('q1')?null:v(q1),[nd('O_2',B('p2b')?null:v(p2),[],B('p2b')?'c':null),nd('F_2',B('q2b')?null:v(q2),[],B('q2b')?'c':null)],B('q1')?'a':null)]});
+ const fields=[];
+ if(B('q1'))fields.push(field('a','a',q1,[T(p1,TRAP_SOMME1)]));
+ if(B('q2a'))fields.push(field('b','b',q2,[T(p2,TRAP_SOMME1),T(q1,'Cette branche concerne la 2e rangée.')]));
+ if(B('p2b'))fields.push(field('c','c',p2,[T(q2,'Cette branche mène à $O_2$ : la porte s\'ouvre.'),T(p1,'Cette branche concerne la 2e rangée : les deux rangées sont indépendantes.')]));
+ if(B('q2b'))fields.push(field('c','c',q2,[T(p2,TRAP_SOMME1),T(q1,'Cette branche concerne la 2e rangée.')]));
+ const step1={q:desc+`<br>$O_1$ : « la porte de la 1re rangée s'ouvre », $F_1$ : « elle est fausse » (de même $O_2$, $F_2$). Complète l'arbre.`,fig:tree(),fields,rappel:RAP.arbre,
+  corr:`Sur chaque nœud, les branches ont pour somme 1 : $P(F_1)=1-${tx(v(p1))}=${tx(v(q1))}$ et $P(F_2)=1-${tx(v(p2))}=${tx(v(q2))}$. Les deux rangées sont indépendantes : on retrouve les mêmes probabilités à la 2e rangée, quel que soit le résultat de la 1re.`,t:45};
+ const full={kind:'tree',root:'',ch:[nd('O_1',v(p1),[nd('O_2',v(p2)),nd('F_2',v(q2))]),nd('F_1',v(q1),[nd('O_2',v(p2)),nd('F_2',v(q2))])]};
+ let ask=variant==='exact'?'exact':(variant==='auMoins'?'auMoins':'chemin');
+ if(variant==='full')ask=L===0?'chemin':pick(['exact','auMoins']);
+ if(L===0)ask='chemin';
+ const fm=x=>V(x,useDec&&isDec(x)?'dec':'frac');
+ let st2;
+ if(ask==='chemin'){const a=mul(p1,p2);st2={q:`Quelle est la probabilité de passer <b>les deux rangées</b> du premier coup (chemin $O_1$–$O_2$) ?`,fig:full,
+  fields:[field('a','P',a,[T(add(p1,p2),'Le long d\'un chemin, on <b>multiplie</b> les probabilités, on ne les additionne pas.'),T(p1,'Il faut aussi passer la 2e rangée : multiplie par $P(O_2)$.'),T(p2,'Il faut aussi passer la 1re rangée.'),...(useDec?[]:[T(F(k1+k2,n1+n2),'On ne mélange pas les deux rangées : multiplie les probabilités le long du chemin.')])])],
+  rappel:RAP.arbre,corr:`On multiplie le long du chemin : $P(O_1\\cap O_2)=${tx(v(p1))}\\times${tx(v(p2))}=${tx(fm(a))}$. Réponse : ${allForms(a)}.`,t:50};}
+ else if(ask==='exact'){const a=add(mul(p1,q2),mul(q1,p2));st2={q:`Quelle est la probabilité qu'<b>exactement une</b> des deux portes choisies s'ouvre ?`,fig:full,
+  fields:[field('a','P',a,[T(mul(p1,q2),'Il y a <b>deux</b> chemins qui conviennent : $O_1$–$F_2$ et $F_1$–$O_2$.'),T(mul(q1,p2),'Il y a <b>deux</b> chemins qui conviennent : $O_1$–$F_2$ et $F_1$–$O_2$.'),T(add(p1,p2),'On multiplie le long de chaque chemin, puis on additionne les chemins.'),T(mul(p1,p2),'Ça, c\'est « les deux s\'ouvrent ».')])],
+  rappel:RAP.arbreSomme,corr:`Deux chemins conviennent : $O_1$–$F_2$ et $F_1$–$O_2$.<br>$P=${tx(v(p1))}\\times${tx(v(q2))}+${tx(v(q1))}\\times${tx(v(p2))}=${tx(fm(a))}$. Réponse : ${allForms(a)}.`,t:80};}
+ else{const none=mul(q1,q2),a=comp(none);st2={q:`Quelle est la probabilité qu'<b>au moins une</b> des deux portes choisies s'ouvre ?`,fig:full,
+  fields:[field('a','P',a,[T(none,'Ça, c\'est la probabilité qu\'<b>aucune</b> ne s\'ouvre : il reste à passer au contraire.'),T(add(p1,p2),'On n\'additionne pas $P(O_1)$ et $P(O_2)$ : passe par le contraire « aucune ne s\'ouvre ».'),T(mul(p1,p2),'Ça, c\'est « les deux s\'ouvrent ».'),T(add(mul(p1,q2),mul(q1,p2)),'Tu as calculé « exactement une » : il manque le chemin $O_1$–$O_2$.')])],
+  rappel:RAP.auMoins,corr:`Le contraire de « au moins une s'ouvre » est « aucune ne s'ouvre » (chemin $F_1$–$F_2$) : $P(F_1\\cap F_2)=${tx(v(q1))}\\times${tx(v(q2))}=${tx(fm(none))}$.<br>Donc $P=1-${tx(fm(none))}=${tx(fm(a))}$. Réponse : ${allForms(a)}.`,t:90};}
+ return{type:'double',nom,scene,steps:[step1,st2]};
+}
+
+// ---- Tombola (2 tirages) ----
+function genTombola(cls,L,variant){
+ const nom='Tombola';
+ const avec=L===0||variant==='avec';
+ let g,r;
+ if(L===0){[g,r]=pick([[1,1],[2,1],[1,2],[3,1],[1,3],[2,2]]);}
+ else if(L===1){g=ri(2,4);r=ri(2,4);}
+ else{g=ri(3,7);r=ri(3,6);}
+ const N=g+r;let ask=L===0?'VV':(L===1?pick(['VV','VV','RR','meme']):pick(['meme','auMoins','une']));
+ const pV=F(g,N),pR=F(r,N);
+ const pVV=avec?pV:F(g-1,N-1),pRV=avec?pV:F(g,N-1);const pVR=comp(pVV),pRR=comp(pRV);
+ const blanks=L===0?['a']:(L===1?['b','c']:['a','b','c']);const Bk=x=>blanks.includes(x);
+ const fig1={kind:'tree',root:'',ch:[nd('V_1',V(pV),[nd('V_2',Bk('b')?null:V(pVV),[],Bk('b')?'b':null),nd('R_2',V(pVR))]),nd('R_1',Bk('a')?null:V(pR),[nd('V_2',Bk('c')?null:V(pRV),[],Bk('c')?'c':null),nd('R_2',V(pRR))],Bk('a')?'a':null)]};
+ const fields=[];
+ if(Bk('a'))fields.push(field('a','a',pR,[T(pV,TRAP_SOMME1),T(F(r,g),'On divise par le nombre <b>total</b> de tickets.')]));
+ if(Bk('b'))fields.push(field('b','b',pVV,avec?[T(F(g-1,N-1),'Le ticket a été <b>remis</b> dans le sac : la composition n\'a pas changé.')]:[T(pV,'Le ticket n\'est <b>pas remis</b> : il ne reste que '+(N-1)+' tickets, dont '+(g-1)+' verts.'),T(F(g-1,N),'Il ne reste que '+(N-1)+' tickets dans le sac.'),T(F(g,N-1),'Un ticket vert est déjà sorti : il n\'en reste que '+(g-1)+'.')]));
+ if(Bk('c'))fields.push(field('c','c',pRV,avec?[T(F(g,N-1),'Le ticket a été <b>remis</b> dans le sac : la composition n\'a pas changé.')]:[T(pV,'Le ticket n\'est <b>pas remis</b> : il ne reste que '+(N-1)+' tickets.'),T(F(g-1,N-1),'C\'est un ticket <b>rouge</b> qui est sorti : il reste toujours '+g+' verts.')]));
+ const desc=`Le sac de la tombola contient <b>${g} ticket${g>1?'s':''} vert${g>1?'s':''}</b> ✓ et <b>${r} ticket${r>1?'s':''} rouge${r>1?'s':''}</b> ✗. Tu tires un ticket, ${avec?'tu le <b>remets</b> dans le sac':'tu le <b>gardes</b> (pas de remise)'}, puis tu en tires un second. $V_1$ : « le 1er ticket est vert », $R_1$ : « il est rouge » (de même $V_2$, $R_2$).`;
+ const step1={q:desc+'<br>Complète l\'arbre.',fig:fig1,fields,rappel:avec?RAP.arbre:RAP.sansRemise,
+  corr:`Au 1er tirage : $P(V_1)=\\frac{${g}}{${N}}$ et $P(R_1)=\\frac{${r}}{${N}}$.<br>`+(avec?`Le ticket est remis : au 2e tirage, la composition est la même, donc on retrouve $\\frac{${g}}{${N}}$ et $\\frac{${r}}{${N}}$.`:`Sans remise, il reste ${N-1} tickets. Après un vert : ${g-1} verts restent, donc $P_{V_1}(V_2)=${tx(V(pVV))}$. Après un rouge : ${g} verts restent, donc $P_{R_1}(V_2)=${tx(V(pRV))}$.`),t:avec?45:60,sansRemise:!avec};
+ const full={kind:'tree',root:'',ch:[nd('V_1',V(pV),[nd('V_2',V(pVV)),nd('R_2',V(pVR))]),nd('R_1',V(pR),[nd('V_2',V(pRV)),nd('R_2',V(pRR))])]};
+ const VV=mul(pV,pVV),RR=mul(pR,pRR),VR=mul(pV,pVR),RV=mul(pR,pRV);
+ const wrongVV=avec?mul(F(g,N),F(g-1,N-1)):mul(pV,pV),wrongRR=avec?mul(F(r,N),F(r-1,N-1)):mul(pR,pR);
+ const remMsg=avec?'Le ticket est <b>remis</b> : au 2e tirage, la composition du sac est la même qu\'au 1er.':'Tu as oublié que le tirage se fait <b>sans remise</b> : au 2e tirage, il y a un ticket de moins.';
+ let st2;
+ if(ask==='VV'||ask==='RR'){const isV=ask==='VV';const a=isV?VV:RR;
+  st2={q:isV?`La grille ne s'ouvre que si les deux tickets sont <b>verts</b>. Calcule la probabilité de tirer <b>deux tickets verts</b>.`:`Attention : deux tickets <b>rouges</b>, et c'est le plongeon dans le slime ! Calcule la probabilité de tirer <b>deux tickets rouges</b>.`,fig:full,
+   fields:[field('a','P',a,[T(isV?wrongVV:wrongRR,remMsg),T(isV?add(pV,pVV):add(pR,pRR),'Le long d\'un chemin, on <b>multiplie</b>.'),T(isV?pV:pR,'Il faut multiplier par la probabilité du 2e tirage.')])],
+   rappel:RAP.arbre,corr:`Chemin $${isV?'V_1':'R_1'}$–$${isV?'V_2':'R_2'}$ : $P=${tx(V(isV?pV:pR))}\\times${tx(V(isV?pVV:pRR))}=${tx(V(a))}$. Réponse : ${allForms(a)}.`,t:50};}
+ else if(ask==='meme'){const a=add(VV,RR);st2={q:`Les deux tickets doivent être <b>de la même couleur</b> pour que la grille s'ouvre. Calcule cette probabilité.`,fig:full,
+   fields:[field('a','P',a,[T(VV,'Il y a <b>deux</b> chemins : deux verts, ou deux rouges.'),T(RR,'Il y a <b>deux</b> chemins : deux verts, ou deux rouges.'),T(add(wrongVV,wrongRR),remMsg),T(add(VR,RV),'Ça, c\'est « deux couleurs différentes ».')])],
+   rappel:RAP.arbreSomme,corr:`Deux chemins : $V_1$–$V_2$ et $R_1$–$R_2$.<br>$P=${tx(V(pV))}\\times${tx(V(pVV))}+${tx(V(pR))}\\times${tx(V(pRR))}=${tx(V(VV))}+${tx(V(RR))}=${tx(V(a))}$. Réponse : ${allForms(a)}.`,t:90};}
+ else if(ask==='une'){const a=add(VR,RV);st2={q:`La grille s'ouvre si on obtient <b>exactement un ticket vert</b>. Calcule cette probabilité.`,fig:full,
+   fields:[field('a','P',a,[T(VR,'Il y a <b>deux</b> chemins : vert puis rouge, ou rouge puis vert.'),T(RV,'Il y a <b>deux</b> chemins : vert puis rouge, ou rouge puis vert.'),T(add(mul(pV,pR),mul(pR,pV)),remMsg)])],
+   rappel:RAP.arbreSomme,corr:`Deux chemins : $V_1$–$R_2$ et $R_1$–$V_2$.<br>$P=${tx(V(pV))}\\times${tx(V(pVR))}+${tx(V(pR))}\\times${tx(V(pRV))}=${tx(V(a))}$. Réponse : ${allForms(a)}.`,t:90};}
+ else{const a=comp(RR);st2={q:`La grille s'ouvre si on obtient <b>au moins un ticket vert</b>. Calcule cette probabilité.`,fig:full,
+   fields:[field('a','P',a,[T(RR,'Ça, c\'est « aucun vert » : passe au contraire.'),T(comp(wrongRR),remMsg),T(VV,'Ça, c\'est « deux verts » seulement.'),T(add(VR,RV),'Il manque le chemin vert–vert.')])],
+   rappel:RAP.auMoins,corr:`« Au moins un vert » est le contraire de « deux rouges » : $P(R_1\\cap R_2)=${tx(V(pR))}\\times${tx(V(pRR))}=${tx(V(RR))}$, donc $P=1-${tx(V(RR))}=${tx(V(a))}$. Réponse : ${allForms(a)}.`,t:90};}
+ if(!avec)st2.sansRemise=true;
+ return{type:'tombola',nom,scene:{g,r,avec},steps:[step1,st2]};
+}
+
+// ---- Bifurcation : meilleur chemin ----
+function genBifurc(cls,L){
+ const nom='Bifurcation';
+ let pL,pR,left,right,tries=0;
+ do{
+  const a=pSimple(L),b=pSimple(L);left=[a,b];pL=mul(F(a[0],a[1]),F(b[0],b[1]));
+  if(L===0){const c=pSimple(0);right=[c];pR=F(c[0],c[1]);}
+  else{const c=pSimple(L),d=pSimple(L);right=R()<.5?[c]:[c,d];pR=right.reduce((x,y)=>mul(x,F(y[0],y[1])),one);}
+  tries++;
+ }while((Math.abs(num(pL)-num(pR))<0.03)&&tries<50);
+ const t=rr=>rr.map((x,i)=>`${i+1}${i?'e':'re'} rangée : ${x[0]} porte${x[0]>1?'s':''} sur ${x[1]} s'ouvre${x[0]>1?'nt':''}`).join(' ; ');
+ const pl=x=>x.reduce((s,y)=>s+(s?'\\times':'')+'\\frac{'+y[0]+'}{'+y[1]+'}','');
+ const best=num(pL)>num(pR)?0:1;
+ const sumL=left.reduce((x,y)=>add(x,F(y[0],y[1])),F(0)),sumR=right.reduce((x,y)=>add(x,F(y[0],y[1])),F(0));
+ return{type:'bifurc',nom,scene:{left:left.map(x=>({n:x[1],k:x[0]})),right:right.map(x=>({n:x[1],k:x[0]}))},steps:[
+  {q:`La piste se sépare en deux couloirs. À chaque rangée, tu choisis une porte au hasard.<br><b>Gauche</b> — ${t(left)}.<br><b>Droite</b> — ${t(right)}.<br>Calcule la probabilité de franchir chaque couloir sans rebondir.`,
+   fig:{kind:'lanes',left:left.map(x=>({n:x[1],k:x[0]})),right:right.map(x=>({n:x[1],k:x[0]}))},
+   fields:[field('g','Gauche',pL,[T(sumL,'Le long d\'un chemin, on <b>multiplie</b> les probabilités des rangées.')]),field('d','Droite',pR,right.length>1?[T(sumR,'Le long d\'un chemin, on <b>multiplie</b> les probabilités des rangées.')]:[])],
+   rappel:RAP.arbre,corr:`Gauche : $${pl(left)}=${tx(V(pL))}$. Droite : $${pl(right)}=${tx(V(pR))}$.`,t:70},
+  {q:`D'après tes calculs, quel couloir te donne la meilleure probabilité de passer ? ($${tx(V(pL))}$ à gauche, $${tx(V(pR))}$ à droite)`,
+   fig:{kind:'lanes',left:left.map(x=>({n:x[1],k:x[0]})),right:right.map(x=>({n:x[1],k:x[0]}))},
+   qcm:{choix:['⬅ Couloir de gauche','Couloir de droite ➡'],ok:best,msgs:{0:'Compare les deux fractions : mets-les au même dénominateur ou calcule leur valeur décimale.',1:'Compare les deux fractions : mets-les au même dénominateur ou calcule leur valeur décimale.'}},
+   rappel:'Pour comparer deux fractions : même dénominateur, ou valeurs décimales.',corr:`$${tx(V(pL))}\\approx${num(pL).toFixed(3).replace('.',',')}$ et $${tx(V(pR))}\\approx${num(pR).toFixed(3).replace('.',',')}$ : le couloir de ${best===0?'gauche':'droite'} est le meilleur.`,t:25}]};
+}
+
+// ---- Sac à bonus (interlude) ----
+function genSac(cls,L){
+ const nom='Sac à bonus';
+ if(cls==='2de'&&L>=1&&R()<.6){ // formule avec probabilités
+  const pa=pick([F(3,10),F(4,10),F(45,100),F(35,100)]),pb=pick([F(2,10),F(25,100),F(5,10)]),pab=pick([F(1,10),F(5,100),F(15,100)]);const u=sub(add(pa,pb),pab);
+  return{type:'sac',nom,scene:{},steps:[{q:`Dans le sac à bonus géant, on tire un objet au hasard. $C$ : « c'est une couronne » ; $D$ : « l'objet est doré ». On sait que $P(C)=${tx(V(pa,'dec'))}$, $P(D)=${tx(V(pb,'dec'))}$ et $P(C\\cap D)=${tx(V(pab,'dec'))}$.<br>Calcule $P(C\\cup D)$.`,
+   fig:{kind:'bag',items:[{s:'couronne',c:'or',n:3},{s:'couronne',c:'argent',n:4},{s:'etoile',c:'or',n:2},{s:'etoile',c:'argent',n:3}],noCount:true},
+   fields:[field('a','P(C∪D)',u,[T(add(pa,pb),'Tu as oublié de retirer $P(C\\cap D)$ : les couronnes dorées sont comptées deux fois.'),T(mul(pa,pb),'Pour « ou », on ne multiplie pas.'),T(add(add(pa,pb),pab),'On <b>retire</b> $P(C\\cap D)$.')])],
+   rappel:RAP.union,corr:`$P(C\\cup D)=P(C)+P(D)-P(C\\cap D)=${tx(V(pa,'dec'))}+${tx(V(pb,'dec'))}-${tx(V(pab,'dec'))}=${tx(V(u,'dec'))}$.`,t:50}]};
+ }
+ let a,b,c,d;
+ if(L===0){a=ri(1,3);b=ri(1,3);c=ri(1,3);d=ri(1,3);}else{a=ri(1,4);b=ri(2,5);c=ri(2,5);d=ri(1,4);}
+ const N=a+b+c+d;
+ const items=[{s:'couronne',c:'or',n:a},{s:'couronne',c:'argent',n:b},{s:'etoile',c:'or',n:c},{s:'etoile',c:'argent',n:d}];
+ const legend=`${a} couronne${a>1?'s':''} dorée${a>1?'s':''}, ${b} couronne${b>1?'s':''} argentée${b>1?'s':''}, ${c} étoile${c>1?'s':''} dorée${c>1?'s':''}, ${d} étoile${d>1?'s':''} argentée${d>1?'s':''}`;
+ if(L===0){
+  const ans=F(a+d,N);
+  return{type:'sac',nom,scene:{},steps:[
+   {q:`Le sac à bonus contient ${legend}. On tire un objet au hasard.<br>$A$ : « couronne dorée » et $B$ : « étoile argentée ». Les événements $A$ et $B$ sont-ils incompatibles ?`,fig:{kind:'bag',items},
+    qcm:{choix:['Oui : ils ne peuvent pas se produire en même temps','Non : ils peuvent se produire en même temps'],ok:0,msgs:{1:'Un objet peut-il être à la fois une couronne dorée et une étoile argentée ?'}},rappel:'Deux événements sont incompatibles s\'ils ne peuvent pas être réalisés en même temps : $A\\cap B=\\emptyset$.',corr:'Un objet ne peut pas être à la fois une couronne dorée et une étoile argentée : $A$ et $B$ sont incompatibles.',t:25},
+   {q:`Calcule $P(A\\cup B)$ : la probabilité de tirer une couronne dorée <b>ou</b> une étoile argentée.`,fig:{kind:'bag',items},
+    fields:[field('a','P(A∪B)',ans,[T(mul(F(a,N),F(d,N)),'Pour « ou », on ne multiplie pas : $A$ et $B$ sont incompatibles, on additionne.'),T(F(a,N),'Il faut aussi compter les étoiles argentées.')])],rappel:RAP.union,corr:`$A$ et $B$ sont incompatibles : $P(A\\cup B)=\\frac{${a}}{${N}}+\\frac{${d}}{${N}}=\\frac{${a+d}}{${N}}$. Réponse : ${allForms(ans)}.`,t:40}]};
+ }
+ const ans=F(a+b+c,N);
+ return{type:'sac',nom,scene:{},steps:[{q:`Le sac à bonus contient ${legend}. On tire un objet au hasard. $C$ : « c'est une couronne » ; $D$ : « l'objet est doré ».<br>Calcule $P(C\\cup D)$.`,fig:{kind:'bag',items},
+  fields:[field('a','P(C∪D)',ans,[T(F(2*a+b+c,N),'Les couronnes dorées sont comptées deux fois : retire $P(C\\cap D)$.'),T(F(a,N),'Ça, c\'est $P(C\\cap D)$ (couronne <b>et</b> dorée).'),T(mul(F(a+b,N),F(a+c,N)),'Pour « ou », on ne multiplie pas.')])],
+  rappel:RAP.union,corr:`$P(C)=\\frac{${a+b}}{${N}}$, $P(D)=\\frac{${a+c}}{${N}}$, $P(C\\cap D)=\\frac{${a}}{${N}}$ (couronnes dorées).<br>$P(C\\cup D)=\\frac{${a+b}}{${N}}+\\frac{${a+c}}{${N}}-\\frac{${a}}{${N}}=\\frac{${a+b+c}}{${N}}$. Réponse : ${allForms(ans)}.`,t:60}]};
+}
+
+// ---- Stats de l'émission (2de, tableau à double entrée) ----
+function genStats(cls,L){
+ const nom='Stats de l\'émission';
+ const lignes=pick([['Débutant·es','Vétéran·es'],['Équipe Rose','Équipe Bleue'],['Moins de 15 ans','15 ans et plus']]);
+ const cols=['Qualifié·es','Éliminé·es'];
+ const N=L===0?pick([20,40]):(L===1?pick([100,200]):pick([150,250,300]));
+ let a,b,c,d,tries=0;
+ do{const r1=ri(Math.round(N*.3),Math.round(N*.6));const r2=N-r1;a=ri(2,r1-2);b=r1-a;c=ri(2,r2-2);d=r2-c;
+  if(L===0){const step=N/20;a=Math.max(step,Math.round(a/step)*step);b=r1-a;if(b<=0)b=step;}
+  tries++;}while((a*(c+d)===c*(a+b)||a<=0||b<=0||c<=0||d<=0)&&tries<100);
+ const r1=a+b,r2=c+d,cq=a+c;
+ const NN=r1+r2;
+ const lab=lignes[0]==='Débutant·es'?['débutant·e','vétéran·e']:(lignes[0]==='Équipe Rose'?['de l\'équipe Rose','de l\'équipe Bleue']:['de moins de 15 ans','de 15 ans ou plus']);
+ const evA=lignes[0]==='Débutant·es'?'D':(lignes[0]==='Équipe Rose'?'R':'J');
+ const tab={kind:'table',rows:lignes,cols,cells:[[a,b],[c,d]],tot:true,totR:[r1,r2],totC:[cq,b+d],totN:NN};
+ const defs=`$${evA}$ : « être ${lab[0]} » ; $Q$ : « être qualifié·e ».<br>`;
+ const desc=`Les statistiques de l'émission portent sur <b>${NN} candidat·es</b> (voir le tableau). On choisit un candidat ou une candidate au hasard. $${evA}$ : « être ${lab[0]} » ; $Q$ : « être qualifié·e ».`;
+ const sQ_A={q:'',fields:[field('a','P_'+evA+'(Q)',F(a,r1),[T(F(a,NN),'Sachant $'+evA+'$, on se restreint aux '+r1+' candidat·es '+lab[0]+' : on divise par '+r1+', pas par '+NN+'.'),T(F(a,cq),'Ça, c\'est $P_Q('+evA+')$ : on divise par le total de la <b>ligne</b> '+lignes[0]+'.'),T(F(cq,NN),'Ça, c\'est $P(Q)$, sans condition.')])],rappel:RAP.condTab,corr:`On se restreint à la ligne « ${lignes[0]} » (${r1} personnes), dont ${a} qualifiées : $P_{${evA}}(Q)=\\frac{${a}}{${r1}}$. Réponse : ${allForms(F(a,r1))}.`,t:55};
+ const sA_Q={fields:[field('a','P_Q('+evA+')',F(a,cq),[T(F(a,NN),'Sachant $Q$, on se restreint aux '+cq+' qualifié·es.'),T(F(a,r1),'Ça, c\'est $P_{'+evA+'}(Q)$ : on divise par le total de la <b>colonne</b> Qualifié·es.'),T(F(r1,NN),'Ça, c\'est $P('+evA+')$, sans condition.')])],rappel:RAP.condTab,corr:`On se restreint à la colonne « Qualifié·es » (${cq} personnes), dont ${a} ${lab[0]} : $P_Q(${evA})=\\frac{${a}}{${cq}}$. Réponse : ${allForms(F(a,cq))}.`,t:55};
+ const sInter={fields:[field('a','P('+evA+'∩Q)',F(a,NN),[T(F(a,r1),'Ça, c\'est $P_{'+evA+'}(Q)$ ; ici, pas de condition : on divise par l\'effectif total '+NN+'.'),T(F(a,cq),'Ici, pas de condition : on divise par l\'effectif total '+NN+'.'),T(mul(F(r1,NN),F(cq,NN)),'Lis directement la case « '+lignes[0]+' » et « Qualifié·es ».')])],rappel:RAP.inter,corr:`$${evA}\\cap Q$ : case « ${lignes[0]} / Qualifié·es » : ${a} personnes sur ${NN}. $P(${evA}\\cap Q)=\\frac{${a}}{${NN}}$. Réponse : ${allForms(F(a,NN))}.`,t:45};
+ if(L===0){const s=pick([[sQ_A,`Sachant que la personne est ${lab[0]}, quelle est la probabilité qu'elle soit qualifiée ? Calcule $P_{${evA}}(Q)$.`],[sInter,`Calcule $P(${evA}\\cap Q)$.`]]);
+  return{type:'stats',nom,scene:{},steps:[Object.assign({},s[0],{q:desc+'<br>'+s[1],fig:tab})]};}
+ if(L===1){
+  const second=R()<.5?Object.assign({},sQ_A,{q:`Sachant que la personne est ${lab[0]}, quelle est la probabilité qu'elle soit qualifiée ? Calcule $P_{${evA}}(Q)$.`}):Object.assign({},sA_Q,{q:`Sachant que la personne est qualifiée, quelle est la probabilité qu'elle soit ${lab[0]} ? Calcule $P_Q(${evA})$.`});
+  second.fig=tab;second.q=defs+second.q;
+  return{type:'stats',nom,scene:{},steps:[Object.assign({},sInter,{q:desc+`<br>Calcule $P(${evA}\\cap Q)$.`,fig:tab}),second]};
+ }
+ // L2 : case manquante puis P_Q(A)
+ const hole=pick([[0,0],[1,0],[0,1],[1,1]]);const cells=[[a,b],[c,d]];const val=cells[hole[0]][hole[1]];
+ const tabH={kind:'table',rows:lignes,cols,cells:cells.map((r,i)=>r.map((x,j)=>(i===hole[0]&&j===hole[1])?null:x)),tot:true,totR:[r1,r2],totC:[cq,b+d],totN:NN};
+ return{type:'stats',nom,scene:{},steps:[
+  {q:desc+'<br>Une case du tableau a été effacée. Retrouve l\'effectif manquant.',fig:tabH,fields:[field('a','effectif',F(val),[],{int:true,gen:'Utilise les totaux : effectif manquant = total de la ligne (ou de la colonne) moins l\'autre case.'})],rappel:'Dans un tableau à double entrée, chaque total est la somme des cases de sa ligne (ou de sa colonne).',corr:`On complète avec les totaux : l'effectif manquant vaut ${val}.`,t:40},
+  Object.assign({},sA_Q,{q:defs+`Sachant que la personne est qualifiée, quelle est la probabilité qu'elle soit ${lab[0]} ? Calcule $P_Q(${evA})$.`,fig:tab})]};
+}
+
+// ---- Plaque tournante (2de, arbre conditionnel) ----
+function genPlaque(cls,L,variant){
+ const nom='Plaque tournante';
+ let p,a,b,m;
+ if(L===0){p=pick([F(1,2),F(1,3),F(2,3),F(1,4),F(3,4)]);a=pick([F(1,2),F(2,3),F(3,4),F(1,3)]);b=pick([F(1,4),F(1,2),F(1,3)]);m='frac';}
+ else{p=pick([F(4,10),F(6,10),F(3,10),F(7,10),F(25,100),F(55,100)]);a=pick([F(8,10),F(7,10),F(6,10),F(9,10)]);b=pick([F(2,10),F(3,10),F(4,10),F(15,100)]);m='dec';}
+ const v=x=>V(x,m&&isDec(x)?m:'frac');
+ const q=comp(p),qa=comp(a),qb=comp(b);
+ const GO=mul(p,a),DO=mul(q,b),PO=add(GO,DO),inv=div(GO,PO);
+ const blanks=L===0?['d']:['d','e',pick(['f','g'])];const Bk=x=>blanks.includes(x);
+ const fig1={kind:'tree',root:'',ch:[nd('G',v(p),[nd('O',v(a)),nd('F',Bk('e')?null:v(qa),[],Bk('e')?'b':null)]),nd('D',Bk('d')?null:v(q),[nd('O',Bk('g')?null:v(b),[],Bk('g')?'c':null),nd('F',Bk('f')?null:v(qb),[],Bk('f')?'c':null)],Bk('d')?'a':null)]};
+ const fields=[];
+ if(Bk('d'))fields.push(field('a','a',q,[T(p,TRAP_SOMME1)]));
+ if(Bk('e'))fields.push(field('b','b',qa,[T(a,TRAP_SOMME1),T(q,'Cette branche part de $G$ : c\'est $P_G(F)$.')]));
+ if(Bk('f'))fields.push(field('c','c',qb,[T(b,TRAP_SOMME1),T(qa,'Cette branche part de $D$ : à droite, la probabilité d\'ouverture n\'est pas la même qu\'à gauche.')]));
+ if(Bk('g'))fields.push(field('c','c',b,[T(qb,'Cette branche mène à $O$.'),T(a,'À droite, la probabilité d\'ouverture n\'est pas la même qu\'à gauche.')]));
+ const desc=`La plaque tournante t'envoie au hasard à gauche ($G$) avec la probabilité $${tx(v(p))}$, sinon à droite ($D$). Les portes dépendent du côté : à gauche, ta porte s'ouvre ($O$) avec la probabilité $${tx(v(a))}$ ; à droite, avec la probabilité $${tx(v(b))}$.`;
+ const s1={q:desc+'<br>Complète l\'arbre.',fig:fig1,fields,rappel:RAP.arbre+' Au 2e niveau, ce sont des probabilités <b>conditionnelles</b> : $P_G(O)$, $P_D(O)$…',corr:`$P(D)=1-${tx(v(p))}=${tx(v(q))}$ ; $P_G(F)=1-${tx(v(a))}=${tx(v(qa))}$ ; $P_D(O)=${tx(v(b))}$ et $P_D(F)=1-${tx(v(b))}=${tx(v(qb))}$.`,t:55};
+ const full={kind:'tree',root:'',ch:[nd('G',v(p),[nd('O',v(a)),nd('F',v(qa))]),nd('D',v(q),[nd('O',v(b)),nd('F',v(qb))])]};
+ const s2={q:`Calcule $P(G\\cap O)$ : la probabilité d'être envoyé·e à gauche <b>et</b> que la porte s'ouvre.`,fig:full,
+  fields:[field('a','P(G∩O)',GO,[T(a,'$'+tx(v(a))+'$, c\'est $P_G(O)$ : la probabilité de s\'ouvrir <b>sachant</b> qu\'on est à gauche. Pour $P(G\\cap O)$, multiplie par $P(G)$.'),T(add(p,a),'Le long d\'un chemin, on <b>multiplie</b> : $P(G\\cap O)=P(G)\\times P_G(O)$.'),T(PO,'Ça, c\'est $P(O)$ (les deux chemins). On ne veut que le chemin par la gauche.')])],
+  rappel:RAP.produitCond,corr:`$P(G\\cap O)=P(G)\\times P_G(O)=${tx(v(p))}\\times${tx(v(a))}=${tx(v(GO))}$. Réponse : ${allForms(GO)}.`,t:50};
+ const s3={q:`Calcule $P(O)$ : la probabilité que ta porte s'ouvre, quel que soit le côté.`,fig:full,
+  fields:[field('a','P(O)',PO,[T(GO,'Ça, c\'est seulement le chemin par la gauche : ajoute le chemin $D$–$O$.'),T(add(a,b),'On n\'additionne pas $P_G(O)$ et $P_D(O)$ : additionne les <b>chemins</b> $G$–$O$ et $D$–$O$, chacun calculé par un produit.'),T(mul(a,b),'Additionne les chemins $G$–$O$ et $D$–$O$.'),T(DO,'Ajoute aussi le chemin $G$–$O$.')])],
+  rappel:RAP.totale,corr:`Deux chemins mènent à $O$ : $P(O)=P(G\\cap O)+P(D\\cap O)=${tx(v(p))}\\times${tx(v(a))}+${tx(v(q))}\\times${tx(v(b))}=${tx(v(GO))}+${tx(v(DO))}=${tx(v(PO))}$. Réponse : ${allForms(PO)}.`,t:70};
+ const s4={q:`La porte s'est ouverte ! Sachant cela, quelle est la probabilité que la plaque t'ait envoyé·e à gauche ? Calcule $P_O(G)$ (valeur exacte, ou arrondie au centième).`,fig:full,
+  fields:[field('a','P_O(G)',inv,[T(GO,'Ça, c\'est $P(G\\cap O)$. Pour $P_O(G)$, divise par $P(O)$.'),T(a,'Ça, c\'est $P_G(O)$ : attention à ne pas inverser la condition !'),T(p,'Ça, c\'est $P(G)$ sans condition.')],{tol:0.005})],
+  rappel:RAP.cond,corr:`$P_O(G)=\\dfrac{P(G\\cap O)}{P(O)}=\\dfrac{${tx(v(GO))}}{${tx(v(PO))}}=${tx(V(inv))}\\approx${num(inv).toFixed(2).replace('.',',')}$.`,t:80};
+ let steps=[s1,s2];
+ if(L>=1)steps.push(s3);
+ if(L===2&&variant!=='court')steps.push(s4);
+ return{type:'plaque',nom,scene:{p:num(p)},steps};
+}
+
+const GEN={portes:genPortes,roue:genRoue,hexa:genHexa,double:genDouble,tombola:genTombola,bifurc:genBifurc,sac:genSac,stats:genStats,plaque:genPlaque};
+
+// =================== PLAN DE L'ÉMISSION ===================
+// [type, variante]
+const PLAN={
+ long:{
+  '3e':[
+   {nom:'Portes en folie',decor:0,obs:[['portes'],['roue','egal'],['portes'],['double','chemin']],bonus:['sac']},
+   {nom:'Hexa-Plongeon',decor:0,obs:[['hexa','simple'],['roue'],['hexa'],['double']],bonus:['sac']},
+   {nom:'La Tombola',decor:1,obs:[['tombola','avec'],['tombola','sans'],['double'],['hexa','simple']],bonus:['sac']},
+   {nom:'Bifurcations',decor:1,obs:[['bifurc'],['double','exact'],['bifurc'],['tombola','sans']],bonus:['sac']},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['double','auMoins'],['tombola','sans'],['bifurc'],['hexa']],bonus:['sac']},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['roue'],['tombola','sans'],['bifurc'],['portes'],['double','full']]}],
+  '2de':[
+   {nom:'Portes en folie',decor:0,obs:[['portes'],['roue','loi'],['portes'],['double','chemin']],bonus:['sac']},
+   {nom:'Hexa-Plongeon',decor:0,obs:[['hexa','inter'],['roue','loi'],['hexa'],['double']],bonus:['stats']},
+   {nom:'La Tombola',decor:1,obs:[['tombola','sans'],['stats'],['tombola','sans'],['double']],bonus:['stats']},
+   {nom:'Bifurcations',decor:1,obs:[['plaque','court'],['bifurc'],['plaque','court'],['tombola','sans']],bonus:['sac']},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['plaque'],['stats'],['plaque'],['bifurc']],bonus:['stats']},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['hexa','inter'],['tombola','sans'],['bifurc'],['plaque']]}]},
+ court:{
+  '3e':[
+   {nom:'Portes en folie',decor:0,obs:[['portes'],['roue'],['double','chemin']]},
+   {nom:'La Tombola',decor:1,obs:[['hexa'],['tombola','sans'],['double']]},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['bifurc'],['double','auMoins'],['tombola','sans']]},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['portes'],['tombola'],['bifurc'],['double','full']]}],
+  '2de':[
+   {nom:'Portes en folie',decor:0,obs:[['roue','loi'],['hexa','inter'],['double']]},
+   {nom:'La Tombola',decor:1,obs:[['tombola','sans'],['stats'],['plaque','court']]},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['plaque'],['bifurc'],['stats']]},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['tombola','sans'],['bifurc'],['plaque']]}]}
+};
+const NOTIONS={
+ '3e':['Issues, équiprobabilité (portes, roue à secteurs égaux)','Événement contraire, roue à secteurs inégaux (angles)','Tirages avec et sans remise, arbres à 2 épreuves','Événements incompatibles, $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$','Comparer deux chemins sur un arbre, « au moins un » par le contraire'],
+ '2de':['Loi de probabilité (somme = 1), équiprobabilité','$A\\cap B$, $A\\cup B$, contraire, $P(A\\cup B)$','Arbres à 2 épreuves, tirages sans remise','Tableau à double entrée, fréquences et probabilités conditionnelles $P_A(B)$','Arbre pondéré avec probabilités conditionnelles : $P(A\\cap B)=P(A)\\times P_A(B)$, probabilité totale, $P_B(A)$']};
+
+function generate(type,variant,cls,L,seed){
+ const old=R;R=rng(seed);try{const o=GEN[type](cls,L,variant);o.seed=seed;o.variant=variant;return o;}finally{R=old;}}
+
+return{F,V,tx,plain,parseAns,checkField,generate,GEN,PLAN,NOTIONS,RAP,rng,setRng,num,eq,isDec,decStr,COUL};
+})();
+if(typeof module!=='undefined')module.exports=PB;
+
+// ===== Proba Guys — graphismes (style C : jouet vinyle brillant) =====
+const ART=(function(){
+'use strict';
+let UID=0;const uid=p=>'pg'+p+(++UID);
+function hx(c){c=c.replace('#','');return[0,2,4].map(i=>parseInt(c.substr(i,2),16));}
+function mix(c,d,t){const a=hx(c),b=hx(d);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+const L=(c,t)=>mix(c,'#ffffff',t),D=(c,t)=>mix(c,'#1a0f2e',t);
+let DEFS=[];
+function grad(col){const g=uid('g');DEFS.push(`<radialGradient id="${g}" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="${L(col,.55)}"/><stop offset=".35" stop-color="${L(col,.08)}"/><stop offset=".8" stop-color="${D(col,.35)}"/><stop offset="1" stop-color="${D(col,.6)}"/></radialGradient>`);return`url(#${g})`;}
+function gloss(x,y,rx,ry,rot=-25){return`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="#fff" opacity=".85"/><circle cx="${x+rx*.9}" cy="${y+ry*1.6}" r="${Math.max(1.5,rx*.18)}" fill="#fff" opacity=".9"/>`;}
+function rim(path,col){return`<path d="${path}" fill="none" stroke="${L(col,.7)}" stroke-width="2.5" opacity=".55" stroke-dasharray="0 40 60 999"/>`;}
+function star(x,y,r,c,o=1){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1);}return`<path d="${p}z" fill="${c}" opacity="${o}"/>`;}
+function wrap(body,vb){const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><defs>${DEFS.join('')}</defs>${body}</svg>`;DEFS=[];return s;}
+
+// ---------- visages ----------
+function face(emo,cx,cy,k=1){
+ let s='';const ew=7*k,eh=9*k,dx=11*k,m='#160a2a';
+ if(emo==='joie')s+=[-1,1].map(i=>`<path d="M${cx+i*dx-ew} ${cy+2*k} q${ew} ${-13*k} ${2*ew} 0" stroke="${m}" stroke-width="${3.6*k}" fill="none" stroke-linecap="round"/>`).join('');
+ else if(emo==='concentre')s+=[-1,1].map(i=>`<ellipse cx="${cx+i*dx}" cy="${cy+1*k}" rx="${ew*1.1}" ry="${eh*.55}" fill="#fff"/><ellipse cx="${cx+i*dx+1*k}" cy="${cy+1.5*k}" rx="${ew*.55}" ry="${eh*.45}" fill="${m}"/><path d="M${cx+i*dx-8*k} ${cy-7*k} l${16*k} ${i*2*k}" stroke="${m}" stroke-width="${2.6*k}" stroke-linecap="round"/>`).join('');
+ else s+=[-1,1].map(i=>{const sur=emo==='surpris';const rx=ew*(sur?1.3:1.15),ry=eh*(sur?1.3:1.15);
+  return`<ellipse cx="${cx+i*dx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff"/><ellipse cx="${cx+i*dx+(emo==='triste'?0:1.5*k)}" cy="${cy+(emo==='triste'?3*k:1*k)}" rx="${ew*(sur?.45:.6)}" ry="${eh*(sur?.5:.65)}" fill="${m}"/><circle cx="${cx+i*dx-1*k}" cy="${cy-2*k}" r="${2*k}" fill="#fff"/>`;}).join('');
+ if(emo==='joie')s+=`<path d="M${cx-9*k} ${cy+11*k} q${9*k} ${14*k} ${18*k} 0 z" fill="${m}"/><path d="M${cx-5*k} ${cy+16*k} q${5*k} ${5*k} ${10*k} 0" fill="#ff6f8f"/>`;
+ else if(emo==='triste')s+=`<path d="M${cx-7*k} ${cy+17*k} q${7*k} ${-8*k} ${14*k} 0" stroke="${m}" stroke-width="${3*k}" fill="none" stroke-linecap="round"/>`+[-1,1].map(i=>`<path d="M${cx+i*dx-6*k} ${cy+(i<0?-10:-14)*k} l${12*k} ${(i<0?-4:4)*k}" stroke="${m}" stroke-width="${2.4*k}" stroke-linecap="round"/>`).join('')+`<path d="M${cx+dx+3*k} ${cy+8*k} q${3*k} ${6*k} 0 ${9*k} q${-3*k} ${-3*k} 0 ${-9*k}" fill="#7fd3ff"/>`;
+ else if(emo==='surpris')s+=`<ellipse cx="${cx}" cy="${cy+15*k}" rx="${4.5*k}" ry="${6*k}" fill="${m}"/>`;
+ else if(emo==='grimace')s+=`<rect x="${cx-9*k}" y="${cy+11*k}" width="${18*k}" height="${8*k}" rx="${3*k}" fill="#fff" stroke="${m}" stroke-width="${2*k}"/><path d="M${cx-9*k} ${cy+15*k} h${18*k} M${cx-3*k} ${cy+11*k} v${8*k} M${cx+3*k} ${cy+11*k} v${8*k}" stroke="${m}" stroke-width="${1.4*k}"/>`+[-1,1].map(i=>`<path d="M${cx+i*dx-6*k} ${cy-13*k+(i<0?0:3*k)} l${12*k} ${i*3*k}" stroke="${m}" stroke-width="${2.6*k}" stroke-linecap="round"/>`).join('');
+ else if(emo==='concentre')s+=`<path d="M${cx-4*k} ${cy+14*k} h${8*k}" stroke="${m}" stroke-width="${3*k}" stroke-linecap="round"/>`;
+ else s+=`<path d="M${cx-7*k} ${cy+13*k} q${7*k} ${7*k} ${14*k} 0" stroke="${m}" stroke-width="${3*k}" fill="none" stroke-linecap="round"/>`;
+ return s;}
+
+// ---------- Dragées ----------
+const COULEURS=[['Rose','#ff5f8f'],['Bleu','#4ab3ff'],['Vert','#4fd86b'],['Orange','#ff9a3d'],['Violet','#a46bff'],['Turquoise','#2fd6c5'],['Rouge','#ff4d4d'],['Citron','#c9e23a']];
+const MOTIFS=['Uni','Rayures','Pois','Étoiles','Zigzag'];
+const COSTUMES=[['Aucun',0],['Casquette',0],['Antennes',2],['Bandeau',4],['Chapeau de magicien',6],['Toque',9],['Casque d\'astronaute',12],['Feuillage d\'arbre',15],['Tête de dé',19],['Cerise',24],['Auréole néon',30],['Couronne de star',-1]];
+const NOMS1=['Comète','Pépite','Bulle','Tornade','Fusée','Praline','Galaxie','Pixel'],NOMS2=['Turbo','Express','Atomique','Supersonique','Magique','Cosmique','Fulgurante','Électrique'];
+const nomScene=i=>NOMS1[i>>3]+' '+NOMS2[i&7];
+
+function costume(c,x,top,k,col,back){ // top = y du haut de la tête
+ switch(c){
+ case 1:return`<path d="M${x-22*k} ${top+12*k} q${22*k} ${-30*k} ${44*k} 0 z" fill="${grad('#3a6cff')}"/>`+(back?'':`<path d="M${x-4*k} ${top+11*k} q${20*k} ${-2*k} ${34*k} ${6*k} q${-14*k} ${4*k} ${-34*k} ${1*k} z" fill="${grad('#2747b8')}"/>`)+`<circle cx="${x}" cy="${top-6*k}" r="${3*k}" fill="#fff"/>`;
+ case 2:return[-1,1].map(i=>`<path d="M${x+i*8*k} ${top+4*k} q${i*4*k} ${-14*k} ${i*12*k} ${-20*k}" stroke="#2b1a44" stroke-width="${2.5*k}" fill="none"/><circle cx="${x+i*20*k}" cy="${top-16*k}" r="${5*k}" fill="${grad('#ffd23f')}"/>`).join('');
+ case 3:return`<rect x="${x-25*k}" y="${top+12*k}" width="${50*k}" height="${9*k}" rx="${4*k}" fill="${grad('#ffffff')}"/><rect x="${x-25*k}" y="${top+15*k}" width="${50*k}" height="${3*k}" fill="#ff4d6d"/>`+(back?`<path d="M${x+16*k} ${top+16*k} l${12*k} ${10*k} l${-3*k} ${-12*k} z" fill="#fff"/>`:'');
+ case 4:return`<path d="M${x-26*k} ${top+10*k} h${52*k} l${-26*k} ${-54*k} z" fill="${grad('#4b2bb8')}"/><ellipse cx="${x}" cy="${top+10*k}" rx="${30*k}" ry="${6*k}" fill="${grad('#3a1f99')}"/>`+star(x-6*k,top-10*k,5*k,'#ffe066')+star(x+7*k,top-24*k,4*k,'#ffe066');
+ case 5:return`<rect x="${x-17*k}" y="${top-2*k}" width="${34*k}" height="${16*k}" fill="${grad('#ffffff')}"/><circle cx="${x-12*k}" cy="${top-8*k}" r="${11*k}" fill="${grad('#ffffff')}"/><circle cx="${x+12*k}" cy="${top-8*k}" r="${11*k}" fill="${grad('#ffffff')}"/><circle cx="${x}" cy="${top-14*k}" r="${13*k}" fill="${grad('#ffffff')}"/>`;
+ case 6:return`<circle cx="${x}" cy="${top+26*k}" r="${32*k}" fill="#bfefff" opacity=".28" stroke="#e8fbff" stroke-width="${2.5*k}"/><ellipse cx="${x-14*k}" cy="${top+6*k}" rx="${8*k}" ry="${4*k}" transform="rotate(-30 ${x-14*k} ${top+6*k})" fill="#fff" opacity=".8"/><rect x="${x-28*k}" y="${top+50*k}" width="${56*k}" height="${8*k}" rx="${4*k}" fill="${grad('#d9dde8')}"/>`;
+ case 7:return[[-16,4,13],[0,-6,16],[16,4,13],[-6,6,11],[9,2,11]].map(([a,b,r])=>`<circle cx="${x+a*k}" cy="${top+b*k}" r="${r*k}" fill="${grad(['#3cc85a','#2fae4c','#55d96d'][Math.abs(a)%3])}"/>`).join('')+`<circle cx="${x+10*k}" cy="${top-8*k}" r="${3.5*k}" fill="#ff4d4d"/>`;
+ case 8:return`<path d="M${x} ${top-22*k} l${14*k} ${7*k} l${-14*k} ${7*k} l${-14*k} ${-7*k} z" fill="${grad('#ffffff')}"/><path d="M${x-14*k} ${top-15*k} l${14*k} ${7*k} v${14*k} l${-14*k} ${-7*k} z" fill="${grad('#e5e0f0')}"/><path d="M${x+14*k} ${top-15*k} l${-14*k} ${7*k} v${14*k} l${14*k} ${-7*k} z" fill="${grad('#cfc6e2')}"/><circle cx="${x}" cy="${top-15*k}" r="${2.4*k}" fill="#e94b6a"/><circle cx="${x-7*k}" cy="${top-5*k}" r="${2*k}" fill="#2a1c44"/><circle cx="${x+7*k}" cy="${top-2*k}" r="${2*k}" fill="#2a1c44"/><circle cx="${x+10*k}" cy="${top-9*k}" r="${2*k}" fill="#2a1c44"/>`;
+ case 9:return`<path d="M${x} ${top+2*k} q${4*k} ${-14*k} ${14*k} ${-20*k}" stroke="#2e7d32" stroke-width="${3*k}" fill="none"/><ellipse cx="${x+15*k}" cy="${top-20*k}" rx="${8*k}" ry="${4*k}" fill="#4caf50"/><circle cx="${x}" cy="${top+2*k}" r="${11*k}" fill="${grad('#e0123b')}"/>`;
+ case 10:return`<ellipse cx="${x}" cy="${top-12*k}" rx="${22*k}" ry="${6*k}" fill="none" stroke="#7ff9ff" stroke-width="${5*k}" opacity=".5"/><ellipse cx="${x}" cy="${top-12*k}" rx="${22*k}" ry="${6*k}" fill="none" stroke="#e8feff" stroke-width="${2*k}"/>`;
+ case 11:return crownSvg(x,top-4*k,k*1.1);
+ }return'';}
+function crownSvg(x,y,k){const p=`M${x-20*k} ${y+8*k} l${-4*k} ${-22*k} l${12*k} ${10*k} l${12*k} ${-18*k} l${12*k} ${18*k} l${12*k} ${-10*k} l${-4*k} ${22*k} z`;
+ return`<path d="${p}" fill="${grad('#ffc928')}"/><rect x="${x-21*k}" y="${y+4*k}" width="${42*k}" height="${8*k}" rx="${3*k}" fill="${grad('#f0a500')}"/>`+[[-12,-2,'#ff4d6d'],[0,-8,'#4ab3ff'],[12,-2,'#4fd86b']].map(([a,b,c])=>`<circle cx="${x+a*k}" cy="${y+b*k}" r="${3*k}" fill="${c}"/>`).join('')+`<path d="M${x-14*k} ${y-6*k} l${4*k} ${-6*k}" stroke="#fff" stroke-width="${2*k}" opacity=".8" stroke-linecap="round"/>`;}
+
+// o : {col, pat, cos, emo, pose:'idle'|'run0'|'run1'|'up'|'fall'|'wave', back, lunettes}
+function bean(x,y,k,o){
+ const col=o.col;const w=26*k,h=78*k;const back=!!o.back;
+ const f=grad(col);
+ const body=`M${x-w} ${y-h+w} a${w} ${w} 0 0 1 ${2*w} 0 v${h-2*w-6*k} a${w} ${w*0.9} 0 0 1 ${-2*w} 0 z`;
+ let s=`<ellipse cx="${x}" cy="${y-1*k}" rx="${w*1.25}" ry="${w*.28}" fill="#1a0f2e" opacity=".35"/>`;
+ const pose=o.pose||'idle';
+ const fo=pose==='run0'?[-5,3]:pose==='run1'?[3,-5]:[0,0];
+ s+=[-1,1].map((i,j)=>`<ellipse cx="${x+i*11*k}" cy="${y-4*k+fo[j]*k}" rx="${10*k}" ry="${6*k}" fill="${grad(D(col,.15))}"/>`).join('');
+ const arm=(i)=>{
+  if(pose==='up'||pose==='fall')return`<ellipse cx="${x+i*(w+8*k)}" cy="${y-h*.66}" rx="${6*k}" ry="${13*k}" transform="rotate(${i*35} ${x+i*(w+8*k)} ${y-h*.66})" fill="${grad(col)}"/>`;
+  if(pose==='wave'&&i>0)return`<ellipse cx="${x+i*(w+8*k)}" cy="${y-h*.72}" rx="${6*k}" ry="${13*k}" transform="rotate(${i*20} ${x+i*(w+8*k)} ${y-h*.72})" fill="${grad(col)}"/>`;
+  const sw=pose==='run0'?i*-18:pose==='run1'?i*18:i*15;
+  return`<ellipse cx="${x+i*(w+3*k)}" cy="${y-h*.42}" rx="${6*k}" ry="${12*k}" transform="rotate(${sw} ${x+i*(w+3*k)} ${y-h*.42})" fill="${grad(col)}"/>`;};
+ s+=arm(-1)+arm(1);
+ s+=`<path d="${body}" fill="${f}"/>`;
+ const pat=o.pat||0,pc=L(col,.55);
+ if(pat===1)s+=[0,1,2].map(i=>`<path d="M${x-w+1} ${y-34*k+i*9*k} h${2*w-2}" stroke="${pc}" stroke-width="${3.5*k}" opacity=".65"/>`).join('');
+ if(pat===2)s+=[[-12,-30],[8,-22],[-2,-14],[14,-36],[-14,-46],[10,-48]].map(([a,b])=>`<circle cx="${x+a*k}" cy="${y+b*k}" r="${3.4*k}" fill="${pc}" opacity=".8"/>`).join('');
+ if(pat===3)s+=[[-10,-30],[9,-20],[-3,-12],[12,-38]].map(([a,b])=>star(x+a*k,y+b*k,4.5*k,'#fff3a0')).join('');
+ if(pat===4)s+=`<path d="M${x-w+2} ${y-30*k} l${8*k} ${-7*k} l${8*k} ${7*k} l${8*k} ${-7*k} l${8*k} ${7*k} l${8*k} ${-7*k} l${6*k} ${5*k}" stroke="${pc}" stroke-width="${3.4*k}" fill="none" opacity=".8"/>`;
+ s+=rim(body,col);
+ s+=gloss(x-w*.42,y-h+w*.75,w*.28,w*.5);
+ if(!back)s+=face(o.emo||'neutre',x+2*k,y-h+w*1.05,k);
+ if(o.lunettes&&!back)s+=`<rect x="${x-21*k}" y="${y-h+w*1.05-8*k}" width="${17*k}" height="${12*k}" rx="${4*k}" fill="#140b24"/><rect x="${x+4*k}" y="${y-h+w*1.05-8*k}" width="${17*k}" height="${12*k}" rx="${4*k}" fill="#140b24"/><path d="M${x-4*k} ${y-h+w*1.05-4*k} h${8*k}" stroke="#140b24" stroke-width="${2.5*k}"/><path d="M${x-18*k} ${y-h+w*1.05-5*k} l${6*k} 0" stroke="#fff" stroke-width="${2*k}" opacity=".8"/>`;
+ if(o.cos)s+=costume(o.cos,x,y-h,k,col,back);
+ return s;}
+function beanSvg(o,size=1){return wrap(bean(60,150,1.4*size,o),'0 0 120 160');}
+
+// ---------- présentateurs (bustes) ----------
+const HOST={
+ lea:{skin:'#f2c4a2',hair:'#5b2a86',top:'#f2b51c',sequins:1,mic:1,hairBack:1},
+ omar:{skin:'#8a5a3c',hair:'#231a1a',top:'#2f63d8',tie:'#ff6a3d',tablet:1,glasses:1,beard:1}};
+function bust(key,emo){
+ const P=HOST[key],x=60,k=1.25,hy=70,r=30*k;let s='';
+ if(P.hairBack)s+=`<path d="M${x-r-3*k} ${hy} q0 ${50*k} ${10*k} ${55*k} h${2*r-14*k} q${10*k} ${-4*k} ${10*k} ${-55*k} z" fill="${grad(P.hair)}"/>`;
+ const bp=`M${x-44} 160 q-2 -46 18 -52 h52 q20 6 18 52 z`;
+ s+=`<path d="${bp}" fill="${grad(P.top)}"/>`+rim(bp,P.top);
+ if(P.sequins)for(let i=0;i<18;i++){const a=(i*37)%70-35,b=(i*23)%44;s+=`<circle cx="${x+a}" cy="${116+b}" r="1.8" fill="#fff" opacity=".95"/>`;}
+ if(P.tie)s+=`<path d="M${x-8} 108 l8 8 l8 -8 z" fill="#fff"/><path d="M${x} 114 l-5 8 l5 30 l5 -30 z" fill="${grad(P.tie)}"/>`;
+ s+=`<rect x="${x-9}" y="96" width="18" height="16" fill="${grad(P.skin)}"/>`;
+ s+=`<circle cx="${x}" cy="${hy}" r="${r}" fill="${grad(P.skin)}"/>`+[-1,1].map(i=>`<circle cx="${x+i*r}" cy="${hy+4*k}" r="${5*k}" fill="${grad(P.skin)}"/>`).join('');
+ const hp=`M${x-r-2*k} ${hy+2*k} q${-2*k} ${-36*k} ${r+2*k} ${-36*k} q${r+6*k} 0 ${r+4*k} ${36*k} q${-8*k} ${-22*k} ${-24*k} ${-20*k} q${-10*k} ${8*k} ${-28*k} ${4*k} q${-6*k} ${6*k} ${-14*k} ${16*k} z`;
+ s+=`<path d="${hp}" fill="${grad(P.hair)}"/>`+gloss(x-12*k,hy-22*k,8*k,4*k,-20);
+ if(P.beard)s+=`<path d="M${x-r+4*k} ${hy+6*k} q${r-4*k} ${32*k} ${2*r-8*k} 0 q${-6*k} ${12*k} ${-(r-4*k)} ${12*k} q${-(r-10*k)} 0 ${-(r-4*k)} ${-12*k} z" fill="${grad(P.hair)}" opacity=".95"/>`;
+ s+=face(emo,x,hy+2*k,k*0.95);
+ if(P.glasses)s+=[-1,1].map(i=>`<circle cx="${x+i*10.5*k}" cy="${hy+2*k}" r="${8.5*k}" fill="none" stroke="#2b2140" stroke-width="${2.2*k}"/>`).join('')+`<path d="M${x-2*k} ${hy+1*k} h${4*k}" stroke="#2b2140" stroke-width="${2*k}"/>`;
+ if(P.mic)s+=`<rect x="${x+34}" y="118" width="6" height="40" rx="3" fill="#333" transform="rotate(10 ${x+37} 130)"/><circle cx="${x+36}" cy="114" r="9" fill="${grad('#c9c9d6')}"/><circle cx="${x+48}" cy="150" r="8" fill="${grad(P.skin)}"/>`;
+ if(P.tablet)s+=`<g transform="rotate(-10 ${x+40} 136)"><rect x="${x+26}" y="118" width="30" height="40" rx="4" fill="#222"/><rect x="${x+29}" y="122" width="24" height="32" rx="2" fill="#4ff0ff"/><path d="M${x+33} 146 l5 -8 l5 4 l6 -10" stroke="#08123a" stroke-width="2" fill="none"/></g>`;
+ return wrap(s,'0 0 120 160');}
+function dedeSvg(emo){return wrap(dede(60,92,1.7,emo),'0 0 120 160');}
+function dede(x,y,k,emo){
+ let s='';const a=22*k;
+ const top=`M${x} ${y-a*1.1} l${a} ${a*.5} l${-a} ${a*.5} l${-a} ${-a*.5} z`,left=`M${x-a} ${y-a*.6} l${a} ${a*.5} v${a*1.1} l${-a} ${-a*.5} z`,right=`M${x+a} ${y-a*.6} l${-a} ${a*.5} v${a*1.1} l${a} ${-a*.5} z`;
+ s+=[-1,1].map(i=>`<path d="M${x+i*a*1.1} ${y-a*.9} v${-10*k}" stroke="#555" stroke-width="${2*k}"/><ellipse cx="${x+i*a*1.1}" cy="${y-a*.9-11*k}" rx="${16*k}" ry="${3*k}" fill="#e8f7ff" opacity=".6"/>`).join('');
+ s+=`<path d="${top}" fill="${grad('#fdfbff')}"/><path d="${left}" fill="${grad('#ded6ec')}"/><path d="${right}" fill="${grad('#c5bad9')}"/><circle cx="${x}" cy="${y-a*.6}" r="${3*k}" fill="#e94b6a"/>`;
+ s+=`<path d="M${x-a*.85} ${y-a*.35} l${a*.7} ${a*.35} v${a*.7} l${-a*.7} ${-a*.35} z" fill="#06142a"/>`;
+ const ey='#3ff4ff';
+ if(emo==='joie')s+=[0,1].map(i=>`<path d="M${x-a*.75+i*a*.32} ${y-a*.05+i*a*.16} q${a*.1} ${-a*.2} ${a*.2} ${a*.1}" stroke="${ey}" stroke-width="${2.4*k}" fill="none"/>`).join('');
+ else if(emo==='triste')s+=[0,1].map(i=>`<path d="M${x-a*.75+i*a*.32} ${y-a*.12+i*a*.16} q${a*.1} ${a*.2} ${a*.2} ${-a*.05}" stroke="${ey}" stroke-width="${2.4*k}" fill="none"/>`).join('');
+ else if(emo==='surpris')s+=[0,1].map(i=>`<circle cx="${x-a*.62+i*a*.32}" cy="${y-a*.05+i*a*.16}" r="${4*k}" fill="none" stroke="${ey}" stroke-width="${2*k}"/>`).join('');
+ else s+=[0,1].map(i=>`<ellipse cx="${x-a*.62+i*a*.32}" cy="${y-a*.05+i*a*.16}" rx="${2.6*k}" ry="${4*k}" fill="${ey}"/>`).join('');
+ s+=[[.35,.1],[.65,.45],[.5,.28]].map(([u,v])=>`<ellipse cx="${x+a*u}" cy="${y-a*.15+a*v*1.1}" rx="${2.8*k}" ry="${3.5*k}" fill="#3a2b55"/>`).join('');
+ s+=`<path d="${top}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`+gloss(x-a*.3,y-a*.85,a*.25,a*.08,25);
+ return s;}
+function portrait(who,emo,look){
+ if(who==='lea'||who==='omar')return bust(who,emo);
+ if(who==='dede')return dedeSvg(emo);
+ if(who==='jackpot')return beanSvg({col:'#f2b51c',pat:3,emo,lunettes:emo!=='triste'&&emo!=='surpris',pose:emo==='joie'?'up':'idle'});
+ const l=look||{col:'#ff5f8f',pat:1,cos:0};
+ return beanSvg({col:l.col,pat:l.pat,cos:l.cos,emo,pose:emo==='joie'?'up':'idle'});}
+
+// ---------- figures des questions (SVG) ----------
+function texPlain(t){if(t==null)return'';return String(t).replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'$1/$2').replace(/\{,\}/g,',').replace(/\\,\\%/g,' %').replace(/\\%/g,'%');}
+function val(x,y,str,o={}){ // texte ou fraction empilée
+ const col=o.c||'#2b1a55',fs=o.fs||15;
+ const m=/^(\d+)\/(\d+)$/.exec(str);
+ if(m)return`<g font-weight="700" fill="${col}" text-anchor="middle"><text x="${x}" y="${y-4}" font-size="${fs-1}">${m[1]}</text><path d="M${x-(Math.max(m[1].length,m[2].length)*4.5+3)} ${y} h${2*(Math.max(m[1].length,m[2].length)*4.5+3)}" stroke="${col}" stroke-width="1.6"/><text x="${x}" y="${y+fs-2}" font-size="${fs-1}">${m[2]}</text></g>`;
+ return`<text x="${x}" y="${y+5}" font-size="${fs}" font-weight="700" fill="${col}" text-anchor="middle">${str}</text>`;}
+function subLab(l){return l.replace(/_1/g,'₁').replace(/_2/g,'₂');}
+function treeFig(f){
+ const W=380,H=230;let s=`<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#fff8ff"/>`;
+ const ch=f.ch,n1=ch.length;const x0=22,x1=170,x2=330;
+ const ys1=ch.map((_,i)=>H*(i+0.5)/n1);
+ s+=`<circle cx="${x0}" cy="${H/2}" r="5" fill="#6b3fd6"/>`;
+ const branch=(xa,ya,xb,yb,node,small)=>{
+  let t=`<path d="M${xa+6} ${ya} L${xb-14} ${yb}" stroke="#8a64e8" stroke-width="2.6"/>`;
+  const mx=(xa+xb)/2-6,my=(ya+yb)/2+(yb<ya?-11:11)*(small?.9:1)-(yb<ya?4:-4)*0;
+  const lx=mx,ly=(ya+yb)/2-12+(yb>ya?18:0)*0;
+  if(node.blank){t+=`<g class="blank" data-f="${node.blank}" style="cursor:pointer"><rect id="bk-${node.blank}" x="${lx-26}" y="${(ya+yb)/2-(yb<ya?32:-2)}" width="52" height="30" rx="8" fill="#fff3b8" stroke="#f0a500" stroke-width="2.4"/><text id="bt-${node.blank}" x="${lx}" y="${(ya+yb)/2-(yb<ya?32:-2)+20}" font-size="14" font-weight="800" fill="#7a4b00" text-anchor="middle">${node.blank} = ?</text></g>`;}
+  else if(node.v){const str=texPlain(PB.tx(node.v));const yy=(ya+yb)/2+(yb<ya?-14:18);t+=`<rect x="${lx-22}" y="${yy-17}" width="44" height="${str.includes('/')?36:24}" rx="7" fill="#fff8ff" opacity=".9"/>`+val(lx,yy,str);}
+  t+=`<text x="${xb}" y="${yb+6}" font-size="17" font-weight="800" fill="#d6246e" text-anchor="middle">${subLab(node.lab)}</text>`;
+  return t;};
+ ch.forEach((c,i)=>{s+=branch(x0,H/2,x1,ys1[i],c);
+  const n2=c.ch.length;c.ch.forEach((g,j)=>{const span=H/n1;const y2=ys1[i]-span/2+span*(j+0.5)/n2;s+=branch(x1+10,ys1[i],x2,y2,g,true);});});
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function wheelFig(f){
+ const W=300,H=230,cx=150,cy=118,r=95;let s=`<rect width="${W}" height="${H}" rx="14" fill="#1d0b4e"/>`;let a0=-90;
+ const C=PB.COUL;
+ f.sectors.forEach(sec=>{const a1=a0+sec.a;const p=(a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);
+  s+=`<path d="M${cx} ${cy} L${x0} ${y0} A${r} ${r} 0 ${sec.a>180?1:0} 1 ${x1} ${y1} z" fill="${C[sec.c]||sec.c}" stroke="#fff" stroke-width="2.5"/>`;
+  if(sec.lab){const am=(a0+a1)/2,[lx,ly]=[cx+r*.62*Math.cos(am*Math.PI/180),cy+r*.62*Math.sin(am*Math.PI/180)];const str=texPlain(sec.lab);
+   s+=`<circle cx="${lx}" cy="${ly}" r="${str.includes('/')?19:16}" fill="#fff" opacity=".9"/>`+val(lx,ly+(str.includes('/')?0:0),str,{fs:str.length>4?12:14});}
+  a0=a1;});
+ s+=`<circle cx="${cx}" cy="${cy}" r="10" fill="#fff"/><path d="M${cx} ${cy-r-14} l-10 -12 h20 z" fill="#ffd23f" stroke="#fff" stroke-width="2"/>`;
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function doorIcon(x,y,w,h,c,lab){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.18}" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x+w/2}" y="${y+h*.66}" font-size="${h*.45}" font-weight="900" fill="#fff" text-anchor="middle">${lab||'?'}</text>`;}
+function doorsFig(f){
+ const C=PB.COUL;const row=f.rows[0];const n=row.n;const W=Math.max(240,n*46+30),H=f.legend?140:120;let s=`<rect width="${W}" height="${H}" rx="14" fill="#2a0f66"/>`;
+ const cols=row.cols||Array(n).fill('violet');
+ for(let i=0;i<n;i++)s+=doorIcon(15+i*((W-30)/n)+4,18,(W-30)/n-8,74,C[cols[i]]||'#a46bff');
+ s+=`<text x="${W/2}" y="112" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">${row.k} porte${row.k>1?'s':''} sur ${n} s'ouvre${row.k>1?'nt':''}</text>`;
+ if(f.legend)s+=`<text x="${W/2}" y="132" font-size="12" fill="#ffe9a8" text-anchor="middle">${f.legend}</text>`;
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function lanesFig(f){
+ const W=360,H=60+Math.max(f.left.length,f.right.length)*62;let s=`<rect width="${W}" height="${H}" rx="14" fill="#2a0f66"/><path d="M${W/2} 10 V${H-10}" stroke="#ff5fd0" stroke-width="3" stroke-dasharray="6 6"/>`;
+ [['Gauche',f.left,0],['Droite',f.right,W/2]].forEach(([nom,rows,x0])=>{s+=`<text x="${x0+W/4}" y="28" font-size="16" font-weight="800" fill="#7ff9ff" text-anchor="middle">${nom}</text>`;
+  rows.forEach((r,j)=>{const y=40+j*62;const nn=Math.min(r.n,8),dw=Math.min(20,(W/2-30)/nn-4);for(let i=0;i<nn;i++)s+=doorIcon(x0+W/4-(nn*(dw+4))/2+i*(dw+4),y,dw,32,['#ff5a5f','#4ab3ff','#ffd23f','#4fd86b','#a46bff','#ff9a3d'][(i+j)%6],'');
+   s+=`<text x="${x0+W/4}" y="${y+50}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">rangée ${j+1} : ${r.k} sur ${r.n} s'ouvre${r.k>1?'nt':''}</text>`;});});
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function hexPath(cx,cy,r){let p='';for(let j=0;j<6;j++){const a=Math.PI/3*j+Math.PI/6;p+=(j?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);}return p+'z';}
+function hexFig(f){
+ const N=f.N,cols=Math.ceil(Math.sqrt(N*1.6)),rows=Math.ceil(N/cols);const r=Math.min(20,250/(cols*1.8+1));const W=cols*r*1.75+r*2+20,H=rows*r*1.55+r+40;
+ let s=`<rect width="${W}" height="${H}" rx="14" fill="#06362c"/>`;let i=0;
+ const pinkSet=new Set(),starSet=new Set();
+ if(f.pink!=null&&!f.noCount){ // répartition cohérente avec les effectifs
+  const idx=[...Array(N).keys()];for(let t=0;t<f.both;t++){pinkSet.add(t);starSet.add(t);}
+  for(let t=f.both;t<f.pink;t++)pinkSet.add(t);for(let t=f.pink;t<f.pink+f.star-f.both;t++)starSet.add(t);
+  const perm=idx.map((x,j)=>(j*7+3)%N);const ps=new Set([...pinkSet].map(x=>perm[x])),ss=new Set([...starSet].map(x=>perm[x]));pinkSet.clear();starSet.clear();ps.forEach(x=>pinkSet.add(x));ss.forEach(x=>starSet.add(x));}
+ for(let y=0;y<rows;y++)for(let x=0;x<cols&&i<N;x++,i++){const cx=14+r+x*r*1.75+(y%2)*r*.87,cy=12+r+y*r*1.5;
+  const c=f.pink!=null?(f.noCount?(i%3===0?'#ff6fb5':'#4ab3ff'):(pinkSet.has(i)?'#ff6fb5':'#4ab3ff')):'#ffd23f';
+  s+=`<path d="${hexPath(cx,cy,r*.95)}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+  if(f.pink!=null&&!f.noCount&&starSet.has(i))s+=star(cx,cy,r*.45,'#fff');
+  if(f.pink==null&&f.falls>0&&i<0)s+='';}
+ const txt=f.pink!=null?(f.noCount?'Plateformes roses ou bleues, avec ou sans étoile':`${f.pink} roses · ${f.star} étoilées · ${f.both} roses et étoilées`):(f.falls>0?`${N} plateformes · ${f.falls} vont tomber`:`${N} plateformes`);
+ s+=`<text x="${W/2}" y="${H-10}" font-size="12.5" font-weight="700" fill="#b5fff0" text-anchor="middle">${txt}</text>`;
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function itemIcon(sh,c,x,y,k){const col=c==='or'?'#ffc928':'#cfd6e6';if(sh==='couronne'){DEFS=[];const g=crownSvg(x,y,k);const d=DEFS.join('');DEFS=[];return`<defs>${d}</defs>`+g.replace(/#ffc928/g,col).replace(/#f0a500/g,c==='or'?'#f0a500':'#9aa3b8');}return star(x,y-2*k,12*k,col)+star(x-3*k,y-5*k,3*k,'#fff',.8);}
+function bagFig(f){
+ const W=340,H=186;let s=`<rect width="${W}" height="${H}" rx="14" fill="#2a0f66"/><path d="M40 60 q-10 100 40 110 h180 q50 -10 40 -110 q-20 -20 -40 -18 h-180 q-20 -2 -40 18z" fill="#6f3fe0" opacity=".55" stroke="#c9a8ff" stroke-width="2"/><path d="M110 42 q60 -30 120 0" stroke="#ffd23f" stroke-width="5" fill="none"/>`;
+ const it=f.items;it.forEach((o,j)=>{const x=70+j*68;s+=itemIcon(o.s,o.c,x,98,0.9);if(!f.noCount)s+=`<text x="${x}" y="150" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">× ${o.n}</text>`;
+  s+=`<text x="${x}" y="${f.noCount?140:166}" font-size="10.5" fill="#e8dcff" text-anchor="middle">${o.s==='couronne'?'couronne':'étoile'}</text><text x="${x}" y="${f.noCount?153:178}" font-size="10.5" fill="#e8dcff" text-anchor="middle">${o.c==='or'?'dorée':'argentée'}</text>`;});
+ return`<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;}
+function tableFig(f){
+ const r1=f.cells[0],r2=f.cells[1];const v=x=>x==null?'<b class="trou">?</b>':x;
+ const tot=(a,b)=>(a==null||b==null)?'':a+b;
+ const allKnown=f.cells.flat().every(x=>x!=null);
+ const real=f.cells.map(r=>r.slice());
+ // totaux toujours affichés (calculés sur les vraies valeurs si un trou)
+ return`<table class="tab"><tr><th></th><th>${f.cols[0]}</th><th>${f.cols[1]}</th><th>Total</th></tr>`+
+ f.rows.map((nm,i)=>`<tr><th>${nm}</th><td>${v(f.cells[i][0])}</td><td>${v(f.cells[i][1])}</td><td>${f.tot&&f.totR?f.totR[i]:tot(f.cells[i][0],f.cells[i][1])}</td></tr>`).join('')+
+ `<tr><th>Total</th><td>${f.totC?f.totC[0]:tot(r1[0],r2[0])}</td><td>${f.totC?f.totC[1]:tot(r1[1],r2[1])}</td><td>${f.totN||(allKnown?r1[0]+r1[1]+r2[0]+r2[1]:'')}</td></tr></table>`;}
+function figure(f){if(!f)return'';switch(f.kind){case'tree':return treeFig(f);case'wheel':return wheelFig(f);case'doors':return doorsFig(f);case'lanes':return lanesFig(f);case'hex':return hexFig(f);case'bag':return bagFig(f);case'table':return tableFig(f);}return'';}
+
+return{bean,beanSvg,bust,portrait,dede,dedeSvg,crownSvg,costume,figure,texPlain,COULEURS,MOTIFS,COSTUMES,nomScene,grad,wrap,star,L,D,mix,hexPath,_defs:()=>DEFS};
+})();
+
+// ===== Proba Guys — scène pseudo-3D sur canvas =====
+const SCENE=(function(){
+'use strict';
+let cv,ctx;const W=960,H=540;
+const F=440,CAMH=3.1;let HOR=178;
+const TW=3.2; // demi-largeur de la piste
+const S={decor:0,camZ:0,camX:0,t:0,mode:'course',speed:0,objs:[],npcs:[],parts:[],bubbles:[],fx:[],banner:null,flash:0,shake:0,
+ player:{x:0,y:0,dz:4.2,state:'idle',emo:'neutre',rot:0,sq:1,alpha:1,face:false,crown:false},jack:null,claw:null,dede:{x:850,y:70,on:true},crownObj:null,look:null,hosts:false,fireworks:0,logo:false,dark:0};
+let waiters=[];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// ---------- sprites ----------
+const SPR={};
+function sprite(key,o){if(SPR[key])return SPR[key];const im=new Image();const svg=ART.beanSvg(o);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);SPR[key]=im;return im;}
+function lookKey(l){return l.col+'_'+l.pat+'_'+(l.cos||0)+'_'+(l.lunettes?1:0);}
+function beanSprite(l,pose,back,emo){return sprite(lookKey(l)+pose+(back?'B':'F')+(emo||''),{col:l.col,pat:l.pat,cos:l.cos,lunettes:l.lunettes,pose,back,emo:emo||'neutre'});}
+const imgDede={};function dedeImg(emo){if(!imgDede[emo]){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART.dedeSvg(emo));imgDede[emo]=im;}return imgDede[emo];}
+let crownImg=null;function crownSprite(){if(!crownImg){crownImg=new Image();crownImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART.wrap(ART.crownSvg(60,90,2.2),'0 0 120 120'));}return crownImg;}
+function preload(l){['run0','run1','idle','up','fall','wave'].forEach(p=>{beanSprite(l,p,true);beanSprite(l,p,false,'joie');beanSprite(l,p,false,'surpris');});['neutre','triste','grimace','concentre'].forEach(e=>beanSprite(l,'idle',false,e));}
+// ---------- palettes ----------
+const DEC=[
+ {sky:['#1a0b52','#5a1fa8'],slime:['#5dffd0','#00a874'],track:'#ff3d9a',stripe:'#ffd0ec',edge:'#ffe9fa',bump:['#ffd23f','#4ab3ff']},
+ {sky:['#5a2fb8','#ff7a6a'],slime:['#7ff7e8','#12b5a5'],track:'#ff9a3d',stripe:'#ffe3b8',edge:'#fff5e0',bump:['#ff5fa8','#ffffff']},
+ {sky:['#05021a','#2a0f66'],slime:['#7dff9e','#109a55'],track:'#3a1f99',stripe:'#ff5fd0',edge:'#7ff9ff',bump:['#7ff9ff','#ff5fd0']},
+ {sky:['#05021a','#3a0f66'],slime:['#ffd86b','#c46a00'],track:'#5a1fa8',stripe:'#ffd23f',edge:'#ffe9a8',bump:['#ffd23f','#ff5fd0']}];
+// ---------- projection ----------
+function P(x,y,z){const dz=z-S.camZ;if(dz<0.35)return null;const s=F/dz;return{x:W/2+(x-S.camX)*s,y:HOR+(CAMH-y)*s,s};}
+// ---------- décor de fond ----------
+const crowd=[];for(let i=0;i<70;i++)crowd.push({x:Math.random()*W,y:Math.random(),c:['#ff8fb3','#7fc8ff','#ffd36a','#9be38f','#c59bff','#ff9a3d'][i%6],ph:Math.random()*6});
+const stars=[];for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*HOR*0.9,r:Math.random()*1.6+.4,ph:Math.random()*6});
+const sky=[];for(let i=0;i<14;i++)sky.push({x:i*75+Math.random()*30,w:40+Math.random()*50,h:40+Math.random()*80,c:['#ff5fd0','#7ff9ff','#ffd23f','#a46bff'][i%4]});
+function bg(){
+ const d=DEC[S.decor],t=S.t,px=-S.camX*6;
+ let g=ctx.createLinearGradient(0,0,0,HOR+20);g.addColorStop(0,d.sky[0]);g.addColorStop(1,d.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,HOR+30);
+ if(S.decor===0||S.mode==='plateau'&&S.decor!==2&&S.decor!==3){
+  // projecteurs
+  ctx.save();ctx.globalAlpha=.08;ctx.fillStyle='#fff';for(let i=0;i<3;i++){const a=Math.sin(t*.5+i*2)*120;ctx.beginPath();ctx.moveTo(160+i*320,0);ctx.lineTo(160+i*320+a-70,HOR+20);ctx.lineTo(160+i*320+a+70,HOR+20);ctx.fill();}ctx.restore();
+  // tribunes
+  ctx.fillStyle='#2a0f66';ctx.fillRect(0,HOR-58,W,60);
+  crowd.forEach(c=>{const x=((c.x+px)%W+W)%W;const y=HOR-50+c.y*40+Math.sin(t*6+c.ph)*2*(S.cheer||1);ctx.fillStyle=c.c;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();});
+  // écran géant
+  ctx.fillStyle='#0b0620';rr(W/2-150+px*.3,14,300,92,10);ctx.fill();ctx.fillStyle='#08123a';rr(W/2-142+px*.3,20,284,80,6);ctx.fill();
+  ctx.save();ctx.textAlign='center';ctx.font='800 30px Fredoka, sans-serif';ctx.fillStyle='#ffd23f';ctx.shadowColor='#ff5fd0';ctx.shadowBlur=12;ctx.fillText('PROBA GUYS',W/2+px*.3,58);ctx.font='600 15px Fredoka, sans-serif';ctx.fillStyle='#7ff9ff';ctx.shadowBlur=6;ctx.fillText('Le Grand Show du Hasard',W/2+px*.3,84);ctx.restore();
+ }else if(S.decor===1){
+  // soleil couchant, mer, palmiers, structures gonflables
+  ctx.fillStyle='#ffd86b';ctx.beginPath();ctx.arc(W*.7+px*.2,HOR-30,46,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.25)';for(let i=0;i<4;i++){const y=40+i*22;ctx.beginPath();ctx.ellipse(((i*260+t*8)%(W+200))-100,y,70,9,0,0,7);ctx.fill();}
+  ctx.fillStyle='#2bb5d8';ctx.fillRect(0,HOR-26,W,30);ctx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<12;i++)ctx.fillRect(((i*90+t*20)%W),HOR-16+(i%3)*5,30,2);
+  for(let i=0;i<5;i++){const x=((i*230+40+px*.6)%(W+100)+W+100)%(W+100)-50;palm(x,HOR-20,i%2?1:.8);}
+  // arches gonflables
+  ctx.lineWidth=14;['#ff5fa8','#ffd23f'].forEach((c,i)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.arc(W*.22+i*560+px*.4,HOR-8,52-i*8,Math.PI,0);ctx.stroke();});
+ }else{
+  // nuit : étoiles, ville néon
+  stars.forEach(s=>{ctx.globalAlpha=.5+.5*Math.sin(t*2+s.ph);ctx.fillStyle='#fff';ctx.fillRect(s.x,s.y,s.r,s.r);});ctx.globalAlpha=1;
+  if(S.decor===3){ // montagne et couronne
+   ctx.fillStyle='#24104f';ctx.beginPath();ctx.moveTo(W/2-330+px*.2,HOR+4);ctx.lineTo(W/2+px*.2,HOR-150);ctx.lineTo(W/2+330+px*.2,HOR+4);ctx.fill();
+   ctx.strokeStyle='#ffd23f';ctx.globalAlpha=.6;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-200+px*.2,HOR);for(let i=0;i<6;i++)ctx.lineTo(W/2-200+i*40+px*.2+(i%2)*30,HOR-20-i*22);ctx.stroke();ctx.globalAlpha=1;
+   const im=crownSprite();if(im.complete){const g2=ctx.createRadialGradient(W/2+px*.2,HOR-168,4,W/2+px*.2,HOR-168,70);g2.addColorStop(0,'rgba(255,220,90,.8)');g2.addColorStop(1,'rgba(255,220,90,0)');ctx.fillStyle=g2;ctx.fillRect(W/2-90+px*.2,HOR-240,180,150);ctx.drawImage(im,W/2-34+px*.2,HOR-206+Math.sin(t*2)*3,68,68);}
+  }
+  sky.forEach((b,i)=>{const x=((b.x+px*.5)%(W+60)+W+60)%(W+60)-30;ctx.fillStyle='#0d0630';ctx.fillRect(x,HOR-b.h*(S.decor===3?.5:1),b.w,b.h);ctx.strokeStyle=b.c;ctx.globalAlpha=.8;ctx.lineWidth=2;ctx.strokeRect(x,HOR-b.h*(S.decor===3?.5:1),b.w,b.h);
+   ctx.fillStyle=b.c;ctx.globalAlpha=.55;for(let k=0;k<b.h*(S.decor===3?.5:1)/14-1;k++)if((i+k)%3)ctx.fillRect(x+6,HOR-b.h*(S.decor===3?.5:1)+8+k*14,b.w-12,4);ctx.globalAlpha=1;});
+  ctx.save();ctx.globalAlpha=.1;ctx.fillStyle='#7ff9ff';for(let i=0;i<2;i++){const a=Math.sin(t*.4+i*3)*200;ctx.beginPath();ctx.moveTo(250+i*460,HOR);ctx.lineTo(250+i*460+a-40,0);ctx.lineTo(250+i*460+a+40,0);ctx.fill();}ctx.restore();
+ }
+ if(S.dark>0){ctx.fillStyle=`rgba(5,2,20,${S.dark})`;ctx.fillRect(0,0,W,H);}
+}
+function palm(x,y,k){ctx.strokeStyle='#3b1f4a';ctx.lineWidth=7*k;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+10*k,y-50*k,x+4*k,y-90*k);ctx.stroke();ctx.fillStyle='#3b1f4a';for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(x+4*k+Math.cos(i*1.3)*26*k,y-92*k+Math.sin(i*1.3)*8*k,30*k,7*k,i*1.3,0,7);ctx.fill();}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+// ---------- sol ----------
+function holes(){return S.objs.filter(o=>o.type==='hexa').map(o=>[o.z-0.6,o.z+o.len+0.6]);}
+function ground(){
+ const d=DEC[S.decor];
+ let g=ctx.createLinearGradient(0,HOR,0,H);g.addColorStop(0,d.slime[1]);g.addColorStop(1,d.slime[0]);ctx.fillStyle=g;ctx.fillRect(0,HOR,W,H-HOR);
+ // bulles de slime
+ ctx.fillStyle='rgba(255,255,255,.45)';
+ S.bubbles.forEach(b=>{const p=P(b.x,0,b.z);if(!p)return;const r=Math.max(1,b.r*p.s*(0.6+.4*Math.sin(S.t*3+b.ph)));ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();});
+ const hs=holes();const inHole=z=>hs.some(h=>z>=h[0]&&z<h[1]);
+ const z0=Math.floor(S.camZ)+1,z1=S.camZ+95;
+ for(let z=z1;z>=z0;z-=1){
+  if(inHole(z)||inHole(z+0.99))continue;
+  const a=P(-TW,0,z),b=P(TW,0,z),c=P(TW,0,z+1),e=P(-TW,0,z+1);if(!a||!c)continue;
+  // côté de la piste (épaisseur)
+  ctx.fillStyle=ART.D(d.track,.45);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(e.x,e.y);ctx.lineTo(e.x,e.y+0.5*e.s);ctx.lineTo(a.x,a.y+0.5*a.s);ctx.fill();
+  ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(c.x,c.y+0.5*c.s);ctx.lineTo(b.x,b.y+0.5*b.s);ctx.fill();
+  ctx.fillStyle=(Math.floor(z/2)%2)?d.track:ART.mix(d.track,d.stripe,.25);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(e.x,e.y);ctx.closePath();ctx.fill();
+  if(z%4===0){ctx.fillStyle=d.stripe;ctx.globalAlpha=.55;const m1=P(-0.15,0,z),m2=P(0.15,0,z+1.6);if(m1&&m2){ctx.fillRect(m1.x,m2.y,m2.x-m1.x+ (m1.s-m2.s)*0.15,m1.y-m2.y);}ctx.globalAlpha=1;}
+  // bords lumineux
+  ctx.strokeStyle=d.edge;ctx.lineWidth=Math.max(1,0.09*a.s);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(e.x,e.y);ctx.moveTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.stroke();
+  if(z%3===0){[[-TW-.15,0],[TW+.15,1]].forEach(([x,i])=>{const p=P(x,0,z);if(!p)return;const r=0.28*p.s;const gg=ctx.createRadialGradient(p.x-r*.3,p.y-r*1.6,1,p.x,p.y-r,r*1.4);gg.addColorStop(0,'#fff');gg.addColorStop(.4,d.bump[(z/3+i)%2]);gg.addColorStop(1,ART.D(d.bump[(z/3+i)%2],.4));ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(p.x,p.y-r*.9,r,r*1.1,0,0,7);ctx.fill();});}
+ }
+}
+// ---------- objets ----------
+const DC=['#ff5a5f','#4ab3ff','#ffd23f','#4fd86b','#a46bff','#ff9a3d','#ff6fb5','#2fd6c5'];
+function quad(p1,p2,p3,p4){ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.lineTo(p4.x,p4.y);ctx.closePath();}
+function drawDoorRow(row,z,xa,xb){
+ const n=row.n,w=(xb-xa)/n;
+ // poutre
+ const b1=P(xa-.2,2.95,z),b2=P(xb+.2,2.95,z),b3=P(xb+.2,2.55,z),b4=P(xa-.2,2.55,z);if(!b1)return;
+ for(let i=0;i<n;i++){const op=row.open?row.open[i]||0:0;const x0=xa+i*w+.07,x1=xa+(i+1)*w-.07;
+  const y0=0+op*2.5,y1=2.5;const p1=P(x0,y1,z),p2=P(x1,y1,z),p3=P(x1,y0,z),p4=P(x0,y0,z);if(!p1)continue;
+  if(op<0.98){const c=row.cols?(PB.COUL[row.cols[i]]||DC[i%8]):DC[(i+row.seed)%8];
+   const g=ctx.createLinearGradient(p1.x,p1.y,p2.x,p3.y);g.addColorStop(0,ART.L(c,.45));g.addColorStop(.4,c);g.addColorStop(1,ART.D(c,.4));
+   ctx.fillStyle=g;quad(p1,p2,p3,p4);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=Math.max(1,.05*p1.s);ctx.stroke();
+   // reflet
+   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(p1.x+(p2.x-p1.x)*.25,p1.y+(p4.y-p1.y)*.22,(p2.x-p1.x)*.08,(p4.y-p1.y)*.14,-.2,0,7);ctx.fill();
+   if(op<0.3){ctx.fillStyle='#fff';ctx.font=`900 ${Math.max(8,.9*p1.s)}px Fredoka, sans-serif`;ctx.textAlign='center';ctx.fillText(row.fake&&row.fake[i]?'✗':'?',(p1.x+p2.x)/2,(p1.y+p4.y)/2+.32*p1.s);}
+   if(row.wob&&row.wob[i]){const a=row.wob[i];ctx.strokeStyle=`rgba(255,80,80,${a})`;ctx.lineWidth=.12*p1.s;quad(p1,p2,p3,p4);ctx.stroke();}
+  }}
+ ctx.fillStyle='#fff';quad(b1,b2,b3,b4);ctx.fill();ctx.fillStyle='rgba(255,95,208,.85)';const c1=P(xa-.2,2.85,z),c2=P(xb+.2,2.85,z),c3=P(xb+.2,2.65,z),c4=P(xa-.2,2.65,z);quad(c1,c2,c3,c4);ctx.fill();
+ [xa-.2,xb+.2].forEach(x=>{const t1=P(x-.12,2.95,z),t2=P(x+.12,2.95,z),t3=P(x+.12,0,z),t4=P(x-.12,0,z);ctx.fillStyle='#fff';quad(t1,t2,t3,t4);ctx.fill();});
+}
+function drawGate(o){const z=o.z;const op=o.gate||0;
+ [-TW-.1,TW+.1].forEach(x=>{const t1=P(x-.15,2.2,z),t2=P(x+.15,2.2,z),t3=P(x+.15,0,z),t4=P(x-.15,0,z);if(!t1)return;ctx.fillStyle='#fff';quad(t1,t2,t3,t4);ctx.fill();});
+ for(let i=0;i<3;i++){const y=0.5+i*0.6-op*2.2;if(y<-0.1)continue;const p1=P(-TW,y+.25,z),p2=P(TW,y+.25,z),p3=P(TW,y,z),p4=P(-TW,y,z);if(!p1)continue;
+  ctx.fillStyle=i%2?'#ffd23f':'#ff3d9a';quad(p1,p2,p3,p4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';const q1=P(-TW,y+.22,z),q2=P(TW,y+.22,z),q3=P(TW,y+.17,z),q4=P(-TW,y+.17,z);quad(q1,q2,q3,q4);ctx.fill();}}
+function drawWheel(o){const p=P(0,3.75,o.z+0.4);if(!p)return;const r=1.3*p.s;let a0=o.rot||0;
+ const pole=P(0,2.5,o.z+0.4);ctx.fillStyle='#ddd';ctx.fillRect(p.x-.12*p.s,p.y,.24*p.s,pole.y-p.y+2.5*pole.s);
+ ctx.save();ctx.shadowColor='#ff5fd0';ctx.shadowBlur=18;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,r+.12*p.s,0,7);ctx.fill();ctx.restore();
+ o.sectors.forEach(sct=>{const a1=a0+sct.a*Math.PI/180;ctx.fillStyle=PB.COUL[sct.c]||sct.c;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.arc(p.x,p.y,r,a0,a1);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,.04*p.s);ctx.stroke();
+  if(sct.lab){const am=(a0+a1)/2;ctx.fillStyle='#fff';ctx.font=`800 ${.32*p.s}px Fredoka, sans-serif`;ctx.textAlign='center';ctx.fillText(sct.lab,p.x+Math.cos(am)*r*.66,p.y+Math.sin(am)*r*.66+.1*p.s);}a0=a1;});
+ const g=ctx.createRadialGradient(p.x-r*.4,p.y-r*.5,2,p.x,p.y,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,.18*p.s,0,7);ctx.fill();
+ ctx.fillStyle='#ffd23f';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y-r+.25*p.s);ctx.lineTo(p.x-.25*p.s,p.y-r-.3*p.s);ctx.lineTo(p.x+.25*p.s,p.y-r-.3*p.s);ctx.closePath();ctx.fill();ctx.stroke();}
+function drawTombola(o){const p=P(TW+1.3,1.9,o.z-0.5);if(!p)return;const r=1.15*p.s;
+ const b=P(TW+1.3,0,o.z-0.5);ctx.fillStyle='#ff3d9a';ctx.fillRect(p.x-.35*p.s,p.y+r*.8,.7*p.s,b.y-p.y-r*.8);
+ // tickets dedans
+ const n=(o.g||2)+(o.r||2);for(let i=0;i<Math.min(n,14);i++){const a=i*2.4+S.t*(o.spin||0.6),rr2=r*.55*((i*37%10)/10+.2);const x=p.x+Math.cos(a)*rr2,y=p.y+Math.sin(a*1.3)*rr2*.8;ctx.fillStyle=i<(o.g||2)?'#4fd86b':'#ff5a5f';ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillRect(-.2*p.s,-.12*p.s,.4*p.s,.24*p.s);ctx.restore();}
+ const g=ctx.createRadialGradient(p.x-r*.4,p.y-r*.45,2,p.x,p.y,r);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.3,'rgba(190,240,255,.25)');g.addColorStop(1,'rgba(127,249,255,.4)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.stroke();
+ (o.out||[]).forEach(tk=>{const q=P(tk.x,tk.y,tk.z);if(!q)return;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(tk.r);ctx.fillStyle=tk.c;ctx.fillRect(-.35*q.s,-.22*q.s,.7*q.s,.44*q.s);ctx.fillStyle='#fff';ctx.font=`900 ${.36*q.s}px sans-serif`;ctx.textAlign='center';ctx.fillText(tk.c==='#4fd86b'?'✓':'✗',0,.13*q.s);ctx.restore();});}
+function drawScreen(o){const p1=P(-2.2,5.2,o.z+.3),p2=P(2.2,5.2,o.z+.3),p3=P(2.2,2.7,o.z+.3),p4=P(-2.2,2.7,o.z+.3);if(!p1)return;ctx.fillStyle='#0b0620';quad(p1,p2,p3,p4);ctx.fill();ctx.strokeStyle='#7ff9ff';ctx.lineWidth=.06*p1.s;ctx.stroke();
+ const s=p1.s,x=p1.x+.4*s,y=p1.y+.4*s;ctx.fillStyle='#7ff9ff';ctx.font=`800 ${.3*s}px Fredoka, sans-serif`;ctx.textAlign='left';ctx.fillText('STATS DE L\'ÉMISSION',x,y+.1*s);
+ for(let i=0;i<4;i++){ctx.fillStyle=['#ff6fb5','#4ab3ff','#ffd23f','#4fd86b'][i];ctx.fillRect(x+i*.9*s,y+1.9*s-(.4+((i*7)%5)*.25)*s,.6*s,(.4+((i*7)%5)*.25)*s);}
+ if(o.ok){ctx.fillStyle='#4fd86b';ctx.font=`900 ${1.2*s}px sans-serif`;ctx.textAlign='center';ctx.fillText('✓',(p1.x+p2.x)/2,(p1.y+p3.y)/2+.4*s);}
+ drawGate(o);}
+function drawHexa(o){
+ o.tiles.forEach(t=>{if(t.gone)return;const p=P(t.x,t.y,t.z);if(!p)return;const r=0.62*p.s;
+  ctx.save();ctx.globalAlpha=t.a==null?1:t.a;ctx.translate(p.x,p.y);ctx.scale(1,0.42*(1+(t.z-S.camZ)*0.004));
+  ctx.fillStyle=ART.D(t.c,.45);ctx.beginPath();for(let j=0;j<6;j++){const a=Math.PI/3*j;ctx.lineTo(r*Math.cos(a),r*Math.sin(a)+r*.5);}ctx.fill();
+  const g=ctx.createRadialGradient(-r*.3,-r*.4,1,0,0,r);g.addColorStop(0,ART.L(t.c,.6));g.addColorStop(.5,t.c);g.addColorStop(1,ART.D(t.c,.3));ctx.fillStyle=g;ctx.beginPath();for(let j=0;j<6;j++){const a=Math.PI/3*j;ctx.lineTo(r*Math.cos(a),r*Math.sin(a));}ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2/0.42;ctx.stroke();
+  if(t.star){ctx.fillStyle='#fff';ctx.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.18:r*.4;ctx.lineTo(q*Math.cos(a),q*Math.sin(a));}ctx.fill();}
+  if(t.crack&&t.warn){ctx.strokeStyle=`rgba(40,0,20,${.5+.5*Math.sin(S.t*12)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-r*.5,-r*.2);ctx.lineTo(0,r*.1);ctx.lineTo(r*.3,-r*.3);ctx.lineTo(r*.5,r*.2);ctx.stroke();}
+  ctx.restore();});}
+function drawPlaque(o){const p=P(0,0.02,o.z);if(!p)return;const r=2.4*p.s;ctx.save();ctx.translate(p.x,p.y);ctx.scale(1,.32);
+ ctx.fillStyle='#7a3cff';ctx.beginPath();ctx.arc(0,.4*p.s/.32*.3,r,0,7);ctx.fill();
+ const g=ctx.createRadialGradient(-r*.3,-r*.3,2,0,0,r);g.addColorStop(0,'#e8dcff');g.addColorStop(.5,'#a46bff');g.addColorStop(1,'#5a1fa8');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+ ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.rotate(o.rot||0);ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(0,-r*.8);ctx.lineTo(r*.25,-r*.35);ctx.lineTo(r*.1,-r*.35);ctx.lineTo(r*.1,r*.6);ctx.lineTo(-r*.1,r*.6);ctx.lineTo(-r*.1,-r*.35);ctx.lineTo(-r*.25,-r*.35);ctx.closePath();ctx.fill();ctx.restore();}
+function drawDivider(o){const z0=Math.max(o.z0,S.camZ+0.6),z1=o.z1;if(z1<=z0)return;const a=P(0,2.2,z0),b=P(0,2.2,z1),c=P(0,0,z1),d=P(0,0,z0);if(!a||!b)return;
+ const g=ctx.createLinearGradient(0,a.y,0,d.y);g.addColorStop(0,'#ff9ae0');g.addColorStop(1,'#b0177a');ctx.fillStyle=g;quad(a,b,c,d);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ for(let z=Math.ceil(z0);z<z1;z+=2){const q1=P(0,2.2,z),q2=P(0,0,z);if(q1){ctx.strokeStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.moveTo(q1.x,q1.y);ctx.lineTo(q2.x,q2.y);ctx.stroke();}}
+ if(o.z0>S.camZ+0.6){[['GAUCHE',-1.6],['DROITE',1.6]].forEach(([t,x])=>{const p=P(x,3.5,o.z0+0.5);if(!p)return;ctx.fillStyle='#0b0620';rr(p.x-1.1*p.s,p.y-.32*p.s,2.2*p.s,.6*p.s,.15*p.s);ctx.fill();ctx.strokeStyle='#7ff9ff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#7ff9ff';ctx.font=`800 ${.36*p.s}px Fredoka, sans-serif`;ctx.textAlign='center';ctx.fillText(t,p.x,p.y+.13*p.s);});}}
+function drawArch(o){const z=o.z;[-TW-.3,TW+.3].forEach(x=>{const t1=P(x-.3,4,z),t2=P(x+.3,4,z),t3=P(x+.3,0,z),t4=P(x-.3,0,z);if(!t1)return;ctx.fillStyle='#ffd23f';quad(t1,t2,t3,t4);ctx.fill();});
+ const p1=P(-TW-.6,4.8,z),p2=P(TW+.6,4.8,z),p3=P(TW+.6,3.7,z),p4=P(-TW-.6,3.7,z);if(!p1)return;
+ const n=16;for(let i=0;i<n;i++)for(let j=0;j<2;j++){const xa=-TW-.6+i*(2*TW+1.2)/n,xb=xa+(2*TW+1.2)/n,ya=4.8-j*.55,yb=ya-.55;const a=P(xa,ya,z),b=P(xb,ya,z),c=P(xb,yb,z),d=P(xa,yb,z);ctx.fillStyle=(i+j)%2?'#fff':'#1a0b52';quad(a,b,c,d);ctx.fill();}
+ ctx.fillStyle='#ff3d9a';ctx.font=`900 ${.8*p1.s}px Fredoka, sans-serif`;ctx.textAlign='center';ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeText(o.label||'ARRIVÉE',(p1.x+p2.x)/2,p1.y-.25*p1.s);ctx.fillText(o.label||'ARRIVÉE',(p1.x+p2.x)/2,p1.y-.25*p1.s);}
+function drawCrownPed(o){const p=P(0,0,o.z);if(!p)return;const s=p.s;ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.ellipse(p.x,p.y,1.3*s,.4*s,0,0,7);ctx.fill();ctx.fillStyle='#c48a00';ctx.fillRect(p.x-1.3*s,p.y-1.2*s,2.6*s,1.2*s);ctx.fillStyle='#ffe066';ctx.beginPath();ctx.ellipse(p.x,p.y-1.2*s,1.3*s,.4*s,0,0,7);ctx.fill();
+ if(!o.taken){const im=crownSprite();const cy=p.y-2.9*s+Math.sin(S.t*2.5)*.15*s;const g=ctx.createRadialGradient(p.x,cy,2,p.x,cy,2*s);g.addColorStop(0,'rgba(255,230,120,.9)');g.addColorStop(1,'rgba(255,230,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,cy,2*s,0,7);ctx.fill();if(im.complete)ctx.drawImage(im,p.x-1.1*s,cy-1.1*s,2.2*s,2.2*s);}}
+function drawObj(o){switch(o.type){case'doors':o.rows.forEach((r,i)=>drawDoorRow(r,o.z+i*o.gap,r.xa!=null?r.xa:-TW,r.xb!=null?r.xb:TW));break;
+ case'gate':drawGate(o);break;case'wheel':drawGate(o);drawWheel(o);break;case'tombola':drawGate(o);drawTombola(o);break;case'screen':drawScreen(o);break;
+ case'hexa':drawHexa(o);break;case'plaque':drawPlaque(o);break;case'divider':drawDivider(o);break;case'arch':drawArch(o);break;case'crown':drawCrownPed(o);break;}}
+function objDepth(o){return o.type==='doors'?o.z:o.type==='divider'?o.z0:o.type==='hexa'?o.z:o.z;}
+// ---------- personnages ----------
+function drawBean(l,x,y,z,o){const p=P(x,y,z);if(!p)return;let pose='idle',back=true,emo=null;
+ const st=o.state;
+ if(st==='run')pose=(Math.floor(S.t*8+(o.ph||0))%2)?'run0':'run1';
+ else if(st==='up'){pose='up';back=false;emo='joie';}
+ else if(st==='fall'){pose='fall';back=false;emo='surpris';}
+ else if(st==='wave'){pose='wave';back=false;emo=o.emo||'joie';}
+ else if(st==='face'){pose='idle';back=false;emo=o.emo||'neutre';}
+ const im=beanSprite(l,pose,back,emo);const sc=1.25*p.s/109;
+ // ombre au sol
+ if(y>-0.5){const g=P(x,0,z);if(g){ctx.fillStyle='rgba(20,5,40,.35)';ctx.beginPath();ctx.ellipse(g.x,g.y,.55*g.s,.15*g.s,0,0,7);ctx.fill();}}
+ if(!im.complete||!im.naturalWidth){ctx.fillStyle=l.col;ctx.beginPath();ctx.ellipse(p.x,p.y-60*sc,30*sc,60*sc,0,0,7);ctx.fill();return;}
+ ctx.save();ctx.globalAlpha=o.alpha==null?1:o.alpha;ctx.translate(p.x,p.y);if(o.rot)ctx.rotate(o.rot);const sq=o.sq||1;ctx.scale(1/Math.sqrt(sq),sq);
+ const bob=st==='run'?Math.abs(Math.sin(S.t*8+(o.ph||0)))*6*sc:0;
+ ctx.drawImage(im,-60*sc,-150*sc-bob,120*sc,160*sc);ctx.restore();}
+function drawPlayer(){const pl=S.player;if(pl.hidden)return;drawBean(S.look,pl.x,pl.y,S.camZ+pl.dz,pl);
+ if(pl.crown){const p=P(pl.x,pl.y+1.45,S.camZ+pl.dz);const im=crownSprite();if(p&&im.complete)ctx.drawImage(im,p.x-.5*p.s,p.y-.7*p.s,1*p.s,1*p.s);}}
+// ---------- particules ----------
+function parts(dt){
+ S.parts=S.parts.filter(p=>(p.life-=dt)>0);
+ S.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.r2=(p.r2||0)+p.vr*dt;ctx.save();ctx.globalAlpha=Math.min(1,p.life*2);ctx.translate(p.x,p.y);ctx.rotate(p.r2);ctx.fillStyle=p.c;
+  if(p.k==='star'){ctx.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i,q=i%2?p.s*.4:p.s;ctx.lineTo(q*Math.cos(a),q*Math.sin(a));}ctx.fill();}
+  else if(p.k==='drop'){ctx.beginPath();ctx.arc(0,0,p.s,0,7);ctx.fill();}
+  else ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);ctx.restore();});}
+function confetti(n,x,y){for(let i=0;i<n;i++)S.parts.push({x:x==null?Math.random()*W:x,y:y==null?-10:y,vx:(Math.random()-.5)*(x==null?60:420),vy:y==null?Math.random()*80+40:-Math.random()*380-80,g:y==null?60:520,c:['#ff5f8f','#4ab3ff','#ffd23f','#4fd86b','#a46bff','#7ff9ff'][i%6],s:6+Math.random()*6,vr:(Math.random()-.5)*10,life:y==null?4:2.2,k:i%4?'c':'star'});}
+function splash(x,y){for(let i=0;i<40;i++)S.parts.push({x,y,vx:(Math.random()-.5)*320,vy:-Math.random()*360-60,g:700,c:DEC[S.decor].slime[0],s:4+Math.random()*7,vr:0,life:1.3,k:'drop'});}
+function sparkle(x,y,n=14){for(let i=0;i<n;i++)S.parts.push({x,y,vx:(Math.random()-.5)*300,vy:-Math.random()*300,g:200,c:['#fff07a','#ffffff','#ffb3e6','#9ff3ff'][i%4],s:5+Math.random()*5,vr:(Math.random()-.5)*8,life:1.2,k:'star'});}
+function fireworks(){if(Math.random()<.05){const x=100+Math.random()*(W-200),y=40+Math.random()*120,c=['#ff5f8f','#4ab3ff','#ffd23f','#4fd86b','#a46bff'][Math.floor(Math.random()*5)];for(let i=0;i<34;i++){const a=i/34*Math.PI*2,v=120+Math.random()*60;S.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:60,c,s:3,vr:0,life:1.4,k:'drop'});}if(window.AUDIO)AUDIO.sfx('pop');}}
+// ---------- bannière ----------
+function drawBanner(){const b=S.banner;if(!b)return;const t=(performance.now()-b.t0)/1000;if(t>b.dur){S.banner=null;return;}
+ const sc=t<.35?(t/.35)*1.15:(t<.5?1.15-(t-.35):1);const a=t>b.dur-.4?(b.dur-t)/.4:1;
+ ctx.save();ctx.globalAlpha=a;ctx.translate(W/2,H*.36);ctx.scale(sc,sc);ctx.rotate(-.04);ctx.textAlign='center';
+ ctx.font='900 64px Fredoka, sans-serif';ctx.lineWidth=14;ctx.strokeStyle='#1a0b52';ctx.strokeText(b.text,0,0);const g=ctx.createLinearGradient(0,-50,0,10);g.addColorStop(0,'#fff6a0');g.addColorStop(1,b.c||'#ffb800');ctx.fillStyle=g;ctx.fillText(b.text,0,0);
+ if(b.sub){ctx.font='700 26px Fredoka, sans-serif';ctx.lineWidth=8;ctx.strokeText(b.sub,0,44);ctx.fillStyle='#fff';ctx.fillText(b.sub,0,44);}ctx.restore();}
+function banner(text,sub,c,dur=2.2){S.banner={text,sub,c,dur,t0:performance.now()};}
+// ---------- grue ----------
+function drawClaw(){const c=S.claw;if(!c)return;ctx.strokeStyle='#ddd';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(c.x,0);ctx.lineTo(c.x,c.y);ctx.stroke();ctx.fillStyle='#ffd23f';rr(c.x-26,c.y-6,52,16,6);ctx.fill();ctx.strokeStyle='#ffd23f';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(c.x-22,c.y+8);ctx.quadraticCurveTo(c.x-34,c.y+30,c.x-14,c.y+44);ctx.moveTo(c.x+22,c.y+8);ctx.quadraticCurveTo(c.x+34,c.y+30,c.x+14,c.y+44);ctx.stroke();}
+// ---------- boucle ----------
+let last=0,running=false;
+function frame(ts){
+ const dt=Math.min(.05,(ts-last)/1000||0)*(S.tscale==null?1:S.tscale);last=ts;S.t+=dt;
+ // déplacement
+ if(S.speed>0){S.camZ+=S.speed*dt;if(S.target!=null&&S.camZ>=S.target){S.camZ=S.target;S.speed=0;S.target=null;const w=S.onArrive;S.onArrive=null;w&&w();}}
+ S.camX+=(S.player.x*0.55-S.camX)*Math.min(1,dt*3);
+ S.fx=S.fx.filter(f=>!f(dt));
+ // PNJ
+ S.npcs.forEach(n=>{n.z=S.camZ+n.dz+Math.sin(S.t*.7+n.ph)*.4;if(n.fall){n.ft+=dt;n.y=Math.max(-2.2,-(n.ft*n.ft)*3);n.x+=n.vx*dt;n.rot=(n.rot||0)+dt*3*Math.sign(n.vx);if(n.ft>1.3&&!n.spl){n.spl=1;const p=P(n.x,0,n.z);p&&splash(p.x,p.y);}}});
+ S.npcs=S.npcs.filter(n=>!(n.fall&&n.ft>2));
+ // rendu
+ ctx.save();ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+ if(S.shake>0){S.shake-=dt;ctx.translate((Math.random()-.5)*12,(Math.random()-.5)*8);}
+ bg();
+ if(S.mode==='course'){
+  ground();
+  // objets + personnages triés par profondeur (du plus loin au plus proche)
+  const list=[];S.objs.forEach(o=>{if(o.type==='doors')o.rows.forEach((r,i)=>list.push({z:o.z+i*o.gap,d:()=>drawDoorRow(r,o.z+i*o.gap,r.xa!=null?r.xa:-TW,r.xb!=null?r.xb:TW)}));else list.push({z:o.type==='hexa'?o.z+o.len:o.type==='divider'?o.z1:o.z,d:()=>drawObj(o)});});
+  S.npcs.forEach(n=>list.push({z:n.z,d:()=>drawBean(n.look,n.x,n.y||0,n.z,{state:n.fall?'fall':'run',ph:n.ph,rot:n.rot})}));
+  if(S.jack)list.push({z:S.camZ+S.jack.dz,d:()=>drawBean(JACK,S.jack.x,S.jack.y||0,S.camZ+S.jack.dz,S.jack)});
+  list.push({z:S.camZ+S.player.dz-0.01,d:drawPlayer});
+  list.sort((a,b)=>b.z-a.z).forEach(e=>{if(e.z>S.camZ+0.4)e.d();});
+ }else if(S.mode==='plateau')plateau();
+ parts(dt);
+ if(S.fireworks)fireworks();
+ drawClaw();
+ // Dédé
+ if(S.dede.on){const im=dedeImg(S.dede.emo||'joie');const x=S.dede.x+Math.sin(S.t*1.3)*14,y=S.dede.y+Math.sin(S.t*2.1)*8;if(im.complete)ctx.drawImage(im,x-55,y-70,110,147);ctx.fillStyle=Math.floor(S.t*2)%2?'#ff3b3b':'rgba(255,59,59,.3)';ctx.beginPath();ctx.arc(x+44,y-44,5,0,7);ctx.fill();ctx.font='700 11px Fredoka, sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('REC',x+52,y-40);}
+ drawBanner();
+ if(S.flash>0){ctx.fillStyle=`rgba(255,255,255,${S.flash})`;ctx.fillRect(0,0,W,H);S.flash=Math.max(0,S.flash-dt*2);}
+ if(S.fade>0){ctx.fillStyle=`rgba(10,4,30,${S.fade})`;ctx.fillRect(0,0,W,H);}
+ ctx.restore();
+ requestAnimationFrame(frame);}
+const JACK={col:'#f2b51c',pat:3,cos:0,lunettes:1};
+// ---------- plateau (interludes, scènes) ----------
+function plateau(){
+ const d=DEC[S.decor];
+ // sol de plateau
+ let g=ctx.createLinearGradient(0,HOR,0,H);g.addColorStop(0,'#3a1f99');g.addColorStop(1,'#14063a');ctx.fillStyle=g;ctx.fillRect(0,HOR,W,H-HOR);
+ ctx.strokeStyle='rgba(127,249,255,.25)';ctx.lineWidth=2;for(let i=-10;i<=10;i++){ctx.beginPath();ctx.moveTo(W/2+i*30,HOR);ctx.lineTo(W/2+i*160,H);ctx.stroke();}
+ for(let j=1;j<8;j++){const y=HOR+(H-HOR)*Math.pow(j/8,1.6);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ // podium
+ const cx=W/2,cy=430;g=ctx.createRadialGradient(cx,cy-20,10,cx,cy,300);g.addColorStop(0,'#ff8fd0');g.addColorStop(.5,'#ff3d9a');g.addColorStop(1,'#7a1a5a');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,290,62,0,0,7);ctx.fill();ctx.strokeStyle='#ffe9fa';ctx.lineWidth=4;ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.ellipse(cx-60,cy-20,120,16,0,0,7);ctx.fill();
+ // personnages du plateau (coordonnées écran)
+ (S.stage||[]).forEach(c=>{const im=c.who==='jack'?beanSprite(JACK,c.pose||'idle',false,c.emo||'neutre'):beanSprite(S.look,c.pose||'idle',false,c.emo||'neutre');const k=c.k||1.5;const bob=c.bob?Math.abs(Math.sin(S.t*6))*10:0;
+  ctx.fillStyle='rgba(20,5,40,.35)';ctx.beginPath();ctx.ellipse(c.x,c.y,40*k,10*k,0,0,7);ctx.fill();if(im.complete)ctx.drawImage(im,c.x-60*k,c.y-150*k-bob,120*k,160*k);
+  if(c.crown){const ci=crownSprite();if(ci.complete)ctx.drawImage(ci,c.x-34*k,c.y-150*k-bob-10*k,68*k,68*k);}});
+}
+// ---------- construction d'un parcours ----------
+let zEnd=0;
+function newCourse(decor){S.decor=decor;S.mode='course';S.camZ=0;S.objs=[];S.parts=[];zEnd=14;S.player.x=0;S.player.y=0;S.player.state='idle';S.player.rot=0;S.player.alpha=1;S.player.hidden=false;
+ S.bubbles=[];for(let i=0;i<160;i++){const side=i%2?1:-1;S.bubbles.push({x:side*(TW+1+Math.random()*14),z:Math.random()*400,r:.15+Math.random()*.25,ph:Math.random()*6});}
+ S.npcs=[];const cols=['#4ab3ff','#4fd86b','#ff9a3d','#a46bff','#2fd6c5','#ff4d4d','#c9e23a','#ff6fb5'];
+ for(let i=0;i<7;i++)S.npcs.push({look:{col:cols[i%8],pat:i%5,cos:[0,1,2,3,5,7,9][i]},x:(i%2?1:-1)*(0.9+Math.random()*1.6),dz:6+i*2.3,ph:Math.random()*6,y:0});
+}
+function addObstacle(ob){ // ob : objet de PB.generate
+ const z=zEnd+12;let objs=[],stopZ=z-6.6,len=0;const sc=ob.scene||{};
+ const mkRow=(r,seed)=>({n:Math.max(2,Math.min(r.n,7)),k:r.k,cols:r.cols,seed:seed||0,open:[],fake:[],wob:[]});
+ switch(ob.type){
+  case'portes':objs.push({type:'doors',z,gap:6,rows:[mkRow(sc.rows[0],1)]});len=2;break;
+  case'double':objs.push({type:'doors',z,gap:6.5,rows:[mkRow(sc.rows[0],2),mkRow(sc.rows[1],5)]});len=8;break;
+  case'bifurc':{const rows=[];const L=sc.left,Rr=sc.right;const nmax=Math.max(L.length,Rr.length);for(let i=0;i<nmax;i++){if(L[i])objs.push({type:'doors',z:z+2+i*6.5,gap:0,lane:-1,rows:[Object.assign(mkRow(L[i],i+3),{xa:-TW,xb:-0.4})]});if(Rr[i])objs.push({type:'doors',z:z+2+i*6.5,gap:0,lane:1,rows:[Object.assign(mkRow(Rr[i],i+7),{xa:0.4,xb:TW})]});}
+   objs.push({type:'divider',z0:z-1,z1:z+2+nmax*6.5+2,z:z-1});len=nmax*6.5+3;stopZ=z-6.4;break;}
+  case'plaque':objs.push({type:'plaque',z,rot:0});objs.push({type:'doors',z:z+6,gap:0,lane:-1,rows:[Object.assign(mkRow({n:3,k:2},4),{xa:-TW,xb:-0.4})]});objs.push({type:'doors',z:z+6,gap:0,lane:1,rows:[Object.assign(mkRow({n:3,k:1},6),{xa:0.4,xb:TW})]});objs.push({type:'divider',z0:z+3,z1:z+9,z:z+3});len=9;stopZ=z-6.4;break;
+  case'roue':objs.push({type:'wheel',z,sectors:(sc.sectors||[]).map(s=>({c:s.c,a:s.a,lab:s.lab?ART.texPlain(s.lab):null})),rot:-Math.PI/2,gate:0});len=1;break;
+  case'tombola':objs.push({type:'tombola',z,g:sc.g,r:sc.r,gate:0,out:[]});len=1;break;
+  case'stats':objs.push({type:'screen',z,gate:0});len=1;break;
+  case'hexa':{const N=sc.N||12;const cols=5,rows=Math.ceil(Math.max(N,10)/cols);const tiles=[];let k=0;
+   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const pink=sc.pink!=null?(k<sc.pink):false;tiles.push({x:-TW+0.65+c*1.27+(r%2)*0.3,y:0,z:z+r*1.35,c:sc.pink!=null?(pink?'#ff6fb5':'#4ab3ff'):['#ffd23f','#7ff9ff','#ff9a3d','#a46bff'][(r+c)%4],star:sc.star!=null&&((k*7)%rows*cols)<0?0:(sc.star!=null&&(k%3===0)),crack:false,vy:0});k++;}
+   const fallN=sc.falls>0?Math.min(sc.falls,tiles.length-3):Math.round(tiles.length*.35);shuffleIn(tiles).slice(0,fallN).forEach(t=>t.crack=true);
+   tiles.forEach(t=>{if(Math.abs(t.x)<0.9&&t.z<z+1.4)t.crack=false;});
+   objs.push({type:'hexa',z,len:rows*1.35,tiles});len=rows*1.35+1;stopZ=z-6;break;}
+  case'saut':objs.push({type:'crown',z:z+4});len=6;stopZ=z-3;break;
+  default:objs.push({type:'gate',z,gate:0});len=1;}
+ objs.forEach(o=>S.objs.push(o));zEnd=z+len;
+ return{objs,z,stopZ,len,type:ob.type};}
+function shuffleIn(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function addArch(label){const z=zEnd+10;S.objs.push({type:'arch',z,label});zEnd=z+2;return{z,stopZ:z+1};}
+// ---------- mouvements ----------
+function runTo(camTarget,speed=7){S.player.state='run';S.player.face=false;S.npcs.forEach(n=>n.run=1);
+ return new Promise(res=>{S.target=camTarget;S.speed=speed;S.onArrive=()=>{S.player.state='idle';res();};});}
+function tween(dur,fn){return new Promise(res=>{let t=0;S.fx.push(dt=>{t+=dt;const k=Math.min(1,t/dur);fn(k);if(k>=1){res();return true;}return false;});});}
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+async function moveX(x,dur=.5){const x0=S.player.x;await tween(dur,k=>{S.player.x=x0+(x-x0)*ease(k);});}
+async function bounce(){const pl=S.player;if(window.AUDIO)AUDIO.sfx('boing');const d0=pl.dz;await tween(.18,k=>{pl.dz=d0+k*1.1;pl.sq=1-.3*k;});S.shake=.25;await tween(.45,k=>{pl.dz=d0+1.1-1.6*ease(k);pl.y=Math.sin(k*Math.PI)*.9;pl.sq=.7+.3*k;});pl.y=0;pl.sq=1;await tween(.35,k=>{pl.dz=d0-0.5+0.5*ease(k);});pl.dz=d0;}
+async function fallSlime(){const pl=S.player;const side=pl.x>=0?1:-1;if(window.AUDIO)AUDIO.sfx('fall');pl.state='fall';const x0=pl.x;
+ await tween(.8,k=>{pl.x=x0+side*(TW+1.2-Math.abs(x0))*k;pl.y=Math.sin(k*Math.PI)*1.4-k*k*1.6;pl.rot=side*k*.8;});
+ const p=P(pl.x,0,S.camZ+pl.dz);p&&splash(p.x,p.y);if(window.AUDIO)AUDIO.sfx('splash');S.shake=.3;
+ await tween(.5,k=>{pl.y=-1.6-k*.6;pl.alpha=1-k*.7;});
+ // grue
+ const pp=P(pl.x,0,S.camZ+pl.dz);S.claw={x:pp?pp.x:W/2,y:-60};if(window.AUDIO)AUDIO.sfx('claw');
+ await tween(.8,k=>{S.claw.y=-60+(pp.y-120+60)*ease(k);});
+ await tween(.4,k=>{pl.alpha=.3+.7*k;pl.y=-2.2+k*1.2;});
+ const yy=S.claw.y;await tween(.9,k=>{S.claw.y=yy-140*ease(k);pl.y=-1+3.2*ease(k);});
+ await tween(.7,k=>{pl.x=pl.x+(0-pl.x)*ease(k);S.claw.x=P(pl.x,0,S.camZ+pl.dz).x;});
+ await tween(.5,k=>{pl.y=2.2-2.2*ease(k);S.claw.y=yy-140-200*k;});
+ S.claw=null;pl.y=0;pl.rot=0;pl.alpha=1;pl.state='idle';}
+async function npcFall(){const c=S.npcs.filter(n=>!n.fall);if(!c.length)return;const n=c[Math.floor(Math.random()*c.length)];n.fall=true;n.ft=0;n.vx=(n.x>0?1:-1)*2.2;if(window.AUDIO)AUDIO.sfx('fallnpc');}
+// réussite selon l'obstacle
+async function pass(o,info={}){
+ const pl=S.player;const T=o.type;
+ if(T==='portes'||T==='double'){const doors=o.objs[0];for(let i=0;i<doors.rows.length;i++){const r=doors.rows[i];const n=r.n;const idx=Math.max(0,Math.min(n-1,Math.floor((pl.x+TW)/(2*TW)*n)));const tx=-TW+(idx+.5)*(2*TW/n);
+   await moveX(tx,.35);if(window.AUDIO)AUDIO.sfx('door');await tween(.35,k=>{r.open[idx]=k;});
+   await runTo(doors.z+i*doors.gap-pl.dz+1.4,9);}
+  return;}
+ if(T==='bifurc'||T==='plaque'){const lane=info.lane||(Math.random()<.5?-1:1);
+  if(T==='plaque'){const pq=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');await runTo(pq.z-pl.dz,6);const target=(lane<0?-Math.PI/2:Math.PI/2)+Math.PI*4;const r0=pq.rot;await tween(1.4,k=>{pq.rot=r0+(target-r0)*ease(k);});}
+  await moveX(lane*1.6,.5);
+  const rows=o.objs.filter(x=>x.type==='doors'&&x.lane===lane).sort((a,b)=>a.z-b.z);
+  for(const d of rows){const r=d.rows[0];const n=r.n;const w=(r.xb-r.xa)/n;const idx=Math.max(0,Math.min(n-1,Math.floor((pl.x-r.xa)/w)));await moveX(r.xa+(idx+.5)*w,.3);await runTo(d.z-pl.dz-1.2,8);if(window.AUDIO)AUDIO.sfx('door');await tween(.3,k=>{r.open[idx]=k;});await runTo(d.z-pl.dz+1.4,9);}
+  await moveX(0,.5);return;}
+ if(T==='roue'){const w=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');const target=w.rot+Math.PI*2*3+Math.random()*Math.PI;const r0=w.rot;await tween(2,k=>{w.rot=r0+(target-r0)*(1-Math.pow(1-k,3));});if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{w.gate=k;});await runTo(w.z-pl.dz+1.5,8);return;}
+ if(T==='tombola'){const tb=o.objs[0];for(let i=0;i<2;i++){const tk={x:TW+1.3,y:1.9,z:tb.z-.5,c:info.colors?info.colors[i]:'#4fd86b',r:0};tb.out.push(tk);if(window.AUDIO)AUDIO.sfx('pop');await tween(.7,k=>{tk.x=TW+1.3-k*(2.4+i*1.4);tk.y=1.9+Math.sin(k*Math.PI)*1.6+k*0.8;tk.r=k*6;});}
+  if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{tb.gate=k;});await runTo(tb.z-pl.dz+1.5,8);return;}
+ if(T==='stats'||T==='gate'){const sc=o.objs[0];sc.ok=1;if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{sc.gate=k;});await runTo(sc.z-pl.dz+1.5,8);return;}
+ if(T==='hexa'){const hx=o.objs[0];hx.tiles.forEach(t=>t.warn=true);if(window.AUDIO)AUDIO.sfx('rumble');await sleep(700);
+  hx.tiles.filter(t=>t.crack).forEach(t=>{S.fx.push(dt=>{t.vy=(t.vy||0)+9*dt;t.y-=t.vy*dt;t.a=Math.max(0,1+t.y/3);if(t.y<-3){t.gone=true;return true;}return false;});});await sleep(900);
+  // traversée en sautillant sur des plateformes restantes
+  const safe=hx.tiles.filter(t=>!t.crack);let z=S.camZ+pl.dz;const rows=[...new Set(safe.map(t=>t.z))].sort((a,b)=>a-b);
+  for(const rz of rows){const cand=safe.filter(t=>t.z===rz).sort((a,b)=>Math.abs(a.x-pl.x)-Math.abs(b.x-pl.x))[0];if(!cand)continue;const x0=pl.x,c0=S.camZ;if(window.AUDIO)AUDIO.sfx('hop');
+   await tween(.32,k=>{pl.x=x0+(cand.x-x0)*k;S.camZ=c0+(rz-pl.dz-c0)*k;pl.y=Math.sin(k*Math.PI)*.8;});}
+  const c0=S.camZ;await tween(.4,k=>{S.camZ=c0+(hx.z+hx.len+1-pl.dz-c0)*k;pl.y=Math.sin(k*Math.PI)*.8;pl.x*=1-k;});pl.y=0;return;}
+ if(T==='saut'){const cr=o.objs[0];await runTo(cr.z-pl.dz-3,7);if(window.AUDIO)AUDIO.sfx('jump');const c0=S.camZ;await tween(1.1,k=>{S.camZ=c0+3*k;pl.y=Math.sin(k*Math.PI)*3.2+k*1.2;});cr.taken=true;pl.crown=true;pl.state='up';S.flash=.8;confetti(80);return;}
+}
+// échec (rebond devant l'obstacle)
+async function fail(o){const T=o.type;
+ if(T==='portes'||T==='double'||T==='bifurc'||T==='plaque'){const rows=o.objs.filter(x=>x.type==='doors');const d=rows[0];if(d){const r=d.rows[0];const n=r.n;const xa=r.xa!=null?r.xa:-TW,xb=r.xb!=null?r.xb:TW;const idx=Math.max(0,Math.min(n-1,Math.floor((S.player.x-xa)/((xb-xa)/n))));r.wob[idx]=1;r.fake[idx]=1;S.fx.push(dt=>{r.wob[idx]=Math.max(0,r.wob[idx]-dt);return r.wob[idx]<=0;});}await bounce();return;}
+ if(T==='roue'){const w=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');const r0=w.rot;await tween(1.2,k=>{w.rot=r0+Math.PI*2*(1-Math.pow(1-k,3));});if(window.AUDIO)AUDIO.sfx('buzz');await bounce();return;}
+ if(T==='tombola'){const tb=o.objs[0];const tk={x:TW+1.3,y:1.9,z:tb.z-.5,c:'#ff5a5f',r:0};tb.out.push(tk);await tween(.6,k=>{tk.x=TW+1.3-k*2;tk.y=1.9+Math.sin(k*Math.PI)*1.2;tk.r=k*5;});if(window.AUDIO)AUDIO.sfx('buzz');setTimeout(()=>{tb.out=tb.out.filter(x=>x!==tk);},900);await bounce();return;}
+ if(T==='hexa'){const hx=o.objs[0];hx.tiles.forEach(t=>t.warn=true);setTimeout(()=>hx.tiles.forEach(t=>t.warn=false),1200);await bounce();return;}
+ await bounce();}
+async function approach(o){await runTo(o.stopZ,7);}
+// ---------- API ----------
+function init(canvas){cv=canvas;ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;requestAnimationFrame(frame);}
+function setLook(l){S.look=l;preload(l);}
+return{init,S,newCourse,addObstacle,addArch,approach,runTo,pass,fail,fallSlime,npcFall,banner,confetti,sparkle,moveX,tween,sleep,setLook,preload,
+ setDecor:d=>{S.decor=d;},setMode:m=>{S.mode=m;},P,W,H,JACK,beanSprite,crownSprite,
+ zEnd:()=>zEnd};
+})();
+
+// ===== Proba Guys — musique et bruitages (Web Audio, tout synthétisé) =====
+const AUDIO=(function(){
+'use strict';
+let ac=null,master,musBus,musFilt,sfxBus,comp,noiseBuf;let musicOn=true,soundOn=true;
+let theme=null,timer=null,step=0,nextT=0,section=0,lastMotif=-1,tempoMul=1;
+function init(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+ master=ac.createGain();master.gain.value=0.9;const lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.15;master.connect(lim);lim.connect(ac.destination);
+ musBus=ac.createGain();musBus.gain.value=0.42;musFilt=ac.createBiquadFilter();musFilt.type='lowpass';musFilt.frequency.value=18000;musBus.connect(musFilt);musFilt.connect(master);
+ comp=ac.createDynamicsCompressor();comp.threshold.value=-26;comp.ratio.value=8;sfxBus=ac.createGain();sfxBus.gain.value=0.32;sfxBus.connect(comp);comp.connect(master);
+ noiseBuf=ac.createBuffer(1,ac.sampleRate*1.5,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+// ---------- instruments ----------
+function osc(type,f,t,dur,vol,dest,o={}){const g=ac.createGain(),s=ac.createOscillator();s.type=type;s.frequency.setValueAtTime(f,t);if(o.slide)s.frequency.exponentialRampToValueAtTime(o.slide,t+dur);if(o.det)s.detune.value=o.det;
+ const a=o.a||.005,r=o.r||dur*.8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+a);g.gain.setTargetAtTime(o.sus!=null?vol*o.sus:0,t+a,r/3);if(o.sus!=null)g.gain.setTargetAtTime(0,t+dur,0.05);
+ let node=s;if(o.lp){const f2=ac.createBiquadFilter();f2.type='lowpass';f2.frequency.setValueAtTime(o.lp,t);if(o.lpEnd)f2.frequency.exponentialRampToValueAtTime(o.lpEnd,t+dur);f2.Q.value=o.q||1;s.connect(f2);node=f2;}
+ node.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.3);}
+function noise(t,dur,vol,dest,type='highpass',freq=6000,o={}){const s=ac.createBufferSource();s.buffer=noiseBuf;const f=ac.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);if(o.fEnd)f.frequency.exponentialRampToValueAtTime(o.fEnd,t+dur);f.Q.value=o.q||.7;const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.05);}
+const DR={
+ kick:(t,v=1)=>{osc('sine',150,t,.28,.9*v,musBus,{slide:42,r:.25});},
+ snare:(t,v=1)=>{noise(t,.18,.45*v,musBus,'bandpass',1800,{q:.8});osc('triangle',190,t,.1,.25*v,musBus,{slide:120});},
+ clap:(t,v=1)=>{[0,.012,.024].forEach(d=>noise(t+d,.09,.32*v,musBus,'bandpass',1400,{q:1.5}));},
+ hat:(t,v=1)=>noise(t,.04,.16*v,musBus,'highpass',8000),
+ ohat:(t,v=1)=>noise(t,.18,.13*v,musBus,'highpass',7000),
+ tom:(t,v=1,f=110)=>osc('sine',f,t,.3,.55*v,musBus,{slide:f*.55}),
+ shaker:(t,v=1)=>noise(t,.05,.1*v,musBus,'bandpass',6000,{q:2})};
+const INST={
+ bass:(m,t,d)=>osc('sawtooth',mtof(m),t,d,.3,musBus,{lp:700,lpEnd:240,q:4,r:d*.6}),
+ sub:(m,t,d)=>osc('triangle',mtof(m),t,d,.42,musBus,{r:d*.7}),
+ pluck:(m,t,d)=>{osc('square',mtof(m),t,d,.09,musBus,{lp:3200,lpEnd:900,r:d*.5});},
+ steel:(m,t,d)=>{osc('sine',mtof(m),t,d*1.4,.2,musBus,{r:d*.7});osc('sine',mtof(m)*2.76,t,d*.4,.05,musBus,{r:d*.2});osc('sine',mtof(m)*4,t,d*.2,.03,musBus);},
+ lead:(m,t,d)=>{osc('sawtooth',mtof(m),t,d,.07,musBus,{lp:4200,q:2,sus:.6,r:d});osc('sawtooth',mtof(m),t,d,.05,musBus,{det:9,lp:3000,sus:.6,r:d});},
+ brass:(m,t,d)=>{osc('sawtooth',mtof(m),t,d,.08,musBus,{a:.03,lp:900,lpEnd:2600,q:1.5,sus:.7,r:d});osc('sawtooth',mtof(m),t,d,.06,musBus,{a:.03,det:-8,lp:1600,sus:.7,r:d});},
+ pad:(m,t,d)=>{osc('triangle',mtof(m),t,d,.05,musBus,{a:.2,sus:.8,r:d});osc('sawtooth',mtof(m),t,d,.025,musBus,{a:.3,det:7,lp:1400,sus:.8,r:d});},
+ skank:(m,t,d)=>osc('square',mtof(m),t,.09,.05,musBus,{lp:2400,r:.06}),
+ arp:(m,t,d)=>osc('sawtooth',mtof(m),t,d,.06,musBus,{lp:2600,lpEnd:700,q:5,r:d*.5}),
+ bell:(m,t,d)=>{osc('sine',mtof(m),t,d*2,.08,musBus,{r:d});osc('sine',mtof(m)*3,t,d,.025,musBus,{r:d*.4});}};
+// ---------- thèmes ----------
+// accords : [degrés MIDI relatifs]
+const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10];
+const TH={
+ studio:{bpm:112,root:53,sc:MAJ,progs:[[[0,4,7,11],[9,12,16],[5,9,12,16],[7,11,14,17]],[[2,5,9,12],[7,11,14],[0,4,7,11],[9,12,16]],[[5,9,12,16],[4,7,11],[2,5,9],[7,11,14,17]]],
+  drums:{kick:'x...x...x...x...',clap:'....x.......x...',ohat:'..x...x...x...x.',hat:'x.x.x.x.x.x.x.x.'},bass:'0.0+.0.0.0+.0.3.',bassI:'bass',lead:'pluck',stab:'brass',stabP:'......x.....x...',feel:'disco'},
+ ile:{bpm:124,root:55,sc:MAJ,progs:[[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],[[5,9,12],[0,4,7],[2,5,9],[7,11,14]]],
+  drums:{kick:'x.....x...x.....',snare:'....x.......x...',shaker:'xxxxxxxxxxxxxxxx',ohat:'..x...x...x...x.'},bass:'0...2.4.0...4.2.',bassI:'sub',lead:'steel',stab:'skank',stabP:'..x...x...x...x.',feel:'ska'},
+ nuit:{bpm:118,root:57,sc:MIN,progs:[[[0,3,7],[8,12,15],[3,7,10],[10,14,17]],[[0,3,7],[5,8,12],[8,12,15],[7,11,14]],[[8,12,15],[10,14,17],[0,3,7],[7,10,14]]],
+  drums:{kick:'x...x...x...x...',snare:'....x.......x...',hat:'..x...x...x...x.'},bass:'0000000000000000',bassI:'bass',lead:'lead',stab:'arp',stabP:'xxxxxxxxxxxxxxxx',feel:'synth'},
+ finale:{bpm:126,root:50,sc:MIN,progs:[[[0,3,7],[8,12,15],[10,14,17],[7,11,14]],[[0,3,7],[3,7,10],[8,12,15],[7,11,14]]],
+  drums:{kick:'x..x..x.x..x..x.',snare:'....x.......x..x',hat:'xxxxxxxxxxxxxxxx',tom:'..............xx'},bass:'0.0.0.0+0.0.0.3.',bassI:'bass',lead:'brass',stab:'brass',stabP:'x.....x...x.....',feel:'epic'},
+ plateau:{bpm:100,root:53,sc:MAJ,progs:[[[0,4,7,11],[5,9,12,16],[2,5,9,12],[7,11,14,17]]],drums:{hat:'x.x.x.x.x.x.x.x.',kick:'x.......x.......'},bass:'0...0...4...3...',bassI:'sub',lead:'bell',stab:'pad',stabP:'x...............',feel:'lounge'},
+ victoire:{bpm:120,root:55,sc:MAJ,progs:[[[0,4,7],[5,9,12],[7,11,14],[0,4,7]]],drums:{kick:'x...x...x...x...',clap:'....x.......x...',hat:'xxxxxxxxxxxxxxxx'},bass:'0.0.0.0.0.0.0.0.',bassI:'bass',lead:'brass',stab:'bell',stabP:'x.x.x.x.........',feel:'fete'},
+ perdu:{bpm:72,root:50,sc:MIN,progs:[[[0,3,7],[8,12,15],[5,8,12],[7,11,14]]],drums:{},bass:'0.......0.......',bassI:'sub',lead:'bell',stab:'pad',stabP:'x...............',feel:'triste'}};
+// motifs mélodiques : indices de gamme relatifs à la fondamentale de l'accord, par 16 pas (null = silence)
+const MOTIFS=[[0,null,2,null,4,null,2,null,7,null,null,4,null,2,0,null],[4,null,null,4,5,4,2,null,0,null,2,null,4,null,null,null],[7,null,4,null,7,null,9,7,null,null,4,null,2,null,null,null],[0,2,4,null,4,null,2,4,null,null,7,null,null,null,null,null],[null,null,4,5,7,null,5,4,2,null,null,null,0,null,null,null],[9,null,7,null,4,null,7,null,9,null,11,null,12,null,null,null],[2,null,4,null,null,null,7,null,4,null,2,null,0,null,null,null],[null,7,null,7,9,null,7,null,4,null,null,2,4,null,null,null]];
+let curMotif=0,curProg=0;
+function schedule(){if(!theme)return;const th=TH[theme];const spb=60/(th.bpm*tempoMul)/4;
+ while(nextT<ac.currentTime+0.15){const t=nextT,s=step%16,bar=Math.floor(step/16)%4;
+  if(s===0&&bar===0){section++;curProg=Math.floor(Math.random()*th.progs.length);let m;do{m=Math.floor(Math.random()*MOTIFS.length);}while(m===lastMotif);lastMotif=m;curMotif=m;}
+  const ch=th.progs[curProg][bar];const root=th.root;
+  for(const k in th.drums){const p=th.drums[k];if(p[s]==='x'&&(th.feel!=='lounge'||section%2===0||k==='hat'))DR[k](t,k==='hat'&&s%4?0.7:1,k==='tom'?(s===14?140:100):undefined);}
+  const bp=th.bass[s];if(bp&&bp!=='.'){const off=bp==='+'?12:(+bp||0);const deg=ch[0];INST[th.bassI](root-12+deg+(off===12?12:(off?th.sc[off%7]-0:0)),t,spb*1.6);}
+  if(th.stabP[s]==='x'){if(th.stab==='arp'){const n=ch[(step)%ch.length];INST.arp(root+12+n,t,spb*.9);}else if(th.stab==='pad'){if(s===0)ch.forEach(n=>INST.pad(root+12+n,t,spb*16));}else ch.slice(0,3).forEach(n=>INST[th.stab](root+12+n,t,spb*(th.stab==='brass'?1.5:1)));}
+  // mélodie (pas pendant toutes les sections, pour respirer)
+  if(section%3!==2||th.feel==='epic'){const mi=MOTIFS[curMotif][s];if(mi!=null){const sc=th.sc;const deg=mi%7,oct=Math.floor(mi/7);const n=root+24+ch[0]%12+sc[deg]+12*oct-(ch[0]%12>6?12:0);INST[th.lead](n,t,spb*(th.lead==='steel'?1.2:1.8));}}
+  nextT+=spb;step++;}}
+function music(name){init();if(!ac)return;if(ac.state==='suspended')ac.resume();if(theme===name)return;theme=name;tempoMul=1;step=0;section=0;nextT=ac.currentTime+.08;if(!timer)timer=setInterval(schedule,25);musBus.gain.setTargetAtTime(musicOn&&soundOn?.42:0,ac.currentTime,.1);}
+function stop(){theme=null;}
+function tempo(m){tempoMul=m;}
+function duck(on){if(!ac)return;musFilt.frequency.setTargetAtTime(on?1400:18000,ac.currentTime,.25);musBus.gain.setTargetAtTime(musicOn&&soundOn?(on?.3:.42):0,ac.currentTime,.25);}
+// ---------- bruitages ----------
+function sfx(n){if(!ac||!soundOn)return;const t=ac.currentTime+.01,B=sfxBus;
+ switch(n){
+ case'boing':osc('sine',300,t,.45,.6,B,{slide:90});osc('sine',600,t,.2,.2,B,{slide:900});break;
+ case'fall':osc('triangle',900,t,.9,.35,B,{slide:120});break;
+ case'fallnpc':osc('sine',1200,t,.6,.12,B,{slide:300});break;
+ case'splash':noise(t,.7,.7,B,'lowpass',2200,{fEnd:300});[0,.08,.15,.24].forEach((d,i)=>osc('sine',300+i*80,t+d,.12,.25,B,{slide:900+i*100}));break;
+ case'claw':osc('square',90,t,1.2,.08,B,{lp:600});noise(t,1.2,.08,B,'bandpass',900);break;
+ case'door':noise(t,.4,.4,B,'bandpass',800,{fEnd:3000,q:2});osc('sine',500,t,.25,.2,B,{slide:900});break;
+ case'spin':for(let i=0;i<14;i++)osc('square',1600,t+i*0.08*(1+i*.07),.02,.08,B);break;
+ case'ding':osc('sine',1318,t,.5,.35,B);osc('sine',1976,t+.08,.6,.3,B);break;
+ case'ok':[0,4,7,12].forEach((s,i)=>osc('triangle',mtof(72+s),t+i*.06,.25,.25,B));break;
+ case'buzz':osc('sawtooth',110,t,.35,.25,B,{lp:900});osc('sawtooth',116,t,.35,.2,B,{lp:900});break;
+ case'pop':osc('sine',700,t,.08,.35,B,{slide:1400});break;
+ case'rumble':noise(t,1.2,.5,B,'lowpass',200);break;
+ case'hop':osc('sine',420,t,.14,.25,B,{slide:700});break;
+ case'jump':osc('triangle',300,t,.6,.35,B,{slide:1200});break;
+ case'pick':osc('sine',1568+Math.random()*400,t,.12,.18,B);osc('sine',2349,t+.05,.12,.12,B);break;
+ case'click':osc('square',1000,t,.03,.08,B);break;
+ case'cheer':noise(t,2.2,.35,B,'bandpass',1200,{q:.4});noise(t+.2,1.8,.2,B,'bandpass',2600,{q:.6});break;
+ case'aww':noise(t,1.4,.25,B,'bandpass',700,{fEnd:300,q:.7});osc('sine',420,t,1.2,.06,B,{slide:280});break;
+ case'drumroll':for(let i=0;i<28;i++)noise(t+i*.045,.05,.18+i*.006,B,'bandpass',1800);break;
+ case'whoosh':noise(t,.5,.35,B,'bandpass',400,{fEnd:4000,q:1});break;
+ case'go':[0,.6,1.2].forEach(d=>osc('square',660,t+d,.15,.18,B,{lp:3000}));osc('square',1320,t+1.8,.5,.22,B,{lp:3500});break;
+ }}
+function jingle(n){if(!ac||!soundOn)return;const t=ac.currentTime+.02,B=sfxBus;
+ if(n==='qualif'){[60,64,67,72].forEach((m,i)=>{osc('sawtooth',mtof(m),t+i*.12,.3,.12,B,{lp:2600});});[72,76,79].forEach(m=>osc('sawtooth',mtof(m),t+.5,.9,.1,B,{lp:2600,sus:.6,r:.9}));DR.kick&&0;}
+ if(n==='elim'){[[62,.0],[61,.45],[60,.9],[59,1.35]].forEach(([m,d],i)=>osc('sawtooth',mtof(m-12),t+d,i===3?1.2:.4,.14,B,{lp:900,sus:.7,r:.4}));}
+ if(n==='couronne'){[[60,0],[64,.15],[67,.3],[72,.45],[76,.6],[79,.75],[84,.9]].forEach(([m,d])=>osc('sawtooth',mtof(m),t+d,.4,.1,B,{lp:3000}));[72,76,79,84].forEach(m=>osc('sawtooth',mtof(m),t+1.1,1.6,.08,B,{lp:3200,sus:.7,r:1.6}));}
+ if(n==='manche'){[67,72,76].forEach((m,i)=>osc('square',mtof(m),t+i*.1,.2,.1,B,{lp:2800}));}}
+function setMusic(on){musicOn=on;if(ac)musBus.gain.setTargetAtTime(musicOn&&soundOn?.42:0,ac.currentTime,.1);}
+function setSound(on){soundOn=on;if(ac)musBus.gain.setTargetAtTime(musicOn&&soundOn?.42:0,ac.currentTime,.1);}
+return{init,music,stop,tempo,duck,sfx,jingle,setMusic,setSound,get on(){return soundOn;},get mus(){return musicOn;},_ctx:()=>ac};
+})();
+
+// ===== Proba Guys — répliques (tirées sans remise) =====
+const TXT={
+ manche:[
+  {lea:'Première manche : « Portes en folie » ! Derrière chaque rangée, des portes qui s\'ouvrent… et d\'autres qui ne s\'ouvrent jamais !',omar:'Avant de foncer, comptez : combien de portes, combien s\'ouvrent ? Tout est là.'},
+  {lea:'Manche 2 : le Hexa-Plongeon ! Le sol se dérobe, le slime attend en dessous.',omar:'Quand on connaît la probabilité de tomber, on connaît aussi celle de rester debout. Pensez au contraire !'},
+  {lea:'Bienvenue sur l\'Île Slime pour « La Tombola » ! Deux tickets à tirer, une grille à ouvrir.',omar:'Une question à se poser à chaque fois : le ticket est-il remis dans le sac… ou pas ?'},
+  {lea:'Manche 4 : « Bifurcations » ! À gauche ou à droite ? Le hasard propose, le calcul dispose.',omar:'Pour comparer deux chemins, calculez la probabilité de chacun : on multiplie le long du chemin.'},
+  {lea:'La nuit tombe sur le show : voici « Le Labyrinthe de nuit » ! Plus que quelques candidats en course…',omar:'Les arbres vont se compliquer. Restez méthodiques : une branche après l\'autre.'},
+  {lea:'C\'EST LA FINALE ! « Le Sommet de la Couronne » ! Tout en haut, une seule couronne…',omar:'Tout ce que vous avez appris ce soir va servir. Et Jackpot est déjà en train de grimper !'}],
+ mancheCourt:[
+  {lea:'Première manche : « Portes en folie » ! Des portes, des roues, et du slime partout autour.',omar:'Comptez les issues favorables, comptez toutes les issues… et divisez !'},
+  {lea:'Direction l\'Île Slime pour « La Tombola » ! Le sol tremble et les tickets volent.',omar:'Avec remise ou sans remise ? C\'est LA question de cette manche.'},
+  {lea:'La nuit tombe : voici « Le Labyrinthe de nuit » ! Plus que quelques candidats…',omar:'À chaque embranchement, un arbre. Multipliez le long des branches !'},
+  {lea:'C\'EST LA FINALE ! « Le Sommet de la Couronne » ! Une seule couronne, tout en haut !',omar:'Respirez, calculez, sautez. Jackpot ne vous attendra pas !'}],
+ reussite:['Magnifique ! La porte s\'ouvre en grand !','Et ça passe ! Quelle précision !','Calcul impeccable, passage impeccable !','Le public est debout !','Aucune hésitation : c\'est du grand art !','Bravo ! Ça, c\'est une probabilité bien calculée !','Les juges valident ! Enfin… il n\'y a pas de juges. Mais ils valideraient !','Le slime peut attendre !','Ça passe comme une lettre à la poste !','Superbe ! On applaudit bien fort !','Pas de chance là-dedans : que du calcul !','Et hop, obstacle avalé !','Quelle classe ! On en redemande !','C\'est propre, c\'est net, c\'est juste !','Ça c\'est de la stratégie !','Le compteur de paillettes s\'affole !','Les branches de l\'arbre n\'ont plus de secret !','Impeccable ! Même Dédé en a fait tomber sa caméra !','Le public scande ton nom !','Voilà comment on traverse un plateau !','Oh la belle réponse !','Exactement ce qu\'il fallait !','C\'est validé, et ça passe !','Réponse en or massif !','Pas un pas de travers !'],
+ reussiteOmar:['Bien raisonné.','Exact. On multiplie le long du chemin, et ça marche.','Juste. Méthode solide.','Parfait : la somme des branches fait bien 1.','C\'est exactement ça.','Très bon réflexe !','Bonne lecture de l\'énoncé.','Rien à redire.'],
+ rapide:['Et en un éclair ! Bonus de rapidité !','Plus rapide que l\'ombre de Dédé !','Quelle vitesse ! Paillettes en prime !','Turbo activé ! Bonus !','On n\'a même pas eu le temps de lancer la musique de suspense !','Ultra-rapide ! Le chrono n\'en revient pas !'],
+ serie:['Trois de suite du premier coup ! La série continue !','Une série incroyable ! Rien ne t\'arrête !','Encore du premier coup ! Le show s\'enflamme !','Série en cours ! Les autres candidats regardent, médusés !','Et de quatre… ou cinq ? Je ne compte plus !'],
+ rebond:['BOING ! Fausse porte !','Aïe ! Ça rebondit !','Oups ! Retour à l\'envoyeur !','Rebond spectaculaire… mais rebond quand même !','Ça ne passe pas ! On recommence !','Le mur était plus solide que prévu !','Bonk ! On se reprend !','Pas cette fois ! Réessaie !','La porte est restée de marbre !','Rebondir, c\'est aussi un art… mais avance !','Petit rebond, rien de grave !','Ouille ! Allez, on reprend son souffle.','Mauvaise pioche ! On recalcule ?','Ça a fait « boing » jusqu\'en régie !'],
+ chute:['Et c\'est le PLONGEON dans le slime !','SPLASH ! Direction le slime !','Oh non ! Bain de slime pour {nom} !','Le slime a gagné cette fois-ci !','Glissade… et plouf !','Aïe, aïe, aïe ! Tout le monde dans le slime !','Ça glisse, ça glisse… SPLOUCH !','Plongeon artistique dans le slime !','Le slime est bien chaud ce soir !','Et un passage par la case slime !'],
+ repechage:['La grue de la production te repêche ! Ça coûte un jeton…','Repêchage express ! Mais un jeton de moins.','La production a sorti la grue ! Un jeton en moins.','On te remet sur la piste ! Il te reste {jetons} jeton(s).','Allez, on s\'ébroue et on repart !'],
+ dernier:['Attention : plus aucun jeton de repêchage ! La prochaine chute sera la dernière…','C\'est le dernier souffle ! Plus de filet de sécurité !','Tout se joue maintenant : zéro jeton en réserve !'],
+ qualif:['QUALIFIÉ·E ! {nom} passe à la suite !','Et {nom} franchit la ligne ! Qualifié·e !','La ligne d\'arrivée est franchie ! On continue !','Qualification en poche ! Le show continue !','Le public adore ! {nom} est qualifié·e !','Encore une manche de passée ! Bravo !'],
+ couronneManche:['Et une couronne de manche ! Pas une seule chute !','Manche parfaite : la couronne est pour toi !','Zéro plongeon, une couronne ! Magnifique !','Sans tomber une seule fois ! Couronne méritée !'],
+ bonus:['Pendant la pause, une petite question bonus ! Rien à perdre, que des paillettes à gagner !','Question bonus ! Pas de slime, promis.','La régie nous envoie une question bonus !','Petit jeu pendant la pub : à toi !','Bonus ! On tire dans le sac et on calcule !'],
+ bonusStats:['Pendant la pause, la régie affiche les statistiques de l\'émission ! Une question bonus là-dessus ?','Les stats du show tombent ! Question bonus, sans risque !','Regardez l\'écran : les chiffres de l\'émission ! Petite question bonus.'],
+ jackInter:['Pas mal… pour quelqu\'un qui n\'a jamais gagné de couronne !','Je t\'ai vu·e rebondir tout à l\'heure. Joli rebond, d\'ailleurs.','Tu sais combien j\'ai de couronnes chez moi ? Trois. Et une place libre sur l\'étagère… pour la quatrième.','Belle manche ! Bon, la mienne était mieux, mais belle manche.','Tu calcules vite, toi ! Il faudra que tu me montres ta méthode.','Ne te réjouis pas trop vite : les meilleures manches sont à venir !','Je respecte. Mais je ne te laisserai pas gagner !','Tu sais ce qui est plus fort que la chance ? Le calcul. Et moi, j\'ai les deux.','Bien joué ! On se retrouve en finale ?','Je commence à avoir chaud… et ce n\'est pas à cause des projecteurs.','Ah, te voilà ! Je commençais à m\'ennuyer tout seul en tête.','Hé, sans rancune pour la bousculade de la manche 1 !'],
+ jackFinale:['La couronne m\'attend ! Bonne chance… tu en auras besoin !','Dernière ligne droite ! Que le meilleur calcul gagne !','Tu me suis encore ? Impressionnant !','Plus que quelques paliers… je la vois déjà, ma couronne !'],
+ dede:['Bip ! Gros plan sur toi !','Bip bip ! Souris, tu passes en direct !','Caméra 7 : cadrage parfait !','Bip ! Je zoome, je zoome !','Je filme tout, même les rebonds. Surtout les rebonds !','Bip ! Le direct n\'attend pas !'],
+ encouragement:['Respire. Relis les données, puis calcule.','Prends ton temps : il n\'y a pas de chrono éliminatoire.','Fais un schéma dans ta tête : un arbre, des branches…','On peut s\'aider du rappel de cours, il est là pour ça.']
+};
+const TXT_INTRO=[
+ {who:'lea',emo:'joie',t:'Bonsoir et bienvenue au GRAND SHOW DU HASARD ! Soixante candidats, des obstacles à n\'en plus finir… et une seule couronne !'},
+ {who:'omar',emo:'neutre',t:'Ici, rien n\'est truqué : tout est probabilité. Qui sait calculer sait choisir !'},
+ {who:'jackpot',emo:'joie',t:'Encore moi ! Jackpot, triple champion du show. La couronne ? Je la garde au chaud.'},
+ {who:'dede',emo:'joie',t:'Bip ! Caméra 7 en place. Je suis Dédé, et je vais filmer chacun de tes exploits… et chacun de tes plongeons !'},
+ {who:'player',emo:'joie',t:'{nom}, candidat·e n°7 : prêt·e à tout donner !'},
+ {who:'lea',emo:'joie',t:'Candidats, en place… À vos marques… 3… 2… 1… GO !'}];
+const TXT_FIN=[
+ {who:'lea',emo:'joie',t:'INCROYABLE ! {nom} attrape la COURONNE ! Le Grand Show du Hasard a un nouveau champion !'},
+ {who:'jackpot',emo:'joie',t:'Bien joué… vraiment. Tu as mérité ta couronne. Je n\'aurais pas fait mieux ! Enfin… cette fois.'},
+ {who:'omar',emo:'joie',t:'Avec des calculs pareils, ce n\'était pas de la chance : c\'était des probabilités maîtrisées !'},
+ {who:'dede',emo:'joie',t:'Bip ! Plan final ! Ce direct entre dans l\'histoire !'},
+ {who:'lea',emo:'joie',t:'Merci à tous ! Rendez-vous samedi prochain pour un nouveau Grand Show du Hasard !'}];
+const TXT_PERDU=[
+ {who:'lea',emo:'triste',t:'Oh non… plus aucun jeton de repêchage. {nom} est éliminé·e !'},
+ {who:'jackpot',emo:'neutre',t:'Hé… relève-toi. C\'était serré. Je t\'attends pour la revanche !'},
+ {who:'omar',emo:'neutre',t:'Chaque chute apprend quelque chose. Relis les corrections et reviens plus fort·e !'},
+ {who:'lea',emo:'joie',t:'Revanche samedi prochain ! Merci {nom} !'}];
+
+// ===== Proba Guys — déroulé du jeu =====
+const VERSION='Version 1 · 29/11/2026';
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem('probaGuys_'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('probaGuys_'+k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem('probaGuys_'+k);}catch(e){}}};
+const COEF=[1,1.5,2.5],JETONS=[3,2,1],NIV=['Paillette','Étoile','Superstar'];
+const THEMES=['studio','ile','nuit','finale'];
+let SPEED=1;const wait=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+const tex=s=>{if(!s)return'';return s.replace(/\$([^$]+)\$/g,(m,t)=>{try{return katex.renderToString(t,{throwOnError:false});}catch(e){return t;}});};
+const pickNR=(()=>{const used={};return(key,arr)=>{if(!used[key]||used[key].length===0)used[key]=arr.map((_,i)=>i).sort(()=>Math.random()-.5);return arr[used[key].pop()];};})();
+// ---------- état ----------
+let st=null;let pref={cls:LS.get('classe','3e'),mode:LS.get('mode','court'),L:LS.get('niveau',0),calc:LS.get('calcAide',false)};
+let vest=LS.get('vestiaire',{tot:0,gagne:false,col:0,pat:1,cos:0,nom:Math.floor(Math.random()*64)});
+const son=LS.get('son',{mus:true,all:true});
+function lookOf(v){return{col:ART.COULEURS[v.col][1],pat:v.pat,cos:v.cos,nom:ART.nomScene(v.nom)};}
+// ---------- dialogues ----------
+const NOMS={lea:'Léa Aléa',omar:'Omar Issue',jackpot:'Jackpot',dede:'Dédé',player:''};
+const porCache={};
+function porSvg(who,emo){const k=who+emo+(who==='player'?JSON.stringify(st?st.look:lookOf(vest)):'');if(!porCache[k])porCache[k]=ART.portrait(who,emo,who==='player'?(st?st.look:lookOf(vest)):null);return porCache[k];}
+let sayTok=0;
+function say(who,emo,text,o={}){const look=st?st.look:lookOf(vest);text=String(text).replace(/\{nom\}/g,look.nom).replace(/\{jetons\}/g,st?st.jet:'');
+ $('por').innerHTML=porSvg(who,emo);$('por').className='e-'+emo;$('spk').textContent=who==='player'?look.nom:NOMS[who];$('say').innerHTML=tex(text);
+ const tok=++sayTok;const ms=o.ms||Math.min(6000,Math.max(3200,text.length*55));
+ return o.nowait?Promise.resolve():new Promise(r=>{setTimeout(()=>r(tok),ms/SPEED);if(skipFlag)r();skipWaiters.push(r);});}
+let skipFlag=false,skipWaiters=[];
+function skipAll(){skipFlag=true;skipWaiters.forEach(r=>r());skipWaiters=[];}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+// ---------- HUD ----------
+function hud(){if(!st)return;$('hPa').textContent=st.pa;let j='';for(let i=0;i<JETONS[st.L];i++)j+=i<st.jet?'🎟️':'<span class="vide">🎟️</span>';$('hJet').innerHTML=j;$('hCour').textContent='👑 '+popc(st.cour);}
+const popc=x=>{let n=0;while(x){n+=x&1;x>>=1;}return n;};
+// ---------- code de reprise ----------
+const ALPH='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function crc8(bits){let c=0;for(const b of bits){c^=(b<<7);c=(c&0x80)?((c<<1)^0x07)&0xff:(c<<1)&0xff;}return c;}
+const FIELDS=[['v',3],['cls',1],['L',2],['mode',1],['m',3],['jet',2],['pa',11],['cour',6],['good',8],['bad',8],['col',3],['pat',3],['cos',4],['nom',6],['seed',16]];
+function encode(s){const o={v:1,cls:s.cls==='2de'?1:0,L:s.L,mode:s.mode==='long'?1:0,m:s.m,jet:s.jet,pa:Math.min(2047,s.pa),cour:s.cour,good:Math.min(255,s.good),bad:Math.min(255,s.bad),col:s.lk.col,pat:s.lk.pat,cos:s.lk.cos,nom:s.lk.nom,seed:s.seed&0xffff};
+ const bits=[];FIELDS.forEach(([k,n])=>{for(let i=n-1;i>=0;i--)bits.push((o[k]>>i)&1);});const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);while(bits.length%5)bits.push(0);
+ let out='';for(let i=0;i<bits.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*2+bits[i+j];out+=ALPH[v];}
+ return'PG-'+out.slice(0,4)+'-'+out.slice(4,8)+'-'+out.slice(8,12)+'-'+out.slice(12);}
+function decode(code){let s=String(code).toUpperCase().replace(/^PG/,'').replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');
+ const total=FIELDS.reduce((a,b)=>a+b[1],0)+8;const need=Math.ceil(total/5);if(s.length!==need)return null;
+ const bits=[];for(const ch of s){const v=ALPH.indexOf(ch);if(v<0)return null;for(let j=4;j>=0;j--)bits.push((v>>j)&1);}
+ const data=bits.slice(0,total-8),c=bits.slice(total-8,total).reduce((a,b)=>a*2+b,0);if(crc8(data)!==c)return null;
+ const o={};let p=0;FIELDS.forEach(([k,n])=>{let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];o[k]=v;});
+ if(o.v!==1||o.L>2||o.jet<1||o.jet>JETONS[o.L]||o.col>7||o.pat>4||o.cos>11||o.nom>63)return null;
+ const mode=o.mode?'long':'court',cls=o.cls?'2de':'3e';if(o.m>=PB.PLAN[mode][cls].length)return null;
+ return{cls,L:o.L,mode,m:o.m,jet:o.jet,pa:o.pa,cour:o.cour,good:o.good,bad:o.bad,seed:o.seed,lk:{col:o.col,pat:o.pat,cos:o.cos,nom:o.nom}};}
+// ---------- accueil ----------
+function selBtns(box,v){[...$(box).children].forEach(b=>b.classList.toggle('sel',b.dataset.v==String(v)));}
+function majAccueil(){selBtns('cCls',pref.cls);selBtns('cMode',pref.mode);selBtns('cNiv',pref.L);$('nCls').textContent=pref.cls;
+ $('notions').innerHTML=PB.NOTIONS[pref.cls].map(t=>'<li>'+tex(t)+'</li>').join('');
+ const r=LS.get(`record_${pref.cls}_${pref.L}_${pref.mode}`,null);$('record').textContent=r?`🏆 Record (${pref.cls}, ${NIV[pref.L]}, partie ${pref.mode}e) : ${r} points`:'Pas encore de record pour ces réglages.';
+ $('optCalc').checked=!!pref.calc;
+ const l=lookOf(vest);$('lookPrev').innerHTML=ART.beanSvg({col:l.col,pat:l.pat,cos:l.cos,emo:'joie',pose:'wave'});
+ $('lCol').innerHTML=ART.COULEURS.map((c,i)=>`<button data-i="${i}" title="${c[0]}" style="background:${c[1]}" class="${i===vest.col?'sel':''}"></button>`).join('');
+ $('lPat').innerHTML=ART.MOTIFS.map((m,i)=>`<button data-i="${i}" class="${i===vest.pat?'sel':''}" style="padding:3px 8px;font-size:13px">${m}</button>`).join('');
+ $('lCos').innerHTML=ART.COSTUMES.map(([n,s],i)=>{const ok=s>=0?vest.tot>=s:vest.gagne;return`<option value="${i}" ${ok?'':'disabled'} ${i===vest.cos?'selected':''}>${ok?'':'🔒 '}${n}${ok?'':(s>=0?` (${s} 👑)`:' (gagner une finale)')}</option>`;}).join('');
+ $('lNom').textContent=ART.nomScene(vest.nom);$('vestTot').textContent=`· 👑 ${vest.tot} couronne${vest.tot>1?'s':''} gagnée${vest.tot>1?'s':''}`;
+ const sv=LS.get('sauvegarde',null);$('repAuto').innerHTML=sv&&decode(sv)?`<button class="btn b3" id="bAuto" style="padding:6px 12px;margin-bottom:6px">▶ Reprendre la partie en cours (manche ${decode(sv).m+1})</button>`:'';
+ if($('bAuto'))$('bAuto').onclick=()=>startFrom(decode(sv));}
+function wireAccueil(){
+ $('vers').textContent=VERSION;
+ $('cCls').onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.cls=b.dataset.v;LS.set('classe',pref.cls);majAccueil();};
+ $('cMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.mode=b.dataset.v;LS.set('mode',pref.mode);majAccueil();};
+ $('cNiv').onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.L=+b.dataset.v;LS.set('niveau',pref.L);majAccueil();};
+ $('lCol').onclick=e=>{const b=e.target.closest('button');if(!b)return;vest.col=+b.dataset.i;LS.set('vestiaire',vest);majAccueil();};
+ $('lPat').onclick=e=>{const b=e.target.closest('button');if(!b)return;vest.pat=+b.dataset.i;LS.set('vestiaire',vest);majAccueil();};
+ $('lCos').onchange=e=>{vest.cos=+e.target.value;LS.set('vestiaire',vest);majAccueil();};
+ $('lDe').onclick=()=>{vest.nom=Math.floor(Math.random()*64);LS.set('vestiaire',vest);majAccueil();};
+ $('optCalc').onchange=e=>{pref.calc=e.target.checked;LS.set('calcAide',pref.calc);};
+ $('bGo').onclick=()=>{AUDIO.init();const seed=Math.floor(Math.random()*65535);startFrom({cls:pref.cls,L:pref.L,mode:pref.mode,m:0,jet:JETONS[pref.L],pa:0,cour:0,good:0,bad:0,seed,lk:{col:vest.col,pat:vest.pat,cos:vest.cos,nom:vest.nom}},!LS.get('intro',false));};
+ $('bIntro').onclick=()=>{AUDIO.init();$('ovAccueil').hidden=true;playIntro().then(()=>{showAccueil();});};
+ $('bCode').onclick=()=>{const d=decode($('codeIn').value);if(!d){$('codeMsg').textContent='Code non reconnu : vérifie chaque caractère (les tirets sont facultatifs).';return;}$('codeMsg').textContent='';AUDIO.init();startFrom(d);};
+}
+function showAccueil(){st=null;$('ovAccueil').hidden=false;$('ovFin').hidden=true;$('ovPause').hidden=true;$('qz').hidden=true;$('corr').hidden=true;$('hManche').textContent='Proba Guys';
+ SCENE.setLook(lookOf(vest));SCENE.S.mode='plateau';SCENE.S.decor=0;SCENE.S.stage=[{x:330,y:440,k:1.5,pose:'wave',emo:'joie'},{who:'jack',x:640,y:440,k:1.5,emo:'joie'}];SCENE.S.dede.on=true;
+ majAccueil();say('lea','joie','Bienvenue au Grand Show du Hasard ! Choisis ta classe, ta partie et ton niveau, puis habille ta Dragée !',{nowait:true});}
+// ---------- son ----------
+function majSon(){$('bMus').classList.toggle('off',!son.mus);$('bSon').classList.toggle('off',!son.all);AUDIO.setMusic(son.mus);AUDIO.setSound(son.all);LS.set('son',son);}
+// ---------- calculatrice (fractions exactes) ----------
+function calcEval(src){let s=src.replace(/\s+/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/−/g,'-');let i=0;const F=PB.F;
+ const peek=()=>s[i];
+ function num(){let m=/^\d+(\.\d+)?%?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;let t=m[0],pct=t.endsWith('%');if(pct)t=t.slice(0,-1);const [a,b='']=t.split('.');let f=F(parseInt(a+b,10),Math.pow(10,b.length));if(pct)f=F(f.n,f.d*100);return f;}
+ function atom(){if(peek()==='('){i++;const v=expr();if(peek()!==')')throw 0;i++;return v;}if(peek()==='-'){i++;const v=atom();return F(-v.n,v.d);}return num();}
+ function term(){let v=atom();while(peek()==='*'||peek()==='/'){const op=s[i++];const w=atom();if(op==='/'&&w.n===0)throw 1;v=op==='*'?F(v.n*w.n,v.d*w.d):F(v.n*w.d,v.d*w.n);}return v;}
+ function expr(){let v=term();while(peek()==='+'||peek()==='-'){const op=s[i++];const w=term();v=op==='+'?F(v.n*w.d+w.n*v.d,v.d*w.d):F(v.n*w.d-w.n*v.d,v.d*w.d);}return v;}
+ const v=expr();if(i<s.length)throw 0;return v;}
+function calcGo(){const inp=$('calcIn').value;if(!inp.trim()){$('calcR').textContent='';return;}try{const v=calcEval(inp);const d=v.n/v.d;$('calcR').innerHTML=`= <b>${v.d===1?v.n:v.n+'/'+v.d}</b>`+(v.d!==1?` ≈ ${(+d.toFixed(6)).toString().replace('.',',')}`:'');}catch(e){$('calcR').textContent=e===1?'Division par zéro !':'Expression non comprise.';}}
+function wireCalc(){const kb=$('calc').querySelector('.kb');kb.innerHTML=['7','8','9','/','(',')','C','⌫','4','5','6','*','1','2','3','-','0',',','%','+'].map(k=>`<button data-k="${k}">${k==='*'?'×':k==='/'?'÷':k}</button>`).join('')+'<button data-k="=" style="grid-column:span 4;background:#5ce0ff;color:#fff">=</button>';
+ kb.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,inp=$('calcIn');if(k==='C')inp.value='';else if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k==='=')calcGo();else inp.value+=k;if(k!=='=')calcGo();};
+ $('calcIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();calcGo();}if(e.key==='Escape'){$('calcIn').value='';$('calcR').textContent='';}e.stopPropagation();};
+ $('calcIn').oninput=()=>{};$('calcGo').onclick=calcGo;$('calcX').onclick=()=>{$('calc').hidden=true;};
+ $('bCalc').onclick=()=>{$('calc').hidden=!$('calc').hidden;if(!$('calc').hidden)$('calcIn').focus();};}
+// ---------- pavé ----------
+let activeInput=null;
+function wirePad(){$('pad').innerHTML=['1','2','3','4','5','6','7','8','9','0',',','/','%','⌫'].map(k=>`<button data-k="${k}" class="${k==='⌫'?'w':''}">${k}</button>`).join('');
+ $('pad').onclick=e=>{const b=e.target.closest('button');if(!b||!activeInput||activeInput.readOnly&&!activeInput.dataset.pad)return;const k=b.dataset.k;if(k==='⌫')activeInput.value=activeInput.value.slice(0,-1);else activeInput.value+=k;activeInput.dispatchEvent(new Event('input'));if(!touch)activeInput.focus();};}
+const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+// ---------- paillettes ----------
+function paillettes(n){const fx=$('fx');const box=fx.getBoundingClientRect();const target=$('hPa').getBoundingClientRect();
+ return new Promise(res=>{let left=n;if(!n){res();return;}
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pail';const x=30+Math.random()*40,y=35+Math.random()*30;d.style.left=x+'%';d.style.top=y+'%';d.style.animationDelay=(i*0.07)+'s';
+   d.innerHTML=`<svg viewBox="-12 -12 24 24"><path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="${['#fff07a','#ffd23f','#ffb3e6','#9ff3ff'][i%4]}" stroke="#fff" stroke-width="1.2"/></svg>`;
+   const grab=()=>{if(d.classList.contains('got'))return;const r=d.getBoundingClientRect();d.style.setProperty('--dx',(target.left-r.left)+'px');d.style.setProperty('--dy',(target.top-r.top)+'px');d.classList.add('got');AUDIO.sfx('pick');st&&(st.pa++,hud());setTimeout(()=>d.remove(),650);if(--left===0)res();};
+   d.onpointerdown=grab;d.onmouseenter=grab;fx.appendChild(d);setTimeout(grab,(2400+i*90)/SPEED);}});}
+// ---------- question ----------
+let cur=null;// étape en cours
+function askStep(ob,step,k,n,isBonus){
+ return new Promise(resolve=>{
+  cur={ob,step,tries:0,t0:performance.now(),resolve,isBonus,done:false};
+  $('qz').hidden=false;$('corr').hidden=true;
+  $('qobs').textContent=(isBonus?'🎁 ':'')+ob.nom;$('qstep').textContent=n>1?`Étape ${k+1}/${n}`:'';majTries();
+  $('qtext').innerHTML=tex(step.q);$('qfig').innerHTML=ART.figure(step.fig);
+  $('raptxt').innerHTML=tex(step.rappel||'');$('rap').open=st.L===0;$('rap').hidden=!step.rappel;
+  $('fb').textContent='';$('fb').className='';
+  const fl=$('fields');fl.innerHTML='';$('qcm').innerHTML='';
+  if(step.qcm){$('pad').hidden=true;$('bVal').hidden=true;
+   step.qcm.choix.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${i+1}.</b> ${tex(c)}`;b.onclick=()=>valider(i);$('qcm').appendChild(b);});}
+  else{$('pad').hidden=false;$('bVal').hidden=false;
+   step.fields.forEach((f,i)=>{const w=document.createElement('div');w.className='fld';w.dataset.id=f.id;
+    const lab=f.label==='P'?'Probabilité =':f.label.length===1?`${f.label} =`:(f.label==='P'?'Probabilité :':(f.label==='effectif'?'Effectif :':(f.label==='Gauche'||f.label==='Droite'?`${f.label} :`:tex('$'+f.label.replace(/∩/g,'\\cap ').replace(/∪/g,'\\cup ').replace(/P_([A-Z])\(/,'P_{$1}(')+'$')+' =')));
+    w.innerHTML=`<label for="in-${f.id}">${lab}</label><input id="in-${f.id}" autocomplete="off" spellcheck="false" ${touch?'inputmode="none"':'inputmode="decimal"'}>`;fl.appendChild(w);
+    const inp=w.querySelector('input');inp.onfocus=()=>{activeInput=inp;};inp.oninput=()=>{const t=document.getElementById('bt-'+f.id);if(t)t.textContent=f.id+' = '+(inp.value||'?');w.classList.remove('ko');};
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();valider();}};});
+   const first=fl.querySelector('input');activeInput=first;if(first&&!touch)setTimeout(()=>first.focus(),50);
+   $('qfig').querySelectorAll('.blank').forEach(g=>g.onclick=()=>{const i=document.getElementById('in-'+g.dataset.f);if(i){i.focus();activeInput=i;}});}
+  AUDIO.duck(true);
+  if(pref.calc)$('calc').hidden=false;
+  window.PG&&(PG.cur=cur);
+ });}
+function majTries(){if(!cur)return;$('qtries').textContent=cur.isBonus?'bonus':'●'.repeat(3-cur.tries)+'○'.repeat(cur.tries);}
+let busy=false;
+async function valider(qi){
+ if(!cur||cur.done||busy)return;const step=cur.step;
+ let ok=true,msg='',soft=false;
+ if(step.qcm){ok=qi===step.qcm.ok;if(!ok){msg=step.qcm.msgs[qi]||'Ce n\'est pas le bon choix.';const bs=$('qcm').children;bs[qi]&&bs[qi].classList.add('ko');}else $('qcm').children[qi].classList.add('ok');}
+ else{const res=[];for(const f of step.fields){const w=$('fields').querySelector(`[data-id="${f.id}"]`),inp=w.querySelector('input');if(w.classList.contains('ok')){res.push({ok:true});continue;}
+   const r=PB.checkField(f,inp.value);res.push(r);
+   if(r.ok){w.classList.add('ok');inp.readOnly=true;inp.dataset.pad='';}else{w.classList.add('ko');}}
+  const bad=res.find(r=>!r.ok);if(bad){ok=false;msg=bad.msg;soft=res.filter(r=>!r.ok).every(r=>r.soft);}
+  if(!ok&&res.some(r=>!r.ok&&!r.soft))soft=false;
+  if(!ok&&step.fields.length>1){const nb=res.filter(r=>!r.ok).length;if(nb>1&&!soft)msg=`${nb} cases sont fausses. `+msg;}}
+ if(ok){cur.done=true;AUDIO.sfx('ok');const tries=cur.tries;const dt=(performance.now()-cur.t0)/1000;
+  st.good++;let gain=[5,3,2][tries];let extra='';
+  if(!cur.isBonus&&dt*SPEED<(step.t||40)*(st.L===2?0.6:0.5)){gain+=2;extra='rapide';}
+  if(tries===0){st.streak++;if(st.streak>=3){gain+=1;if(!extra)extra='serie';}}else st.streak=0;
+  if(cur.isBonus)gain=tries===0?4:2;
+  $('fb').className='ok';$('fb').textContent=`✔ Bravo ! +${gain} paillettes`;
+  const c=cur;busy=true;
+  const ligne=extra==='rapide'?pickNR('rapide',TXT.rapide):extra==='serie'?pickNR('serie',TXT.serie):(Math.random()<.3?null:pickNR('reussite',TXT.reussite));
+  if(ligne)say('lea','joie',ligne,{nowait:true});else say('omar','joie',pickNR('ro',TXT.reussiteOmar),{nowait:true});
+  await paillettes(gain);busy=false;AUDIO.duck(false);c.resolve({ok:true,tries});return;}
+ // erreur
+ $('fb').className=soft?'soft':'ko';$('fb').innerHTML=tex((soft?'':'✘ ')+msg);
+ if(soft){AUDIO.sfx('click');return;}
+ cur.tries++;st.bad++;st.streak=0;majTries();AUDIO.sfx('buzz');
+ st.ratees[cur.ob.type]=(st.ratees[cur.ob.type]||0)+1;
+ if(cur.isBonus){if(cur.tries>=2){cur.done=true;const c=cur;showCorr(c.step).then(()=>{AUDIO.duck(false);c.resolve({ok:false,tries:2});});}return;}
+ if(cur.tries===1){busy=true;say('lea','grimace',pickNR('rebond',TXT.rebond),{nowait:true});await SCENE.fail(SCENE_OBJ);busy=false;}
+ else if(cur.tries===2){$('rap').open=true;busy=true;say('omar','neutre','Petit rappel : '+(cur.step.rappel||''),{nowait:true});await SCENE.fail(SCENE_OBJ);busy=false;}
+ else{cur.done=true;const c=cur;busy=true;await chute();busy=false;if(st.jet<=0){AUDIO.duck(false);c.resolve({ok:false,tries:3,elim:true});return;}
+  await showCorr(c.step);AUDIO.duck(false);c.resolve({ok:false,tries:3});}}
+function showCorr(step){return new Promise(res=>{$('corr').hidden=false;$('corrtxt').innerHTML=tex(step.corr);$('qz').hidden=true;$('corr').scrollIntoView({block:'nearest',behavior:'smooth'});
+ $('bCompris').onclick=()=>{$('corr').hidden=true;res();};if(window.PG)PG.corrOpen=()=>{$('corr').hidden=true;res();};});}
+async function chute(){st.jet--;st.fallsM++;hud();say('lea','surpris',pickNR('chute',TXT.chute));await SCENE.fallSlime();
+ if(st.jet<=0)return;say('lea','neutre',pickNR('rep',TXT.repechage));if(st.jet===1&&JETONS[st.L]>1)setTimeout(()=>say('omar','concentre',pickNR('dern',TXT.dernier),{nowait:true}),2200/SPEED);}
+let SCENE_OBJ=null;
+// ---------- une manche ----------
+const NB_CANDIDATS={long:[60,40,26,15,8,8],court:[60,30,12,8]};
+async function playManche(m){
+ const plan=PB.PLAN[st.mode][st.cls][m];const nM=PB.PLAN[st.mode][st.cls].length;
+ st.m=m;st.fallsM=0;saveNow();
+ $('hManche').textContent=plan.finale?'👑 Finale':`Manche ${m+1}/${nM-1}`;
+ AUDIO.music(THEMES[plan.decor]);
+ SCENE.newCourse(plan.decor);SCENE.S.jack=plan.finale?{x:2.2,dz:7,state:'run',y:0}:null;SCENE.S.dede.on=true;
+ // obstacles
+ const obs=plan.obs.map((o,i)=>{const g=PB.generate(o[0],o[1],st.cls,st.L,(st.seed*131+m*17+i*7919)>>>0);return g;});
+ const sobjs=obs.map(g=>SCENE.addObstacle(g));
+ let arch=null,saut=null;if(plan.finale)saut=SCENE.addObstacle({type:'saut'});else arch=SCENE.addArch('ARRIVÉE');
+ SCENE.banner(plan.finale?'FINALE !':`MANCHE ${m+1}`,plan.nom,null,2.8);AUDIO.jingle('manche');
+ const intro=(st.mode==='long'?TXT.manche:TXT.mancheCourt)[m];
+ await say('lea','joie',intro.lea);await say('omar','neutre',intro.omar);
+ if(plan.finale)await say('jackpot','joie',pickNR('jf',TXT.jackFinale));
+ SCENE.banner('3… 2… 1…','',null,1.6);AUDIO.sfx('go');await wait(1800);SCENE.banner('GO !','',null,1);
+ for(let i=0;i<obs.length;i++){
+  const g=obs[i],so=sobjs[i];SCENE_OBJ=so;
+  if(Math.random()<.6)setTimeout(()=>SCENE.npcFall(),800/SPEED);
+  if(plan.finale&&SCENE.S.jack){SCENE.S.jack.dz=Math.max(3,8-i*1.3);}
+  await SCENE.approach(so);
+  if(i===0&&Math.random()<.5)say('dede','joie',pickNR('dede',TXT.dede),{nowait:true});
+  const lane={};let fell=false;
+  for(let k=0;k<g.steps.length;k++){const r=await askStep(g,g.steps[k],k,g.steps.length,false);$('qz').hidden=true;
+   if(r.elim)return'elim';
+   if(!r.ok){fell=true;break;}
+   if(g.type==='bifurc'&&g.steps[k].qcm)lane.lane=g.steps[k].qcm.ok===0?-1:1;}
+  if(g.type==='plaque')lane.lane=Math.random()<SCENEp(g)?-1:1;
+  await SCENE.pass(so,lane);
+ }
+ if(plan.finale){await say('lea','joie','Plus qu\'un saut pour la couronne ! Jackpot est juste derrière !');SCENE.S.jack.dz=5;await SCENE.pass(saut);AUDIO.jingle('couronne');return'win';}
+ // arrivée
+ await SCENE.runTo(arch.z-SCENE.S.player.dz+2,8);SCENE.confetti(70);AUDIO.jingle('qualif');AUDIO.sfx('cheer');
+ const nq=NB_CANDIDATS[st.mode][m+1]||8;const rang=Math.min(nq,1+st.fallsM*Math.ceil(nq/4)+Math.floor(Math.random()*Math.max(2,nq/6)));
+ SCENE.banner('QUALIFIÉ·E !',`${rang}e sur ${nq} qualifié·es`,'#4fd86b',3);SCENE.S.player.state='up';
+ await say('lea','joie',pickNR('q',TXT.qualif));
+ if(st.fallsM===0){st.cour|=1<<m;hud();vest.tot++;LS.set('vestiaire',vest);AUDIO.jingle('couronne');SCENE.banner('👑 COURONNE DE MANCHE','Aucune chute !','#ffd23f',2.6);await say('lea','joie',pickNR('cm',TXT.couronneManche));}
+ // interlude
+ await interlude(m,plan);
+ return'ok';}
+function SCENEp(g){return g.scene&&g.scene.p!=null?g.scene.p:.5;}
+async function interlude(m,plan){
+ SCENE.S.mode='plateau';SCENE.S.decor=plan.decor===0?0:plan.decor;SCENE.S.stage=[{x:330,y:440,k:1.5,pose:'up',emo:'joie',bob:1},{who:'jack',x:640,y:440,k:1.5,emo:'neutre'}];
+ AUDIO.music('plateau');
+ await say('jackpot','neutre',pickNR('ji',TXT.jackInter));
+ if(!plan.bonus){await wait(600);return;}
+ const g=PB.generate(plan.bonus[0],plan.bonus[1],st.cls,st.L,(st.seed*977+m*31)>>>0);
+ await say('lea','joie',plan.bonus[0]==='stats'?pickNR('bs',TXT.bonusStats):pickNR('b',TXT.bonus));
+ SCENE_OBJ={type:'bonus',objs:[]};
+ for(let k=0;k<g.steps.length;k++){const r=await askStep(g,g.steps[k],k,g.steps.length,true);$('qz').hidden=true;if(!r.ok)break;}
+ SCENE.S.stage[0].emo='joie';
+}
+// ---------- partie ----------
+let quitFlag=false;
+async function startFrom(s,withIntro){
+ $('ovAccueil').hidden=true;$('ovFin').hidden=true;quitFlag=false;
+ st=Object.assign({},s,{ratees:{},streak:0,fallsM:0,look:lookOf(s.lk),startPa:s.pa,reprise:s.m>0});
+ SCENE.setLook(st.look);Object.keys(porCache).forEach(k=>delete porCache[k]);
+ pref.cls=s.cls;pref.L=s.L;pref.mode=s.mode;
+ hud();majSon();
+ if(withIntro){await playIntro();LS.set('intro',true);}
+ const plan=PB.PLAN[st.mode][st.cls];
+ let res='ok';
+ for(let m=st.m;m<plan.length;m++){res=await playManche(m);if(quitFlag)return;if(res==='elim'||res==='win')break;}
+ LS.del('sauvegarde');
+ if(res==='win'){vest.tot++;vest.gagne=true;LS.set('vestiaire',vest);await playFin();fin(true);}
+ else{await playPerdu();fin(false);}}
+function saveNow(){const code=encode(st);LS.set('sauvegarde',code);st.code=code;toast('💾 Partie sauvegardée · code '+code);}
+function score(win){const prec=st.good/Math.max(1,st.good+st.bad);const base=st.pa*50+popc(st.cour)*200+(win?1000:0)+st.jet*200;return{prec,base,total:Math.round(base*COEF[st.L]*(0.5+0.5*prec))};}
+function fin(win){AUDIO.duck(false);const sc=score(win);const key=`record_${st.cls}_${st.L}_${st.mode}`;const rec=LS.get(key,0);const nouveau=sc.total>rec;if(nouveau)LS.set(key,sc.total);
+ $('fTitre').textContent=win?'👑 Champion·ne !':'Éliminé·e…';$('fSous').textContent=`${st.look.nom} · ${st.cls} · ${NIV[st.L]} · partie ${st.mode}e`;
+ const nomsT={portes:'Rangées de portes (équiprobabilité)',roue:'Roue (secteurs, loi de probabilité)',hexa:'Hexa-chute (contraire, union, intersection)',double:'Double porte (arbres à 2 épreuves)',tombola:'Tombola (avec / sans remise)',bifurc:'Bifurcations (comparer des chemins)',sac:'Sac à bonus (union, incompatibles)',stats:'Tableau à double entrée (conditionnelles)',plaque:'Plaque tournante (arbre conditionnel)'};
+ const rv=Object.entries(st.ratees).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=2).map(x=>'<li>'+nomsT[x[0]]+'</li>').join('');
+ $('fRes').innerHTML=`<table><tr><td>✨ Paillettes</td><td><b>${st.pa}</b> × 50</td></tr><tr><td>👑 Couronnes de manche</td><td><b>${popc(st.cour)}</b> × 200</td></tr><tr><td>🏆 Couronne finale</td><td>${win?'<b>+1 000</b>':'—'}</td></tr><tr><td>🎟️ Jetons restants</td><td><b>${st.jet}</b> × 200</td></tr><tr><td>🎯 Précision</td><td><b>${Math.round(sc.prec*100)} %</b> (${st.good} réussites, ${st.bad} essais faux)</td></tr><tr><td>Coefficient ${NIV[st.L]}</td><td>× ${String(COEF[st.L]).replace('.',',')}</td></tr></table>
+ <p style="font-size:22px;margin:8px 0">Score : <b>${sc.total.toLocaleString('fr-FR')}</b> points ${nouveau?'<span style="color:#d6246e">— nouveau record !</span>':`<span class="small">(record : ${rec.toLocaleString('fr-FR')})</span>`}</p>`+
+ (rv?`<p style="margin:4px 0"><b>À revoir :</b></p><ul style="margin:0">${rv}</ul>`:'<p>Aucune notion à revoir en priorité : bravo !</p>')+(st.reprise?'<p class="small">Partie reprise avec un code de sauvegarde.</p>':'');
+ $('ovFin').hidden=false;window.PG&&(PG.fini={win,score:sc.total});}
+// ---------- scènes ----------
+let inScene=false;
+function sceneSkipBtn(on){$('bSkip').hidden=!on;skipFlag=false;skipWaiters=[];}
+async function line(l){if(skipFlag)return;const look=st?st.look:lookOf(vest);await say(l.who,l.emo,l.t);}
+async function playIntro(){inScene=true;sceneSkipBtn(true);AUDIO.music('studio');const S=SCENE.S;
+ SCENE.setLook(st?st.look:lookOf(vest));S.mode='plateau';S.decor=0;S.dark=1;S.stage=[];S.dede.on=false;
+ AUDIO.sfx('drumroll');await SCENE.tween(1.6,k=>{S.dark=1-k;});S.dark=0;SCENE.banner('PROBA GUYS','Le Grand Show du Hasard',null,3.2);SCENE.confetti(90);AUDIO.sfx('cheer');S.cheer=3;
+ await line(TXT_INTRO[0]);await line(TXT_INTRO[1]);
+ S.stage=[{who:'jack',x:640,y:440,k:1.6,pose:'wave',emo:'joie',bob:1}];AUDIO.sfx('whoosh');await line(TXT_INTRO[2]);
+ S.dede.on=true;S.dede.x=480;S.dede.y=170;await line(TXT_INTRO[3]);S.dede.x=850;S.dede.y=70;
+ S.stage.unshift({x:320,y:440,k:1.6,pose:'up',emo:'joie',bob:1});AUDIO.sfx('pop');await line(TXT_INTRO[4]);
+ S.stage.forEach(c=>c.pose='idle');await line(TXT_INTRO[5]);S.cheer=1;
+ sceneSkipBtn(false);inScene=false;S.dark=0;}
+async function playFin(){inScene=true;sceneSkipBtn(true);AUDIO.music('victoire');const S=SCENE.S;S.fireworks=1;SCENE.confetti(120);
+ SCENE.banner('CHAMPION·NE !',st.look.nom,'#ffd23f',3.5);await line(TXT_FIN[0]);
+ S.mode='plateau';S.decor=2;S.stage=[{x:480,y:450,k:1.9,pose:'up',emo:'joie',bob:1,crown:1},{who:'jack',x:740,y:430,k:1.3,pose:'up',emo:'joie'}];
+ for(let i=1;i<TXT_FIN.length;i++)await line(TXT_FIN[i]);
+ SCENE.banner('MERCI !','Librement inspiré de Fall Guys',null,3);await wait(1500);S.fireworks=0;sceneSkipBtn(false);inScene=false;}
+async function playPerdu(){inScene=true;sceneSkipBtn(true);AUDIO.jingle('elim');AUDIO.music('perdu');AUDIO.sfx('aww');const S=SCENE.S;
+ SCENE.banner('ÉLIMINÉ·E','',  '#ff5a5f',3);await line(TXT_PERDU[0]);
+ S.mode='plateau';S.stage=[{x:360,y:450,k:1.6,pose:'idle',emo:'triste'},{who:'jack',x:620,y:450,k:1.5,pose:'wave',emo:'neutre'}];
+ for(let i=1;i<TXT_PERDU.length;i++)await line(TXT_PERDU[i]);
+ sceneSkipBtn(false);inScene=false;}
+// ---------- pause ----------
+function pause(){if(!st)return;$('pCode').textContent=st.code||encode(st);$('ovPause').hidden=false;SCENE.S.tscale=0;}
+// ---------- démarrage ----------
+function boot(){
+ SCENE.init($('cv'));wireAccueil();wirePad();wireCalc();
+ $('bVal').onclick=()=>valider();
+ $('bMus').onclick=()=>{AUDIO.init();son.mus=!son.mus;majSon();};$('bSon').onclick=()=>{AUDIO.init();son.all=!son.all;majSon();};majSon();
+ $('bPause').onclick=pause;$('bReprendre').onclick=()=>{$('ovPause').hidden=true;SCENE.S.tscale=1;};
+ $('bQuit').onclick=()=>{$('ovPause').hidden=true;SCENE.S.tscale=1;quitFlag=true;if(cur&&!cur.done){cur.done=true;}location.hash='';location.reload();};
+ $('bSkip').onclick=skipAll;
+ $('bRejouer').onclick=()=>{const s=st;$('ovFin').hidden=true;startFrom({cls:s.cls,L:s.L,mode:s.mode,m:0,jet:JETONS[s.L],pa:0,cour:0,good:0,bad:0,seed:Math.floor(Math.random()*65535),lk:{col:vest.col,pat:vest.pat,cos:vest.cos,nom:vest.nom}},false);};
+ $('bMenu').onclick=()=>{showAccueil();};
+ document.addEventListener('keydown',e=>{if(!cur||cur.done||e.target.id==='calcIn')return;if(cur.step.qcm&&/^[1-4]$/.test(e.key)){valider(+e.key-1);}});
+ const h=location.hash;
+ if(h==='#intro'||h==='#fin'||h==='#perdu'){$('ovAccueil').hidden=true;st={cls:'3e',L:0,mode:'court',jet:1,pa:0,cour:0,good:0,bad:0,look:lookOf(vest),ratees:{}};SCENE.setLook(st.look);
+  const demo=()=>{AUDIO.init();$('scr').onclick=null;(h==='#intro'?playIntro():h==='#fin'?(SCENE.S.mode='course',SCENE.newCourse(3),playFin()):playPerdu()).then(()=>{location.hash='';showAccueil();});};
+  say('lea','joie','Démo de la scène : touche l\'écran pour lancer (avec le son).',{nowait:true});$('scr').onclick=demo;if(window.PG_AUTODEMO)demo();return;}
+ showAccueil();}
+window.PG={encode,decode,get st(){return st;},cur:null,
+ speed(v){SPEED=v;SCENE.S.tscale=v;},
+ good(){if(!PG.cur||PG.cur.done)return false;const s=PG.cur.step;if(s.qcm){valider(s.qcm.ok);return true;}s.fields.forEach(f=>{const i=document.getElementById('in-'+f.id);if(i&&!i.readOnly)i.value=f.int?String(f.ans.n):(f.ans.n+'/'+f.ans.d);});valider();return true;},
+ bad(){if(!PG.cur||PG.cur.done)return false;const s=PG.cur.step;if(s.qcm){valider(1-s.qcm.ok);return true;}s.fields.forEach(f=>{const i=document.getElementById('in-'+f.id);if(i&&!i.readOnly)i.value='999/1000';});valider();return true;},
+ start(o){AUDIO.init();startFrom(Object.assign({m:0,pa:0,cour:0,good:0,bad:0,seed:1234,lk:{col:0,pat:1,cos:0,nom:3}},o,{jet:JETONS[o.L]}),false);},
+ skip:skipAll};
+window.addEventListener('load',boot);
+})();
+
+</script>
+</body>
+</html>
