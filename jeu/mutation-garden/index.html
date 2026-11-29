@@ -208,7 +208,7 @@ body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162
 </style>
 </head>
 <body>
-<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span>🌱 Mutation Garden</span><span class="t">Probabilités · 3e – 2de</span></div>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span>🌱 Mutation Garden</span><span class="t">Probabilités · 3e – Tle</span></div>
 <div id="app">
  <div id="scrw">
   <div id="hud"><span class="hb" id="hJour">Mutation Garden</span><span class="hb vies" id="hVies"></span><span class="hb" id="hCoins"></span><span class="hb" id="hRub"></span><span class="sp"></span>
@@ -223,7 +223,7 @@ body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162
 <script>
 /* ======================================================================
    Mutation Garden — moteur de questions (probabilités)
-   Classe : "3e" | "2de" ; niveau : 0 Jeune pousse, 1 Main verte, 2 Botaniste
+   Classe : "3e" | "2de" | "1re" (1re – Tle) ; niveau : 0 Jeune pousse, 1 Main verte, 2 Botaniste
    ====================================================================== */
 var PR=(function(){
 "use strict";
@@ -288,6 +288,7 @@ const NOTIONS={
  tableau:["Tableau à double entrée","$P(A\\cap B)=\\dfrac{\\text{effectif de la case}}{\\text{effectif total}}$ ; pour $A\\cup B$, on n'oublie pas de retirer la case commune."],
  cond:["Probabilité conditionnelle","$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : dans un tableau, on divise par le <b>total de la ligne (ou colonne) de A</b>, pas par le total général."],
  arbreCond:["Arbre et conditionnelles","Sur la 2e branche on lit $P_A(B)$, et $P(A\\cap B)=P(A)\\times P_A(B)$."],
+ bayes:["Inverser un arbre","$P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : on calcule d'abord $P(A\\cap B)$ sur le chemin, puis $P(B)$ par les probabilités totales."],
  totale:["Probabilités totales","$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$."]
 };
 /* ---------- plantes et mutations ---------- */
@@ -697,12 +698,25 @@ G.arbreCond=function(r,lv,cl,c){
   draw:{plant:pk,out:[{muts:[t.m],p:val(t.p)*val(t.q)+val(t.np)*val(t.s)},{muts:[],p:1-(val(t.p)*val(t.q)+val(t.np)*val(t.s))}]}});
 };
 G.totale=function(r,lv,cl,c){
- const t=meteoTree(r,Math.max(1,lv),c);const pk=plante(r,c),P=PLANTES[pk];const a1=mul(t.p,t.q),a2=mul(t.np,t.s);const ans=add(a1,a2);const sm="dec";
+ const t=meteoTree(r,lv,c);const pk=plante(r,c),P=PLANTES[pk];const a1=mul(t.p,t.q),a2=mul(t.np,t.s);const ans=add(a1,a2);const sm="dec";
  const traps=[trap(a1,`Tu n'as gardé qu'un chemin : un${P.f?"e":""} ${P.n} peut aussi être ${adj(t.m,P.f)} <b>sans</b> ${t.w}.`),trap(add(t.q,t.s),"Il faut pondérer : multiplie d'abord chaque probabilité par celle de sa branche."),trap(F(t.q.n*t.s.d+t.s.n*t.q.d,2*t.q.d*t.s.d),"La moyenne simple ne convient pas : les deux branches n'ont pas le même poids."),trap(mul(t.p,add(t.q,t.s)),"Le 2e chemin passe par "+M("\\overline{"+t.Lw+"}")+", de probabilité "+M(show(t.np,sm))+".")];
  return Q({notion:"totale",gen:"totale",prompt:`${t.Lw} : « il y a ${WTXT[t.w]} », ${t.Lm} : « ${P.le} est ${adj(t.m,P.f)} ». D'après l'arbre de Malik, quelle est la probabilité ${M(`P(${t.Lm})`)} que ${P.le} soit ${adj(t.m,P.f)} ?`,
   visual:treeVis(t),ans,traps,mode:"dec",
   corr:`Deux chemins mènent à ${t.Lm} :<br>${M(`P(${t.Lm})=P(${t.Lw})P_{${t.Lw}}(${t.Lm})+P(\\overline{${t.Lw}})P_{\\overline{${t.Lw}}}(${t.Lm})`)}<br>${M(`=${show(t.p,sm)}\\times ${show(t.q,sm)}+${show(t.np,sm)}\\times ${show(t.s,sm)}=${show(a1,sm)}+${show(a2,sm)}=${allForms(ans,"dec")}`)}`,
   draw:{plant:pk,out:[{muts:[t.m],p:val(ans)},{muts:[],p:1-val(ans)}]}});
+};
+G.bayes=function(r,lv,cl,c){ // P_M(A) : inverser l'arbre (1re – Tle)
+ const t=meteoTree(r,Math.max(1,lv),c);const pk=plante(r,c),P=PLANTES[pk];const a1=mul(t.p,t.q),a2=mul(t.np,t.s);const pm=add(a1,a2);const neg=lv>=1&&r()<.4;const b1=mul(t.p,t.nq),pn=sub(ONE,pm);const ans=neg?div(b1,pn):div(a1,pm);const sm="dec";const nice=terminating(ans)&&ans.d<=100;
+ if(neg){const traps2=[trap(b1,"Ça, c'est "+M("P("+t.Lw+"\\cap\\overline{"+t.Lm+"})")+" : divise ensuite par "+M("P(\\overline{"+t.Lm+"})")+"."),trap(div(a1,pm),"Attention : la plante n'est <b>pas</b> "+adj(t.m,P.f)+". On travaille avec "+M("\\overline{"+t.Lm+"}")+"."),trap(t.nq,"Tu as lu "+M("P_{"+t.Lw+"}(\\overline{"+t.Lm+"})")+" : on demande l'inverse.")];
+  return Q({notion:"bayes",gen:"bayesNeg",prompt:`${t.Lw} : « il y a ${WTXT[t.w]} », ${t.Lm} : « ${P.le} est ${adj(t.m,P.f)} ». Tim a récolté ${P.un} qui <b>n'est pas</b> ${adj(t.m,P.f)}. Sachant cela, quelle est la probabilité qu'il y ait eu ${WTXT[t.w]}, c'est-à-dire ${M(`P_{\\overline{${t.Lm}}}(${t.Lw})`)} ?${nice?"":" (valeur exacte, ou arrondie au centième)"}`,
+   visual:treeVis(t),ans,traps:traps2,mode:nice?"dec":"frac",approx:nice?0:0.005,
+   corr:`${M(`P(${t.Lw}\\cap\\overline{${t.Lm}})=${show(t.p,sm)}\\times ${show(t.nq,sm)}=${show(b1,sm)}`)}<br>${M(`P(${t.Lm})=${show(a1,sm)}+${show(a2,sm)}=${show(pm,sm)}`)} donc ${M(`P(\\overline{${t.Lm}})=${show(pn,sm)}`)}<br>${M(`P_{\\overline{${t.Lm}}}(${t.Lw})=\\dfrac{${show(b1,sm)}}{${show(pn,sm)}}=${allForms(ans,"dec")}${nice?"":"\\approx "+fmt(val(ans),2).replace(",","{,}")}`)}`,
+   draw:{plant:pk,out:[{muts:[t.m],p:val(pm)},{muts:[],p:1-val(pm)}]}});}
+ const traps=[trap(a1,"Ça, c'est "+M("P("+t.Lw+"\\cap "+t.Lm+")")+" : il faut encore diviser par "+M("P("+t.Lm+")")+"."),trap(t.q,"Tu as lu "+M("P_{"+t.Lw+"}("+t.Lm+")")+" sur l'arbre : on demande l'inverse, "+M("P_{"+t.Lm+"}("+t.Lw+")")+"."),trap(t.p,"Ça, c'est "+M("P("+t.Lw+")")+" sans tenir compte de l'information sur la plante."),trap(div(a1,t.q),"Divise par "+M("P("+t.Lm+")")+", calculée avec les probabilités totales.")];
+ return Q({notion:"bayes",gen:"bayes",prompt:`${t.Lw} : « il y a ${WTXT[t.w]} », ${t.Lm} : « ${P.le} est ${adj(t.m,P.f)} ». Tim a récolté ${P.un} ${adj(t.m,P.f)}. Sachant cela, quelle est la probabilité qu'il y ait eu ${WTXT[t.w]}, c'est-à-dire ${M(`P_{${t.Lm}}(${t.Lw})`)} ?${nice?"":" (valeur exacte, ou arrondie au centième)"}`,
+  visual:treeVis(t),ans,traps,mode:nice?"dec":"frac",approx:nice?0:0.005,
+  corr:`${M(`P(${t.Lw}\\cap ${t.Lm})=${show(t.p,sm)}\\times ${show(t.q,sm)}=${show(a1,sm)}`)}<br>${M(`P(${t.Lm})=${show(a1,sm)}+${show(t.np,sm)}\\times ${show(t.s,sm)}=${show(pm,sm)}`)}<br>${M(`P_{${t.Lm}}(${t.Lw})=\\dfrac{${show(a1,sm)}}{${show(pm,sm)}}=${allForms(ans,"dec")}${nice?"":"\\approx "+fmt(val(ans),2).replace(",","{,}")}`)}`,
+  draw:{plant:pk,out:[{muts:[t.m],p:val(pm)},{muts:[],p:1-val(pm)}]}});
 };
 G.condTree=function(r,lv,cl,c){ // retrouver P_A(B) à partir de P(A) et P(A ∩ B)
  const t=meteoTree(r,2,c);const pk=plante(r,c),P=PLANTES[pk];const x=mul(t.p,t.q);const sm="dec";
@@ -724,12 +738,16 @@ const PLAN={
   [["issues","notation","union"],["arbreAvec","contraire","nini"],["notation","union","maispas"]],
   [["issues","tableau","tableau"],["arbreSans","tableauUnion","notation"],["tableau","tableauUnion","nini"]],
   [["arbreAvec","cond","cond"],["arbreSans","condInv","tableauUnion"],["cond","condInv","union"]],
-  [["arbreCond","totale","union"],["auMoins","arbreCond","condTree"],["totale","cond","inter"]]]
+  [["arbreCond","cond","union"],["auMoins","arbreCond","condTree"],["arbreCond","cond","inter"]]],
+ "1re":[
+  [["arbreAvec","notation","union"],["arbreSans","nini","cond"],["notation","union","condInv"]],
+  [["arbreSans","tableau","cond"],["arbreAvec","arbreCond","tableauUnion"],["cond","arbreCond","nini"]],
+  [["arbreAvec","totale","arbreCond"],["arbreSans","totale","condTree"],["totale","cond","inter"]],
+  [["auMoins","totale","bayes"],["arbreSans","bayes","totale"],["totale","bayes","union"]]]
 };
 // version courte : 1 journée (la 1re) + Foire de 2 questions
 function plan(cl,lv,season,day,slot){
  let g=PLAN[cl][season][day][slot];
- if(g==="totale"&&lv===0)g="arbreCond";
  if(g==="condTree"&&lv<2)g="cond";
  if(g==="inter"&&lv===0)g=cl==="3e"?"nini":"union";
  if(lv===2&&cl==="3e"&&season>=2&&day===1&&slot===2)g="venn3";
@@ -746,6 +764,7 @@ function check(q,input){
  if(!p)return {res:"invalide",msg:"Écris une fraction (3/4), un nombre décimal (0,75) ou un pourcentage (75 %)."};
  const ex=val(q.ans),v=p.v;
  if(Math.abs(v-ex)<1e-9)return {res:"ok"};
+ if(q.approx&&Math.abs(v-ex)<=q.approx+1e-9)return {res:"ok"};
  if(p.kind!=="pct"&&v>1&&Math.abs(v/100-ex)<1e-9)return {res:"presque",msg:"Une probabilité est comprise entre 0 et 1. Si tu penses en pourcentage, ajoute le symbole « % »."};
  if(Math.abs(v-ex)<0.006&&!(p.kind==="frac"))return {res:"presque",msg:"C'est une valeur approchée : donne la valeur <b>exacte</b> (par exemple une fraction)."};
  for(const t of q.traps||[])if(Math.abs(v-t.v)<1e-9)return {res:"faux",msg:T(t.msg)};
@@ -1376,7 +1395,7 @@ return {init,resume,play,stop,setIntensity,soir,ambiance,sfx,setMusic,setSound,g
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 1 · 29/11/2026";
+const VERSION="Version 2 · 29/11/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const COEF=[1,1.5,2.5],MAXP=[3,2,1],NIV=["Jeune pousse","Main verte","Botaniste"],NIVIC=["🌱","🌿","🌳"];
@@ -1391,6 +1410,7 @@ const TEST=location.hash==="#test";
 const AUTO=()=>TEST&&!window.MGslow;
 const wait=ms=>new Promise(r=>setTimeout(r,TEST?Math.min(ms,20):ms));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CLN=c=>c==="1re"?"1re – Tle":c;
 /* ---------------- répliques (tirées sans remise) ---------------- */
 const BANK={
  irisOk:["Parfait ! Tu as l'œil du botaniste.","Exactement. Les probabilités ne mentent pas.","Bravo, raisonnement impeccable.","C'est ça ! Mendel aurait été fier de toi.","Très bien, on récolte !","Juste ! Tu prends le coup de main.","Impeccable. Le hasard n'a plus de secret pour toi.","Oui ! Belle maîtrise.","Bien vu. On passe à la cueillette !","Voilà une réponse qui pousse droit !","C'est exactement ce que j'aurais écrit.","Excellent, rien à redire."],
@@ -1453,10 +1473,10 @@ let HERB=new Set();try{HERB=new Set(JSON.parse(LS.get("mutationGarden_herbier")|
 function herbAdd(pk,muts){const k=muts.length?muts.map(m=>pk+":"+m):[pk+":"];let nw=[];for(const x of k)if(!HERB.has(x)){HERB.add(x);nw.push(x);}if(nw.length)LS.set("mutationGarden_herbier",JSON.stringify([...HERB]));return nw;}
 /* ---------------- code de reprise ---------------- */
 const ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const FIELDS=[["v",2],["cl",1],["lv",2],["ver",1],["look",1],["season",2],["day",2],["parcels",2],["coins",10],["earned",10],["tools",9],["rubans",3],["nQ",7],["nOK",7],["nWrong",8],["nFirst",7],["seed",16],["reprises",4]];
+const FIELDS=[["v",2],["cl",2],["lv",2],["ver",1],["look",1],["season",2],["day",2],["parcels",2],["coins",10],["earned",10],["tools",9],["rubans",3],["nQ",7],["nOK",7],["nWrong",8],["nFirst",7],["seed",16],["reprises",4]];
 function crc8(bits){let c=0;for(const b of bits){const x=((c>>7)&1)^b;c=((c<<1)&255);if(x)c^=0x07;}return c;}
 function encode(st){
- const val={v:1,cl:st.cl==="2de"?1:0,lv:st.lv,ver:st.ver==="courte"?1:0,look:st.look==="sacha2"?1:0,season:st.season,day:st.day,parcels:st.parcels,coins:Math.min(1023,st.coins),earned:Math.min(1023,st.earned),tools:TOOLK.reduce((a,k,i)=>a|(st.tools[k]?1<<i:0),0),rubans:Math.min(7,st.rubans),nQ:Math.min(127,st.nQ),nOK:Math.min(127,st.nOK),nWrong:Math.min(255,st.nWrong),nFirst:Math.min(127,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises)};
+ const val={v:2,cl:st.cl==="2de"?1:st.cl==="1re"?2:0,lv:st.lv,ver:st.ver==="courte"?1:0,look:st.look==="sacha2"?1:0,season:st.season,day:st.day,parcels:st.parcels,coins:Math.min(1023,st.coins),earned:Math.min(1023,st.earned),tools:TOOLK.reduce((a,k,i)=>a|(st.tools[k]?1<<i:0),0),rubans:Math.min(7,st.rubans),nQ:Math.min(127,st.nQ),nOK:Math.min(127,st.nOK),nWrong:Math.min(255,st.nWrong),nFirst:Math.min(127,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises)};
  const bits=[];for(const [k,n] of FIELDS)for(let i=n-1;i>=0;i--)bits.push((val[k]>>i)&1);
  const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);
  while(bits.length%5)bits.push(0);
@@ -1470,8 +1490,8 @@ function decode(code){
  const data=bits.slice(0,total),c=bits.slice(total,total+8).reduce((a,b)=>a*2+b,0);
  if(crc8(data)!==c)return null;
  const val={};let p=0;for(const [k,n] of FIELDS){let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];val[k]=v;}
- if(val.v!==1||val.lv>2||val.parcels<1||val.parcels>MAXP[val.lv]||val.day>2||(val.ver&&val.day>1))return null;
- const st=newState(val.cl?"2de":"3e",val.lv,val.ver?"courte":"longue",val.look?"sacha2":"sacha");
+ if(val.v!==2||val.cl>2||val.lv>2||val.parcels<1||val.parcels>MAXP[val.lv]||val.day>2||(val.ver&&val.day>1))return null;
+ const st=newState(["3e","2de","1re"][val.cl],val.lv,val.ver?"courte":"longue",val.look?"sacha2":"sacha");
  Object.assign(st,{season:val.season,day:val.day,parcels:val.parcels,coins:val.coins,earned:val.earned,rubans:val.rubans,nQ:val.nQ,nOK:val.nOK,nWrong:val.nWrong,nFirst:val.nFirst,seed:val.seed||1,reprises:val.reprises});
  TOOLK.forEach((k,i)=>{if(val.tools&(1<<i))st.tools[k]=1;});
  st.tier=st.tools.t3?3:st.tools.t2?2:st.tools.t1?1:0;
@@ -1729,7 +1749,7 @@ async function runDay(){
  if(S.parcels<=0)return defeat();
  // récolte B (Iris, Tim ou Malik)
  let who="iris",intro=line("irisB"),okLine=null;
- if(["arbreCond","totale","condTree"].includes(qb.gen))who="malik",intro="Mes relevés météo peuvent t'aider pour la parcelle B :";
+ if(["arbreCond","totale","condTree","bayes","bayesNeg"].includes(qb.gen))who="malik",intro="Mes relevés météo peuvent t'aider pour la parcelle B :";
  else if(S.day===1||qb.gen==="auMoins"||(S.ver==="courte"&&S.season%2===1)){who="tim";intro=line("timDefi");okLine=line("timOk");}
  if(who!=="iris")st.figs.push({key:who,x:ART.SPOTS[who][0],y:ART.SPOTS[who][1],emo:"neutre"});
  st.focusBed=1;draw(st);await tween(fig(me()),ART.SPOTS.bedFront[1],1000);
@@ -1820,7 +1840,7 @@ function endScreen(win){
  SND.play(win?"fin":"perdu");SND.ambiance(null);
  hud();$("bPause").hidden=true;
  pan.innerHTML=`<h1>${win?"🎉 La Grande Serre brille !":"🌧️ Le jardin s'endort…"}</h1><p>${win?"Ton herbier a rallumé la Grande Serre des Quatre-Vents. Les jardins n'avaient jamais été aussi beaux !":"Les mauvaises herbes ont gagné cette saison. Mais Iris l'a dit : le printemps revient toujours !"}</p>
- <div class="bilan"><div><span>Classe · niveau · version</span><b>${S.cl} · ${NIV[S.lv]} (×${PR.fmt(COEF[S.lv])}) · ${S.ver}</b></div><div><span>Saisons terminées</span><b>${win?4:Math.min(4,S.season)} / 4</b></div><div><span>Pièces gagnées en répondant</span><b>🪙 ${S.earned} × 50</b></div><div><span>Rubans d'or</span><b>🎀 ${S.rubans} × 200</b></div><div><span>Parcelles saines</span><b>${S.parcels} × 200</b></div>${win?`<div><span>Grande Serre rallumée</span><b>+1 000</b></div>`:""}<div><span>Précision</span><b>${Math.round(precision()*100)} %</b></div><div><span>Score</span><b style="font-size:20px">${sc.toLocaleString("fr-FR")}</b></div><div><span>Record (${S.cl}, ${NIV[S.lv]}, ${S.ver})</span><b>${Math.max(sc,old).toLocaleString("fr-FR")}${rec?" 🏆 Nouveau record !":""}</b></div><div><span>Herbier</span><b>${HERB.size} cartes</b></div>${S.reprises?`<div><span>Reprises</span><b>${S.reprises}</b></div>`:""}</div>
+ <div class="bilan"><div><span>Classe · niveau · version</span><b>${CLN(S.cl)} · ${NIV[S.lv]} (×${PR.fmt(COEF[S.lv])}) · ${S.ver}</b></div><div><span>Saisons terminées</span><b>${win?4:Math.min(4,S.season)} / 4</b></div><div><span>Pièces gagnées en répondant</span><b>🪙 ${S.earned} × 50</b></div><div><span>Rubans d'or</span><b>🎀 ${S.rubans} × 200</b></div><div><span>Parcelles saines</span><b>${S.parcels} × 200</b></div>${win?`<div><span>Grande Serre rallumée</span><b>+1 000</b></div>`:""}<div><span>Précision</span><b>${Math.round(precision()*100)} %</b></div><div><span>Score</span><b style="font-size:20px">${sc.toLocaleString("fr-FR")}</b></div><div><span>Record (${CLN(S.cl)}, ${NIV[S.lv]}, ${S.ver})</span><b>${Math.max(sc,old).toLocaleString("fr-FR")}${rec?" 🏆 Nouveau record !":""}</b></div><div><span>Herbier</span><b>${HERB.size} cartes</b></div>${S.reprises?`<div><span>Reprises</span><b>${S.reprises}</b></div>`:""}</div>
  ${miss.length?`<h3>Notions à revoir</h3><ul class="liste">${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:`<p>Aucune notion ratée : bravo !</p>`}
  <div class="btns"><button class="b pri" id="rejouer">Rejouer</button><button class="b ghost" id="herb">📗 Herbier</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
  <p class="mention">Gameplay librement inspiré de <i>Grow a Garden</i> (Roblox). Personnages, graphismes, musiques et textes originaux.</p>`;
@@ -1840,7 +1860,7 @@ function herbier(){
 /* ---------------- pause ---------------- */
 function pause(){
  if(!S)return;const ov=$("ov");ov.hidden=false;
- $("ovBox").innerHTML=`<h2>⏸ Pause</h2><p>${SAISONS[Math.min(3,S.season)]} · ${S.cl} · ${NIV[S.lv]} · version ${S.ver}</p>`+(S.ver==="longue"?`<p class="small">Code de reprise (début de journée) :</p><span class="code">${S.code||encode(S)}</span><p class="small">Avec ce code, tu reprends au début de la journée en cours, sur n'importe quel ordinateur (accueil → « J'ai un code de reprise »).</p>`:`<p class="small">Version courte : la partie reprend automatiquement dans ce navigateur.</p>`)+
+ $("ovBox").innerHTML=`<h2>⏸ Pause</h2><p>${SAISONS[Math.min(3,S.season)]} · ${CLN(S.cl)} · ${NIV[S.lv]} · version ${S.ver}</p>`+(S.ver==="longue"?`<p class="small">Code de reprise (début de journée) :</p><span class="code">${S.code||encode(S)}</span><p class="small">Avec ce code, tu reprends au début de la journée en cours, sur n'importe quel ordinateur (accueil → « J'ai un code de reprise »).</p>`:`<p class="small">Version courte : la partie reprend automatiquement dans ce navigateur.</p>`)+
  `<label><input type="checkbox" id="pcalc" ${calcAide?"checked":""}> Afficher la calculatrice</label>
  <div class="btns"><button class="b pri" id="preprendre">Reprendre</button><button class="b ghost" id="pherb">📗 Herbier</button><button class="b ghost" id="pquit">← Quitter la partie</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>`;
  $("pcalc").onchange=e=>{calcAide=e.target.checked;LS.set("mutationGarden_calcAide",calcAide?"1":"0");hud();};
@@ -1902,7 +1922,8 @@ async function playScene(name){
 /* ---------------- accueil ---------------- */
 let choix={cl:LS.get("mutationGarden_classe")||"3e",look:"sacha",ver:"longue"};
 const NOTIONS_CL={"3e":"<b>Notions abordées en 3e :</b> expérience aléatoire, issues, équiprobabilité, événement contraire, événements incompatibles, réunion « A ou B » avec $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$, « ni… ni », « … mais pas … », diagramme de Venn, arbres pondérés à 2 épreuves (avec et sans remise), « au moins un ».",
- "2de":"<b>Notions abordées en 2de :</b> tout le programme de 3e (contraire, incompatibles, réunion et intersection, diagrammes de Venn, arbres avec et sans remise), plus : notations $A\\cap B$, $A\\cup B$, $\\overline{A}$, tableau à double entrée, probabilité conditionnelle $P_A(B)$, arbre pondéré avec conditionnelles, $P(A\\cap B)=P(A)\\times P_A(B)$, probabilités totales."};
+ "2de":"<b>Notions abordées en 2de :</b> tout le programme de 3e (contraire, incompatibles, réunion et intersection, diagrammes de Venn, arbres avec et sans remise), plus : notations $A\\cap B$, $A\\cup B$, $\\overline{A}$, tableau à double entrée, probabilité conditionnelle $P_A(B)$, arbre pondéré avec conditionnelles, $P(A\\cap B)=P(A)\\times P_A(B)$.",
+ "1re":"<b>Notions abordées en 1re – Tle :</b> révisions de 3e et de 2de (réunion, intersection, contraire, Venn, tableaux, conditionnelles $P_A(B)$), plus : <b>formule des probabilités totales</b> $P(B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$ et <b>inversion d'un arbre pondéré</b> (formule de Bayes) $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$."};
 function accueil(){
  S=null;hud();$("calc").classList.remove("on");
  const st={season:0,weather:"soleil",time:"jour",nbBeds:2,beds:[{plants:["tomate","tomate","fraise","tomate","fraise","tomate"].map((pk,i)=>({pk,muts:i===1?["doree"]:i===2?["arc"]:i===3?["geante"]:[],stage:1}))},{plants:["radis","carotte","laitue","radis","laitue","carotte"].map((pk,i)=>({pk,muts:i===4?["pollinisee"]:[],stage:1}))}],
@@ -1912,8 +1933,8 @@ function accueil(){
  const rec=lv=>{const v=LS.get("mutationGarden_record_"+choix.cl+"_"+lv+"_"+choix.ver);return v?` · record ${(+v).toLocaleString("fr-FR")}`:"";};
  let h=`<h1>Mutation Garden</h1><p class="small" style="margin-top:0">Le Potager des Possibles · Probabilités</p>
  <p>Quatre saisons pour faire revivre la parcelle n°11 ! Plante, récolte et fais <b>muter</b> tes légumes : dorés, géants, arc-en-ciel, givrés… Avant chaque récolte, calcule la bonne probabilité.</p>`;
- if(save&&save.cl)h+=`<div class="qcard"><b>Partie en cours :</b> ${save.cl} · ${NIV[save.lv]} · version ${save.ver} · ${SAISONS[Math.min(3,save.season)]}<div class="btns"><button class="b pri" id="reprendre">Reprendre</button><button class="b ghost" id="effacer">Effacer</button></div></div>`;
- h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de"].map(c=>`<button class="b ${choix.cl===c?"sel":""}" data-cl="${c}">${c}</button>`).join("")}</div><div class="notions">📚 ${PR.T(NOTIONS_CL[choix.cl])}</div>
+ if(save&&save.cl)h+=`<div class="qcard"><b>Partie en cours :</b> ${CLN(save.cl)} · ${NIV[save.lv]} · version ${save.ver} · ${SAISONS[Math.min(3,save.season)]}<div class="btns"><button class="b pri" id="reprendre">Reprendre</button><button class="b ghost" id="effacer">Effacer</button></div></div>`;
+ h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de","1re"].map(c=>`<button class="b ${choix.cl===c?"sel":""}" data-cl="${c}">${CLN(c)}</button>`).join("")}</div><div class="notions">📚 ${PR.T(NOTIONS_CL[choix.cl])}</div>
  <h3>2. Ton apparence</h3><div class="look">${["sacha","sacha2"].map(k=>`<button class="b ${choix.look===k?"sel":""}" data-look="${k}" aria-label="Apparence">${ART.portrait(k,"joie")}</button>`).join("")}</div>
  <h3>3. Durée</h3><div class="btns"><button class="b ${choix.ver==="longue"?"sel":""}" data-ver="longue">🌳 Version longue <span class="small" style="color:inherit">(36 questions, 40 à 60 min, code de sauvegarde)</span></button><button class="b ${choix.ver==="courte"?"sel":""}" data-ver="courte">🌱 Version courte <span class="small" style="color:inherit">(20 questions, 20 à 30 min)</span></button></div>
  <h3>4. Ton niveau</h3>
