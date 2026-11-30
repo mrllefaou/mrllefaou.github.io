@@ -127,7 +127,7 @@ select{font:inherit;padding:4px 6px;border-radius:10px;border:2px solid #d8c4ff}
 </style>
 </head>
 <body>
-<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="t">Proba Guys · Probabilités · 3e – 2de</span></div>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="t">Proba Guys · Probabilités · 3e – Terminale</span></div>
 <div id="app">
  <div id="scrw">
   <div id="hud"><span class="hb" id="hManche">Proba Guys</span><span class="hb" title="Paillettes">✨ <b id="hPa">0</b></span><span class="hb jet" id="hJet" title="Jetons de repêchage"></span><span class="hb" id="hCour" title="Couronnes de manche">👑 0</span><span class="sp"></span><button id="bCalc" title="Calculatrice">🧮</button><button id="bMus" title="Musique">🎵</button><button id="bSon" title="Tout le son">🔊</button><button id="bPause" title="Pause">⏸</button></div>
@@ -157,7 +157,7 @@ select{font:inherit;padding:4px 6px;border-radius:10px;border:2px solid #d8c4ff}
   <div class="vers" id="vers"></div>
   <div class="grid2">
    <div>
-    <div class="box"><h3>1. Ta classe</h3><div class="choix" id="cCls"><button data-v="3e">3e</button><button data-v="2de">2de</button></div></div>
+    <div class="box"><h3>1. Ta classe</h3><div class="choix" id="cCls"><button data-v="3e">3e</button><button data-v="2de">2de</button><button data-v="1re">1re – Tle</button></div></div>
     <div class="box" style="margin-top:10px"><h3>2. Ta partie</h3><div class="choix" id="cMode"><button data-v="court">Partie courte<small>3 manches + finale · ≈ 22 questions · 20 à 30 min</small></button><button data-v="long">Partie longue<small>5 manches + finale + questions bonus · ≈ 50 questions · 45 à 70 min</small></button></div></div>
     <div class="box" style="margin-top:10px"><h3>3. Ton niveau</h3><div class="choix" id="cNiv"><button data-v="0">✨ Paillette<small>×1 · 3 jetons de repêchage</small></button><button data-v="1">⭐ Étoile<small>×1,5 · 2 jetons</small></button><button data-v="2">🌟 Superstar<small>×2,5 · 1 jeton</small></button></div>
      <div class="small" id="record" style="margin-top:6px"></div></div>
@@ -288,7 +288,9 @@ const RAP={
  cond:'$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : on se restreint aux issues où $A$ est réalisé.',
  condTab:'Dans un tableau, $P_A(B)$ = effectif de « $A$ et $B$ » divisé par l\'effectif <b>total de $A$</b> (pas par l\'effectif total).',
  produitCond:'$P(A\\cap B)=P(A)\\times P_A(B)$ : on multiplie le long du chemin.',
- totale:'$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$ : on additionne les chemins qui mènent à $B$.',
+ totale:'Probabilités totales : $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)\\times P_A(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$ : on additionne les chemins qui mènent à $B$.',
+ bayes:'Formule de Bayes (inverser l\'arbre) : $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}=\\dfrac{P(A)\\times P_A(B)}{P(B)}$, où $P(B)$ s\'obtient par les probabilités totales.',
+ indep:'$A$ et $B$ sont indépendants lorsque $P_A(B)=P(B)$, c\'est-à-dire $P(A\\cap B)=P(A)\\times P(B)$.',
  auMoins:'« Au moins un » est le contraire de « aucun » : $P(\\text{au moins un})=1-P(\\text{aucun})$.'
 };
 // ---------- générateurs de probabilités « simples » par niveau ----------
@@ -342,7 +344,7 @@ function genPortes(cls,L){
 // ---- Roue géante ----
 function genRoue(cls,L,variant){
  const nom='Roue géante';
- if(cls==='2de'&&variant==='loi'){
+ if((cls==='2de'||cls==='1re')&&variant==='loi'){
   const cs=shuffle(['rouge','bleu','jaune','vert']);
   if(L<2){
    let ps=L===0?pick([[F(1,2),F(1,4),F(1,4)],[F(1,4),F(1,2),F(1,4)],[F(1,3),F(1,3),F(1,3)],[F(1,2),F(1,3),F(1,6)]]):pick([[F(3,10),F(45,100),F(25,100)],[F(2,10),F(35,100),F(45,100)],[F(15,100),F(5,10),F(35,100)],[F(4,10),F(25,100),F(35,100)]]);
@@ -559,7 +561,7 @@ function genBifurc(cls,L){
 // ---- Sac à bonus (interlude) ----
 function genSac(cls,L){
  const nom='Sac à bonus';
- if(cls==='2de'&&L>=1&&R()<.6){ // formule avec probabilités
+ if((cls==='2de'||cls==='1re')&&L>=1&&R()<.6){ // formule avec probabilités
   const pa=pick([F(3,10),F(4,10),F(45,100),F(35,100)]),pb=pick([F(2,10),F(25,100),F(5,10)]),pab=pick([F(1,10),F(5,100),F(15,100)]);const u=sub(add(pa,pb),pab);
   return{type:'sac',nom,scene:{},steps:[{q:`Dans le sac à bonus géant, on tire un objet au hasard. $C$ : « c'est une couronne » ; $D$ : « l'objet est doré ». On sait que $P(C)=${tx(V(pa,'dec'))}$, $P(D)=${tx(V(pb,'dec'))}$ et $P(C\\cap D)=${tx(V(pab,'dec'))}$.<br>Calcule $P(C\\cup D)$.`,
    fig:{kind:'bag',items:[{s:'couronne',c:'or',n:3},{s:'couronne',c:'argent',n:4},{s:'etoile',c:'or',n:2},{s:'etoile',c:'argent',n:3}],noCount:true},
@@ -622,39 +624,60 @@ function genStats(cls,L){
 
 // ---- Plaque tournante (2de, arbre conditionnel) ----
 function genPlaque(cls,L,variant){
- const nom='Plaque tournante';
+ const scan=variant==='scanner';
+ const nom=scan?'Détecteur de Dédé':'Plaque tournante';
+ // noms des événements : A / Ā au 1er niveau, B / B̄ au 2e
+ const E=scan?{A:'T',Ab:'\\overline{T}',Au:'T̄',B:'B',Bb:'\\overline{B}',Bu:'B̄'}:{A:'G',Ab:'D',Au:'D',B:'O',Bb:'F',Bu:'F'};
  let p,a,b,m;
- if(L===0){p=pick([F(1,2),F(1,3),F(2,3),F(1,4),F(3,4)]);a=pick([F(1,2),F(2,3),F(3,4),F(1,3)]);b=pick([F(1,4),F(1,2),F(1,3)]);m='frac';}
+ if(scan){
+  if(L===0){p=pick([F(1,4),F(1,5),F(1,10)]);a=pick([F(9,10),F(4,5)]);b=pick([F(1,10),F(1,5)]);m='dec';}
+  else{p=pick([F(1,10),F(15,100),F(2,10),F(25,100),F(3,10)]);a=pick([F(9,10),F(95,100),F(85,100),F(8,10)]);b=pick([F(5,100),F(1,10),F(15,100),F(2,10)]);m='dec';}
+ }else if(L===0){p=pick([F(1,2),F(1,3),F(2,3),F(1,4),F(3,4)]);a=pick([F(1,2),F(2,3),F(3,4),F(1,3)]);b=pick([F(1,4),F(1,2),F(1,3)]);m='frac';}
  else{p=pick([F(4,10),F(6,10),F(3,10),F(7,10),F(25,100),F(55,100)]);a=pick([F(8,10),F(7,10),F(6,10),F(9,10)]);b=pick([F(2,10),F(3,10),F(4,10),F(15,100)]);m='dec';}
+ const sup=cls==='1re';
+ const indep=sup&&L===1&&!scan&&R()<.3;if(indep)b=a;
  const v=x=>V(x,m&&isDec(x)?m:'frac');
  const q=comp(p),qa=comp(a),qb=comp(b);
- const GO=mul(p,a),DO=mul(q,b),PO=add(GO,DO),inv=div(GO,PO);
+ const AB=mul(p,a),AbB=mul(q,b),PB_=add(AB,AbB),inv=div(AB,PB_),invb=div(mul(p,qa),comp(PB_));
+ const A=E.A,Ab=E.Ab,B_=E.B,Bb=E.Bb;
  const blanks=L===0?['d']:['d','e',pick(['f','g'])];const Bk=x=>blanks.includes(x);
- const fig1={kind:'tree',root:'',ch:[nd('G',v(p),[nd('O',v(a)),nd('F',Bk('e')?null:v(qa),[],Bk('e')?'b':null)]),nd('D',Bk('d')?null:v(q),[nd('O',Bk('g')?null:v(b),[],Bk('g')?'c':null),nd('F',Bk('f')?null:v(qb),[],Bk('f')?'c':null)],Bk('d')?'a':null)]};
+ const fig1={kind:'tree',root:'',ch:[nd(A,v(p),[nd(B_,v(a)),nd(E.Bu,Bk('e')?null:v(qa),[],Bk('e')?'b':null)]),nd(E.Au,Bk('d')?null:v(q),[nd(B_,Bk('g')?null:v(b),[],Bk('g')?'c':null),nd(E.Bu,Bk('f')?null:v(qb),[],Bk('f')?'c':null)],Bk('d')?'a':null)]};
  const fields=[];
  if(Bk('d'))fields.push(field('a','a',q,[T(p,TRAP_SOMME1)]));
- if(Bk('e'))fields.push(field('b','b',qa,[T(a,TRAP_SOMME1),T(q,'Cette branche part de $G$ : c\'est $P_G(F)$.')]));
- if(Bk('f'))fields.push(field('c','c',qb,[T(b,TRAP_SOMME1),T(qa,'Cette branche part de $D$ : à droite, la probabilité d\'ouverture n\'est pas la même qu\'à gauche.')]));
- if(Bk('g'))fields.push(field('c','c',b,[T(qb,'Cette branche mène à $O$.'),T(a,'À droite, la probabilité d\'ouverture n\'est pas la même qu\'à gauche.')]));
- const desc=`La plaque tournante t'envoie au hasard à gauche ($G$) avec la probabilité $${tx(v(p))}$, sinon à droite ($D$). Les portes dépendent du côté : à gauche, ta porte s'ouvre ($O$) avec la probabilité $${tx(v(a))}$ ; à droite, avec la probabilité $${tx(v(b))}$.`;
- const s1={q:desc+'<br>Complète l\'arbre.',fig:fig1,fields,rappel:RAP.arbre+' Au 2e niveau, ce sont des probabilités <b>conditionnelles</b> : $P_G(O)$, $P_D(O)$…',corr:`$P(D)=1-${tx(v(p))}=${tx(v(q))}$ ; $P_G(F)=1-${tx(v(a))}=${tx(v(qa))}$ ; $P_D(O)=${tx(v(b))}$ et $P_D(F)=1-${tx(v(b))}=${tx(v(qb))}$.`,t:55};
- const full={kind:'tree',root:'',ch:[nd('G',v(p),[nd('O',v(a)),nd('F',v(qa))]),nd('D',v(q),[nd('O',v(b)),nd('F',v(qb))])]};
- const s2={q:`Calcule $P(G\\cap O)$ : la probabilité d'être envoyé·e à gauche <b>et</b> que la porte s'ouvre.`,fig:full,
-  fields:[field('a','P(G∩O)',GO,[T(a,'$'+tx(v(a))+'$, c\'est $P_G(O)$ : la probabilité de s\'ouvrir <b>sachant</b> qu\'on est à gauche. Pour $P(G\\cap O)$, multiplie par $P(G)$.'),T(add(p,a),'Le long d\'un chemin, on <b>multiplie</b> : $P(G\\cap O)=P(G)\\times P_G(O)$.'),T(PO,'Ça, c\'est $P(O)$ (les deux chemins). On ne veut que le chemin par la gauche.')])],
-  rappel:RAP.produitCond,corr:`$P(G\\cap O)=P(G)\\times P_G(O)=${tx(v(p))}\\times${tx(v(a))}=${tx(v(GO))}$. Réponse : ${allForms(GO)}.`,t:50};
- const s3={q:`Calcule $P(O)$ : la probabilité que ta porte s'ouvre, quel que soit le côté.`,fig:full,
-  fields:[field('a','P(O)',PO,[T(GO,'Ça, c\'est seulement le chemin par la gauche : ajoute le chemin $D$–$O$.'),T(add(a,b),'On n\'additionne pas $P_G(O)$ et $P_D(O)$ : additionne les <b>chemins</b> $G$–$O$ et $D$–$O$, chacun calculé par un produit.'),T(mul(a,b),'Additionne les chemins $G$–$O$ et $D$–$O$.'),T(DO,'Ajoute aussi le chemin $G$–$O$.')])],
-  rappel:RAP.totale,corr:`Deux chemins mènent à $O$ : $P(O)=P(G\\cap O)+P(D\\cap O)=${tx(v(p))}\\times${tx(v(a))}+${tx(v(q))}\\times${tx(v(b))}=${tx(v(GO))}+${tx(v(DO))}=${tx(v(PO))}$. Réponse : ${allForms(PO)}.`,t:70};
- const s4={q:`La porte s'est ouverte ! Sachant cela, quelle est la probabilité que la plaque t'ait envoyé·e à gauche ? Calcule $P_O(G)$ (valeur exacte, ou arrondie au centième).`,fig:full,
-  fields:[field('a','P_O(G)',inv,[T(GO,'Ça, c\'est $P(G\\cap O)$. Pour $P_O(G)$, divise par $P(O)$.'),T(a,'Ça, c\'est $P_G(O)$ : attention à ne pas inverser la condition !'),T(p,'Ça, c\'est $P(G)$ sans condition.')],{tol:0.005})],
-  rappel:RAP.cond,corr:`$P_O(G)=\\dfrac{P(G\\cap O)}{P(O)}=\\dfrac{${tx(v(GO))}}{${tx(v(PO))}}=${tx(V(inv))}\\approx${num(inv).toFixed(2).replace('.',',')}$.`,t:80};
- let steps=[s1,s2];
- if(L>=1)steps.push(s3);
- if(L===2&&variant!=='court')steps.push(s4);
- return{type:'plaque',nom,scene:{p:num(p)},steps};
+ if(Bk('e'))fields.push(field('b','b',qa,[T(a,TRAP_SOMME1),T(q,'Cette branche part de $'+A+'$ : c\'est $P_{'+A+'}('+Bb+')$.')]));
+ if(Bk('f'))fields.push(field('c','c',qb,[T(b,TRAP_SOMME1),...(eq(qa,qb)?[]:[T(qa,'Cette branche part de $'+Ab+'$ : la probabilité n\'est pas la même que sur l\'autre branche.')])]));
+ if(Bk('g'))fields.push(field('c','c',b,[T(qb,'Cette branche mène à $'+B_+'$.'),...(eq(a,b)?[]:[T(a,'Cette branche part de $'+Ab+'$ : la probabilité n\'est pas la même que sur l\'autre branche.')])]));
+ const desc=scan?`Dédé scanne une porte choisie au hasard avec son détecteur. Une porte est truquée ($T$) avec la probabilité $${tx(v(p))}$. Si elle est truquée, le détecteur bipe ($B$) avec la probabilité $${tx(v(a))}$ ; si elle ne l'est pas, il bipe quand même (fausse alerte) avec la probabilité $${tx(v(b))}$.`
+  :`La plaque tournante t'envoie au hasard à gauche ($G$) avec la probabilité $${tx(v(p))}$, sinon à droite ($D$). Les portes dépendent du côté : à gauche, ta porte s'ouvre ($O$) avec la probabilité $${tx(v(a))}$ ; à droite, avec la probabilité $${tx(v(b))}$.`;
+ const s1={q:desc+'<br>Complète l\'arbre.',fig:fig1,fields,rappel:RAP.arbre+` Au 2e niveau, ce sont des probabilités <b>conditionnelles</b> : $P_{${A}}(${B_})$, $P_{${Ab}}(${B_})$…`,corr:`$P(${Ab})=1-${tx(v(p))}=${tx(v(q))}$ ; $P_{${A}}(${Bb})=1-${tx(v(a))}=${tx(v(qa))}$ ; $P_{${Ab}}(${B_})=${tx(v(b))}$ et $P_{${Ab}}(${Bb})=1-${tx(v(b))}=${tx(v(qb))}$.`,t:55};
+ const full={kind:'tree',root:'',ch:[nd(A,v(p),[nd(B_,v(a)),nd(E.Bu,v(qa))]),nd(E.Au,v(q),[nd(B_,v(b)),nd(E.Bu,v(qb))])]};
+ const lA=scan?'la porte soit truquée':'tu sois envoyé·e à gauche',lB=scan?'le détecteur bipe':'la porte s\'ouvre';
+ const s2={q:`Calcule $P(${A}\\cap ${B_})$ : la probabilité que ${lA} <b>et</b> que ${lB}.`,fig:full,
+  fields:[field('a',`P(${A}∩${B_})`,AB,[T(a,'$'+tx(v(a))+'$, c\'est $P_{'+A+'}('+B_+')$, une probabilité <b>sachant</b> $'+A+'$. Pour $P('+A+'\\cap '+B_+')$, multiplie par $P('+A+')$.'),T(add(p,a),'Le long d\'un chemin, on <b>multiplie</b> : $P('+A+'\\cap '+B_+')=P('+A+')\\times P_{'+A+'}('+B_+')$.'),T(PB_,'Ça, c\'est $P('+B_+')$ (les deux chemins). On ne veut que le chemin par $'+A+'$.')])],
+  rappel:RAP.produitCond,corr:`$P(${A}\\cap ${B_})=P(${A})\\times P_{${A}}(${B_})=${tx(v(p))}\\times${tx(v(a))}=${tx(v(AB))}$. Réponse : ${allForms(AB)}.`,t:50};
+ const s3={q:`Calcule $P(${B_})$ : la probabilité que ${lB}${scan?' (que la porte soit truquée ou non)':', quel que soit le côté'}.`,fig:full,
+  fields:[field('a',`P(${B_})`,PB_,[T(AB,'Ça, c\'est seulement le chemin $'+A+'$–$'+B_+'$ : ajoute l\'autre chemin qui mène à $'+B_+'$.'),T(add(a,b),'On n\'additionne pas les probabilités conditionnelles : additionne les <b>chemins</b>, chacun calculé par un produit.'),T(mul(a,b),'Additionne les deux chemins qui mènent à $'+B_+'$.'),T(AbB,'Ajoute aussi le chemin $'+A+'$–$'+B_+'$.')])],
+  rappel:RAP.totale,corr:`Formule des probabilités totales : deux chemins mènent à $${B_}$.<br>$P(${B_})=P(${A})\\times P_{${A}}(${B_})+P(${Ab})\\times P_{${Ab}}(${B_})=${tx(v(p))}\\times${tx(v(a))}+${tx(v(q))}\\times${tx(v(b))}=${tx(v(AB))}+${tx(v(AbB))}=${tx(v(PB_))}$. Réponse : ${allForms(PB_)}.`,t:70};
+ const s4={q:(scan?`Le détecteur a bipé ! Quelle est la probabilité que la porte soit <b>vraiment truquée</b> ?`:`La porte s'est ouverte ! Sachant cela, quelle est la probabilité que la plaque t'ait envoyé·e à gauche ?`)+` On « inverse » l'arbre : calcule $P_{${B_}}(${A})$ (valeur exacte, ou arrondie au centième).`,fig:full,
+  fields:[field('a',`P_${B_}(${A})`,inv,[T(AB,'Ça, c\'est $P('+A+'\\cap '+B_+')$. Pour $P_{'+B_+'}('+A+')$, divise par $P('+B_+')$.'),T(a,'Ça, c\'est $P_{'+A+'}('+B_+')$ : attention à ne pas inverser la condition !'),T(p,'Ça, c\'est $P('+A+')$ sans condition.'),T(div(a,PB_),'Il faut multiplier $P_{'+A+'}('+B_+')$ par $P('+A+')$ avant de diviser par $P('+B_+')$.')],{tol:0.005})],
+  rappel:RAP.bayes,corr:`Formule de Bayes : $P_{${B_}}(${A})=\\dfrac{P(${A}\\cap ${B_})}{P(${B_})}=\\dfrac{P(${A})\\times P_{${A}}(${B_})}{P(${B_})}=\\dfrac{${tx(v(AB))}}{${tx(v(PB_))}}=${tx(V(inv))}\\approx${num(inv).toFixed(2).replace('.',',')}$.`+(scan?` Même quand le détecteur bipe, la porte n'est truquée que dans ${Math.round(num(inv)*100)} % des cas environ : c'est l'effet des fausses alertes.`:''),t:90};
+ const sI={q:`Les événements $${A}$ et $${B_}$ sont-ils indépendants ? (Compare $P_{${A}}(${B_})$ et $P(${B_})=${tx(v(PB_))}$.)`,fig:full,
+  qcm:{choix:[`Oui : $P_{${A}}(${B_})=P(${B_})$`,`Non : $P_{${A}}(${B_})\\neq P(${B_})$`],ok:eq(a,PB_)?0:1,msgs:{0:'Compare $P_{'+A+'}('+B_+')='+tx(v(a))+'$ avec $P('+B_+')='+tx(v(PB_))+'$ : sont-elles égales ?',1:'Compare $P_{'+A+'}('+B_+')='+tx(v(a))+'$ avec $P('+B_+')='+tx(v(PB_))+'$ : elles sont égales !'}},
+  rappel:RAP.indep,corr:`$P_{${A}}(${B_})=${tx(v(a))}$ et $P(${B_})=${tx(v(PB_))}$ : `+(eq(a,PB_)?`elles sont égales, donc $${A}$ et $${B_}$ sont indépendants (le côté ne change rien à l'ouverture).`:`elles sont différentes, donc $${A}$ et $${B_}$ ne sont pas indépendants.`),t:40};
+ const pBb=comp(PB_),invc=comp(inv);
+ const rev={kind:'tree',root:'',ch:[nd(B_,null,[nd(A,V(inv)),nd(E.Au,null,[],'c')],'a'),nd(E.Bu,null,[nd(A,V(invb)),nd(E.Au,V(comp(invb)))],'b')]};
+ const s5={q:`Pour finir, la régie veut l'<b>arbre inversé</b> : d'abord $${B_}$ ou $${Bb}$, puis $${A}$ ou $${Ab}$. Complète-le (valeurs exactes ou arrondies au centième).`,fig:rev,
+  fields:[field('a','a',PB_,[T(p,'Au 1er niveau de l\'arbre inversé, on met $P('+B_+')$, calculée avec les probabilités totales.')],{tol:0.005}),field('b','b',pBb,[T(PB_,TRAP_SOMME1)],{tol:0.005}),field('c','c',invc,[T(inv,TRAP_SOMME1),T(q,'C\'est $P_{'+B_+'}('+Ab+')=1-P_{'+B_+'}('+A+')$, pas $P('+Ab+')$.')],{tol:0.005})],
+  rappel:RAP.bayes,corr:`$P(${B_})=${tx(v(PB_))}$, donc $P(${Bb})=1-${tx(v(PB_))}=${tx(V(pBb,isDec(pBb)?m:'frac'))}$ ; $P_{${B_}}(${Ab})=1-P_{${B_}}(${A})=1-${tx(V(inv))}=${tx(V(invc))}$.`,t:80};
+ let steps;
+ if(!sup)steps=[s1,s2];
+ else if(L===0)steps=[s1,s2,s3];
+ else if(L===1)steps=indep?[s1,s3,sI]:[s1,s3,s4];
+ else steps=variant==='court'?[s1,s3,s4]:[s1,s3,s4,s5];
+ return{type:scan?'scanner':'plaque',nom,scene:{p:num(p)},steps};
 }
 
-const GEN={portes:genPortes,roue:genRoue,hexa:genHexa,double:genDouble,tombola:genTombola,bifurc:genBifurc,sac:genSac,stats:genStats,plaque:genPlaque};
+const GEN={portes:genPortes,roue:genRoue,hexa:genHexa,double:genDouble,tombola:genTombola,bifurc:genBifurc,sac:genSac,stats:genStats,plaque:genPlaque,scanner:(c,L,v)=>genPlaque(c,L,'scanner')};
 
 // =================== PLAN DE L'ÉMISSION ===================
 // [type, variante]
@@ -673,7 +696,14 @@ const PLAN={
    {nom:'La Tombola',decor:1,obs:[['tombola','sans'],['stats'],['tombola','sans'],['double']],bonus:['stats']},
    {nom:'Bifurcations',decor:1,obs:[['plaque','court'],['bifurc'],['plaque','court'],['tombola','sans']],bonus:['sac']},
    {nom:'Le Labyrinthe de nuit',decor:2,obs:[['plaque'],['stats'],['plaque'],['bifurc']],bonus:['stats']},
-   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['hexa','inter'],['tombola','sans'],['bifurc'],['plaque']]}]},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['hexa','inter'],['tombola','sans'],['bifurc'],['plaque']]}],
+  '1re':[
+   {nom:'Portes en folie',decor:0,obs:[['roue','loi'],['hexa','inter'],['double'],['plaque']],bonus:['sac']},
+   {nom:'Hexa-Plongeon',decor:0,obs:[['hexa','inter'],['tombola','sans'],['stats'],['plaque']],bonus:['stats']},
+   {nom:'La Tombola',decor:1,obs:[['tombola','sans'],['scanner'],['bifurc'],['plaque']],bonus:['sac']},
+   {nom:'Bifurcations',decor:1,obs:[['plaque'],['bifurc'],['stats'],['scanner']],bonus:['stats']},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['scanner'],['plaque'],['tombola','sans'],['plaque']],bonus:['stats']},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['tombola','sans'],['scanner'],['bifurc'],['plaque']]}]},
  court:{
   '3e':[
    {nom:'Portes en folie',decor:0,obs:[['portes'],['roue'],['double','chemin']]},
@@ -684,11 +714,17 @@ const PLAN={
    {nom:'Portes en folie',decor:0,obs:[['roue','loi'],['hexa','inter'],['double']]},
    {nom:'La Tombola',decor:1,obs:[['tombola','sans'],['stats'],['plaque','court']]},
    {nom:'Le Labyrinthe de nuit',decor:2,obs:[['plaque'],['bifurc'],['stats']]},
-   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['tombola','sans'],['bifurc'],['plaque']]}]}
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['tombola','sans'],['bifurc'],['plaque']]}],
+  '1re':[
+   {nom:'Portes en folie',decor:0,obs:[['roue','loi'],['tombola','sans'],['plaque']]},
+   {nom:'La Tombola',decor:1,obs:[['stats'],['scanner'],['bifurc']]},
+   {nom:'Le Labyrinthe de nuit',decor:2,obs:[['plaque'],['tombola','sans'],['scanner']]},
+   {nom:'Le Sommet de la Couronne',decor:3,finale:true,obs:[['stats'],['bifurc'],['scanner'],['plaque','court']]}]}
 };
 const NOTIONS={
  '3e':['Issues, équiprobabilité (portes, roue à secteurs égaux)','Événement contraire, roue à secteurs inégaux (angles)','Tirages avec et sans remise, arbres à 2 épreuves','Événements incompatibles, $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$','Comparer deux chemins sur un arbre, « au moins un » par le contraire'],
- '2de':['Loi de probabilité (somme = 1), équiprobabilité','$A\\cap B$, $A\\cup B$, contraire, $P(A\\cup B)$','Arbres à 2 épreuves, tirages sans remise','Tableau à double entrée, fréquences et probabilités conditionnelles $P_A(B)$','Arbre pondéré avec probabilités conditionnelles : $P(A\\cap B)=P(A)\\times P_A(B)$, probabilité totale, $P_B(A)$']};
+ '2de':['Loi de probabilité (somme = 1), équiprobabilité','$A\\cap B$, $A\\cup B$, contraire, $P(A\\cup B)$','Arbres à 2 épreuves, tirages sans remise','Tableau à double entrée, fréquences et probabilités conditionnelles $P_A(B)$','Arbre pondéré avec probabilités conditionnelles : $P(A\\cap B)=P(A)\\times P_A(B)$'],
+ '1re':['Loi de probabilité, $P(A\\cup B)$, tirages sans remise','Tableau à double entrée, probabilités conditionnelles $P_A(B)$','Arbre pondéré : $P(A\\cap B)=P(A)\\times P_A(B)$','Formule des probabilités totales','Inverser un arbre : formule de Bayes $P_B(A)=\\dfrac{P(A)\\times P_A(B)}{P(B)}$, indépendance']};
 
 function generate(type,variant,cls,L,seed){
  const old=R;R=rng(seed);try{const o=GEN[type](cls,L,variant);o.seed=seed;o.variant=variant;return o;}finally{R=old;}}
@@ -1036,7 +1072,7 @@ function drawTombola(o){const p=P(TW+1.3,1.9,o.z-0.5);if(!p)return;const r=1.15*
  const g=ctx.createRadialGradient(p.x-r*.4,p.y-r*.45,2,p.x,p.y,r);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.3,'rgba(190,240,255,.25)');g.addColorStop(1,'rgba(127,249,255,.4)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.stroke();
  (o.out||[]).forEach(tk=>{const q=P(tk.x,tk.y,tk.z);if(!q)return;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(tk.r);ctx.fillStyle=tk.c;ctx.fillRect(-.35*q.s,-.22*q.s,.7*q.s,.44*q.s);ctx.fillStyle='#fff';ctx.font=`900 ${.36*q.s}px sans-serif`;ctx.textAlign='center';ctx.fillText(tk.c==='#4fd86b'?'✓':'✗',0,.13*q.s);ctx.restore();});}
 function drawScreen(o){const p1=P(-2.2,5.2,o.z+.3),p2=P(2.2,5.2,o.z+.3),p3=P(2.2,2.7,o.z+.3),p4=P(-2.2,2.7,o.z+.3);if(!p1)return;ctx.fillStyle='#0b0620';quad(p1,p2,p3,p4);ctx.fill();ctx.strokeStyle='#7ff9ff';ctx.lineWidth=.06*p1.s;ctx.stroke();
- const s=p1.s,x=p1.x+.4*s,y=p1.y+.4*s;ctx.fillStyle='#7ff9ff';ctx.font=`800 ${.3*s}px Fredoka, sans-serif`;ctx.textAlign='left';ctx.fillText('STATS DE L\'ÉMISSION',x,y+.1*s);
+ const s=p1.s,x=p1.x+.4*s,y=p1.y+.4*s;ctx.fillStyle='#7ff9ff';ctx.font=`800 ${.3*s}px Fredoka, sans-serif`;ctx.textAlign='left';ctx.fillText(o.scan?'DÉTECTEUR DE DÉDÉ':'STATS DE L\'ÉMISSION',x,y+.1*s);
  for(let i=0;i<4;i++){ctx.fillStyle=['#ff6fb5','#4ab3ff','#ffd23f','#4fd86b'][i];ctx.fillRect(x+i*.9*s,y+1.9*s-(.4+((i*7)%5)*.25)*s,.6*s,(.4+((i*7)%5)*.25)*s);}
  if(o.ok){ctx.fillStyle='#4fd86b';ctx.font=`900 ${1.2*s}px sans-serif`;ctx.textAlign='center';ctx.fillText('✓',(p1.x+p2.x)/2,(p1.y+p3.y)/2+.4*s);}
  drawGate(o);}
@@ -1112,8 +1148,10 @@ function frame(ts){
  S.camX+=(S.player.x*0.55-S.camX)*Math.min(1,dt*3);
  S.fx=S.fx.filter(f=>!f(dt));
  // PNJ
- S.npcs.forEach(n=>{n.z=S.camZ+n.dz+Math.sin(S.t*.7+n.ph)*.4;if(n.fall){n.ft+=dt;n.y=Math.max(-2.2,-(n.ft*n.ft)*3);n.x+=n.vx*dt;n.rot=(n.rot||0)+dt*3*Math.sign(n.vx);if(n.ft>1.3&&!n.spl){n.spl=1;const p=P(n.x,0,n.z);p&&splash(p.x,p.y);}}});
- S.npcs=S.npcs.filter(n=>!(n.fall&&n.ft>2));
+ S.npcs.forEach(n=>{n.moving=false;if(!n.fall&&S.speed>0){const lim=n.free?1e9:npcLimit(n.z);const nz=Math.min(lim,n.z+S.speed*dt*n.sp);if(nz>n.z+1e-4){n.z=nz;n.moving=true;}}
+  if(n.fall){n.ft+=dt;n.y=Math.max(-2.2,-(n.ft*n.ft)*3);n.x+=n.vx*dt;n.rot=(n.rot||0)+dt*3*Math.sign(n.vx);if(n.ft>1.3&&!n.spl){n.spl=1;const p=P(n.x,0,n.z);p&&splash(p.x,p.y);}}});
+ S.npcs=S.npcs.filter(n=>!(n.fall&&n.ft>2)&&n.z>S.camZ-6);
+ if(S.jack&&S.jack.z!=null){const j=S.jack;j.moving=false;if(S.speed>0){const pz=S.camZ+S.player.dz-0.35;const nz=Math.min(pz,npcLimit(j.z),j.z+S.speed*dt*1.1);if(nz>j.z+1e-4){j.z=nz;j.moving=true;}}}
  // rendu
  ctx.save();ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
  if(S.shake>0){S.shake-=dt;ctx.translate((Math.random()-.5)*12,(Math.random()-.5)*8);}
@@ -1122,8 +1160,8 @@ function frame(ts){
   ground();
   // objets + personnages triés par profondeur (du plus loin au plus proche)
   const list=[];S.objs.forEach(o=>{if(o.type==='doors')o.rows.forEach((r,i)=>list.push({z:o.z+i*o.gap,d:()=>drawDoorRow(r,o.z+i*o.gap,r.xa!=null?r.xa:-TW,r.xb!=null?r.xb:TW)}));else list.push({z:o.type==='hexa'?o.z+o.len:o.type==='divider'?o.z1:o.z,d:()=>drawObj(o)});});
-  S.npcs.forEach(n=>list.push({z:n.z,d:()=>drawBean(n.look,n.x,n.y||0,n.z,{state:n.fall?'fall':'run',ph:n.ph,rot:n.rot})}));
-  if(S.jack)list.push({z:S.camZ+S.jack.dz,d:()=>drawBean(JACK,S.jack.x,S.jack.y||0,S.camZ+S.jack.dz,S.jack)});
+  S.npcs.forEach(n=>list.push({z:n.z,d:()=>drawBean(n.look,n.x,n.y||0,n.z,{state:n.fall?'fall':(n.moving?'run':'idle'),ph:n.ph,rot:n.rot})}));
+  if(S.jack)list.push({z:S.jack.z,d:()=>drawBean(JACK,S.jack.x,S.jack.y||0,S.jack.z,{state:S.jack.moving?'run':(S.jack.state==='wave'?'wave':'idle'),emo:S.jack.emo,ph:1})});
   list.push({z:S.camZ+S.player.dz-0.01,d:drawPlayer});
   list.sort((a,b)=>b.z-a.z).forEach(e=>{if(e.z>S.camZ+0.4)e.d();});
  }else if(S.mode==='plateau')plateau();
@@ -1153,12 +1191,16 @@ function plateau(){
   ctx.fillStyle='rgba(20,5,40,.35)';ctx.beginPath();ctx.ellipse(c.x,c.y,40*k,10*k,0,0,7);ctx.fill();if(im.complete)ctx.drawImage(im,c.x-60*k,c.y-150*k-bob,120*k,160*k);
   if(c.crown){const ci=crownSprite();if(ci.complete)ctx.drawImage(ci,c.x-34*k,c.y-150*k-bob-10*k,68*k,68*k);}});
 }
+function npcLimit(z){let lim=1e9;S.objs.forEach(o=>{let f=null;
+ if(o.type==='doors'||o.type==='gate'||o.type==='wheel'||o.type==='tombola'||o.type==='screen'||o.type==='hexa')f=o.z-0.9;else if(o.type==='divider')f=o.z0-0.6;else if(o.type==='plaque')f=o.z-2.6;else if(o.type==='crown')f=o.z-2;
+ if(f!=null&&f>=z-0.01&&f<lim)lim=f;});return lim;}
+function npcAhead(n){for(let i=0;i<n;i++)S.npcs.push({look:{col:['#4ab3ff','#4fd86b','#ff9a3d','#a46bff'][i%4],pat:(i+2)%5,cos:[3,5,7,9][i%4]},x:(i%2?1:-1)*(1.4+Math.random()*1.2),z:S.camZ+S.player.dz+1.2+i*1.1,sp:1.12+i*.02,ph:Math.random()*6,y:0,free:true});}
 // ---------- construction d'un parcours ----------
 let zEnd=0;
 function newCourse(decor){S.decor=decor;S.mode='course';S.camZ=0;S.objs=[];S.parts=[];zEnd=14;S.player.x=0;S.player.y=0;S.player.state='idle';S.player.rot=0;S.player.alpha=1;S.player.hidden=false;
  S.bubbles=[];for(let i=0;i<160;i++){const side=i%2?1:-1;S.bubbles.push({x:side*(TW+1+Math.random()*14),z:Math.random()*400,r:.15+Math.random()*.25,ph:Math.random()*6});}
  S.npcs=[];const cols=['#4ab3ff','#4fd86b','#ff9a3d','#a46bff','#2fd6c5','#ff4d4d','#c9e23a','#ff6fb5'];
- for(let i=0;i<7;i++)S.npcs.push({look:{col:cols[i%8],pat:i%5,cos:[0,1,2,3,5,7,9][i]},x:(i%2?1:-1)*(0.9+Math.random()*1.6),dz:6+i*2.3,ph:Math.random()*6,y:0});
+ for(let i=0;i<7;i++)S.npcs.push({look:{col:cols[i%8],pat:i%5,cos:[0,1,2,3,5,7,9][i]},x:(i%2?1:-1)*(1.5+Math.random()*1.3),z:3.2+i*0.9+Math.random()*.5,sp:.86+Math.random()*.1,ph:Math.random()*6,y:0});
 }
 function addObstacle(ob){ // ob : objet de PB.generate
  const z=zEnd+12;let objs=[],stopZ=z-6.6,len=0;const sc=ob.scene||{};
@@ -1171,7 +1213,7 @@ function addObstacle(ob){ // ob : objet de PB.generate
   case'plaque':objs.push({type:'plaque',z,rot:0});objs.push({type:'doors',z:z+6,gap:0,lane:-1,rows:[Object.assign(mkRow({n:3,k:2},4),{xa:-TW,xb:-0.4})]});objs.push({type:'doors',z:z+6,gap:0,lane:1,rows:[Object.assign(mkRow({n:3,k:1},6),{xa:0.4,xb:TW})]});objs.push({type:'divider',z0:z+3,z1:z+9,z:z+3});len=9;stopZ=z-6.4;break;
   case'roue':objs.push({type:'wheel',z,sectors:(sc.sectors||[]).map(s=>({c:s.c,a:s.a,lab:s.lab?ART.texPlain(s.lab):null})),rot:-Math.PI/2,gate:0});len=1;break;
   case'tombola':objs.push({type:'tombola',z,g:sc.g,r:sc.r,gate:0,out:[]});len=1;break;
-  case'stats':objs.push({type:'screen',z,gate:0});len=1;break;
+  case'stats':case'scanner':objs.push({type:'screen',z,gate:0,scan:ob.type==='scanner'});len=1;break;
   case'hexa':{const N=sc.N||12;const cols=5,rows=Math.ceil(Math.max(N,10)/cols);const tiles=[];let k=0;
    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const pink=sc.pink!=null?(k<sc.pink):false;tiles.push({x:-TW+0.65+c*1.27+(r%2)*0.3,y:0,z:z+r*1.35,c:sc.pink!=null?(pink?'#ff6fb5':'#4ab3ff'):['#ffd23f','#7ff9ff','#ff9a3d','#a46bff'][(r+c)%4],star:sc.star!=null&&((k*7)%rows*cols)<0?0:(sc.star!=null&&(k%3===0)),crack:false,vy:0});k++;}
    const fallN=sc.falls>0?Math.min(sc.falls,tiles.length-3):Math.round(tiles.length*.35);shuffleIn(tiles).slice(0,fallN).forEach(t=>t.crack=true);
@@ -1208,18 +1250,19 @@ async function pass(o,info={}){
  const pl=S.player;const T=o.type;
  if(T==='portes'||T==='double'){const doors=o.objs[0];for(let i=0;i<doors.rows.length;i++){const r=doors.rows[i];const n=r.n;const idx=Math.max(0,Math.min(n-1,Math.floor((pl.x+TW)/(2*TW)*n)));const tx=-TW+(idx+.5)*(2*TW/n);
    await moveX(tx,.35);if(window.AUDIO)AUDIO.sfx('door');await tween(.35,k=>{r.open[idx]=k;});
-   await runTo(doors.z+i*doors.gap-pl.dz+1.4,9);}
+   await runTo(doors.z+i*doors.gap+0.6,9);}
   return;}
  if(T==='bifurc'||T==='plaque'){const lane=info.lane||(Math.random()<.5?-1:1);
   if(T==='plaque'){const pq=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');await runTo(pq.z-pl.dz,6);const target=(lane<0?-Math.PI/2:Math.PI/2)+Math.PI*4;const r0=pq.rot;await tween(1.4,k=>{pq.rot=r0+(target-r0)*ease(k);});}
   await moveX(lane*1.6,.5);
   const rows=o.objs.filter(x=>x.type==='doors'&&x.lane===lane).sort((a,b)=>a.z-b.z);
-  for(const d of rows){const r=d.rows[0];const n=r.n;const w=(r.xb-r.xa)/n;const idx=Math.max(0,Math.min(n-1,Math.floor((pl.x-r.xa)/w)));await moveX(r.xa+(idx+.5)*w,.3);await runTo(d.z-pl.dz-1.2,8);if(window.AUDIO)AUDIO.sfx('door');await tween(.3,k=>{r.open[idx]=k;});await runTo(d.z-pl.dz+1.4,9);}
+  for(const d of rows){const r=d.rows[0];const n=r.n;const w=(r.xb-r.xa)/n;const idx=Math.max(0,Math.min(n-1,Math.floor((pl.x-r.xa)/w)));await moveX(r.xa+(idx+.5)*w,.3);await runTo(d.z-pl.dz-1.2,8);if(window.AUDIO)AUDIO.sfx('door');await tween(.3,k=>{r.open[idx]=k;});await runTo(d.z+0.6,9);}
+  const dv=o.objs.find(x=>x.type==='divider');if(dv)await runTo(dv.z1+0.6,8);
   await moveX(0,.5);return;}
- if(T==='roue'){const w=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');const target=w.rot+Math.PI*2*3+Math.random()*Math.PI;const r0=w.rot;await tween(2,k=>{w.rot=r0+(target-r0)*(1-Math.pow(1-k,3));});if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{w.gate=k;});await runTo(w.z-pl.dz+1.5,8);return;}
+ if(T==='roue'){const w=o.objs[0];if(window.AUDIO)AUDIO.sfx('spin');const target=w.rot+Math.PI*2*3+Math.random()*Math.PI;const r0=w.rot;await tween(2,k=>{w.rot=r0+(target-r0)*(1-Math.pow(1-k,3));});if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{w.gate=k;});await runTo(w.z+0.8,8);return;}
  if(T==='tombola'){const tb=o.objs[0];for(let i=0;i<2;i++){const tk={x:TW+1.3,y:1.9,z:tb.z-.5,c:info.colors?info.colors[i]:'#4fd86b',r:0};tb.out.push(tk);if(window.AUDIO)AUDIO.sfx('pop');await tween(.7,k=>{tk.x=TW+1.3-k*(2.4+i*1.4);tk.y=1.9+Math.sin(k*Math.PI)*1.6+k*0.8;tk.r=k*6;});}
-  if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{tb.gate=k;});await runTo(tb.z-pl.dz+1.5,8);return;}
- if(T==='stats'||T==='gate'){const sc=o.objs[0];sc.ok=1;if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{sc.gate=k;});await runTo(sc.z-pl.dz+1.5,8);return;}
+  if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{tb.gate=k;});await runTo(tb.z+0.8,8);return;}
+ if(T==='stats'||T==='gate'||T==='scanner'){const sc=o.objs[0];sc.ok=1;if(window.AUDIO)AUDIO.sfx('ding');await tween(.6,k=>{sc.gate=k;});await runTo(sc.z+0.8,8);return;}
  if(T==='hexa'){const hx=o.objs[0];hx.tiles.forEach(t=>t.warn=true);if(window.AUDIO)AUDIO.sfx('rumble');await sleep(700);
   hx.tiles.filter(t=>t.crack).forEach(t=>{S.fx.push(dt=>{t.vy=(t.vy||0)+9*dt;t.y-=t.vy*dt;t.a=Math.max(0,1+t.y/3);if(t.y<-3){t.gone=true;return true;}return false;});});await sleep(900);
   // traversée en sautillant sur des plateformes restantes
@@ -1240,7 +1283,7 @@ async function approach(o){await runTo(o.stopZ,7);}
 // ---------- API ----------
 function init(canvas){cv=canvas;ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;requestAnimationFrame(frame);}
 function setLook(l){S.look=l;preload(l);}
-return{init,S,newCourse,addObstacle,addArch,approach,runTo,pass,fail,fallSlime,npcFall,banner,confetti,sparkle,moveX,tween,sleep,setLook,preload,
+return{npcAhead,init,S,newCourse,addObstacle,addArch,approach,runTo,pass,fail,fallSlime,npcFall,banner,confetti,sparkle,moveX,tween,sleep,setLook,preload,
  setDecor:d=>{S.decor=d;},setMode:m=>{S.mode=m;},P,W,H,JACK,beanSprite,crownSprite,
  zEnd:()=>zEnd};
 })();
@@ -1399,13 +1442,14 @@ const TXT_PERDU=[
  {who:'lea',emo:'joie',t:'Revanche samedi prochain ! Merci {nom} !'}];
 
 // ===== Proba Guys — déroulé du jeu =====
-const VERSION='Version 1 · 29/11/2026';
+const VERSION='Version 2 · 29/11/2026';
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem('probaGuys_'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('probaGuys_'+k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem('probaGuys_'+k);}catch(e){}}};
 const COEF=[1,1.5,2.5],JETONS=[3,2,1],NIV=['Paillette','Étoile','Superstar'];
 const THEMES=['studio','ile','nuit','finale'];
+const CLSN={'3e':'3e','2de':'2de','1re':'1re – Tle'};
 let SPEED=1;const wait=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
 const tex=s=>{if(!s)return'';return s.replace(/\$([^$]+)\$/g,(m,t)=>{try{return katex.renderToString(t,{throwOnError:false});}catch(e){return t;}});};
 const pickNR=(()=>{const used={};return(key,arr)=>{if(!used[key]||used[key].length===0)used[key]=arr.map((_,i)=>i).sort(()=>Math.random()-.5);return arr[used[key].pop()];};})();
@@ -1432,24 +1476,28 @@ const popc=x=>{let n=0;while(x){n+=x&1;x>>=1;}return n;};
 // ---------- code de reprise ----------
 const ALPH='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 function crc8(bits){let c=0;for(const b of bits){c^=(b<<7);c=(c&0x80)?((c<<1)^0x07)&0xff:(c<<1)&0xff;}return c;}
-const FIELDS=[['v',3],['cls',1],['L',2],['mode',1],['m',3],['jet',2],['pa',11],['cour',6],['good',8],['bad',8],['col',3],['pat',3],['cos',4],['nom',6],['seed',16]];
-function encode(s){const o={v:1,cls:s.cls==='2de'?1:0,L:s.L,mode:s.mode==='long'?1:0,m:s.m,jet:s.jet,pa:Math.min(2047,s.pa),cour:s.cour,good:Math.min(255,s.good),bad:Math.min(255,s.bad),col:s.lk.col,pat:s.lk.pat,cos:s.lk.cos,nom:s.lk.nom,seed:s.seed&0xffff};
- const bits=[];FIELDS.forEach(([k,n])=>{for(let i=n-1;i>=0;i--)bits.push((o[k]>>i)&1);});const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);while(bits.length%5)bits.push(0);
+const FIELDS1=[['v',3],['cls',1],['L',2],['mode',1],['m',3],['jet',2],['pa',11],['cour',6],['good',8],['bad',8],['col',3],['pat',3],['cos',4],['nom',6],['seed',16]];
+const FIELDS2=FIELDS1.map(f=>f[0]==='cls'?['cls',2]:f);
+const CLS=['3e','2de','1re'];
+function encode(s){const o={v:2,cls:CLS.indexOf(s.cls),L:s.L,mode:s.mode==='long'?1:0,m:s.m,jet:s.jet,pa:Math.min(2047,s.pa),cour:s.cour,good:Math.min(255,s.good),bad:Math.min(255,s.bad),col:s.lk.col,pat:s.lk.pat,cos:s.lk.cos,nom:s.lk.nom,seed:s.seed&0xffff};
+ const bits=[];FIELDS2.forEach(([k,n])=>{for(let i=n-1;i>=0;i--)bits.push((o[k]>>i)&1);});const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);while(bits.length%5)bits.push(0);
  let out='';for(let i=0;i<bits.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*2+bits[i+j];out+=ALPH[v];}
  return'PG-'+out.slice(0,4)+'-'+out.slice(4,8)+'-'+out.slice(8,12)+'-'+out.slice(12);}
 function decode(code){let s=String(code).toUpperCase().replace(/^PG/,'').replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');
- const total=FIELDS.reduce((a,b)=>a+b[1],0)+8;const need=Math.ceil(total/5);if(s.length!==need)return null;
- const bits=[];for(const ch of s){const v=ALPH.indexOf(ch);if(v<0)return null;for(let j=4;j>=0;j--)bits.push((v>>j)&1);}
- const data=bits.slice(0,total-8),c=bits.slice(total-8,total).reduce((a,b)=>a*2+b,0);if(crc8(data)!==c)return null;
- const o={};let p=0;FIELDS.forEach(([k,n])=>{let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];o[k]=v;});
- if(o.v!==1||o.L>2||o.jet<1||o.jet>JETONS[o.L]||o.col>7||o.pat>4||o.cos>11||o.nom>63)return null;
- const mode=o.mode?'long':'court',cls=o.cls?'2de':'3e';if(o.m>=PB.PLAN[mode][cls].length)return null;
- return{cls,L:o.L,mode,m:o.m,jet:o.jet,pa:o.pa,cour:o.cour,good:o.good,bad:o.bad,seed:o.seed,lk:{col:o.col,pat:o.pat,cos:o.cos,nom:o.nom}};}
+ for(const [FIELDS,ver] of [[FIELDS2,2],[FIELDS1,1]]){
+  const total=FIELDS.reduce((a,b)=>a+b[1],0)+8;const need=Math.ceil(total/5);if(s.length!==need)continue;
+  const bits=[];let okc=true;for(const ch of s){const v=ALPH.indexOf(ch);if(v<0){okc=false;break;}for(let j=4;j>=0;j--)bits.push((v>>j)&1);}if(!okc)return null;
+  const data=bits.slice(0,total-8),c=bits.slice(total-8,total).reduce((a,b)=>a*2+b,0);if(crc8(data)!==c)return null;
+  const o={};let p=0;FIELDS.forEach(([k,n])=>{let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];o[k]=v;});
+  if(o.v!==ver||o.cls>2||o.L>2||o.jet<1||o.jet>JETONS[o.L]||o.col>7||o.pat>4||o.cos>11||o.nom>63)return null;
+  const mode=o.mode?'long':'court',cls=CLS[o.cls];if(o.m>=PB.PLAN[mode][cls].length)return null;
+  return{cls,L:o.L,mode,m:o.m,jet:o.jet,pa:o.pa,cour:o.cour,good:o.good,bad:o.bad,seed:o.seed,lk:{col:o.col,pat:o.pat,cos:o.cos,nom:o.nom}};}
+ return null;}
 // ---------- accueil ----------
 function selBtns(box,v){[...$(box).children].forEach(b=>b.classList.toggle('sel',b.dataset.v==String(v)));}
-function majAccueil(){selBtns('cCls',pref.cls);selBtns('cMode',pref.mode);selBtns('cNiv',pref.L);$('nCls').textContent=pref.cls;
+function majAccueil(){selBtns('cCls',pref.cls);selBtns('cMode',pref.mode);selBtns('cNiv',pref.L);$('nCls').textContent=CLSN[pref.cls];
  $('notions').innerHTML=PB.NOTIONS[pref.cls].map(t=>'<li>'+tex(t)+'</li>').join('');
- const r=LS.get(`record_${pref.cls}_${pref.L}_${pref.mode}`,null);$('record').textContent=r?`🏆 Record (${pref.cls}, ${NIV[pref.L]}, partie ${pref.mode}e) : ${r} points`:'Pas encore de record pour ces réglages.';
+ const r=LS.get(`record_${pref.cls}_${pref.L}_${pref.mode}`,null);$('record').textContent=r?`🏆 Record (${CLSN[pref.cls]}, ${NIV[pref.L]}, partie ${pref.mode}e) : ${r} points`:'Pas encore de record pour ces réglages.';
  $('optCalc').checked=!!pref.calc;
  const l=lookOf(vest);$('lookPrev').innerHTML=ART.beanSvg({col:l.col,pat:l.pat,cos:l.cos,emo:'joie',pose:'wave'});
  $('lCol').innerHTML=ART.COULEURS.map((c,i)=>`<button data-i="${i}" title="${c[0]}" style="background:${c[1]}" class="${i===vest.col?'sel':''}"></button>`).join('');
@@ -1572,7 +1620,7 @@ async function playManche(m){
  st.m=m;st.fallsM=0;saveNow();
  $('hManche').textContent=plan.finale?'👑 Finale':`Manche ${m+1}/${nM-1}`;
  AUDIO.music(THEMES[plan.decor]);
- SCENE.newCourse(plan.decor);SCENE.S.jack=plan.finale?{x:2.2,dz:7,state:'run',y:0}:null;SCENE.S.dede.on=true;
+ SCENE.newCourse(plan.decor);SCENE.S.jack=plan.finale?{x:2.4,z:3.0,y:0}:null;if(plan.finale)SCENE.S.npcs=[];SCENE.S.dede.on=true;
  // obstacles
  const obs=plan.obs.map((o,i)=>{const g=PB.generate(o[0],o[1],st.cls,st.L,(st.seed*131+m*17+i*7919)>>>0);return g;});
  const sobjs=obs.map(g=>SCENE.addObstacle(g));
@@ -1585,7 +1633,6 @@ async function playManche(m){
  for(let i=0;i<obs.length;i++){
   const g=obs[i],so=sobjs[i];SCENE_OBJ=so;
   if(Math.random()<.6)setTimeout(()=>SCENE.npcFall(),800/SPEED);
-  if(plan.finale&&SCENE.S.jack){SCENE.S.jack.dz=Math.max(3,8-i*1.3);}
   await SCENE.approach(so);
   if(i===0&&Math.random()<.5)say('dede','joie',pickNR('dede',TXT.dede),{nowait:true});
   const lane={};let fell=false;
@@ -1595,12 +1642,15 @@ async function playManche(m){
    if(g.type==='bifurc'&&g.steps[k].qcm)lane.lane=g.steps[k].qcm.ok===0?-1:1;}
   if(g.type==='plaque')lane.lane=Math.random()<SCENEp(g)?-1:1;
   await SCENE.pass(so,lane);
+  if(SCENE.S.jack&&SCENE.S.jack.z<SCENE.S.camZ+2.5)SCENE.S.jack.z=SCENE.S.camZ+2.5; // Jackpot rattrape, juste derrière
  }
- if(plan.finale){await say('lea','joie','Plus qu\'un saut pour la couronne ! Jackpot est juste derrière !');SCENE.S.jack.dz=5;await SCENE.pass(saut);AUDIO.jingle('couronne');return'win';}
- // arrivée
- await SCENE.runTo(arch.z-SCENE.S.player.dz+2,8);SCENE.confetti(70);AUDIO.jingle('qualif');AUDIO.sfx('cheer');
- const nq=NB_CANDIDATS[st.mode][m+1]||8;const rang=Math.min(nq,1+st.fallsM*Math.ceil(nq/4)+Math.floor(Math.random()*Math.max(2,nq/6)));
- SCENE.banner('QUALIFIÉ·E !',`${rang}e sur ${nq} qualifié·es`,'#4fd86b',3);SCENE.S.player.state='up';
+ if(plan.finale){await say('lea','joie','Plus qu\'un saut pour la couronne ! Jackpot est juste derrière !');SCENE.S.jack.z=SCENE.S.camZ+3.4;await SCENE.pass(saut);SCENE.S.jack.state='wave';SCENE.S.jack.emo='surpris';AUDIO.jingle('couronne');return'win';}
+ // arrivée : les candidats qui nous ont doublé pendant les chutes passent la ligne avant nous
+ const nq0=NB_CANDIDATS[st.mode][m+1]||8;st._rang=st.fallsM===0?1:Math.min(nq0,1+st.fallsM*2+Math.floor(Math.random()*2));
+ SCENE.npcAhead(Math.min(4,st._rang-1));
+ await SCENE.runTo(arch.z+0.5,8);SCENE.confetti(70);AUDIO.jingle('qualif');AUDIO.sfx('cheer');
+ const nq=NB_CANDIDATS[st.mode][m+1]||8;const rang=st._rang;
+ SCENE.banner('QUALIFIÉ·E !',rang===1?`1er·e sur ${nq} qualifié·es !`:`${rang}e sur ${nq} qualifié·es`,'#4fd86b',3);SCENE.S.player.state='up';
  await say('lea','joie',pickNR('q',TXT.qualif));
  if(st.fallsM===0){st.cour|=1<<m;hud();vest.tot++;LS.set('vestiaire',vest);AUDIO.jingle('couronne');SCENE.banner('👑 COURONNE DE MANCHE','Aucune chute !','#ffd23f',2.6);await say('lea','joie',pickNR('cm',TXT.couronneManche));}
  // interlude
@@ -1636,8 +1686,8 @@ async function startFrom(s,withIntro){
 function saveNow(){const code=encode(st);LS.set('sauvegarde',code);st.code=code;toast('💾 Partie sauvegardée · code '+code);}
 function score(win){const prec=st.good/Math.max(1,st.good+st.bad);const base=st.pa*50+popc(st.cour)*200+(win?1000:0)+st.jet*200;return{prec,base,total:Math.round(base*COEF[st.L]*(0.5+0.5*prec))};}
 function fin(win){AUDIO.duck(false);const sc=score(win);const key=`record_${st.cls}_${st.L}_${st.mode}`;const rec=LS.get(key,0);const nouveau=sc.total>rec;if(nouveau)LS.set(key,sc.total);
- $('fTitre').textContent=win?'👑 Champion·ne !':'Éliminé·e…';$('fSous').textContent=`${st.look.nom} · ${st.cls} · ${NIV[st.L]} · partie ${st.mode}e`;
- const nomsT={portes:'Rangées de portes (équiprobabilité)',roue:'Roue (secteurs, loi de probabilité)',hexa:'Hexa-chute (contraire, union, intersection)',double:'Double porte (arbres à 2 épreuves)',tombola:'Tombola (avec / sans remise)',bifurc:'Bifurcations (comparer des chemins)',sac:'Sac à bonus (union, incompatibles)',stats:'Tableau à double entrée (conditionnelles)',plaque:'Plaque tournante (arbre conditionnel)'};
+ $('fTitre').textContent=win?'👑 Champion·ne !':'Éliminé·e…';$('fSous').textContent=`${st.look.nom} · ${CLSN[st.cls]} · ${NIV[st.L]} · partie ${st.mode}e`;
+ const nomsT={portes:'Rangées de portes (équiprobabilité)',roue:'Roue (secteurs, loi de probabilité)',hexa:'Hexa-chute (contraire, union, intersection)',double:'Double porte (arbres à 2 épreuves)',tombola:'Tombola (avec / sans remise)',bifurc:'Bifurcations (comparer des chemins)',sac:'Sac à bonus (union, incompatibles)',stats:'Tableau à double entrée (conditionnelles)',plaque:'Plaque tournante (arbre conditionnel, probabilités totales, Bayes)',scanner:'Détecteur de Dédé (probabilités totales, formule de Bayes)'};
  const rv=Object.entries(st.ratees).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=2).map(x=>'<li>'+nomsT[x[0]]+'</li>').join('');
  $('fRes').innerHTML=`<table><tr><td>✨ Paillettes</td><td><b>${st.pa}</b> × 50</td></tr><tr><td>👑 Couronnes de manche</td><td><b>${popc(st.cour)}</b> × 200</td></tr><tr><td>🏆 Couronne finale</td><td>${win?'<b>+1 000</b>':'—'}</td></tr><tr><td>🎟️ Jetons restants</td><td><b>${st.jet}</b> × 200</td></tr><tr><td>🎯 Précision</td><td><b>${Math.round(sc.prec*100)} %</b> (${st.good} réussites, ${st.bad} essais faux)</td></tr><tr><td>Coefficient ${NIV[st.L]}</td><td>× ${String(COEF[st.L]).replace('.',',')}</td></tr></table>
  <p style="font-size:22px;margin:8px 0">Score : <b>${sc.total.toLocaleString('fr-FR')}</b> points ${nouveau?'<span style="color:#d6246e">— nouveau record !</span>':`<span class="small">(record : ${rec.toLocaleString('fr-FR')})</span>`}</p>`+
