@@ -141,6 +141,10 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3e2d44,#1f16
 .venn{width:100%;max-width:340px;display:block;margin:0 auto}
 .venn .vu{fill:#fffaf0;stroke:#8a6a4a}.venn .va{fill:rgba(192,86,58,.18);stroke:#c0563a;stroke-width:2}.venn .vb{fill:rgba(58,106,176,.18);stroke:#3a6ab0;stroke-width:2}
 .venn .vl{font:700 18px Georgia,serif;fill:#3b2a1e}.venn .vn{font:600 17px Fredoka,sans-serif;fill:#3b2a1e;text-anchor:middle}
+.venn .vi{fill:#9a9088;fill-opacity:.45;stroke:none}.venn .vs2{font:12px Fredoka,sans-serif;fill:#6a5a4a;text-anchor:middle}.venn .vr{text-anchor:end}
+.vleg{font-size:13.5px;background:#f6efe0;border-radius:6px;padding:4px 8px;margin:4px auto 0;max-width:420px;line-height:1.35}
+.regles{font-size:15px;line-height:1.45}.regles li{margin:3px 0}.regles img{width:20px;height:20px;vertical-align:-4px}
+.icotab{border-collapse:collapse;margin:4px 0}.icotab td{padding:3px 8px;border-bottom:1px solid #e0d2b0}.icotab .qt{font-size:11px;font-weight:600;border:1px solid var(--gold2);border-radius:7px;padding:0 5px;background:#fff8e6}
 .code{display:inline-block;white-space:nowrap;margin-top:4px;font-family:ui-monospace,Consolas,monospace;font-size:17px;background:#fff;border:1px dashed var(--gold2);padding:4px 8px;border-radius:6px;letter-spacing:.5px;user-select:all}
 /* émotions animées */
 .emo>g{transform-box:fill-box;transform-origin:50% 100%}
@@ -270,15 +274,15 @@ function parse(str){
 
 /* ---------- notions : nom + rappel de cours ---------- */
 const NOTIONS={
- equi:["Équiprobabilité","Quand toutes les issues ont la même chance : $P(A)=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre d'issues possibles}}$. Attention : on ne compte que les suspects <b>restants</b>."],
- contraire:["Événement contraire","$\\overline{A}$ se réalise quand $A$ ne se réalise pas : $P(\\overline{A})=1-P(A)$."],
- incompat:["Événements incompatibles","$A$ et $B$ sont incompatibles s'ils ne peuvent pas se réaliser en même temps ($A\\cap B=\\varnothing$). Alors $P(A\\cup B)=P(A)+P(B)$."],
- union:["Réunion « A ou B »","$A\\cup B$ : au moins un des deux. $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ (on retire ceux comptés deux fois)."],
- inter:["Intersection « A et B »","$A\\cap B$ : les deux à la fois. Sur un diagramme, c'est la partie commune aux deux cercles."],
+ equi:["Équiprobabilité","Quand toutes les issues ont la même chance : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$, où $\\text{Card}(A)$ est le nombre d'issues favorables et $\\text{Card}(\\Omega)$ le nombre d'issues possibles : ici les suspects <b>restants</b> (cartes encore face visible)."],
+ contraire:["Événement contraire","$\\overline{A}$ se réalise quand $A$ ne se réalise pas : $P(\\overline{A})=1-P(A)$, et $\\text{Card}(\\overline{A})=\\text{Card}(\\Omega)-\\text{Card}(A)$."],
+ incompat:["Événements incompatibles","$A$ et $B$ sont incompatibles s'ils ne peuvent pas se réaliser en même temps ($A\\cap B=\\varnothing$). Alors $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)$ et $P(A\\cup B)=P(A)+P(B)$."],
+ union:["Réunion « A ou B »","$A\\cup B$ : au moins un des deux. $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)-\\text{Card}(A\\cap B)$ (les issues de $A\\cap B$ sont dans les deux, on ne les compte qu'une fois), puis $P(A\\cup B)=\\dfrac{\\text{Card}(A\\cup B)}{\\text{Card}(\\Omega)}=P(A)+P(B)-P(A\\cap B)$."],
+ inter:["Intersection « A et B »","$A\\cap B$ : les deux à la fois. $P(A\\cap B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(\\Omega)}$. Sur un diagramme, c'est la zone commune (grisée)."],
  arbreAvec:["Arbre pondéré (avec remise)","On multiplie les probabilités le long d'une branche ; on additionne les probabilités des chemins qui réalisent l'événement. Avec remise, les probabilités du 2e tirage sont les mêmes qu'au 1er."],
  arbreSans:["Arbre pondéré (sans remise)","Sans remise, au 2e tirage il reste un élément de moins : les dénominateurs passent de $n$ à $n-1$. On multiplie le long d'une branche."],
  tableau:["Tableau à double entrée","Chaque case compte les issues qui vérifient la ligne ET la colonne ; les totaux s'obtiennent en additionnant."],
- cond:["Probabilité conditionnelle","$P_A(B)$ : probabilité de $B$ <b>sachant</b> $A$. Dans un tableau : $P_A(B)=\\dfrac{\\text{effectif de }A\\cap B}{\\text{effectif de }A}$. L'univers devient $A$."],
+ cond:["Probabilité conditionnelle","$P_A(B)$ : probabilité de $B$ <b>sachant</b> $A$. Dans un tableau : $P_A(B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(A)}$. L'univers devient $A$."],
  mult:["Formule des probabilités composées","$P(A\\cap B)=P(A)\\times P_A(B)$ : on multiplie le long de la branche."],
  totales:["Probabilités totales","$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$ : on additionne toutes les branches qui mènent à $B$."],
  inverse:["Retourner le conditionnement","$P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : on divise la branche qui nous intéresse par le total de $B$."],
@@ -415,15 +419,16 @@ function incompat(a,b){return a.grp&&a.grp===b.grp;}
 function clueEv(cl){return {k:"I",t:cl.ev,f:s=>cl.S.includes(s[cl.attr])};}
 
 /* ---------- figures ---------- */
-function venn(A,B,a,b,ab,n,opt){
- opt=opt||{};
- const out=n-(a+b-ab);
- const lab=(x)=>opt.hide&&opt.hide.includes(x)?"?":x;
- return `<svg class="venn" viewBox="0 0 320 180"><rect x="4" y="4" width="312" height="172" rx="10" class="vu"/>
+function venn(A,B,a,b,ab,n){
+ const out=n-(a+b-ab),id="vc"+(Math.random()*1e9|0);
+ return `<svg class="venn" viewBox="0 0 320 196"><defs><clipPath id="${id}"><circle cx="125" cy="92" r="64"/></clipPath></defs><rect x="4" y="4" width="312" height="188" rx="10" class="vu"/>
  <circle cx="125" cy="92" r="64" class="va"/><circle cx="195" cy="92" r="64" class="vb"/>
- <text x="70" y="34" class="vl">${A}</text><text x="250" y="34" class="vl">${B}</text>
- <text x="95" y="99" class="vn">${lab(a-ab)}</text><text x="160" y="99" class="vn">${lab(ab)}</text><text x="225" y="99" class="vn">${lab(b-ab)}</text>
- <text x="290" y="166" class="vn vs">${lab(out)}</text></svg>`;
+ <circle cx="195" cy="92" r="64" clip-path="url(#${id})" class="vi"/>
+ <text x="62" y="34" class="vl">${A}</text><text x="248" y="34" class="vl">${B}</text>
+ <text x="95" y="99" class="vn">${a-ab}</text><text x="160" y="99" class="vn">${ab}</text><text x="225" y="99" class="vn">${b-ab}</text>
+ <text x="96" y="114" class="vs2">${A} seul</text><text x="160" y="114" class="vs2">${A} et ${B}</text><text x="225" y="114" class="vs2">${B} seul</text>
+ <text x="300" y="182" class="vn vr">${out}</text><text x="252" y="182" class="vs2 vr">ni l'un ni l'autre :</text></svg>
+ <div class="vleg">Chaque nombre compte les suspects d'<b>une seule zone</b>. La zone grisée, c'est $${A}\\cap ${B}$ : ces suspects sont dans les <b>deux</b> cercles. Donc $\\text{Card}(${A})=${a-ab}+${ab}$ et $\\text{Card}(${B})=${ab}+${b-ab}$.</div>`;
 }
 // tableau : lignes / colonnes ; cells[i][j] nombres (null = case à remplir, avec indice d'entrée)
 function table(rows,cols,cells,opt){
@@ -451,10 +456,13 @@ function tree(L1,L2){
 /* ---------- outils pour les questions ---------- */
 function trap(v,msg){return {v:typeof v==="number"?v:val(v),msg};}
 const totMsg=(n,N0)=>`Attention au total : il ne reste que <b>${n}</b> suspects sur le tableau. Les ${N0-n} innocenté·es ne comptent plus.`;
+// les questions sur le tableau portent TOUJOURS sur les suspects restants (cartes encore visibles)
 function pool(ctx,min){
- if(ctx.rem.length>=min)return {set:ctx.rem,txt:`les ${ctx.rem.length} suspects restants`,un:"un des suspects restants",N:ctx.rem.length,isRem:true};
- return {set:ctx.all,txt:`les ${ctx.all.length} villageois du registre (innocenté·es compris)`,un:"un villageois du registre",N:ctx.all.length,isRem:false};
+ const n=ctx.rem.length;if(n<Math.max(3,min||3))return null;
+ return {set:ctx.rem,txt:`les ${n} suspects restants`,un:`un des ${n} suspects restants`,N:n,isRem:true};
 }
+// rappel des cardinaux (univers = suspects restants)
+function cardLine(n,parts){return `Ici, l'univers $\\Omega$ est formé des ${n} suspects restants : $\\text{Card}(\\Omega)=${n}$`+parts.map(([k,v])=>`, $\\text{Card}(${k})=${v}$`).join("")+". ";}
 // choisir 2 événements compatibles avec intersection non vide, réunion < n
 function pairCompat(r,set,lv,needUnionLtN){
  const n=set.length;const res=[];
@@ -491,7 +499,7 @@ G.hasard=ctx=>{
  const n=ctx.rem.length, N0=ctx.N0;
  const q={notion:"equi",kind:"num",ans:F(1,n),
   prompt:`On désigne <b>au hasard</b> un des ${n} suspects restants. Quelle est la probabilité de désigner le Loup&nbsp;?`,
-  traps:[],corr:`Un seul suspect est le Loup, parmi ${n} restants : $P=${texFR(1,n)}${decS(F(1,n))?"="+texD(F(1,n)):""}$.`};
+  traps:[],corr:cardLine(n,[["L",1]])+`Un seul suspect est le Loup, parmi ${n} restants : $P=${texFR(1,n)}${decS(F(1,n))?"="+texD(F(1,n)):""}$.`};
  if(N0!==n)q.traps.push(trap(F(1,N0),totMsg(n,N0)));
  q.traps.push(trap(F(n-1,n),"Ça, c'est la probabilité de <b>ne pas</b> désigner le Loup."));
  return q;
@@ -501,7 +509,7 @@ G.contraireLoup=ctx=>{
  const q={notion:"contraire",kind:"num",ans:F(n-1,n),
   prompt:`On désigne au hasard un des ${n} suspects restants. Quelle est la probabilité de désigner un <b>innocent</b> (de ne pas tomber sur le Loup)&nbsp;?`,
   traps:[trap(F(1,n),"C'est la probabilité de désigner le Loup. On veut l'événement <b>contraire</b>.")],
-  corr:`Événement contraire : $1-${texFR(1,n)}=${texFR(n-1,n)}$.`};
+  corr:cardLine(n,[])+`Événement contraire : $1-${texFR(1,n)}=${texFR(n-1,n)}$.`};
  if(N0!==n)q.traps.push(trap(F(N0-1,N0),totMsg(n,N0)));
  return q;
 };
@@ -510,24 +518,24 @@ G.indice=ctx=>{
  const q={notion:"equi",kind:"num",ans:F(k,n),hl:ctx.lv===0?ctx.rem.filter(e.f).map(s=>s.id):null,
   prompt:`Selma est formelle : le Loup <b>${cl.ev}</b>. Avant de retourner les cartes : on choisit au hasard un des ${n} suspects restants. Quelle est la probabilité qu'il ${cl.ev}&nbsp;?`,
   traps:[trap(F(n-k,n),`C'est l'inverse : tu as compté les suspects qui <b>ne vérifient pas</b> l'indice.`)],
-  corr:`${k} suspects sur ${n} ${cl.ev.replace(/^(porte|habite|est|était|travaille|tient|exerce|n'|ne )/,"$1")} : $P=${texFR(k,n)}${F(k,n).d!==n?"="+texF(F(k,n)):""}$. Ce sont eux qui restent sur le tableau.`};
+  corr:cardLine(n,[])+`${k} suspects sur ${n} ${cl.ev.replace(/^(porte|habite|est|était|travaille|tient|exerce|n'|ne )/,"$1")} : $P=${texFR(k,n)}${F(k,n).d!==n?"="+texF(F(k,n)):""}$. Ce sont eux qui restent sur le tableau.`};
  if(N0!==n&&!eq(F(k,N0),F(k,n)))q.traps.push(trap(F(k,N0),totMsg(n,N0)));
  return q;
 };
 G.indiceApres=ctx=>G.hasard(ctx);
 G.contraire=ctx=>{
- const P=pool(ctx,4),o=oneEv(ctx.r,P.set,ctx.lv,ctx.clue?[]:[]);
+ const P=pool(ctx,3);if(!P)return G.contraireLoup(ctx);const o=oneEv(ctx.r,P.set,ctx.lv,[]);
  if(!o)return G.contraireLoup(ctx);
  const {e,k}=o,n=P.N;
  const q={notion:"contraire",kind:"num",ans:F(n-k,n),hl:ctx.lv===0&&P.isRem?P.set.filter(e.f).map(s=>s.id):null,
   prompt:`On choisit au hasard ${P.un}. On note $${e.k}$ l'événement « il ${e.t} ». Calcule $P(\\overline{${e.k}})$, la probabilité qu'il ${e.n}.`,
   traps:[trap(F(k,n),`Ça, c'est $P(${e.k})$. L'événement $\\overline{${e.k}}$ est son <b>contraire</b>.`)],
-  corr:`$P(${e.k})=${texFR(k,n)}$ donc $P(\\overline{${e.k}})=1-${texFR(k,n)}=${texFR(n-k,n)}$.`};
+  corr:cardLine(n,[[e.k,k]])+`$P(${e.k})=${texFR(k,n)}$ donc $P(\\overline{${e.k}})=1-${texFR(k,n)}=${texFR(n-k,n)}$.`};
  if(P.isRem&&ctx.N0!==n)q.traps.push(trap(F(n-k,ctx.N0),totMsg(n,ctx.N0)));
  return q;
 };
 G.incompatQ=ctx=>{
- const r=ctx.r,P=pool(ctx,6),set=P.set,n=P.N;
+ const r=ctx.r,P=pool(ctx,3);if(!P)return G.contraire(ctx);const set=P.set,n=P.N;
  const inc=r()<0.5?pairIncompat(r,set):null, com=inc?null:pairCompat(r,set,ctx.lv,false);
  const p=inc||com||pairIncompat(r,set);
  if(!p)return G.contraire(ctx);
@@ -540,20 +548,20 @@ G.incompatQ=ctx=>{
   corr:isInc?`Aucun suspect ne peut ${p.a.t.startsWith("habite")?"habiter deux quartiers":"porter à la fois un chapeau et un bonnet"} : $${p.a.k}\\cap ${p.b.k}=\\varnothing$, les événements sont <b>incompatibles</b>.`:`${ex?ex.nom:"Au moins un suspect"} vérifie $${p.a.k}$ et $${p.b.k}$ : $${p.a.k}\\cap ${p.b.k}\\neq\\varnothing$, ils ne sont <b>pas</b> incompatibles.`};
 };
 G.unionIncompat=ctx=>{
- const r=ctx.r,P=pool(ctx,6),p=pairIncompat(r,P.set);
- if(!p)return G.unionVenn(ctx);
+ const r=ctx.r,P=pool(ctx,3);if(!P)return null;const p=pairIncompat(r,P.set);
+ if(!p)return null;
  const n=P.N;
  const q={notion:"incompat",kind:"num",ans:F(p.na+p.nb,n),
   prompt:`On choisit au hasard ${P.un}. Quelle est la probabilité qu'il ${p.a.t} <b>ou</b> qu'il ${p.b.t}&nbsp;? (Ces deux événements sont incompatibles.)`,
   traps:[trap(F(p.na*p.nb,n*n),"Pour « ou » avec des événements incompatibles, on <b>additionne</b> les probabilités, on ne les multiplie pas."),
    trap(F(Math.max(p.na,p.nb),n),"Il faut compter les suspects des <b>deux</b> groupes.")],
-  corr:`Incompatibles : $P(${p.a.k}\\cup ${p.b.k})=P(${p.a.k})+P(${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}=${texFR(p.na+p.nb,n)}$.`};
+  corr:cardLine(n,[[p.a.k,p.na],[p.b.k,p.nb]])+`Incompatibles : $P(${p.a.k}\\cup ${p.b.k})=P(${p.a.k})+P(${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}=${texFR(p.na+p.nb,n)}$.`};
  if(P.isRem&&ctx.N0!==n)q.traps.push(trap(F(p.na+p.nb,ctx.N0),totMsg(n,ctx.N0)));
  return q;
 };
-function vennVis(p,n,lv,show){return lv<2||show?venn(p.a.k,p.b.k,p.na,p.nb,p.nab,n):"";}
+function vennVis(p,n,lv,show){return lv<2||show?T(venn(p.a.k,p.b.k,p.na,p.nb,p.nab,n)):"";}
 G.unionVenn=ctx=>{
- const P=pool(ctx,8),p=pairCompat(ctx.r,P.set,ctx.lv,true);
+ const P=pool(ctx,3);if(!P)return null;const p=pairCompat(ctx.r,P.set,ctx.lv,true);
  if(!p)return G.unionIncompat(ctx);
  const n=P.N;
  const q={notion:"union",kind:"num",ans:F(p.u,n),visual:vennVis(p,n,ctx.lv),
@@ -561,13 +569,13 @@ G.unionVenn=ctx=>{
   traps:[trap(F(p.na+p.nb,n),`Les ${p.nab} suspects qui vérifient les deux ont été comptés <b>deux fois</b> : il faut retirer $P(${p.a.k}\\cap ${p.b.k})$.`),
    trap(F(p.nab,n),`Ça, c'est $P(${p.a.k}\\cap ${p.b.k})$ (les deux à la fois). « Ou » veut dire <b>au moins un</b> des deux.`),
    trap(F(n-p.u,n),"C'est la probabilité de n'avoir <b>aucun</b> des deux.")],
-  corr:`$P(${p.a.k}\\cup ${p.b.k})=P(${p.a.k})+P(${p.b.k})-P(${p.a.k}\\cap ${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}-${texFR(p.nab,n)}=${texFR(p.u,n)}$.`};
+  corr:cardLine(n,[[p.a.k,p.na],[p.b.k,p.nb],[p.a.k+"\\cap "+p.b.k,p.nab]])+`$P(${p.a.k}\\cup ${p.b.k})=P(${p.a.k})+P(${p.b.k})-P(${p.a.k}\\cap ${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}-${texFR(p.nab,n)}=${texFR(p.u,n)}$.`};
  if(P.isRem&&ctx.N0!==n)q.traps.push(trap(F(p.u,ctx.N0),totMsg(n,ctx.N0)));
  if(P.isRem&&ctx.lv<2)q.hl=null;
  return q;
 };
 G.inter=ctx=>{
- const P=pool(ctx,8),p=pairCompat(ctx.r,P.set,ctx.lv,false);
+ const P=pool(ctx,3);if(!P)return G.contraire(ctx);const p=pairCompat(ctx.r,P.set,ctx.lv,false);
  if(!p)return G.contraire(ctx);
  const n=P.N;
  const q={notion:"inter",kind:"num",ans:F(p.nab,n),visual:vennVis(p,n,ctx.lv),
@@ -575,19 +583,19 @@ G.inter=ctx=>{
   traps:[trap(F(p.u,n),"Ça, c'est « ou » (la réunion). « Et » : les deux conditions <b>à la fois</b>."),
    trap(F(p.na*p.nb,n*n),"On ne multiplie pas ici : on compte les suspects qui vérifient les deux conditions."),
    trap(F(p.na+p.nb,n),"Il faut les suspects qui vérifient les deux à la fois, pas tous ceux d'un groupe ou de l'autre.")],
-  corr:`${p.nab} suspects vérifient les deux : $P(${p.a.k}\\cap ${p.b.k})=${texFR(p.nab,n)}$.`};
+  corr:cardLine(n,[[p.a.k+"\\cap "+p.b.k,p.nab]])+`${p.nab} suspects vérifient les deux : $P(${p.a.k}\\cap ${p.b.k})=${texFR(p.nab,n)}$.`};
  if(P.isRem&&ctx.N0!==n)q.traps.push(trap(F(p.nab,ctx.N0),totMsg(n,ctx.N0)));
  return q;
 };
 G.nini=ctx=>{
- const P=pool(ctx,8),p=pairCompat(ctx.r,P.set,ctx.lv,true);
+ const P=pool(ctx,3);if(!P)return G.contraire(ctx);const p=pairCompat(ctx.r,P.set,ctx.lv,true);
  if(!p)return G.contraire(ctx);
  const n=P.N;
  return {notion:"union",kind:"num",ans:F(n-p.u,n),visual:vennVis(p,n,ctx.lv),
   prompt:`On choisit au hasard ${P.un}. $${p.a.k}$ : « il ${p.a.t} », $${p.b.k}$ : « il ${p.b.t} ». Quelle est la probabilité qu'il ne vérifie <b>ni</b> $${p.a.k}$ <b>ni</b> $${p.b.k}$, c'est-à-dire qu'il ${p.a.n} et qu'il ${p.b.n}&nbsp;?`,
   traps:[trap(F(p.u,n),"Ça, c'est « au moins un des deux ». On veut l'événement <b>contraire</b>."),
    trap(F(Math.max(0,n-p.na-p.nb),n),`Tu as retiré deux fois les ${p.nab} suspects qui vérifient les deux.`)],
-  corr:`$P(${p.a.k}\\cup ${p.b.k})=${texFR(p.u,n)}$, donc « ni l'un ni l'autre » : $1-${texFR(p.u,n)}=${texFR(n-p.u,n)}$.`};
+  corr:cardLine(n,[[p.a.k,p.na],[p.b.k,p.nb],[p.a.k+"\\cap "+p.b.k,p.nab]])+`$P(${p.a.k}\\cup ${p.b.k})=${texFR(p.u,n)}$, donc « ni l'un ni l'autre » : $1-${texFR(p.u,n)}=${texFR(n-p.u,n)}$.`};
 };
 G.select=ctx=>{
  const p=pairCompat(ctx.r,ctx.rem,ctx.lv,true);
@@ -655,13 +663,13 @@ G.arbreAvecFill=ctx=>{
   corr:`1er soir : $P(M)=${texFR(a,v)}$, $P(P)=${texFR(b,v)}$. Avec remise, le 2e soir a les mêmes probabilités sur chaque branche.`};
 };
 G.arbreSans=ctx=>{
- const r=ctx.r,P=pool(ctx,6),set=P.set,n=P.N;
+ const r=ctx.r,P=pool(ctx,3);if(!P)return null;const set=P.set,n=P.N;
  const opts=[];
  for(const e of EVS){const k=cnt(set,e.f);if(k>=2&&n-k>=2)opts.push({e,k});}
  const t=P.isRem&&n<=12&&r()<0.3?"loup":pick(r,["deux","aucun","auMoins"]);
  const intro=`La Maire convoque deux suspects pour un interrogatoire : elle tire au sort un premier nom parmi ${P.txt}, puis un second parmi ceux qui restent (on n'interroge pas deux fois la même personne : tirage <b>sans remise</b>).`;
  if(t==="loup"||!opts.length){
-  const m=ctx.rem.length;
+  const m=ctx.rem.length;if(m<3)return null;
   return {notion:"arbreSans",kind:"num",ans:F(2,m),visual:ctx.lv<2?tree([["L",texFR(1,m)],["\\overline{L}",texFR(m-1,m)]],[[["L","0"],["\\overline{L}","1"]],[["L",texFR(1,m-1)],["\\overline{L}",texFR(m-2,m-1)]]]):"",
    prompt:`La Maire tire au sort deux suspects parmi les ${m} restants, l'un après l'autre et sans remise. Quelle est la probabilité que le Loup ($L$) soit l'un des deux interrogés&nbsp;?`,
    traps:[trap(F(1,m),"Il y a deux chemins où le Loup est interrogé : au 1er tirage, ou au 2e."),trap(F(1,m*(m-1)),"Le long d'une branche on multiplie, mais il faut ensuite additionner les deux chemins.")],
@@ -687,7 +695,7 @@ G.arbreSans=ctx=>{
 };
 /* ----- tableau à double entrée (2de) ----- */
 function tabData(ctx,min,needU){
- const P=pool(ctx,min||8),r=ctx.r,set=P.set,n=P.N;
+ const P=pool(ctx,min||4);if(!P)return null;const r=ctx.r,set=P.set,n=P.N;
  const p=pairCompat(r,set,ctx.lv,!!needU);if(!p)return null;
  const a=p.na,b=p.nb,ab=p.nab;
  const cells=[[ab,a-ab,a],[b-ab,n-a-b+ab,n-a],[b,n-b,n]];
@@ -699,7 +707,7 @@ function tabHtml(d,blank){
  return table(d.rows.map(T),d.cols.map(T),c);
 }
 G.tableFill=ctx=>{
- const d=tabData(ctx,8);if(!d)return G.unionVenn(ctx);
+ const d=tabData(ctx,4);if(!d)return G.unionVenn(ctx);
  const r=ctx.r;
  const cand=[[0,1],[1,0],[1,1],[2,0],[2,1],[0,2],[1,2]];
  const nb=ctx.lv===0?2:ctx.lv===1?3:4;
@@ -711,20 +719,20 @@ G.tableFill=ctx=>{
   corr:"Tableau complet :<br>"+tabHtml(d,null)};
 };
 G.tabInter=ctx=>{
- const d=tabData(ctx,8);if(!d)return G.inter(ctx);
+ const d=tabData(ctx,4);if(!d)return G.inter(ctx);
  const {p,n}=d;
  return {notion:"inter",kind:"num",ans:F(p.nab,n),visual:tabHtml(d,null),
   prompt:`On choisit au hasard ${d.P.un}. Calcule $P(${p.a.k}\\cap ${p.b.k})$.`,
   traps:[trap(F(p.nab,p.na),`Ça, c'est $P_{${p.a.k}}(${p.b.k})$ (on a divisé par le total de $${p.a.k}$). Ici l'univers est tout le tableau : on divise par ${n}.`),trap(F(p.na+p.nb-p.nab,n),"Ça, c'est la réunion « ou »."),trap(F(p.na*p.nb,n*n),"On lit l'effectif de la case commune, on ne multiplie pas.")],
-  corr:`Case $${p.a.k}\\cap ${p.b.k}$ : ${p.nab} sur ${n}, donc $${texFR(p.nab,n)}$.`};
+  corr:cardLine(n,[[p.a.k+"\\cap "+p.b.k,p.nab]])+`Case $${p.a.k}\\cap ${p.b.k}$ : ${p.nab} sur ${n}, donc $${texFR(p.nab,n)}$.`};
 };
 G.tabUnion=ctx=>{
- const d=tabData(ctx,8,true);if(!d)return G.unionVenn(ctx);
+ const d=tabData(ctx,4,true);if(!d)return G.unionVenn(ctx);
  const {p,n}=d;
  return {notion:"union",kind:"num",ans:F(p.u,n),visual:tabHtml(d,null),
   prompt:`On choisit au hasard ${d.P.un}. Calcule $P(${p.a.k}\\cup ${p.b.k})$.`,
   traps:[trap(F(p.na+p.nb,n),`La case $${p.a.k}\\cap ${p.b.k}$ (${p.nab}) a été comptée deux fois.`),trap(F(p.nab,n),"Ça, c'est l'intersection « et »."),trap(F(n-p.u,n),"C'est la case « ni l'un ni l'autre ».")],
-  corr:`$P(${p.a.k}\\cup ${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}-${texFR(p.nab,n)}=${texFR(p.u,n)}$ (ou : ${n}−${n-p.u} = ${p.u} suspects).`};
+  corr:cardLine(n,[[p.a.k,p.na],[p.b.k,p.nb],[p.a.k+"\\cap "+p.b.k,p.nab]])+`$P(${p.a.k}\\cup ${p.b.k})=${texFR(p.na,n)}+${texFR(p.nb,n)}-${texFR(p.nab,n)}=${texFR(p.u,n)}$ (ou : ${n}−${n-p.u} = ${p.u} suspects).`};
 };
 function condQ(d,inv,lv){
  const {p,n}=d;
@@ -733,10 +741,10 @@ function condQ(d,inv,lv){
  return {notion:"cond",kind:"num",ans:F(nab,na),visual:tabHtml(d,null),
   prompt:`On choisit au hasard ${d.P.un}. `+not,
   traps:[trap(F(nab,n),`Ça, c'est $P(${A.k}\\cap ${B.k})$. « Sachant que » : l'univers se réduit aux ${na} suspects qui ${A.t}.`),trap(F(nab,nb),`Ça, c'est $P_{${B.k}}(${A.k})$ : tu as divisé par le total de $${B.k}$ au lieu de celui de $${A.k}$.`),trap(F(nb,n),`Ça, c'est $P(${B.k})$, sans tenir compte de la condition.`)],
-  corr:`On ne garde que les ${na} suspects qui ${A.t} ; parmi eux, ${nab} ${B.t} : $P_{${A.k}}(${B.k})=${texFR(nab,na)}${F(nab,na).d!==na?"="+texF(F(nab,na)):""}$.`};
+  corr:cardLine(n,[[A.k,na],[A.k+"\\cap "+B.k,nab]])+`On ne garde que les ${na} suspects qui ${A.t} ; parmi eux, ${nab} ${B.t} : $P_{${A.k}}(${B.k})=${texFR(nab,na)}${F(nab,na).d!==na?"="+texF(F(nab,na)):""}$.`};
 }
-G.condTab=ctx=>{const d=tabData(ctx,8);if(!d)return G.unionVenn(ctx);return condQ(d,false,ctx.lv);};
-G.condTabInv=ctx=>{const d=tabData(ctx,8);if(!d)return G.unionVenn(ctx);return condQ(d,true,ctx.lv);};
+G.condTab=ctx=>{const d=tabData(ctx,4);if(!d)return G.unionVenn(ctx);return condQ(d,false,ctx.lv);};
+G.condTabInv=ctx=>{const d=tabData(ctx,4);if(!d)return G.unionVenn(ctx);return condQ(d,true,ctx.lv);};
 G.condIndice=ctx=>{
  const cl=ctx.clue,e=clueEv(cl),rem=ctx.rem,A=rem.filter(e.f),na=A.length;
  const opts=EVS.filter(b=>{const k=cnt(A,b.f);return k>0&&k<na&&!(cl.attr==="q"&&b.grp==="q")&&!(cl.attr==="hat"&&b.grp==="hat");});
@@ -745,7 +753,7 @@ G.condIndice=ctx=>{
  return {notion:"cond",kind:"num",ans:F(nab,na),hl:ctx.lv===0?A.map(s=>s.id):null,
   prompt:`Selma est formelle : le Loup <b>${cl.ev}</b>. Sachant cela, quelle est la probabilité qu'il ${B.t}&nbsp;?${ctx.lv>0?` (On note $I$ : « ${cl.ev} » ; on cherche $P_I(${B.k})$.)`:""}`,
   traps:[trap(F(nb,n),`Tu as compté sur les ${n} suspects. « Sachant que » : on ne garde que les ${na} suspects qui ${cl.ev}.`),trap(F(nab,n),`Ça, c'est $P(I\\cap ${B.k})$ : il faut diviser par ${na}, le nombre de suspects qui ${cl.ev}.`),trap(F(nab,nb),`Tu as divisé par le nombre de suspects qui ${B.t} : c'est $P_{${B.k}}(I)$.`)],
-  corr:`L'indice réduit l'univers aux ${na} suspects qui ${cl.ev}. Parmi eux, ${nab} ${B.t} : $${texFR(nab,na)}${F(nab,na).d!==na?"="+texF(F(nab,na)):""}$.`};
+  corr:cardLine(n,[["I",na],["I\\cap "+B.k,nab]])+`L'indice réduit l'univers aux ${na} suspects qui ${cl.ev}. Parmi eux, ${nab} ${B.t} : $${texFR(nab,na)}${F(nab,na).d!==na?"="+texF(F(nab,na)):""}$.`};
 };
 /* ----- pourcentages, arbres conditionnels ----- */
 function pctTriple(r,lv){
@@ -813,7 +821,7 @@ G.arbreCond=ctx=>{
   corr:`$P(${th.B})=P(${th.A}\\cap ${th.B})+P(\\overline{${th.A}}\\cap ${th.B})=${texD(pa)}\\times${texD(pb)}+${texD(na)}\\times${texD(pc)}=${texD(i1)}+${texD(i2)}=${texD(tot)}$.`};
 };
 G.sansRemiseCond=ctx=>{
- const r=ctx.r,P=pool(ctx,6),set=P.set,n=P.N;
+ const r=ctx.r,P=pool(ctx,3);if(!P)return null;const set=P.set,n=P.N;
  const opts=[];for(const e of EVS){const k=cnt(set,e.f);if(k>=2&&n-k>=1)opts.push({e,k});}
  if(!opts.length)return G.arbreSans(ctx);
  const {e,k}=pick(r,opts);
@@ -881,15 +889,18 @@ G.selma=ctx=>(ctx.r()<0.5?G.flairInter:G.flairTotal)(Object.assign({},ctx,{theme
 /* ---------- plan des nuits ---------- */
 // "a|b" : a pour Apprenti·e et Inspecteur·rice, b pour Fin limier
 const PLAN={
- "3e":{longue:[["indice","hasard","contraireLoup","contraire"],["indice","indiceApres","incompatQ","unionIncompat"],["indice","select|inter","unionVenn","nini"],["indice","formuleUnion","unionVenn","inter"],["indice","arbreAvecFill|arbreAvec","arbreAvec","arbreSans"],["indice","arbreSans","arbreSans","unionVenn"],["indice","nini","arbreAvec","formuleUnion"],["indice","unionVenn","arbreSans","formuleUnion"]],
-       courte:[["indice","contraireLoup","contraire"],["indice","incompatQ","unionIncompat"],["indice","unionVenn","nini"],["indice","arbreAvec","arbreSans"],["indice","unionVenn","arbreSans","formuleUnion"]]},
- "2de":{longue:[["indice","hasard","unionVenn","contraire"],["indice","tableFill","tabInter","tabUnion"],["condIndice","condTab","condTabInv","tabPct"],["condIndice","arbreCondFill|arbreCond","tabPct","sansRemiseCond"],["condIndice","flairInter","flairTotal","selma"],["condIndice","flairTotal","sansRemiseCond","flairInv"],["condIndice","condTab","flairInv","arbreCond"],["condIndice","condTab","flairTotal","sansRemiseCond"]],
-       courte:[["indice","unionVenn","contraire"],["indice","tableFill","condTab"],["condIndice","tabPct","arbreCondFill|arbreCond"],["condIndice","flairInter","flairTotal"],["condIndice","condTab","flairInv","sansRemiseCond"]]},
+ "3e":{longue:[["indice","hasard","contraireLoup","contraire"],["indice","indiceApres","incompatQ","unionIncompat"],["indice","select|inter","unionVenn","nini"],["indice","formuleUnion","unionVenn","inter"],["indice","arbreAvecFill|arbreAvec","arbreAvec","arbreSans"],["indice","arbreSans","arbreSans","unionVenn"],["indice","arbreAvec","formuleUnion","arbreAvec"],["indice","arbreAvec","formuleUnion","arbreAvec"]],
+       courte:[["indice","contraireLoup","contraire"],["indice","incompatQ","unionIncompat"],["indice","unionVenn","nini"],["indice","arbreAvec","arbreSans"],["indice","arbreAvec","formuleUnion","arbreAvec"]]},
+ "2de":{longue:[["indice","hasard","unionVenn","contraire"],["indice","tableFill","tabInter","tabUnion"],["condIndice","condTab","condTabInv","tabPct"],["condIndice","arbreCondFill|arbreCond","tabPct","sansRemiseCond"],["condIndice","flairInter","flairTotal","selma"],["condIndice","flairTotal","sansRemiseCond","flairInv"],["condIndice","tabPct","flairInv","arbreCond"],["indice","tabPct","flairTotal","arbreCond"]],
+       courte:[["indice","unionVenn","contraire"],["indice","tableFill","condTab"],["condIndice","tabPct","arbreCondFill|arbreCond"],["condIndice","flairInter","flairTotal"],["indice","tabPct","flairInv","arbreCond"]]},
 };
 function plan(cl,ver,night,lv){return PLAN[cl][ver][night-1].map(x=>x.includes("|")?x.split("|")[lv===2?1:0]:x);}
+const REPLI={"3e":["formuleUnion","arbreAvec"],"2de":["tabPct","arbreCond","flairTotal"]};
 function make(name,ctx){
  const g=G[name]||G.hasard;
- const q=g(ctx);q.gen=name;
+ let q=g(ctx);
+ if(!q)for(const f of shuffle(ctx.r,REPLI[ctx.cl]||REPLI["3e"])){q=G[f](ctx);if(q)break;}
+ q.gen=name;
  if(q.traps&&q.kind==="num")q.traps=q.traps.filter(t=>Math.abs(t.v-val(q.ans))>1e-9&&isFinite(t.v));
  if(ctx.theme&&q.prompt)q.theme=ctx.theme;
  return q;
@@ -1671,7 +1682,7 @@ var TX={
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 1 · 30/11/2026";
+const VERSION="Version 2 · 30/11/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
@@ -2159,17 +2170,43 @@ function accueil(){
  <h2>4. Niveau</h2><div class="opts">${[0,1,2].map(i=>opt("lv",i,`${NIVN[i]} ×${PR.fmt(COEF[i])}<small>${lan(MAXL[i])} · ${NIVD[i]}</small>`)).join("")}</div>
  <p><label><input type="checkbox" id="cAide" ${calcPref()?"checked":""}> Afficher la calculatrice dans chaque question</label></p>
  <div class="row"><button class="b pri" id="go" style="font-size:19px">🐺 Commencer l'enquête</button>${saved&&saved.cl?`<button class="b or" id="resume">▶ Reprendre (${saved.phase?"Jour":"Nuit"} ${saved.night}, ${saved.cl}, ${NIVN[saved.lv]})</button>`:""}</div>
- <div class="row"><button class="b" id="code">🔑 J'ai un code de reprise</button><button class="b" id="gal">🗂 Galerie des masques</button><button class="b" id="rintro">🎬 Revoir l'intro</button><a class="b" href="../jeu.html">← Retour aux jeux</a></div>
+ <div class="row"><button class="b" id="code">🔑 J'ai un code de reprise</button><button class="b" id="rules">📜 Règles du jeu</button><button class="b" id="gal">🗂 Galerie des masques</button><button class="b" id="rintro">🎬 Revoir l'intro</button><a class="b" href="../jeu.html">← Retour aux jeux</a></div>
  <p class="mention">Ambiance librement inspirée des <i>Loups-garous de Thiercelieux</i> et d'<i>Among Us</i>. Village, personnages et dialogues originaux ; personne n'est blessé dans ce village.</p>
  <p class="ver">${VERSION}</p>`);
  const notions=()=>{$("notions").innerHTML=`<b>Notions abordées (${sel.cl})</b><ul>${NOTIONS_CL[sel.cl].map(x=>`<li>${PR.T(x)}</li>`).join("")}</ul>`;};
  notions();
  $("box").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel[k]=k==="lv"?+b.dataset.v:b.dataset.v;$("box").querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.classList.toggle("on",x===b));if(k==="cl"){LS.set("loupProbaville_classe",sel.cl);notions();}SND.resume();SND.sfx("clic");});
  $("cAide").onchange=e=>LS.set("loupProbaville_calcAide",e.target.checked?"1":"0");
- $("go").onclick=()=>start(newState(sel.cl,sel.lv,sel.ver,sel.look),!LS.get("loupProbaville_intro"));
+ $("go").onclick=()=>regles(()=>start(newState(sel.cl,sel.lv,sel.ver,sel.look),!LS.get("loupProbaville_intro")),"🐺 J'ai compris, on commence !");
  if($("resume"))$("resume").onclick=()=>{const st=Object.assign(newState(saved.cl,saved.lv,saved.ver,saved.look),saved);st.reprises=(st.reprises||0)+1;start(st,false);};
- $("code").onclick=codeDialog;$("gal").onclick=()=>galerie(accueil);
+ $("code").onclick=codeDialog;$("rules").onclick=()=>regles(accueil);$("gal").onclick=()=>galerie(accueil);
  $("rintro").onclick=async()=>{hideOvl();SND.resume();const keep=S;await intro();if(!keep){S=null;V=null;}accueil();};
+}
+function regles(next,label){
+ const ic=k=>`<img src="${ART.iconImg(k)}" alt="">`;
+ const ver=S?S.ver:sel.ver;
+ showOvl(`<h1>Règles de l'enquête</h1>
+ <ol class="regles">
+ <li><b>Le but :</b> démasquer le Loup avant la pleine lune (5 nuits en partie courte, 8 en partie longue).</li>
+ <li><b>Chaque nuit</b>, Selma observe le Loup et donne un <b>indice certain</b> (par exemple « le Loup porte une écharpe »). Les cartes des suspects qui ne correspondent pas se retournent : ils sont <b>innocentés</b>.</li>
+ <li><b>On ne compte que les suspects restants</b>, c'est-à-dire les cartes encore face visible. Les cartes retournées ne comptent plus. Quand une question parle d'autre chose (le registre de tout Probaville, les volontaires de la garde, Flair…), l'énoncé donne lui-même ses nombres.</li>
+ <li><b>Pour lire une carte, seules les petites icônes font foi.</b> Le portrait n'est qu'une illustration : un voile, un chignon ou une coiffure ne sont <b>pas</b> des couvre-chefs. Pas d'icône = le suspect n'a pas cet accessoire.
+  <table class="icotab">
+  <tr><td><span class="qt">Moulin</span> <span class="qt">Port</span> <span class="qt">Halle</span> <span class="qt">Colline</span></td><td>le quartier où habite le suspect (symboles ${ART.QSYM.join(" ")} dans les coins)</td></tr>
+  <tr><td>${ic("echarpe")}</td><td>porte une écharpe</td></tr>
+  <tr><td>${ic("lanterne")}</td><td>porte une lanterne</td></tr>
+  <tr><td>${ic("chapeau")}</td><td>porte un chapeau</td></tr>
+  <tr><td>${ic("bonnet")}</td><td>porte un bonnet</td></tr>
+  <tr><td>${ic("veille")}</td><td>était à la veillée</td></tr>
+  </table></li>
+ <li><b>Répondre :</b> valeur exacte en fraction (3/4), en décimal (0,75) ou en pourcentage (75 %). ${PR.T("Rappel : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$, où $\\text{Card}(\\Omega)$ est le nombre de suspects restants.")}</li>
+ <li><b>3 essais par question.</b> Après 3 erreurs, le Loup frappe encore : une lanterne 🏮 s'éteint (3, 2 ou 1 lanterne selon le niveau) et la correction s'affiche. Plus de lanterne : le Loup s'enfuit.</li>
+ <li><b>Récompenses :</b> chaque bonne réponse libère des lucioles ✨ (davantage au premier essai ou en répondant vite) ; une nuit sans erreur rapporte une pièce à conviction 🔍.</li>
+ <li><b>Le conseil du village :</b> chaque jour, on peut attendre la nuit suivante ou, à partir du jour ${ver==="courte"?3:5}, sonner la cloche pour accuser un suspect. Bonne accusation : victoire anticipée. Mauvaise accusation : une lanterne s'éteint. Mélisse offre une tisane (rallume une lanterne) et une fiole (écarte un innocent), une fois chacune.</li>
+ <li><b>Sauvegarde :</b> la partie est gardée dans ce navigateur ; un code de reprise s'affiche chaque soir et dans la pause ⏸ pour continuer sur un autre ordinateur.</li>
+ </ol>
+ <div class="row"><button class="b pri" id="rGo" style="font-size:18px">${label||"↩ Retour"}</button></div>`);
+ $("rGo").onclick=()=>{SND.resume();next();};
 }
 function codeDialog(){
  showOvl(`<h1>Code de reprise</h1><p>Recopie le code noté à la fin d'une soirée ou dans la pause (il commence par <b>LP-</b>). Les tirets et les majuscules ne comptent pas ; O se lit 0, I et L se lisent 1.</p>
@@ -2192,9 +2229,9 @@ function pause(){
  showOvl(`<h1>Pause</h1><p style="text-align:center">${S.phase?"Jour":"Nuit"} ${S.night}/${nNights()} · ${S.cl} · ${NIVN[S.lv]} · partie ${S.ver}</p>
  <p style="text-align:center">Code de reprise (pour continuer sur un autre ordinateur, au début ${S.phase?"de ce jour":"de cette nuit"}) :<br><span class="code">${S.code}</span> <button class="b" data-copy="${S.code}">📋 Copier</button></p>
  <p style="text-align:center"><label><input type="checkbox" id="pAide" ${calcPref()?"checked":""}> Calculatrice dans chaque question</label></p>
- <div class="row"><button class="b pri" id="pGo">▶ Reprendre</button><button class="b" id="pQuit">← Quitter la partie</button><a class="b" href="../jeu.html">← Retour aux jeux</a></div>`);
+ <div class="row"><button class="b pri" id="pGo">▶ Reprendre</button><button class="b" id="pRules">📜 Règles</button><button class="b" id="pQuit">← Quitter la partie</button><a class="b" href="../jeu.html">← Retour aux jeux</a></div>`);
  $("pAide").onchange=e=>LS.set("loupProbaville_calcAide",e.target.checked?"1":"0");
- $("pGo").onclick=hideOvl;
+ $("pGo").onclick=hideOvl;$("pRules").onclick=()=>regles(pause);
  $("pQuit").onclick=()=>{quitFlag=true;hideOvl();S=null;V=null;cur=null;location.hash="";accueil();};
 }
 /* ---------------- lancement ---------------- */
