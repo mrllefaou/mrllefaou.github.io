@@ -89,6 +89,9 @@ body{min-height:100vh;background:linear-gradient(160deg,#20443a,#162a33 60%,#121
 .fb.mid{display:block;background:#fff8d6;color:#6a5410}
 .rap{display:none;margin:8px 0;padding:8px 12px;border-left:4px solid #4f9dd9;background:#eef6fd;border-radius:6px;font-size:14px;line-height:1.45}
 .rap.on{display:block}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px}.fr>span:last-child{padding:1px 3px 0}
+.rap .src{display:block;margin-top:4px;font-size:12px;color:#5b6a62}.rap a{color:#2a6a9a}
 .corr{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;border:2px dashed #2f8f5b;line-height:1.6}
 .tickets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tk{background:#fff;border:1px dashed #b8b0a0;border-radius:4px;padding:4px 8px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.08);min-width:64px;text-align:center}
@@ -108,16 +111,15 @@ body{min-height:100vh;background:linear-gradient(160deg,#20443a,#162a33 60%,#121
 .promo{background:#e2453a;color:#fff;border-radius:6px;padding:0 5px;font-size:12px;font-weight:700;margin-left:4px}
 .bilan{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0}
 .bilan div{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dotted #d8dcd8}
-.calc{position:fixed;right:16px;bottom:16px;width:250px;background:#2a3038;border-radius:16px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-.calc.on{display:block}
-.calc .scr{background:#c9e8cf;border-radius:8px;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace;text-align:right;margin-bottom:8px}
-.calc .scr input{width:100%;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;outline:none}
-.calc .scr .res{font-size:20px;font-weight:700;min-height:24px}
+.calc{background:#2a3038;border-radius:16px;padding:8px;max-width:300px;margin:6px 0 4px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.calc .scr{background:#c9e8cf;border-radius:8px;padding:6px 8px;font-family:"DejaVu Sans Mono",Consolas,monospace;text-align:right;margin-bottom:8px}
+.calc .scr input{width:100%;border:0;background:transparent;font:inherit;font-size:18px;text-align:right;outline:none}
+.calc .scr .res{font-size:21px;font-weight:700;min-height:26px}
 .calc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.calc button{font:inherit;font-size:16px;padding:7px 0;border:0;border-radius:7px;background:#4a525e;color:#fff;cursor:pointer}
+.calc button{font:inherit;font-size:16px;padding:6px 0;border:0;border-radius:8px;background:#4a525e;color:#fff;cursor:pointer}
 .calc button.o{background:#f2b632;color:#222}.calc button.e{background:#3fb36b}.calc button.c{background:#e2574c}
-.calc .hd{display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:6px}
-.calc .hd button{background:none;padding:0 4px;font-size:16px}
+.calc .small{color:#c8d0d6;margin-top:6px;font-size:12px}
+.calcbar{margin:6px 0 0}.calcbar .b{font-size:14px;padding:5px 10px}
 #ov{position:fixed;inset:0;background:rgba(10,20,24,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
 #ov[hidden]{display:none}
 #ov .box{background:#fffaf0;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -175,7 +177,6 @@ body{min-height:100vh;background:linear-gradient(160deg,#20443a,#162a33 60%,#121
  </div>
  <div id="pan"></div>
 </div>
-<div class="calc" id="calc"><div class="hd"><span>🧮 Calculatrice</span><button id="calcX" title="Fermer">✕</button></div><div class="scr"><input id="calcIn" autocomplete="off" aria-label="Calcul"><div class="res" id="calcRes"></div></div><div class="g" id="calcG"></div></div>
 <div id="ov" hidden><div class="box" id="ovBox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -213,30 +214,37 @@ function parse(str){
  return parseFloat(s);
 }
 /* ---------- notions : nom + rappel de cours ---------- */
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const Vi="V<sub>i</sub>",Vf="V<sub>f</sub>",VD="V<sub>D</sub>",VA="V<sub>A</sub>";
+/* Rappels de cours : formulations reprises des aide-mémoires du site
+   (« 3e » = maths/3eme-aide-memoire.html, « stmg » = maths/tstmg-aide-memoire.html) */
 const NOTIONS={
- pct:["Calculer un pourcentage d'une quantité","t % d'une quantité = quantité × t ÷ 100. Par exemple 10 % de 40 € = 40 × 10 ÷ 100 = 4 €."],
- remise:["Diminuer de t %","Diminuer de t % revient à multiplier par (1 − t/100). Par exemple −25 % : prix × 0,75."],
- hausse:["Augmenter de t %","Augmenter de t % revient à multiplier par (1 + t/100). Par exemple +10 % : prix × 1,1."],
- calcpct:["Calculer un pourcentage","Pourcentage = partie ÷ total × 100. Une remise ou une hausse en % se calcule toujours par rapport à la valeur de départ."],
- promo2e:["Promotion « 2e à −50 % »","« 2e à −50 % » : le 1er article est au prix normal, seul le 2e est à moitié prix."],
- offres:["Comparer des offres","Pour comparer deux promotions, on calcule le prix payé dans chaque cas, pour le même achat."],
- debat:["Pourcentages successifs","Deux remises successives ne s'additionnent pas : la 2e s'applique au prix déjà réduit."],
- moitie:["Retrouver le prix avant « moitié prix »","À moitié prix, on paie la moitié : le prix de départ est le double du prix payé."],
- coef:["Coefficient multiplicateur","Hausse de t % : CM = 1 + t/100. Baisse de t % : CM = 1 − t/100. Taux = (CM − 1) × 100."],
- taux:["Taux d'évolution","Taux d'évolution = (valeur d'arrivée − valeur de départ) ÷ valeur de départ × 100 = (CM − 1) × 100."],
- recip:["Évolution réciproque","Pour revenir à la valeur de départ, on divise par le coefficient : CM réciproque = 1 ÷ CM. Ce n'est pas le taux opposé !"],
- succ:["Évolutions successives","Pour des évolutions successives, on multiplie les coefficients : CM global = CM1 × CM2. Les taux ne s'additionnent pas."],
- effectif:["Effectifs","L'effectif d'une valeur est le nombre de fois où elle apparaît. Sur un diagramme en bâtons, c'est la hauteur du bâton."],
- frequence:["Fréquences","Fréquence = effectif ÷ effectif total. En pourcentage : × 100."],
- moyenne:["Moyenne","Moyenne = somme des valeurs ÷ nombre de valeurs."],
- mediane:["Médiane","On range les valeurs dans l'ordre croissant. Effectif impair : la valeur du milieu. Effectif pair : la moyenne des deux valeurs du milieu."],
- etendue:["Étendue","Étendue = plus grande valeur − plus petite valeur."],
- circulaire:["Diagramme circulaire","Angle du secteur = fréquence × 360°. Par exemple 25 % → 0,25 × 360 = 90°."],
- moypond:["Moyenne pondérée","Moyenne pondérée = (somme des valeurs × effectifs) ÷ effectif total."],
- ecc:["Effectifs cumulés croissants","L'ECC d'une valeur = nombre de valeurs inférieures ou égales à elle : on additionne les effectifs depuis le début."],
- fcc:["Fréquences cumulées croissantes","FCC = ECC ÷ effectif total. Sur la courbe des FCC, on part de la fréquence sur l'axe vertical et on lit la valeur sur l'axe horizontal."],
- histo:["Histogramme","Dans un histogramme à classes de même amplitude, la hauteur de chaque rectangle représente l'effectif de la classe."],
- dispersion:["Comparer deux séries","La moyenne ou la médiane indiquent un niveau ; l'étendue mesure la dispersion (l'écart entre extrêmes)."]
+ pct:["Prendre t % d'une quantité",`Prendre <i>t</i> % d'une quantité <i>Q</i>, c'est multiplier cette quantité <i>Q</i> par ${fr("<i>t</i>","100")}.`,"3e"],
+ remise:["Appliquer une diminution de t %",`Appliquer une diminution de <i>t</i> % sur une valeur initiale ${Vi}, c'est obtenir une valeur finale ${Vf} par le calcul : ${Vf} = ${Vi} − ${Vi} × ${fr("<i>t</i>","100")} = ${Vi} × (1 − ${fr("<i>t</i>","100")}).`,"3e"],
+ hausse:["Appliquer une augmentation de t %",`Appliquer une augmentation de <i>t</i> % sur une valeur initiale ${Vi}, c'est obtenir une valeur finale ${Vf} par le calcul : ${Vf} = ${Vi} + ${Vi} × ${fr("<i>t</i>","100")} = ${Vi} × (1 + ${fr("<i>t</i>","100")}).`,"3e"],
+ freqpct:["Fréquence en pourcentage",`La fréquence en pourcentage <i>f</i> d'apparition d'un caractère est le quotient : <i>f</i> = ${fr("effectif de la population portant le caractère","effectif total")} × 100.`,"3e"],
+ variation:["Variation relative (taux d'évolution)",`La variation relative (ou taux d'évolution) est <i>T</i> définie par <i>T</i> = ${fr("<i>t</i>","100")} et <i>T</i> = ${fr(Vf+" − "+Vi,Vi)}. Pour l'avoir en pourcentage : <i>t</i> = <i>T</i> × 100.`,"3e"],
+ calcpct:["Calculer un pourcentage",`La fréquence en pourcentage est le quotient ${fr("effectif portant le caractère","effectif total")} × 100.`,"3e"],
+ promo2e:["Promotion « 2e à −50 % »",`Seul le 2e article subit la diminution de 50 % : on applique la diminution au prix du 2e article (${Vf} = ${Vi} × (1 − ${fr("50","100")})), puis on ajoute le prix du 1er article.`,"3e"],
+ offres:["Comparer des offres",`Pour comparer deux offres, on calcule le prix payé dans chaque cas pour le même achat, en appliquant les diminutions : ${Vf} = ${Vi} × (1 − ${fr("<i>t</i>","100")}).`,"3e"],
+ debat:["Diminutions successives",`Appliquer une diminution de <i>t</i> % sur une valeur initiale ${Vi} donne ${Vf} = ${Vi} × (1 − ${fr("<i>t</i>","100")}). Une 2e diminution s'applique à cette nouvelle valeur ${Vf}, pas à ${Vi}.`,"3e"],
+ debat2:["Évolutions successives",`Évolutions successives : on multiplie les coefficients, CM<sub>global</sub> = CM<sub>1</sub> × CM<sub>2</sub> × … × CM<sub>n</sub>. Exemple : une hausse de 10 % suivie d'une baisse de 10 % donne 1,1 × 0,9 = 0,99, soit une baisse de 1 %.`,"stmg"],
+ moitie:["Retrouver le prix avant « moitié prix »",`Une diminution de 50 % donne ${Vf} = ${Vi} × (1 − ${fr("50","100")}) = ${Vi} × 0,5 : le prix payé est la moitié du prix de départ.`,"3e"],
+ coef:["Coefficient multiplicateur",`Coefficient multiplicateur : ${VA} = ${VD} × CM, avec CM = 1 + ${fr("<i>t</i>","100")} pour une hausse de <i>t</i> % et CM = 1 − ${fr("<i>t</i>","100")} pour une baisse de <i>t</i> %.`,"stmg"],
+ taux:["Taux d'évolution",`Taux d'évolution entre une valeur de départ ${VD} et une valeur d'arrivée ${VA} : <i>t</i> = ${fr(VA+" − "+VD,VD)}. Pour l'avoir en pourcentage, on multiplie par 100.`,"stmg"],
+ recip:["Évolution réciproque",`Évolution réciproque : pour revenir à la valeur de départ, CM' = ${fr("1","CM")}. On a ${VD} = ${fr(VA,"CM")}.`,"stmg"],
+ succ:["Évolutions successives",`Évolutions successives : on multiplie les coefficients, CM<sub>global</sub> = CM<sub>1</sub> × CM<sub>2</sub> × … × CM<sub>n</sub>.`,"stmg"],
+ effectif:["Effectifs",`L'effectif d'un caractère est le nombre d'individus portant le caractère dans la population. L'effectif total est le nombre d'individus dans la population.`,"3e"],
+ frequence:["Fréquences",`La fréquence <i>f</i> d'apparition d'un caractère est le quotient : <i>f</i> = ${fr("effectif de la population portant le caractère","effectif total")}. En pourcentage : on multiplie par 100.`,"3e"],
+ moyenne:["Moyenne",`La moyenne d'une série statistique, notée <span style="text-decoration:overline">x</span>, est la somme des <i>N</i> valeurs de la série divisée par l'effectif total <i>N</i>.`,"3e"],
+ mediane:["Médiane",`Dans une série statistique avec les valeurs rangées dans l'ordre croissant, la médiane (notée Me) est une valeur telle que 50 % de la population a une valeur inférieure ou égale à la médiane et les autres 50 % une valeur supérieure ou égale à la médiane.`,"3e"],
+ etendue:["Étendue",`L'étendue d'une série statistique est la différence entre la plus grande valeur d'un caractère et la plus petite.`,"3e"],
+ circulaire:["Diagramme circulaire",`La fréquence <i>f</i> = ${fr("effectif portant le caractère","effectif total")} donne la proportion de la population. Dans un diagramme circulaire, l'angle d'un secteur est proportionnel à la fréquence : angle = <i>f</i> × 360°.`,"3e"],
+ moypond:["Moyenne pondérée",`La moyenne est la somme des valeurs de la série divisée par l'effectif total <i>N</i>. Avec un tableau d'effectifs, chaque valeur compte autant de fois que son effectif : <span style="text-decoration:overline">x</span> = ${fr("<i>n</i><sub>1</sub><i>x</i><sub>1</sub> + <i>n</i><sub>2</sub><i>x</i><sub>2</sub> + … + <i>n</i><sub>p</sub><i>x</i><sub>p</sub>","<i>N</i>")}.`,null],
+ ecc:["Effectifs cumulés croissants",`L'effectif cumulé croissant d'une valeur est le nombre d'individus dont la valeur est inférieure ou égale à celle-ci : on additionne les effectifs depuis la plus petite valeur.`,null],
+ fcc:["Fréquences cumulées croissantes",`Fréquence cumulée croissante = ${fr("effectif cumulé croissant","effectif total")}. Sur la courbe des FCC, on part de la fréquence sur l'axe vertical, on rejoint la courbe, puis on lit la valeur sur l'axe horizontal.`,null],
+ histo:["Histogramme",`L'effectif d'une classe est le nombre d'individus dont la valeur appartient à cette classe. Dans un histogramme à classes de même amplitude, la hauteur de chaque rectangle représente l'effectif.`,null],
+ dispersion:["Comparer deux séries",`L'étendue d'une série statistique est la différence entre la plus grande valeur et la plus petite : plus elle est grande, plus les valeurs sont dispersées. Deux séries de même moyenne peuvent avoir des étendues différentes.`,"3e"]
 };
 /* ---------- tirages de nombres selon le niveau ---------- */
 // remise / hausse : prix P (en €) et taux t tels que le résultat soit « propre » selon le niveau
@@ -311,7 +319,7 @@ G.calcpct=(r,lv,ctx)=>{
   let P,t;
   if(lv===0){t=pick(r,[10,20,25,50]);P=pick(r,[20,40,60,80,100]);}else if(lv===1){t=pick(r,[5,15,20,30,35,40]);P=ri(r,2,18)*5;}else{t=pick(r,[12,15,18,22,35,24,6]);P=ri(r,5,40)*5;}
   const pay=R2(P*(1-t/100));const p=prod(r,P);
-  return {notion:"calcpct",kind:"num",prompt:`Prix affiché pour ${p} : <b>${eur(P)}</b>. J'ai payé <b>${eur(pay)}</b>. C'était une remise de combien de pour cent ?`,unit:"%",ans:t,tol:.05,
+  return {notion:"variation",kind:"num",prompt:`Prix affiché pour ${p} : <b>${eur(P)}</b>. J'ai payé <b>${eur(pay)}</b>. C'était une remise de combien de pour cent ?`,unit:"%",ans:t,tol:.05,
    traps:[[R2(P-pay),"Ça, c'est la remise <b>en euros</b>. Il faut la comparer au prix de départ."],[R2(100-t),"Tu as calculé la part que j'ai <b>payée</b>, pas la remise."],[R2((P-pay)/pay*100),"Le pourcentage se calcule par rapport au prix <b>de départ</b> ("+eur(P)+"), pas au prix payé."],[R1((P-pay)/pay*100),"Le pourcentage se calcule par rapport au prix <b>de départ</b> ("+eur(P)+"), pas au prix payé."]],
    corr:`Remise en euros : ${eur(P)} − ${eur(pay)} = ${eur(R2(P-pay))}<br>En pourcentage du prix de départ : ${fmt(R2(P-pay))} ÷ ${fmt(P)} × 100 = <b>${pc(t)}</b>`};
  }
@@ -320,7 +328,7 @@ G.calcpct=(r,lv,ctx)=>{
  if(lv===0){N=pick(r,[20,40,50,100]);k=N*pick(r,[10,20,25,50,30])/100;}else if(lv===1){N=pick(r,[40,60,80,120]);k=N*pick(r,[15,35,45,5,65])/100;}else{N=ri(r,37,96);k=ri(r,7,N-10);}
  const a=lv===2?R1(k/N*100):k/N*100;
  const what=pick(r,["ont acheté du pain","ont payé par carte","ont pris un produit en promotion","avaient un sac réutilisable","ont acheté des fruits"]);
- return {notion:"calcpct",kind:"num",prompt:`Aujourd'hui, sur <b>${N}</b> clients, <b>${k}</b> ${what}. Quel pourcentage des clients cela représente-t-il ?`+(lv===2?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===2?.05:.05,
+ return {notion:"freqpct",kind:"num",prompt:`Aujourd'hui, sur <b>${N}</b> clients, <b>${k}</b> ${what}. Quel pourcentage des clients cela représente-t-il ?`+(lv===2?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===2?.05:.05,
   traps:[[R2(k/N),"C'est la proportion en écriture décimale : multiplie par 100 pour l'avoir en %."],[R1(N/k*100),"On divise la partie par le total (et pas l'inverse)."],[k,"C'est l'effectif : il faut le diviser par le total."]],
   corr:`${k} ÷ ${N} × 100 ${lv===2?"≈":"="} <b>${pc(a)}</b>`};
 };
@@ -362,13 +370,13 @@ G.debat=(r,lv,ctx,cl)=>{
  let [t1,t2]=pick(r,sets);const kind=cl==="2de"&&r()<.6?"hb":"rr";
  if(kind==="rr"){ // deux remises successives
   const fin=R2(P*(1-t1/100)*(1-t2/100));const glob=R2((1-(1-t1/100)*(1-t2/100))*100);
-  return {notion:"debat",kind:"qcm",prompt:`Armand : « −${t1} % puis encore −${t2} %, ça fait −${t1+t2} % en tout ! »<br>Gisèle : « Mais non, ça fait <b>moins</b> que −${t1+t2} % ! »<br>Sur un article à <b>${eur(P)}</b>, qui a raison ?`,
+  return {notion:cl==="2de"?"debat2":"debat",kind:"qcm",prompt:`Armand : « −${t1} % puis encore −${t2} %, ça fait −${t1+t2} % en tout ! »<br>Gisèle : « Mais non, ça fait <b>moins</b> que −${t1+t2} % ! »<br>Sur un article à <b>${eur(P)}</b>, qui a raison ?`,
    choices:["Armand","Gisèle","Les deux ont raison"],ok:1,qtraps:["Calcule le prix après les deux remises : la 2e s'applique au prix déjà réduit.","","Calcule le prix final et compare avec −"+(t1+t2)+" %."],
    corr:`Après −${t1} % : ${fmt(P)} × ${cm(1-t1/100)} = ${eur(R2(P*(1-t1/100)))}<br>Après −${t2} % : × ${cm(1-t2/100)} = ${eur(fin)}<br>Remise totale : ${pc(glob)}, moins que ${t1+t2} %. <b>Gisèle a raison.</b>`};
  }
  const fin=R2(P*(1+t1/100)*(1-t2/100));
  const back=near(fin,P,.004);
- return {notion:"debat",kind:"qcm",prompt:`Armand : « Une hausse de ${t1} % puis une baisse de ${t2} %, on revient au prix de départ ! »<br>Gisèle : « Pas sûr… »<br>Sur un article à <b>${eur(P)}</b>, Armand a-t-il raison ?`,
+ return {notion:"debat2",kind:"qcm",prompt:`Armand : « Une hausse de ${t1} % puis une baisse de ${t2} %, on revient au prix de départ ! »<br>Gisèle : « Pas sûr… »<br>Sur un article à <b>${eur(P)}</b>, Armand a-t-il raison ?`,
   choices:["Oui, on revient au prix de départ","Non, on arrive en dessous","Non, on arrive au-dessus"],ok:back?0:(fin<P?1:2),qtraps:["Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix.","Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix.","Calcule le prix après la hausse, puis applique la baisse à ce nouveau prix."],
   corr:`Après +${t1} % : ${fmt(P)} × ${cm(1+t1/100)} = ${eur(R2(P*(1+t1/100)))}<br>Après −${t2} % : × ${cm(1-t2/100)} = <b>${eur(fin)}</b>`};
 };
@@ -627,7 +635,7 @@ G.ca=(r,lv,ctx,cl)=>{
  const chart={type:"ca",ca:W.ca.slice(0,d+1)};
  if(cl==="3e"){
   if(ctx.week){const g=(W.ca[d]/W.ca[0]-1)*100;const a=lv===0?R2(g):R1(g);
-   return {notion:"calcpct",kind:"num",prompt:`Margot : « Ton chiffre d'affaires est passé de <b>${eur(W.ca[0])}</b> lundi à <b>${eur(W.ca[d])}</b> samedi. Ça fait une hausse de combien de pour cent ? »`+(Math.abs(g-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===0?.005:.05,chart,
+   return {notion:"variation",kind:"num",prompt:`Margot : « Ton chiffre d'affaires est passé de <b>${eur(W.ca[0])}</b> lundi à <b>${eur(W.ca[d])}</b> samedi. Ça fait une hausse de combien de pour cent ? »`+(Math.abs(g-a)>1e-9?" <span class='arr'>(arrondi au dixième)</span>":""),unit:"%",ans:a,tol:lv===0?.005:.05,chart,
     traps:[[R2(W.ca[d]-W.ca[0]),"C'est la hausse en euros. Divise-la par le chiffre d'affaires de lundi, puis × 100."],[R1((W.ca[d]-W.ca[0])/W.ca[d]*100),"On divise par la valeur de <b>départ</b> (lundi)."],[R2(W.rates.reduce((a,b)=>a+b,0)),"Les pourcentages de chaque jour ne s'additionnent pas : compare directement lundi et samedi."]],
     corr:`Hausse : ${eur(W.ca[d])} − ${eur(W.ca[0])} = ${eur(R2(W.ca[d]-W.ca[0]))}<br>En % de lundi : ${fmt(R2(W.ca[d]-W.ca[0]))} ÷ ${fmt(W.ca[0])} × 100 ${Math.abs(g-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};}
   if(r()<.5||lv===2){ // augmenter / diminuer : calculer le CA du jour
@@ -636,7 +644,7 @@ G.ca=(r,lv,ctx,cl)=>{
     corr:`${fmt(v0)} × ${cm(1+W.rates[d-1]/100)} = <b>${eur(v1)}</b>`};
   }
   const a=lv===0?R2(Math.abs(t)):R1(Math.abs(t));
-  return {notion:"calcpct",kind:"num",prompt:`Le chiffre d'affaires est passé de <b>${eur(v0)}</b> (${jours[d-1]}) à <b>${eur(v1)}</b> (${jours[d]}). De combien de pour cent a-t-il ${t>0?"augmenté":"baissé"} ?`,unit:"%",ans:a,tol:.05,chart,
+  return {notion:"variation",kind:"num",prompt:`Le chiffre d'affaires est passé de <b>${eur(v0)}</b> (${jours[d-1]}) à <b>${eur(v1)}</b> (${jours[d]}). De combien de pour cent a-t-il ${t>0?"augmenté":"baissé"} ?`,unit:"%",ans:a,tol:.05,chart,
    traps:[[R2(Math.abs(v1-v0)),"C'est la variation en euros. Divise-la par le CA de départ, puis × 100."],[R1(Math.abs(v1-v0)/v1*100),"On divise par la valeur de <b>départ</b> ("+eur(v0)+")."]],
    corr:`Variation : ${fmt(R2(Math.abs(v1-v0)))} € ; ${fmt(R2(Math.abs(v1-v0)))} ÷ ${fmt(v0)} × 100 ${Math.abs(Math.abs(t)-a)>1e-9?"≈":"="} <b>${pc(a)}</b>`};
  }
@@ -960,11 +968,12 @@ function layout(day){
  return {W,D:Dd,H,s,cx,cy};
 }
 function spots(day){const W=layout(day).W;
- return {lou:[W-1.6,3.9],client:[W-3.2,6.55],queue:[[W-5.0,7.05],[W-6.8,7.45],[W-8.5,7.75]],door:[3.3,0.4],entry:[2.4,4.5],rosa:[3.2,1.7],margot:[W-3.2,6.55],
+ return {lou:[W-1.6,3.9],client:[W-3.2,6.55],queue:[[W-5.0,7.05],[W-6.8,7.4],[W-8.1,7.5]],door:[3.3,0.4],entry:[2.4,4.5],rosa:[3.2,1.7],margot:[W-3.2,6.55],
   register:[W-1.8,4.75],coinSpot:[W-1.5,5.2,2.2]};}
 function setLayout(day){const l=layout(day);IS={cx:l.cx,cy:l.cy,s:l.s};return l;}
 function room(st){
  const l=setLayout(st.day);const {W,D:Dd,H}=l;const defs=[];let s="";
+ const pieces=[];let mk=0;const beg=()=>{mk=s.length;},end=r=>{pieces.push({r,svg:s.slice(mk)});};
  const ph=st.phase||(st.day<2?"vieux":st.day<4?"neuf":"noel");
  defs.push(`<filter id="blurC" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
  <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${st.night?"#1b2440":ph==="noel"||ph==="fete"?"#d6e4f0":"#cfe3ee"}"/><stop offset="1" stop-color="${st.night?"#0e1424":ph==="noel"||ph==="fete"?"#a9bdd2":"#a8c4d6"}"/></linearGradient>
@@ -1031,38 +1040,45 @@ function room(st){
   for(let i=0;i<=Dd*2;i++){const q=P(0,i/2,H-0.7-Math.sin(i*1.4)*0.12);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.6" fill="${cols[i%5]}" class="clign" style="animation-delay:${(i%5)*.3}s"/>`;}
   for(let i=0;i<=W*2;i++){const q=P(i/2,0,H-0.7-Math.sin(i*1.4)*0.12);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.6" fill="${cols[(i+2)%5]}" class="clign" style="animation-delay:${(i%5)*.3}s"/>`;}}
  // rayon frais (contre le mur du fond, à gauche de la porte)
+ beg();
  if(st.up&&st.up.frais){s+=box(0.15,0.05,0,2.0,1.0,3.3,"#dfe8ee",{edge:1});
   s+=poly([P(0.25,1.06,0.3),P(2.05,1.06,0.3),P(2.05,1.06,3.1),P(0.25,1.06,3.1)],"#a9d6ee",`opacity=".75"`);
   for(let lv=0;lv<3;lv++)for(let m=0;m<4;m++){const q=P(0.45+m*0.42,1.06,0.6+lv*0.9);s+=`<rect x="${f1(q[0]-6)}" y="${f1(q[1]-10)}" width="12" height="12" rx="2" fill="${["#fff","#f2c94c","#e2574c","#6abf69"][(m+lv)%4]}"/>`;}
   const q=P(1.15,1.06,3.25);s+=`<text x="${f1(q[0])}" y="${f1(q[1])}" font-size="9" font-weight="700" fill="#2a6a9a" text-anchor="middle" font-family="Fredoka,sans-serif">FRAIS</text>`;}
  else if(st.borrowFridge){s+=box(0.15,0.05,0,2.0,1.0,3.0,"#f07c2a",{edge:1});s+=poly([P(0.25,1.06,0.3),P(2.05,1.06,0.3),P(2.05,1.06,2.8),P(0.25,1.06,2.8)],"#cfe8f6",`opacity=".8"`);const q=P(1.15,1.06,2.95);s+=`<text x="${f1(q[0])}" y="${f1(q[1])}" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif">PRÊT HC</text>`;}
+ if(st.up&&st.up.frais||st.borrowFridge)end([0.15,0.05,2.15,1.05]);
  // étagères le long du mur gauche
  const pc=ph==="vieux"?["#c9786c","#d8b45a","#7c9cc0","#88ac80","#cf9468","#9c86b8","#c07890"]:["#e2574c","#f2b632","#4f9dd9","#6abf69","#f08a4b","#9b6cc9","#d94f7a"];
  const nShelf=3;
- for(let k=0;k<nShelf;k++){const y0=1.4+k*2.2;if(y0>Dd-1.5)break;
+ for(let k=0;k<nShelf;k++){const y0=1.4+k*2.2;if(y0>Dd-1.5)break;beg();
   s+=box(0,y0,0,1.1,2.0,3.6,ph==="vieux"?"#a88a6a":"#b07a4a");
   for(let lv=0;lv<3;lv++)for(let m=0;m<5;m++){if(ph==="vieux"&&(m+lv+k)%3===0)continue;const col=pc[(k*7+lv*3+m)%pc.length];
-   s+=box(1.1,y0+0.1+m*0.38,0.4+lv*1.15,0.3,0.32,0.55+((m+lv)%2)*0.2,col);}}
+   s+=box(1.1,y0+0.1+m*0.38,0.4+lv*1.15,0.3,0.32,0.55+((m+lv)%2)*0.2,col);}end([0,y0,1.45,y0+2.0]);}
  if(st.dust){for(const [x,y] of [[0,0],[0,Dd],[W,0]]){const q=P(x,y,H-0.6);s+=`<path d="M${f1(q[0])},${f1(q[1])} l22,6 M${f1(q[0])},${f1(q[1])} l6,22 M${f1(q[0])},${f1(q[1])} l18,18 M${f1(q[0]+8)},${f1(q[1]+3)} q6,6 2,10 M${f1(q[0]+14)},${f1(q[1]+5)} q6,8 0,14" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>`;}
-  s+=box(4.6,5.6,0,1,1,0.8,"#c9a06a")+box(4.7,5.7,0.8,0.8,0.8,0.6,"#b88c56")+box(6.4,1.4,0,1,1,0.7,"#c9a06a");}
+  beg();s+=box(6.4,1.4,0,1,1,0.7,"#c9a06a");end([6.4,1.4,7.4,2.4]);beg();s+=box(4.6,5.6,0,1,1,0.8,"#c9a06a")+box(4.7,5.7,0.8,0.8,0.8,0.6,"#b88c56");end([4.6,5.6,5.6,6.6]);}
  // gondole centrale
- const gx=W===10?3.2:3.6;
+ const gx=W===10?3.2:3.6;beg();
  s+=box(gx,2.4,0,1.2,3.0,1.6,ph==="vieux"?"#a88a6a":"#c58b55",{edge:1});
  if(!st.dust)for(let m=0;m<7;m++){if(ph==="vieux"&&m%3===1)continue;s+=box(gx+0.1+(m%2)*0.5,2.5+Math.floor(m/2)*0.7,1.6,0.42,0.5,0.45,pc[m%pc.length]);}
- if(W===12){ // 2e gondole après l'agrandissement
+ end([gx,2.4,gx+1.2,5.4]);
+ if(W===12){beg(); // 2e gondole après l'agrandissement
   s+=box(6.4,2.6,0,1.1,2.4,1.5,"#c58b55",{edge:1});
-  for(let m=0;m<6;m++)s+=box(6.5+(m%2)*0.48,2.7+Math.floor(m/2)*0.7,1.5,0.4,0.5,0.45,pc[(m+3)%pc.length]);}
+  for(let m=0;m<6;m++)s+=box(6.5+(m%2)*0.48,2.7+Math.floor(m/2)*0.7,1.5,0.4,0.5,0.45,pc[(m+3)%pc.length]);end([6.4,2.6,7.5,5.0]);}
  // sapin de Noël
- if(ph==="noel"||ph==="fete"){const q=P(0.8,Dd-0.8,0);s+=shadow(0.8,Dd-0.8,24,9);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])})"><rect x="-5" y="-14" width="10" height="14" fill="#7a4a2a"/><path d="M0,-90 L-26,-40 L-14,-40 L-34,-12 L34,-12 L14,-40 L26,-40Z" fill="#2f8f5b"/><circle cx="-10" cy="-30" r="4" fill="#ff5a5a" class="clign"/><circle cx="12" cy="-24" r="4" fill="#ffd23f" class="clign" style="animation-delay:.4s"/><circle cx="2" cy="-55" r="4" fill="#5ad1ff" class="clign" style="animation-delay:.8s"/><path d="M0,-98 l3,6 6,0 -5,4 2,6 -6,-4 -6,4 2,-6 -5,-4 6,0Z" fill="#ffd23f"/></g>`;}
+ if(ph==="noel"||ph==="fete"){beg();const q=P(0.8,Dd-0.8,0);s+=shadow(0.8,Dd-0.8,24,9);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])})"><rect x="-5" y="-14" width="10" height="14" fill="#7a4a2a"/><path d="M0,-90 L-26,-40 L-14,-40 L-34,-12 L34,-12 L14,-40 L26,-40Z" fill="#2f8f5b"/><circle cx="-10" cy="-30" r="4" fill="#ff5a5a" class="clign"/><circle cx="12" cy="-24" r="4" fill="#ffd23f" class="clign" style="animation-delay:.4s"/><circle cx="2" cy="-55" r="4" fill="#5ad1ff" class="clign" style="animation-delay:.8s"/><path d="M0,-98 l3,6 6,0 -5,4 2,6 -6,-4 -6,4 2,-6 -5,-4 6,0Z" fill="#ffd23f"/></g>`;}
+ if(ph==="noel"||ph==="fete")end([0.3,Dd-1.3,1.3,Dd-0.3]);
  // étal de fruits
- if(st.up&&st.up.etals){const ex=W-4.4;s+=box(ex,1.3,0,2.2,1.1,1.0,"#9b6a3c");
+ if(st.up&&st.up.etals){const ex=W-4.4;beg();s+=box(ex,1.3,0,2.2,1.1,1.0,"#9b6a3c");
   for(let m=0;m<12;m++){const q=P(ex+0.2+(m%6)*0.33,1.5+Math.floor(m/6)*0.5,1.1);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${7*l.s/34}" fill="${m<6?"#e2453a":"#f5a623"}"/><circle cx="${f1(q[0]-2)}" cy="${f1(q[1]-2)}" r="2" fill="#fff" opacity=".55"/>`;}}
+ if(st.up&&st.up.etals)end([W-4.4,1.3,W-2.2,2.4]);
  // Lou derrière le comptoir
  const sp=spots(st.day);
  let fig=figure(st.lou&&st.lou.key||"lou",sp.lou[0],sp.lou[1],st.lou&&st.lou.emo||"neutre",{cls:"bob",mood:st.lou&&st.lou.mood});defs.push(fig.defs);
  if(!st.noLou)s+=fig.body;
  // comptoir
  const cx0=W-4.2;
+ if(st.up&&st.up.boulangerie){beg();const bx=cx0-1.5;s+=box(bx,4.9,0,1.2,0.9,1.1,"#c58b55");for(let m=0;m<5;m++){const q=P(bx+0.2+m*0.2,5.2,1.1);s+=`<rect x="${f1(q[0]-3)}" y="${f1(q[1]-26)}" width="7" height="30" rx="3.5" fill="#e0a95a" transform="rotate(${-12+m*6} ${f1(q[0])} ${f1(q[1])})"/>`;}end([cx0-1.5,4.9,cx0-0.3,5.8]);}
+ beg();
  s+=shadow(cx0+1.6,5.6,90*l.s/34,30*l.s/34);
  s+=box(cx0,4.6,0,3.4,1.1,1.5,ph==="vieux"?"#7f5a3e":"#8f5a33",{edge:1});
  s+=poly([P(cx0+0.2,4.75,1.51),P(cx0+2.2,4.75,1.51),P(cx0+2.2,5.35,1.51),P(cx0+0.2,5.35,1.51)],"#2b2b30");
@@ -1070,20 +1086,99 @@ function room(st){
  s+=box(cx0+2.55,4.85,2.0,0.55,0.18,0.55,"#2a2f36");
  {const q=P(cx0+2.82,4.86,2.3);s+=`<rect x="${f1(q[0]-8)}" y="${f1(q[1]-6)}" width="20" height="10" fill="#7fe3a8" transform="skewY(30)" style="transform-box:fill-box;transform-origin:center"/>`;}
  if(st.up&&st.up.cafe){s+=box(cx0+0.05,4.7,1.5,0.5,0.5,0.7,"#3a3a42");const q=P(cx0+0.3,4.95,2.25);s+=`<path d="M${f1(q[0])},${f1(q[1])} q4,-8 0,-14 M${f1(q[0]+6)},${f1(q[1])} q4,-8 0,-14" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7" class="vapeur"/>`;}
- if(st.up&&st.up.boulangerie){const bx=cx0-1.5;s+=box(bx,4.9,0,1.2,0.9,1.1,"#c58b55");for(let m=0;m<5;m++){const q=P(bx+0.2+m*0.2,5.2,1.1);s+=`<rect x="${f1(q[0]-3)}" y="${f1(q[1]-26)}" width="7" height="30" rx="3.5" fill="#e0a95a" transform="rotate(${-12+m*6} ${f1(q[0])} ${f1(q[1])})"/>`;}}
  if(st.items){for(let i=0;i<st.items;i++)s+=box(cx0+0.4+i*0.55,4.85,1.5,0.4,0.35,0.3+(i%2)*0.25,["#f2c94c","#f4f6f8","#e2574c","#4f9dd9"][i%4]);}
  // chat
  if(st.cat!==null){const ct=cat(st.cat||"assis");defs.push(ct.defs);const q=P(cx0+3.15,5.25,1.5);s+=`<g transform="translate(${f1(q[0]-24*l.s/34)},${f1(q[1]-60*l.s/34)}) scale(${(.6*l.s/34).toFixed(3)})">${ct.body}</g>`;}
+ end([cx0,4.6,cx0+3.4,5.7]);
  // vélo-cargo
- if(st.up&&st.up.velo){const q=P(0.9,Dd-2.3,0);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])}) scale(${(l.s/34).toFixed(3)})"><circle cx="-26" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><circle cx="30" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><path d="M-26,-14 L-4,-34 L18,-14 L30,-14 M-4,-34 L-8,-44 M18,-14 L22,-40 L30,-42" stroke="#2f8f5b" stroke-width="4" fill="none"/><rect x="-46" y="-48" width="34" height="26" rx="3" fill="#3aa56b"/><text x="-29" y="-31" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="Fredoka,sans-serif">%</text></g>`;}
+ if(st.up&&st.up.velo){beg();const q=P(0.9,Dd-2.3,0);s+=`<g transform="translate(${f1(q[0])},${f1(q[1])}) scale(${(l.s/34).toFixed(3)})"><circle cx="-26" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><circle cx="30" cy="-14" r="13" fill="none" stroke="#2a2a30" stroke-width="3.5"/><path d="M-26,-14 L-4,-34 L18,-14 L30,-14 M-4,-34 L-8,-44 M18,-14 L22,-40 L30,-42" stroke="#2f8f5b" stroke-width="4" fill="none"/><rect x="-46" y="-48" width="34" height="26" rx="3" fill="#3aa56b"/><text x="-29" y="-31" font-size="9" fill="#fff" text-anchor="middle" font-weight="700" font-family="Fredoka,sans-serif">%</text></g>`;}
+ if(st.up&&st.up.velo)end([0,Dd-3.0,1.9,Dd-1.6]);
  s+=`<rect width="960" height="540" fill="url(#lightC)" pointer-events="none"/>`;
- return {defs:defs.join(""),body:s};
+ PIECES=pieces;
+ return {defs:defs.join(""),body:s,pieces};
+}
+/* =====================================================================
+   COLLISIONS : obstacles au sol (rectangles en unités du diorama) et
+   recherche de chemin A* sur une grille fine, avec lissage du trajet.
+   ===================================================================== */
+function obstacles(st){
+ const l=layout(st.day);const W=l.W,Dd=l.D;const up=st.up||{};
+ const ph=st.phase||(st.day<2?"vieux":st.day<4?"neuf":"noel");const R=[];
+ for(let k=0;k<3;k++){const y0=1.4+k*2.2;if(y0>Dd-1.5)break;R.push([0,y0,1.45,y0+2.0]);}
+ if(up.frais||st.borrowFridge)R.push([0.15,0.05,2.15,1.05]);
+ const gx=W===10?3.2:3.6;R.push([gx,2.4,gx+1.2,5.4]);
+ if(W===12)R.push([6.4,2.6,7.5,5.0]);
+ if(up.etals)R.push([W-4.4,1.3,W-2.2,2.4]);
+ const cx0=W-4.2;R.push([cx0,4.6,cx0+3.4,5.7]);
+ R.push([cx0,2.45,W,4.6,"staff"]);           // derrière le comptoir : réservé au personnel
+ if(up.boulangerie)R.push([cx0-1.5,4.9,cx0-0.3,5.8]);
+ if(up.velo)R.push([0,Dd-3.0,1.9,Dd-1.6]);
+ if(ph==="noel"||ph==="fete")R.push([0.25,Dd-1.35,1.35,Dd-0.25]);
+ if(st.dust){R.push([4.6,5.6,5.6,6.6]);R.push([6.4,1.4,7.4,2.4]);}
+ return R;
+}
+const CELL=0.25,MARGE=0.36;
+function grid(st,staff){
+ const l=layout(st.day);const nx=Math.round(l.W/CELL),ny=Math.round(l.D/CELL);
+ const R=obstacles(st).filter(r=>!(staff&&r[4]==="staff"));
+ const free=new Uint8Array(nx*ny);
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=(i+.5)*CELL,y=(j+.5)*CELL;
+  let ok=x>0.3&&x<l.W-0.3&&y>0.25&&y<l.D-0.25;
+  if(ok)for(const r of R){if(x>r[0]-MARGE&&x<r[2]+MARGE&&y>r[1]-MARGE&&y<r[3]+MARGE){ok=false;break;}}
+  free[i+j*nx]=ok?1:0;}
+ return {nx,ny,free,R,W:l.W,D:l.D};
+}
+function isFree(G,x,y){const i=Math.floor(x/CELL),j=Math.floor(y/CELL);return i>=0&&j>=0&&i<G.nx&&j<G.ny&&G.free[i+j*G.nx]===1;}
+function nearestFree(G,x,y){
+ const i0=Math.max(0,Math.min(G.nx-1,Math.floor(x/CELL))),j0=Math.max(0,Math.min(G.ny-1,Math.floor(y/CELL)));
+ if(G.free[i0+j0*G.nx])return [i0,j0];
+ for(let r=1;r<Math.max(G.nx,G.ny);r++){let best=null,bd=1e9;
+  for(let i=i0-r;i<=i0+r;i++)for(let j=j0-r;j<=j0+r;j++){if(i<0||j<0||i>=G.nx||j>=G.ny)continue;if(Math.max(Math.abs(i-i0),Math.abs(j-j0))!==r)continue;
+   if(G.free[i+j*G.nx]){const d=(i-i0)**2+(j-j0)**2;if(d<bd){bd=d;best=[i,j];}}}
+  if(best)return best;}
+ return [i0,j0];
+}
+function lineFree(G,a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);const n=Math.max(2,Math.ceil(d/0.08));
+ for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n;if(!isFree(G,x,y))return false;}return true;}
+function path(st,from,to,staff){
+ const G=grid(st,staff);
+ const s=nearestFree(G,from[0],from[1]),e=nearestFree(G,to[0],to[1]);
+ const N=G.nx*G.ny,gS=new Float32Array(N).fill(1e9),came=new Int32Array(N).fill(-1),closed=new Uint8Array(N);
+ const idx=(i,j)=>i+j*G.nx,h=(i,j)=>{const dx=Math.abs(i-e[0]),dy=Math.abs(j-e[1]);return Math.max(dx,dy)+0.414*Math.min(dx,dy);};
+ const open=[[h(s[0],s[1]),idx(s[0],s[1])]];gS[idx(s[0],s[1])]=0;
+ let found=false;
+ while(open.length){
+  let bi=0;for(let k=1;k<open.length;k++)if(open[k][0]<open[bi][0])bi=k;
+  const cur=open.splice(bi,1)[0][1];if(closed[cur])continue;closed[cur]=1;
+  const ci=cur%G.nx,cj=(cur/G.nx)|0;if(ci===e[0]&&cj===e[1]){found=true;break;}
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;const ni=ci+di,nj=cj+dj;
+   if(ni<0||nj<0||ni>=G.nx||nj>=G.ny)continue;const n=idx(ni,nj);if(!G.free[n]||closed[n])continue;
+   if(di&&dj&&(!G.free[idx(ci+di,cj)]||!G.free[idx(ci,cj+dj)]))continue;
+   const g=gS[cur]+(di&&dj?1.414:1);if(g<gS[n]){gS[n]=g;came[n]=cur;open.push([g+h(ni,nj),n]);}}
+ }
+ const endPt=isFree(G,to[0],to[1])?[to[0],to[1]]:[(e[0]+.5)*CELL,(e[1]+.5)*CELL];
+ if(!found)return [from.slice(),endPt];
+ const cells=[];let c=idx(e[0],e[1]);while(c!==-1){cells.push([((c%G.nx)+.5)*CELL,(((c/G.nx)|0)+.5)*CELL]);c=came[c];}
+ cells.reverse();
+ const pts=[isFree(G,from[0],from[1])?from.slice():cells[0]].concat(cells.slice(1,-1)).concat([endPt]);
+ // lissage : on garde les points nécessaires pour rester dans les zones libres
+ const out=[pts[0]];let k=0;
+ while(k<pts.length-1){let j=pts.length-1;while(j>k+1&&!lineFree(G,pts[k],pts[j]))j--;out.push(pts[j]);k=j;}
+ if(!isFree(G,from[0],from[1]))out.unshift(from.slice());
+ return out;
 }
 /* couche de premier plan : clients, Rosa, Margot (redessinée seule pendant les déplacements) */
+let PIECES=[];
+const behind=(a,b)=>(a[2]<=b[0]+1e-6&&!(a[1]>=b[3]-1e-6))||(a[3]<=b[1]+1e-6&&!(a[0]>=b[2]-1e-6)); // a est derrière b
 function front(figs,st){
- setLayout(st.day);let defs=[],s="";
- const sorted=figs.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y));
- for(const f of sorted){const fg=figure(f.key,f.x,f.y,f.emo,f);defs.push(fg.defs);s+=fg.body;}
+ setLayout(st.day);let defs=[],s="";const R=0.3;
+ // personnages + meubles qui passent devant eux, triés en profondeur
+ const items=figs.map(f=>({f,r:[f.x-R,f.y-R,f.x+R,f.y+R]}));
+ const occ=PIECES.filter(p=>items.some(it=>behind(it.r,p.r))).map(p=>({p,r:p.r}));
+ const before=(a,b)=>a.f&&b.f?(a.f.x+a.f.y<b.f.x+b.f.y):(a.p&&b.p?false:behind(a.r,b.r)); // a doit être dessiné avant b
+ const left=items.concat(occ),order=[];
+ while(left.length){let k=left.findIndex(a=>!left.some(b=>b!==a&&before(b,a)));if(k<0)k=0;order.push(left.splice(k,1)[0]);}
+ for(const it of order){if(it.f){const fg=figure(it.f.key,it.f.x,it.f.y,it.f.emo,it.f);defs.push(fg.defs);s+=fg.body;}else s+=it.p.svg;}
  return {defs:defs.join(""),body:s};
 }
 function overlay(st){ // nuit, rideau, feux d'artifice, poussière
@@ -1157,7 +1252,7 @@ function chart(c,opt){
   s+=`<path d="M${x0},${y0} H${W-10}" stroke="#333" stroke-width="1.5"/><text x="12" y="14" font-size="11" fill="#555">chiffre d'affaires</text></svg>`;return s;}
  return "";
 }
-return {CH,HAIR,portrait,bust,scene,room,front,overlay,figure,spots,layout,setLayout,P,chart,cat};
+return {obstacles,path,grid,isFree,CH,HAIR,portrait,bust,scene,room,front,overlay,figure,spots,layout,setLayout,P,chart,cat};
 })();
 if(typeof module!=="undefined")module.exports=ART;
 
@@ -1171,7 +1266,6 @@ var SND=(function(){
 let ctx=null,master,musBus,sfxBus,ambBus,musFilter,comp,lim;
 let musicOn=true,soundOn=true;
 let style=null,tempo=96,intensity=0,timer=null,nextT=0,step=0,bar=0,sectionId=0;
-let prog=null,lastProg=-1,motif=null,lastMotif=-1;
 let ambNodes=[];
 function init(){
  if(ctx)return true;
@@ -1213,68 +1307,142 @@ function keys(t,notes,len,v,bright){for(const m of notes){tone(musBus,"triangle"
 function bass(t,m,len,v,funk){tone(musBus,funk?"sawtooth":"triangle",mtof(m),t,len,v,{a:.005,d:.12,s:.5,r:.06,lp:funk?900:600,lpEnv:funk?260:400,q:funk?6:1});}
 function lead(t,m,len,v,type){tone(musBus,type||"square",mtof(m),t,len,v,{a:.02,d:.15,s:.6,r:.12,lp:2200,det:4});}
 function pad(t,notes,len,v){for(const m of notes){tone(musBus,"sawtooth",mtof(m),t,len,v,{a:.6,d:.5,s:.8,r:.8,lp:900,det:7});tone(musBus,"sawtooth",mtof(m),t,len,v*.7,{a:.6,d:.5,s:.8,r:.8,lp:900,det:-7});}}
-/* ---------------- grilles et motifs ---------------- */
-const PROGS={
- bossa:[[[53,57,60,64],[50,53,57,60],[55,58,62,65],[48,52,55,58]],[[53,57,60,64],[51,55,58,62],[50,53,57,60],[48,52,55,58]],[[50,53,57,60],[55,58,62,65],[48,52,55,58],[53,57,60,64]],[[58,62,65,69],[57,60,64,67],[55,58,62,65],[48,52,55,58]]],
- funk:[[[50,53,57,60],[50,53,57,60],[55,59,62,65],[55,59,62,65]],[[50,53,57,60],[48,52,55,58],[46,50,53,57],[48,52,55,58]],[[52,55,59,62],[57,60,64,67],[50,53,57,60],[55,59,62,65]]],
- swing:[[[55,59,62,65],[52,55,59,62],[57,60,64,67],[50,54,57,60]],[[55,59,62,66],[57,60,64,67],[59,62,66,69],[50,54,57,60]],[[60,64,67,71],[57,60,64,67],[50,54,57,60],[55,59,62,65]]],
- intro:[[[53,57,60,64],[50,53,57,60],[58,62,65,69],[48,52,55,58]]],
- fin:[[[55,59,62,66],[60,64,67,71],[57,60,64,67],[50,54,57,60]],[[60,64,67,71],[55,59,62,66],[52,55,59,62],[50,54,57,60]]],
- perdu:[[[45,48,52],[41,45,48],[43,47,50],[40,43,47]]]
+/* ---------------- instruments mélodiques supplémentaires ---------------- */
+function vib(o,t,len,rate,depth){const l=ctx.createOscillator(),g=ctx.createGain();l.frequency.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(depth,t+Math.min(.25,len*.5));l.connect(g);g.connect(o.frequency);l.start(t);l.stop(t+len+.3);}
+function inst(name,t,m,len,v){
+ const f=mtof(m);
+ switch(name){
+  case"flute":{const o=ctx.createOscillator();o.type="sine";o.frequency.value=f;vib(o,t,len,5.2,f*.012);const g=ctx.createGain();env(g,t,.04,.1,.75,.12,v*1.3,len);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+len+.3);nz(musBus,t,.06,v*.15,"bandpass",f*2,2);break;}
+  case"marimba":tone(musBus,"sine",f,t,.02,v*1.6,{a:.002,d:.35,s:.02,r:.2});tone(musBus,"sine",f*4,t,.01,v*.35,{a:.001,d:.06,s:.01,r:.05});break;
+  case"vibes":{const o=ctx.createOscillator();o.type="sine";o.frequency.value=f;const g=ctx.createGain();env(g,t,.003,.9,.08,.6,v*1.4,len);const tr=ctx.createOscillator(),tg=ctx.createGain();tr.frequency.value=5.5;tg.gain.value=v*.35;tr.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+len+1);tr.start(t);tr.stop(t+len+1);tone(musBus,"sine",f*3.98,t,.01,v*.2,{a:.001,d:.15,s:.01});break;}
+  case"clav":tone(musBus,"square",f,t,Math.min(len,.12),v*.9,{a:.002,d:.08,s:.3,r:.05,lp:2600,lpEnv:900,q:4});break;
+  case"sax":{const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=f;vib(o,t,len,5,f*.01);const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f*2.2;bp.Q.value=1.2;const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3000;const g=ctx.createGain();env(g,t,.03,.12,.7,.1,v*1.5,len);o.connect(bp);bp.connect(lp);lp.connect(g);g.connect(musBus);o.start(t);o.stop(t+len+.3);break;}
+  case"piano":tone(musBus,"triangle",f,t,.02,v*1.3,{a:.003,d:.7,s:.12,r:.3,lp:3500});tone(musBus,"sine",f*2,t,.02,v*.35,{a:.003,d:.3,s:.05,r:.2});break;
+  case"whistle":{const o=ctx.createOscillator();o.type="sine";o.frequency.value=f*2;vib(o,t,len,6,f*.03);const g=ctx.createGain();env(g,t,.05,.1,.8,.1,v*.8,len);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+len+.3);break;}
+  case"square":default:lead(t,m,len,v,"square");
+ }
+}
+function pluck(t,m,v){tone(musBus,"sawtooth",mtof(m),t,.02,v,{a:.002,d:.25,s:.05,r:.15,lp:2400,lpEnv:500});}
+function tom(t,m,v){const o=ctx.createOscillator();o.frequency.setValueAtTime(mtof(m),t);o.frequency.exponentialRampToValueAtTime(mtof(m)*.6,t+.2);const g=ctx.createGain();env(g,t,.002,.2,.01,.05,v,.05);o.connect(g);g.connect(musBus);o.start(t);o.stop(t+.35);}
+function shaker(t,v){nz(musBus,t,.05,v,"bandpass",7000,1.5);}
+function clap(t,v){[0,.012,.024].forEach(d=>nz(musBus,t+d,.05,v,"bandpass",1500,1));}
+/* ---------------- théorie : gammes, accords, grilles ---------------- */
+const SC={maj:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],mix:[0,2,4,5,7,9,10],min:[0,2,3,5,7,8,10]};
+function degNote(scale,root,d){const n=scale.length,o=Math.floor(d/n),i=((d%n)+n)%n;return root+scale[i]+12*o;}
+function chordOf(scale,root,d,ext){return [0,2,4,ext?6:null].filter(x=>x!=null).map(k=>degNote(scale,root,d+k));}
+const STY={
+ bossa:{tempo:[92,100],scale:"maj",roots:[53,55,50,58,52],ext:true,
+  progs:[[0,5,1,4],[0,3,4,0],[1,4,0,5],[0,2,3,4],[3,4,2,5],[0,5,3,4],[5,3,0,4],[3,0,1,4],[0,4,5,3],[2,5,1,4],[0,1,2,3],[3,2,1,4]],
+  leads:["flute","vibes","whistle","marimba","piano"],comps:["keys","arp","guitar"],drums:["bossa1","bossa2","bossa3","samba"],bass:["bossa","walk2","pedal"]},
+ funk:{tempo:[100,112],scale:"dor",roots:[50,52,55,45,48],ext:true,
+  progs:[[0,3,0,3],[0,6,3,0],[0,4,3,6],[0,2,3,4],[0,0,6,6],[0,3,4,3],[0,5,6,0],[3,3,0,0],[0,6,5,6]],
+  leads:["clav","sax","square","marimba","whistle"],comps:["clavstab","keys","arp","guitar"],drums:["funk1","funk2","funk3","disco"],bass:["funk","octave","funk2"]},
+ swing:{tempo:[128,146],scale:"maj",roots:[55,53,60,57,58],ext:true,
+  progs:[[0,5,1,4],[1,4,0,5],[0,3,1,4],[0,0,3,3],[2,5,1,4],[0,5,1,4],[3,4,0,5],[0,1,2,5]],
+  leads:["sax","piano","vibes","flute","whistle"],comps:["swingkeys","guitar","keys"],drums:["swing1","swing2","shuffle"],bass:["walk","walk2"]},
+ intro:{tempo:[88,94],scale:"maj",roots:[53],ext:true,progs:[[0,5,3,4],[0,3,1,4]],leads:["vibes","flute"],comps:["pad","arp"],drums:["bossa2"],bass:["pedal"]},
+ fin:{tempo:[146,156],scale:"maj",roots:[55,57,60],ext:false,progs:[[0,3,4,0],[0,5,3,4],[3,4,0,0],[0,4,5,3]],leads:["sax","piano","whistle"],comps:["swingkeys","guitar"],drums:["swing1","shuffle"],bass:["walk"],bells:true},
+ perdu:{tempo:[62,70],scale:"min",roots:[45,43,41],ext:false,progs:[[0,5,3,4],[0,6,5,4],[0,3,5,4]],leads:["vibes","flute"],comps:["pad"],drums:[],bass:["pedal"]}
 };
-const MOTIFS={ // degrés relatifs à la fondamentale de l'accord (en demi-tons), par croches ; null = silence
- bossa:[[12,null,14,16,null,14,12,null],[7,null,9,null,12,null,9,7],[16,14,12,null,9,null,7,null],[null,12,null,16,19,null,16,null]],
- funk:[[12,null,12,15,null,17,15,null],[null,19,17,null,15,12,null,10],[12,12,null,null,15,null,17,19]],
- swing:[[12,14,16,19,21,19,16,14],[19,null,16,null,12,14,16,null],[12,16,19,24,null,21,19,null]],
- fin:[[12,16,19,24,null,19,24,null],[24,null,23,21,19,null,16,null]],
- intro:[[12,null,null,16,null,14,null,null]],perdu:[[12,null,11,null,7,null,null,null]]
+/* rythmes de batterie : chaînes de 16 doubles-croches (K grosse caisse, S caisse claire, H charleston, R rim, C clap, B balai, D ride, M shaker) */
+const DR={
+ bossa1:{K:"x.......x.......",R:"x..x..x...x..x..",H:"x.x.x.x.x.x.x.x."},
+ bossa2:{K:"x..x....x..x....",R:"..x...x...x...x.",M:"xxxxxxxxxxxxxxxx"},
+ bossa3:{K:"x.......x...x...",R:"x..x...x..x..x..",H:"..x...x...x...x."},
+ samba:{K:"x..xx..xx..xx..x",R:"..x..x..x..x.x..",M:"x.xxx.xxx.xxx.xx"},
+ funk1:{K:"x......x..x.....",S:"....x.......x...",H:"x.x.x.x.x.x.x.x."},
+ funk2:{K:"x.x.......x..x..",S:"....x..x....x...",H:"xxxxxxxxxxxxxxxx"},
+ funk3:{K:"x..x..x...x.....",S:"....x.......x..x",H:"x.xxx.xxx.xxx.xx",C:"....x.......x..."},
+ disco:{K:"x...x...x...x...",S:"....x.......x...",H:"..x...x...x...x."},
+ swing1:{K:"x.......x.......",D:"x...x..xx...x..x",B:"....x.......x..."},
+ swing2:{K:"x.....x.........",D:"x..xx..xx..xx..x",B:"....x.......x..."},
+ shuffle:{K:"x.....x.x.......",S:"....x.......x...",D:"x..xx..xx..xx..x"}
 };
-function pickNo(arr,last){if(arr.length<2)return 0;let i;do{i=Math.floor(Math.random()*arr.length);}while(i===last);return i;}
-function newSection(){const P=PROGS[style]||PROGS.bossa;const i=pickNo(P,lastProg);lastProg=i;prog=P[i];const M=MOTIFS[style]||MOTIFS.bossa;const j=pickNo(M,lastMotif);lastMotif=j;motif=Math.random()<.75?M[j]:null;sectionId++;}
+/* rythmes mélodiques (1 = attaque, - = tenue, . = silence) sur une mesure */
+const RY={
+ bossa:["x-.x-.x-x---....","x.x.x--.x-x-....","..x-x-x-x---x-..","x---x-.xx-x-....","x-x-..x-x-x---..",".x-x-x-.x-----..","x-.x-.x-.x-x-...","x---x---x-x-x---"],
+ funk:["x.x.xx.x..x.x...","x..x..x.x.x.....",".xx.x..xx.x.x...","x.xx..x...xxx...","x...x.xxx...x.x.","..x.x.x.xx..x..."],
+ swing:["x-x-x-x-x-x---..","x---x-x-x-----..","..x-x-x-x-x-x-..","x-.x-.x-x-x-x---","x-x-x---x-x-x-..","x-----x-x-x-x-.."],
+ intro:["x-------x---x---","x---x---x-------"],fin:["x-x-x-x-x---x---","x-x-x---x-x-x---"],perdu:["x-------x-------","x---x-------....",]
+};
+let SEC=null,secIdx=0,keyRoot=53,lastProgI=-1,keyTurns=0;
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function rndNo(a,last){if(a.length<2)return 0;let i;do{i=Math.floor(Math.random()*a.length);}while(i===last);return i;}
+function genMelody(sty,scale,root,prog,ext){
+ // motif d'une mesure, puis variations : A A' (séquence sur l'accord) B A''
+ const R=RY[style]||RY.bossa;const rA=rnd(R),rB=Math.random()<.6?rnd(R):rA;
+ const base=root+12;let deg=rnd([0,2,4,7]);
+ const contour=rnd(["monte","descend","arche","vague"]);
+ function bar(rh,chordDeg,start,varK){const notes=[];let d=start;let k=0;
+  for(let i=0;i<16;i++){if(rh[i]!=="x"){notes.push(rh[i]==="-"?"-":null);continue;}
+   let step;if(contour==="monte")step=rnd([1,1,2,-1,0]);else if(contour==="descend")step=rnd([-1,-1,-2,1,0]);else if(contour==="arche")step=k<3?rnd([1,2]):rnd([-1,-2]);else step=rnd([1,-1,2,-2,0]);
+   if(varK&&Math.random()<varK)step=-step;
+   d+=step;if(i%8===0){const ct=[chordDeg,chordDeg+2,chordDeg+4];let best=ct[0];for(const c of ct.concat(ct.map(x=>x+7),ct.map(x=>x-7)))if(Math.abs(c-d)<Math.abs(best-d))best=c;d=best;}
+   d=Math.max(-3,Math.min(11,d));notes.push(degNote(SC[scale],base,d));k++;}
+  return {notes,end:d};}
+ const A=bar(rA,prog[0],deg,0),A2=bar(rA,prog[1],A.end-prog[0]+prog[1],0.25),B=bar(rB,prog[2],A2.end,0.4),C=bar(rA,prog[3],deg+prog[3]-prog[0],0.2);
+ // cadence : tenir la dernière note
+ const last=C.notes;for(let i=12;i<16;i++)if(last[i]!==null&&last[i]!=="-"){for(let j=i+1;j<16;j++)last[j]="-";break;}
+ return [A.notes,A2.notes,B.notes,C.notes];
+}
+function newSection(){
+ const st=STY[style]||STY.bossa;const sc=st.scale;
+ if(secIdx%2===0&&secIdx>0&&st.roots.length>1){keyTurns++;keyRoot=st.roots[(st.roots.indexOf(keyRoot)+1+Math.floor(Math.random()*(st.roots.length-1)))%st.roots.length]||st.roots[0];}
+ if(!st.roots.includes(keyRoot))keyRoot=st.roots[0];
+ const pi=rndNo(st.progs,lastProgI);lastProgI=pi;const prog=st.progs[pi];
+ const kind=secIdx===0?"entree":(secIdx%6===5&&style!=="perdu"&&style!=="intro"?"pause":(secIdx%3===2?"refrain":"couplet"));
+ SEC={sc,prog,chords:prog.map(d=>chordOf(SC[sc],keyRoot,d,st.ext)),lead:rnd(st.leads),comp:rnd(st.comps),drum:st.drums.length?rnd(st.drums):null,bass:rnd(st.bass),
+  mel:Math.random()<(kind==="pause"?.3:kind==="entree"?.4:.85)?genMelody(st,sc,keyRoot,prog,st.ext):null,kind,
+  counter:kind==="refrain"&&Math.random()<.5?genMelody(st,sc,keyRoot-12,prog,st.ext):null,bells:st.bells||((style==="swing")&&Math.random()<.5)};
+ secIdx++;
+}
 /* ---------------- séquenceur ---------------- */
 function schedule(){
- if(!ctx||!style)return;
- const spb=60/(tempo*(1+intensity*0.12));const s16=spb/4;
+ if(!ctx||!style||!SEC)return;
+ const spb=60/(tempo*(1+intensity*0.1));const s16=spb/4;
  while(nextT<ctx.currentTime+0.15){
-  const t=nextT,st=step%16;const barIdx=Math.floor(step/16);
-  if(st===0&&barIdx%4===0)newSection();
-  const ch=prog[barIdx%4];const root=ch[0];
-  const sw=(style==="swing"||style==="fin")&&st%2===1?s16*0.35:0;
-  const tt=t+sw;
-  if(style==="bossa"||style==="intro"){
-   if([0,6,8,14].includes(st))bass(tt,root-12+(st>=8?7:0),s16*3,.32);
-   if([0,3,6,10,12].includes(st))rim(tt,.05);
-   if(st%2===0)hat(tt,.025);
-   if([0,3,6,10,13].includes(st)&&style==="bossa")keys(tt,ch.slice(1).map(m=>m+12),s16*1.6,.045);
-   if(style==="intro"&&st===0)pad(tt,ch.map(m=>m+12),spb*4,.02);
-   if(st===0||st===8)kick(tt,.25);
-  } else if(style==="funk"){
-   if([0,7,10].includes(st))kick(tt,.42);
-   if(st===4||st===12)snare(tt,.22);
-   hat(tt,st%2?.02:.04);
-   if([0,3,6,7,10,14].includes(st))bass(tt,root-12+([7,14].includes(st)?12:0),s16*1.2,.3,true);
-   if([2,6,11].includes(st))keys(tt,ch.slice(1).map(m=>m+12),s16*.8,.05,true);
-  } else if(style==="swing"||style==="fin"){
-   if(st%4===0)bass(tt,root-12+[0,4,7,5][st/4],spb*.9,.3);
-   if(st%4===0)ride(tt,.05);if(st%8===6)ride(tt,.04);
-   if(st===4||st===12)brush(tt,.06);
-   if(st===4||st===12)keys(tt,ch.map(m=>m+12),spb*.5,.04);
-   if(st===0)kick(tt,.2);
-   if((style==="fin"||intensity>0.5)&&st%8===0)bell(tt,ch[2]+24,.05);
-  } else if(style==="perdu"){
-   if(st===0)pad(tt,ch.map(m=>m+12),spb*4,.03);
-   if(st===0)bass(tt,root-12,spb*3.6,.22);
-  }
-  // mélodie : croches
-  if(motif&&st%2===0&&style!=="perdu"){const deg=motif[(st/2)|0];if(deg!=null&&!(barIdx%4===3&&st>8))lead(tt,root+deg+(style==="funk"?0:0),s16*1.7,style==="intro"?.04:.035,style==="swing"||style==="fin"?"triangle":"square");}
-  if(style==="perdu"&&st%4===0&&motif){const deg=motif[(st/2)|0];if(deg!=null)lead(tt,root+deg+12,spb*.9,.03,"triangle");}
+  const st=step%16,barIdx=Math.floor(step/16),b4=barIdx%4;
+  if(st===0&&b4===0&&barIdx>0)newSection();
+  const ch=SEC.chords[b4],root=ch[0];
+  const swingy=style==="swing"||style==="fin";
+  const sw=swingy&&st%2===1?s16*0.33:0;const t=nextT+sw;
+  const pause=SEC.kind==="pause",entree=SEC.kind==="entree";
+  // batterie
+  if(SEC.drum&&!(pause&&b4<2)){const P=DR[SEC.drum];const fill=b4===3&&st>=12&&SEC.kind!=="pause";
+   if(fill&&style!=="perdu"){if(st%1===0)tom(t,[52,50,47,45][st-12],.16);}
+   else{if(P.K&&P.K[st]==="x")kick(t,swingy?.2:style==="funk"?.4:.26);
+    if(P.S&&P.S[st]==="x")snare(t,.2);if(P.H&&P.H[st]==="x")hat(t,st%4===0?.035:.022);
+    if(P.R&&P.R[st]==="x")rim(t,.05);if(P.C&&P.C[st]==="x")clap(t,.06);if(P.B&&P.B[st]==="x")brush(t,.06);
+    if(P.D&&P.D[st]==="x")ride(t,.045);if(P.M&&P.M[st]==="x")shaker(t,.018);}}
+  // basse
+  if(!(entree&&b4===0)){const bs=SEC.bass,r=root-12;
+   if(bs==="bossa"&&[0,6,8,14].includes(st))bass(t,r+(st>=8?7:0),s16*3,.32);
+   if(bs==="pedal"&&st===0)bass(t,r,spb*3.6,.24);
+   if(bs==="walk"&&st%4===0){const n=[0,4,7,b4===3?11:9][st/4];bass(t,r+(st===12?(SEC.chords[(b4+1)%4][0]-root-1):n),spb*.9,.3);}
+   if(bs==="walk2"&&st%4===0)bass(t,r+[0,7,12,7][st/4],spb*.85,.28);
+   if(bs==="funk"&&[0,3,6,7,10,14].includes(st))bass(t,r+([7,14].includes(st)?12:0),s16*1.2,.3,true);
+   if(bs==="funk2"&&[0,2,5,8,11,13].includes(st))bass(t,r+(st===11?10:st===13?12:0),s16*1.1,.3,true);
+   if(bs==="octave"&&st%2===0)bass(t,r+(st%4===2?12:0),s16*.9,.27,true);}
+  // accompagnement
+  if(!pause||b4>=2){const cp=SEC.comp,up=ch.map(m=>m+12);
+   if(cp==="keys"&&[0,3,6,10,13].includes(st))keys(t,up.slice(1),s16*1.6,.042);
+   if(cp==="clavstab"&&[2,6,11,14].includes(st))keys(t,up.slice(1),s16*.6,.05,true);
+   if(cp==="swingkeys"&&(st===4||st===12||(st===14&&Math.random()<.4)))keys(t,up,spb*.45,.04);
+   if(cp==="pad"&&st===0)pad(t,up,spb*4,.018);
+   if(cp==="arp"&&st%2===0){const seq=[0,1,2,3,2,1,0,2];inst("marimba",t,up[seq[(st/2)|0]%up.length]+12,s16,.035);}
+   if(cp==="guitar"&&[0,4,8,12].includes(st)){up.forEach((m,i)=>pluck(t+i*.012,m,.035));}}
+  // mélodie (et contre-chant au refrain)
+  if(SEC.mel){const n=SEC.mel[b4][st];if(n!=null&&n!=="-"){let len=1;for(let j=st+1;j<16&&SEC.mel[b4][j]==="-";j++)len++;inst(SEC.lead,t,n,s16*len*.95,style==="perdu"?.03:.034);}}
+  if(SEC.counter&&st%2===0){const n=SEC.counter[b4][st];if(n!=null&&n!=="-")inst("marimba",t,n,s16,.02);}
+  if(SEC.bells&&st===0&&b4%2===0)bell(t,ch[2]+24,.04);
   nextT+=s16;step++;
  }
 }
 function play(s){
  if(!init())return;resume();
  if(style===s)return;
- style=s;tempo={bossa:96,funk:106,swing:138,intro:90,fin:150,perdu:66}[s]||96;
+ style=s;const st=STY[s]||STY.bossa;tempo=st.tempo[0]+Math.random()*(st.tempo[1]-st.tempo[0]);
+ keyRoot=rnd(st.roots);secIdx=0;lastProgI=-1;
  step=0;nextT=ctx.currentTime+.08;newSection();
  if(!timer)timer=setInterval(schedule,25);
 }
@@ -1324,7 +1492,7 @@ return {init,resume,play,stop,setIntensity,soir,ambiance,sfx,setMusic,setSound,g
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 1 · 29/11/2026";
+const VERSION="Version 2 · 30/11/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const COEF=[1,1.5,2.5],MAXST=[3,2,1],NIV=["Petit commerce","Supérette","Hypermarché"];
@@ -1425,25 +1593,31 @@ function hud(){
  if(!S){$("hJour").textContent="Stat Market";$("hStars").innerHTML="";$("hCoins").textContent="";$("bPause").hidden=true;$("bCalc").hidden=true;return;}
  $("hJour").textContent=JOURS[S.day]+" · Jour "+(S.day+1);
  let st="";for(let i=0;i<MAXST[S.lv];i++)st+=i<S.stars?"★":"<span class='vide'>★</span>";$("hStars").innerHTML=st;$("hStars").title="Réputation";
- $("hCoins").innerHTML="🪙 "+S.coins;$("bPause").hidden=false;$("bCalc").hidden=!calcAide;
+ $("hCoins").innerHTML="🪙 "+S.coins;$("bPause").hidden=false;$("bCalc").hidden=false;
 }
 function sonBtns(){$("bMus").classList.toggle("off",!SND.musicOn);$("bSon").classList.toggle("off",!SND.soundOn);}
 $("bMus").onclick=()=>{SND.init();SND.setMusic(!SND.musicOn);LS.set("statMarket_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
 $("bSon").onclick=()=>{SND.init();SND.setSound(!SND.soundOn);LS.set("statMarket_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
 {const v=LS.get("statMarket_son");if(v){SND.setMusic(v[0]==="1");SND.setSound(v[1]==="1");}sonBtns();}
 $("bPause").onclick=()=>pause();
-$("bCalc").onclick=()=>$("calc").classList.toggle("on");
+$("bCalc").onclick=()=>toggleCalc();
 /* ---------------- diorama ---------------- */
 function baseState(){return {day:S?S.day:0,up:S?S.up:{},weather:S?METEO[S.day]:"pluie",lou:{key:S?S.lou:"lou",emo:"neutre"},cat:"assis",borrowFridge:S&&S.day===3&&!S.up.frais};}
 function draw(st,f){scnState=st;figs=f||figs;$("dio").innerHTML=ART.scene(st,figs);}
 function drawFront(){const fr=ART.front(figs,scnState);const g=document.getElementById("frontLayer");if(g)g.innerHTML=`<defs>${fr.defs}</defs>${fr.body}`;}
 function drawOverlay(){const g=document.getElementById("ovLayer");if(g)g.innerHTML=ART.overlay(scnState);}
 function louEmo(e,ms){if(!scnState)return;scnState.lou=Object.assign({},scnState.lou,{emo:e});draw(scnState);if(ms){clearTimeout(louEmo._t);louEmo._t=setTimeout(()=>{if(scnState&&scnState.lou.emo===e){scnState.lou.emo="neutre";draw(scnState);}},ms);}}
-function tween(f,to,ms){ // déplace une figurine
+function tween(f,to,ms,staff){ // déplace une figurine en contournant le mobilier (recherche de chemin)
+ const P=ART.path(scnState,[f.x,f.y],to,!!staff);
  return new Promise(res=>{
-  if(TEST){f.x=to[0];f.y=to[1];f.walk=null;drawFront();return res();}
-  const x0=f.x,y0=f.y,t0=performance.now();
-  (function fr(now){const k=Math.min(1,(now-t0)/ms);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f.x=x0+(to[0]-x0)*e;f.y=y0+(to[1]-y0)*e;f.walk=k<1?(now-t0)/600:null;drawFront();if(k<1)requestAnimationFrame(fr);else res();})(t0);
+  if(TEST){f.x=P[P.length-1][0];f.y=P[P.length-1][1];f.walk=null;drawFront();return res();}
+  const L=[0];for(let k=1;k<P.length;k++)L.push(L[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]));
+  const tot=L[L.length-1];if(tot<0.01){f.walk=null;drawFront();return res();}
+  const speed=3.1,dur=Math.max(500,tot/speed*1000);const t0=performance.now();
+  (function fr(now){const k=Math.min(1,(now-t0)/dur);const d=k*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;
+   const u=(d-L[i-1])/Math.max(1e-6,L[i]-L[i-1]);f.x=P[i-1][0]+(P[i][0]-P[i-1][0])*u;f.y=P[i-1][1]+(P[i][1]-P[i-1][1])*u;
+   const sdx=(P[i][0]-P[i-1][0])-(P[i][1]-P[i-1][1]);if(Math.abs(sdx)>0.05)f.flip=sdx<0;
+   f.walk=k<1?d/1.1:null;drawFront();if(k<1)requestAnimationFrame(fr);else{f.flip=false;drawFront();res();}})(t0);
  });}
 function titre(t,sub,ms){const e=$("titre");e.innerHTML=`<span>${t}${sub?`<small>${sub}</small>`:""}</span>`;e.classList.add("on");return wait(ms||1800).then(()=>e.classList.remove("on"));}
 /* pièces à ramasser */
@@ -1459,24 +1633,33 @@ function coinsFx(n){
  return new Promise(res=>{let left=n;const take=c=>{if(c.got)return;c.got=1;c.classList.add("got");SND.sfx("piece");setTimeout(()=>c.remove(),600);if(--left===0)res();};
   els.forEach(c=>c.onclick=()=>take(c));setTimeout(()=>els.forEach((c,i)=>setTimeout(()=>take(c),i*70)),TEST?10:2400);});
 }
-/* ---------------- calculatrice ---------------- */
-(function(){const g=$("calcG");const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","C","⌫","+","="];
- g.innerHTML=K.map(k=>`<button class="${"÷×−+".includes(k)?"o":k==="="?"e":k==="C"?"c":""}">${k}</button>`).join("");
- const inp=$("calcIn"),res=$("calcRes");
- function evalc(s){s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s/g,"");let i=0;
-  function num(){let m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
-  function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}return num();}
-  function mul(){let v=fac();while(s[i]==="*"||s[i]==="/"){const o=s[i++];const w=fac();v=o==="*"?v*w:v/w;}return v;}
-  function add(){let v=mul();while(s[i]==="+"||s[i]==="-"){const o=s[i++];const w=mul();v=o==="+"?v+w:v-w;}return v;}
-  const v=add();if(i<s.length)throw 0;return v;}
- function calc(){try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+ST.fmt(Math.round(v*1e8)/1e8):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}}
- g.onclick=e=>{const k=e.target.textContent;if(e.target.tagName!=="BUTTON")return;
-  if(k==="C"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();
-  else{inp.value+=k;if(k==="("&&!inp.value.includes(")"))0;}inp.focus();};
- inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();calc();}if(e.key==="Escape"){inp.value="";res.textContent="";}e.stopPropagation();});
- inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷");});
- $("calcX").onclick=()=>$("calc").classList.remove("on");
-})();
+/* ---------------- calculatrice (intégrée sous la question) ----------------
+   Toujours disponible (bouton 🧮 dans la question et dans le bandeau) ;
+   « calcAide » = l'ouvrir automatiquement à chaque question.          */
+let calcOpen=calcAide,calcMem="";
+function evalc(s){s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s/g,"");let i=0;
+ function num(){let m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
+ function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}return num();}
+ function mul(){let v=fac();while(s[i]==="*"||s[i]==="/"){const o=s[i++];const w=fac();v=o==="*"?v*w:v/w;}return v;}
+ function add(){let v=mul();while(s[i]==="+"||s[i]==="-"){const o=s[i++];const w=mul();v=o==="+"?v+w:v-w;}return v;}
+ const v=add();if(i<s.length)throw 0;return v;}
+const CALC_K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","C","⌫","+","="];
+function mountCalc(){
+ const slot=$("calcSlot"),tog=$("calcTog");
+ if(tog)tog.textContent=calcOpen?"🧮 Masquer la calculatrice":"🧮 Calculatrice";
+ $("bCalc").classList.toggle("off",!calcOpen);
+ if(!slot)return;
+ if(!calcOpen){slot.innerHTML="";return;}
+ slot.innerHTML=`<div class="calc"><div class="scr"><input id="calcIn" autocomplete="off" aria-label="Calcul" placeholder="ex. 40 × 0,75"><div class="res" id="calcRes"></div></div><div class="g">${CALC_K.map(k=>`<button class="${"÷×−+".includes(k)?"o":k==="="?"e":k==="C"?"c":""}">${k}</button>`).join("")}</div><div class="small">Entrée = calculer · Échap = effacer. Le résultat n'est pas recopié : écris ta réponse toi-même.</div></div>`;
+ const inp=$("calcIn"),res=$("calcRes");inp.value=calcMem;
+ const calc=()=>{try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+ST.fmt(Math.round(v*1e8)/1e8):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}};
+ slot.querySelector(".g").onclick=e=>{if(e.target.tagName!=="BUTTON")return;const k=e.target.textContent;
+  if(k==="C"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();else inp.value+=k;calcMem=inp.value;};
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();calc();}if(e.key==="Escape"){inp.value="";res.textContent="";}calcMem=inp.value;e.stopPropagation();});
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷").replace(/\./g,",");calcMem=inp.value;});
+}
+function toggleCalc(){calcOpen=!calcOpen;mountCalc();if(calcOpen&&$("calcIn"))$("calcIn").focus({preventScroll:true});}
+function calcBlock(){return `<div class="btns calcbar"><button class="b ghost" id="calcTog" type="button">🧮 Calculatrice</button></div><div id="calcSlot"></div>`;}
 /* ---------------- dialogues ---------------- */
 function nomDe(k){return k==="lou"||k==="lou2"?"Lou":ART.CH[k]?ART.CH[k].nom:k;}
 function dlg(who,emo,text,opt){
@@ -1501,12 +1684,13 @@ function ask(q,ctx){
   h+=`<div class="qcard"><span class="tries" id="tries"></span>${ctx.who&&!ctx.intro?`<b style="color:#c4572a">${nomDe(ctx.who)} :</b> `:""}<span class="prompt">${q.prompt}</span>`;
   if(q.chart)h+=`<div class="chw">${ART.chart(q.chart)}</div>`;
   if(q.chart&&q.chart.type==="fcc")h+=`<div class="small">Astuce : touche le graphique pour tracer les pointillés de lecture.</div>`;
-  h+=`<div class="rap ${rappelVisible(q,0)?"on":""}" id="rap">📘 <b>${N[0]}</b> — ${N[1]}</div>`;
-  if(q.kind==="qcm"){h+=`<div class="qcm">${q.choices.map((c,i)=>`<button class="b" data-i="${i}">${i+1}. ${c}</button>`).join("")}</div>`;}
-  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse"><span class="u">${q.unit||""}</span><button class="b pri" id="valid">Valider</button></div>`;
+  const src=N[2]==="3e"?`<a href="../../maths/3eme-aide-memoire.html" target="_blank" rel="noopener">aide-mémoire de 3e</a>`:N[2]==="stmg"?`<a href="../../maths/tstmg-aide-memoire.html" target="_blank" rel="noopener">aide-mémoire de Terminale STMG</a>`:"";
+  h+=`<div class="rap ${rappelVisible(q,0)?"on":""}" id="rap">📘 <b>${N[0]}</b><br>${N[1]}${src?`<span class="src">D'après l'${src} du site.</span>`:""}</div>`;
+  if(q.kind==="qcm"){h+=`<div class="qcm">${q.choices.map((c,i)=>`<button class="b" data-i="${i}">${i+1}. ${c}</button>`).join("")}</div><div class="fb" id="fb"></div>`;}
+  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse"><span class="u">${q.unit||""}</span><button class="b pri" id="valid">Valider</button></div><div class="fb" id="fb"></div>`;
    h+=`<div class="pad" id="pad">${["7","8","9","⌫","4","5","6","−","1","2","3",",","0","C","",""].map(k=>k?`<button class="${k==="C"?"c":k==="−"||k===","?"op":""}">${k}</button>`:"").join("")}<button class="ok" style="grid-column:span 2">OK</button></div>`;}
-  h+=`</div><div class="fb" id="fb"></div><div id="after"></div>`;
-  pan.innerHTML=h;
+  h+=calcBlock()+`</div><div id="after"></div>`;
+  pan.innerHTML=h;calcMem="";$("calcTog").onclick=toggleCalc;mountCalc();
   triesUI();
   if(q.kind==="qcm"){pan.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>submit(b.dataset.i,b));}
   else{const inp=$("rep");
@@ -1639,10 +1823,12 @@ function chooseClients(){
 async function opening(){
  const sp=ART.spots(S.day);const L=chooseClients();
  // les clients entrent et font la queue
- figs=L.map((c,i)=>({key:c.key,x:sp.door[0],y:sp.door[1],emo:"neutre",carry:i%2?"sac":null}));
- SND.sfx("porte");
- for(let i=0;i<figs.length;i++){figs[i].x=sp.entry[0];figs[i].y=sp.entry[1]-0.5;}
- await Promise.all(figs.map((f,i)=>wait(i*350).then(()=>tween(f,i===0?sp.client:sp.queue[i-1],1700))));
+ const all=L.map((c,i)=>({key:c.key,x:sp.door[0],y:sp.door[1]+0.3,emo:"neutre",carry:i%2?"sac":null}));
+ const shown=[];
+ for(let i=0;i<L.length;i++){SND.sfx("porte");const f=all[i];shown.push(f);figs=shown.slice();drawFront();
+  if(i<L.length-1)tween(f,i===0?sp.client:sp.queue[i-1]);else await tween(f,i===0?sp.client:sp.queue[i-1]);
+  await wait(i<L.length-1?650:0);}
+ figs=shown;await wait(TEST?0:900);
  for(let i=0;i<L.length;i++){
   const c=L[i],f=figs.find(x=>x.key===c.key);
   SND.setIntensity((L.length-i)/3*0.6);
@@ -1654,9 +1840,8 @@ async function opening(){
   scnState.items=0;draw(scnState);
   // le client s'en va, les suivants avancent
   f.mood=res.ok?"coeur":"colere";
-  await tween(f,[sp.door[0]+0.5,sp.door[1]+0.8],1400);
-  figs=figs.filter(x=>x!==f);drawFront();
-  const rest=figs;await Promise.all(rest.map((g,j)=>tween(g,j===0?sp.client:sp.queue[j-1],900)));
+  const leave=tween(f,sp.door);await wait(TEST?0:350);
+  const rest=figs.filter(x=>x!==f);await Promise.all(rest.map((g,j)=>tween(g,j===0?sp.client:sp.queue[j-1])).concat([leave]));figs=rest;drawFront();
   hud();
   if(S.stars<=0){await defeat();return true;}
  }
@@ -1716,7 +1901,7 @@ async function travaux(){
     h+=`<div class="it ${own?"owned":""}"><span class="ic">${u.ic}</span><span class="tx"><b>${u.n}</b>${isP?`<span class="promo">−${tp} %</span>`:""}<br>${u.d}</span>${own?`<span class="small">✔ installé</span>`:`<span class="pr">${isP&&promoOK?`<s>${u.p}</s> `:""}🪙 ${ST.fmt(price)}</span><button class="b" data-k="${u.k}" ${S.coins<price?"disabled":""}>Acheter</button>`}</div>`;}
    h+=`</div>`;
    if(promo&&!S.up[promo]&&!promoOK){const u=UPG.find(x=>x.k===promo);
-    h+=`<div class="qcard"><b>Promo de l'artisan :</b> « ${u.n} » à <b>${u.p} pièces</b>, <b>−${tp} %</b> si tu calcules toi-même le prix soldé ! (facultatif)<div class="ans"><input id="pp" inputmode="decimal" autocomplete="off" aria-label="Prix soldé"><span class="u">🪙</span><button class="b" id="ppv">Vérifier</button></div><div class="fb" id="ppfb"></div></div>`;}
+    h+=`<div class="qcard"><b>Promo de l'artisan :</b> « ${u.n} » à <b>${u.p} pièces</b>, <b>−${tp} %</b> si tu calcules toi-même le prix soldé ! (facultatif)<div class="ans"><input id="pp" inputmode="decimal" autocomplete="off" aria-label="Prix soldé"><span class="u">🪙</span><button class="b" id="ppv">Vérifier</button></div><div class="fb" id="ppfb"></div>${calcBlock()}</div>`;}
    h+=`<div class="btns"><button class="b pri" id="suite">Fermer pour la nuit →</button></div>`;
    pan.innerHTML=h;
    pan.querySelectorAll(".shop button[data-k]").forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.k===b.dataset.k);const price=u.k===promo&&promoOK?ST.R2(u.p*(1-tp/100)):u.p;if(S.coins<price)return;S.coins=ST.R2(S.coins-price);S.coins=Math.floor(S.coins);S.up[u.k]=1;SND.sfx("achat");scnState.up=S.up;draw(scnState);hud();toast(u.ic+" "+u.n+" installé !");render();});
@@ -1724,6 +1909,7 @@ async function travaux(){
      if(Math.abs(v-a)<.006){promoOK=true;SND.sfx("juste");toast("Remise obtenue !");render();}
      else{const f=$("ppfb");f.className="fb ko";f.innerHTML=Math.abs(v-u.p*tp/100)<.006?"Ça, c'est le montant de la remise. Enlève-le du prix.":"Pas tout à fait. Rappel : −"+tp+" % revient à multiplier par "+ST.fmt(1-tp/100)+".";SND.sfx("faux");}};
     $("ppv").onclick=chk;$("pp").addEventListener("keydown",e=>{if(e.key==="Enter")chk();});}
+   if($("calcTog")){$("calcTog").onclick=toggleCalc;mountCalc();}
    $("suite").onclick=()=>{SND.sfx("clic");res();};if(TEST)setTimeout(res,5);
   }
   render();
@@ -1761,9 +1947,9 @@ function pause(){
  if(!S)return;const ov=$("ov");ov.hidden=false;
  $("ovBox").innerHTML=`<h2>⏸ Pause</h2><p>${JOURS[S.day]} · ${S.cl} · ${NIV[S.lv]}</p><p class="small">Code de reprise (début de journée) :</p><span class="code">${S.code||encode(S)}</span>
  <p class="small">Avec ce code, tu peux reprendre la partie au début de la journée, sur n'importe quel ordinateur (accueil → « J'ai un code de reprise »).</p>
- <label><input type="checkbox" id="pcalc" ${calcAide?"checked":""}> Afficher la calculatrice</label>
+ <label><input type="checkbox" id="pcalc" ${calcAide?"checked":""}> Ouvrir la calculatrice automatiquement à chaque question</label><p class="small">Elle reste disponible à tout moment avec le bouton 🧮.</p>
  <div class="btns"><button class="b pri" id="preprendre">Reprendre</button><button class="b ghost" id="pquit">Quitter la partie</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>`;
- $("pcalc").onchange=e=>{calcAide=e.target.checked;LS.set("statMarket_calcAide",calcAide?"1":"0");hud();};
+ $("pcalc").onchange=e=>{calcAide=e.target.checked;calcOpen=calcAide;LS.set("statMarket_calcAide",calcAide?"1":"0");mountCalc();hud();};
  $("preprendre").onclick=()=>{ov.hidden=true;};
  $("pquit").onclick=()=>{ov.hidden=true;location.hash="";location.reload();};
 }
@@ -1781,7 +1967,7 @@ async function playScene(name){
   draw(st,[]);
   await step(null,"","Rue des Tilleuls, un lundi matin de décembre. La petite épicerie « Au Bon Pourcent » dort sous la poussière…");
   const lou={key:S?S.lou:"lou",x:sp.door[0],y:sp.door[1],emo:"surpris"};figs=[lou];SND.sfx("porte");
-  const walk=tween(lou,[4.6,5.2],2500);
+  const walk=tween(lou,sp.lou,0,true);
   await step(S?S.lou:"lou","surpris","Waouh… Ça fait des années que je n'ai pas mis les pieds ici !");await walk;
   await step("mireille","joie","Lou ! Tu as trouvé les clés ? Je pars faire le tour de l'Europe en camping-car : l'épicerie est à toi pour la semaine !");
   await step("mireille","sourire","Les prix, les promos, les comptes du soir… Tu verras, les pourcentages, c'est la vie de tous les jours !");
@@ -1790,10 +1976,10 @@ async function playScene(name){
   lou.emo="surpris";drawFront();
   await step(S?S.lou:"lou","surpris","Hein ? En face… « −30 % sur tout » ?!");
   const m={key:"margot",x:sp.door[0],y:sp.door[1],emo:"sourire",carry:"cafe"};figs=[lou,m];SND.sfx("porte");
-  const w2=tween(m,[6.6,6.6],2200);
+  const w2=tween(m,sp.margot);
   await step("margot","sourire","Bonjour, voisin·e ! Margot, directrice de l'HyperCentre. Je t'ai apporté un café.");await w2;
   await step("margot","joie","Petite, j'achetais mes bonbons ici. Samedi, c'est la Braderie de la rue : on verra quelle boutique les clients préfèrent !");
-  st.dust=false;st.noLou=false;st.cat="assis";lou.emo="joie";figs=[m];draw(st,figs);SND.sfx("caisse");
+  st.dust=false;st.noLou=false;st.cat="assis";st.lou.emo="joie";figs=[m];draw(st,figs);SND.sfx("caisse");
   await step(S?S.lou:"lou","joie","Défi accepté ! Au Bon Pourcent rouvre ses portes !");
   if(!skip)await titre("Stat Market","Au Bon Pourcent",2200);
   LS.set("statMarket_intro","1");
@@ -1802,6 +1988,7 @@ async function playScene(name){
   const st={day:5,up:Object.assign({},S.up,{guirlandes:1}),weather:"neige",phase:"fete",lampions:true,lou:{key:S.lou,emo:"joie"},cat:"assis",fireworks:0};
   SND.play("fin");SND.ambiance(null);
   const crowd=[["hugo",1.6,6.9],["chloe",2.4,4.6],["tom",3.4,7.6],["awa",2.6,2.4],["jeanne",5.2,6.5],["kofi",5.8,1.7],["leila",1.8,3.4],["samir",6.4,7.8]].map(([k,x,y])=>({key:k,x,y,emo:"joie"}));
+  scnState=st;crowd.forEach(c=>{const P=ART.path(st,[c.x,c.y],[c.x,c.y]);const e=P[P.length-1];c.x=e[0];c.y=e[1];});
   draw(st,crowd);
   let anim=true;(async()=>{let t=0;while(anim){t+=0.05;st.fireworks=t;drawOverlay();await wait(50);if(TEST)break;}})();
   await step(null,"","Dimanche, fête de quartier. La rue des Tilleuls brille de mille lampions.");
@@ -1832,7 +2019,7 @@ let choix={cl:LS.get("statMarket_classe")||"3e",lou:"lou",lv:null};
 const NOTIONS_CL={"3e":"Appliquer un pourcentage, augmenter ou diminuer de t %, calculer un pourcentage, promotions et offres, moyenne, médiane, étendue, effectifs et fréquences, diagrammes en bâtons et circulaire.",
  "2de":"Tout le programme de 3e, plus : coefficient multiplicateur, taux d'évolution, évolutions successives et réciproques, moyenne pondérée, effectifs et fréquences cumulés (ECC, FCC) et leur courbe, histogramme."};
 function accueil(){
- S=null;hud();patienceStop();$("calc").classList.remove("on");
+ S=null;hud();patienceStop();
  const st={day:0,up:{etals:1},weather:"soleil",lou:{key:choix.lou,emo:"sourire"},cat:"assis",banner:1};
  const sp=ART.spots(0);draw(st,[{key:"margot",x:sp.client[0],y:sp.client[1],emo:"sourire",carry:"cafe"},{key:"chloe",x:sp.queue[0][0],y:sp.queue[0][1],emo:"sourire"}]);
  const sv=LS.get("statMarket_sauvegarde");let save=null;try{save=sv?JSON.parse(sv):null;}catch(e){}
@@ -1844,14 +2031,14 @@ function accueil(){
  <h3>2. Ton personnage</h3><div class="lou-choix">${["lou","lou2"].map(k=>`<button class="b ${choix.lou===k?"sel":""}" data-lou="${k}">${ART.portrait(k,"sourire")}</button>`).join("")}</div>
  <h3>3. Ton niveau</h3>
  ${[0,1,2].map(lv=>`<button class="b lvl" data-lv="${lv}"><b>${["🏪","🛒","🏬"][lv]} ${NIV[lv]}</b> · ${"★".repeat(MAXST[lv])} · ×${ST.fmt(COEF[lv])}<span class="d">${["Prix ronds, 10 %, 25 %, 50 % ; rappel de cours toujours affiché.","Prix au centime près, taux multiples de 5 % ; rappel après une erreur.","Calculs costauds : taux quelconques, arrondis, pièges ; aucune aide."][lv]}${rec(lv)}</span></button>`).join("")}
- <label style="display:block;margin:8px 0"><input type="checkbox" id="cbCalc" ${calcAide?"checked":""}> Afficher la calculatrice pendant la partie</label>
+ <label style="display:block;margin:8px 0 2px"><input type="checkbox" id="cbCalc" ${calcAide?"checked":""}> 🧮 Ouvrir la calculatrice automatiquement à chaque question</label><p class="small" style="margin:0 0 8px">Recommandé pour les élèves dyscalculiques. Même sans cocher, la calculatrice reste disponible pendant la partie (bouton 🧮).</p>
  <div class="btns"><button class="b ghost" id="code">🔑 J'ai un code de reprise</button><button class="b ghost" id="intro">🎬 Revoir l'intro</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
  <p class="mention">Gameplay librement inspiré de <i>Supermarket Simulator</i> (Nokta Games). Personnages, graphismes, musiques et textes originaux.<br>${VERSION}</p>`;
  pan.innerHTML=h;
  pan.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{choix.cl=b.dataset.cl;LS.set("statMarket_classe",choix.cl);accueil();});
  pan.querySelectorAll("[data-lou]").forEach(b=>b.onclick=()=>{choix.lou=b.dataset.lou;accueil();});
  pan.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
- $("cbCalc").onchange=e=>{calcAide=e.target.checked;LS.set("statMarket_calcAide",calcAide?"1":"0");};
+ $("cbCalc").onchange=e=>{calcAide=e.target.checked;calcOpen=calcAide;LS.set("statMarket_calcAide",calcAide?"1":"0");};
  $("code").onclick=codeDialog;
  $("intro").onclick=async()=>{SND.init();SND.resume();await playScene("intro");accueil();};
  if($("reprendre"))$("reprendre").onclick=()=>{SND.init();SND.resume();S=Object.assign(newState(save.cl,save.lv,save.lou),save);S.reprises=(S.reprises||0)+1;S.miss=S.miss||{};go();};
