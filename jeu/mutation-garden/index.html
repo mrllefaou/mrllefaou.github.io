@@ -75,6 +75,8 @@ body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162
 .qcard .who{color:#b5652a;font-weight:700}
 .vis{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .vis svg.venn,.vis svg.arbre{width:100%;max-width:320px;height:auto;display:block}
+.vis svg.barres{width:100%;max-width:320px;height:auto;display:block}
+.vis svg.plateau{width:100%;height:auto;display:block}
 .vis svg.sachet{width:100%;max-width:260px;height:auto;display:block}
 .leg,.vleg{font-size:13px;color:#4a5a42;display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -127,14 +129,14 @@ body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162
 .ond{display:flex;align-items:center;gap:8px;background:#f5effc;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:14px}
 .ond .bar{flex:1;height:10px;background:#e2d8f0;border-radius:6px;overflow:hidden}.ond .bar i{display:block;height:100%;background:#8a5cc4}
 .ond .bar.me i{background:#3f8f4a}
-.calc{position:fixed;right:16px;bottom:16px;width:250px;background:#2a3028;border-radius:16px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.calc{position:fixed;left:16px;bottom:16px;width:290px;background:#2a3028;border-radius:16px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
 .calc.on{display:block}
 .calc .scr{background:#d4ecc8;border-radius:8px;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace;text-align:right;margin-bottom:8px}
 .calc .scr input{width:100%;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;outline:none}
 .calc .scr .res{font-size:20px;font-weight:700;min-height:24px}
 .calc .g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.calc button{font:inherit;font-size:16px;padding:7px 0;border:0;border-radius:7px;background:#4a5248;color:#fff;cursor:pointer}
-.calc button.o{background:#f2c232;color:#222}.calc button.e{background:#3fae5b}.calc button.c{background:#e2574c}
+.calc button{font:inherit;font-size:16px;padding:5px 0;border:0;border-radius:7px;background:#4a5248;color:#fff;cursor:pointer}
+.calc button.o{background:#f2c232;color:#222}.calc button.f{background:#4f7ad0;font-size:13px}.calc button.e{background:#3fae5b}.calc button.c{background:#e2574c}
 .calc .hd{display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:6px}
 .calc .hd button{background:none;padding:0 4px;font-size:16px}
 #ov{position:fixed;inset:0;background:rgba(10,24,14,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -199,6 +201,7 @@ body{min-height:100vh;background:linear-gradient(160deg,#2c4a2a,#1f3424 60%,#162
 @keyframes pench{50%{transform:rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1000px){
+ .calc{left:auto;right:10px}
  #app{flex-direction:column;align-items:stretch;padding:0 8px}
  #scrw{position:static}
  #pan{max-width:none;min-width:0}
@@ -289,6 +292,13 @@ const NOTIONS={
  cond:["Probabilité conditionnelle","$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : dans un tableau, on divise par le <b>total de la ligne (ou colonne) de A</b>, pas par le total général."],
  arbreCond:["Arbre et conditionnelles","Sur la 2e branche on lit $P_A(B)$, et $P(A\\cap B)=P(A)\\times P_A(B)$."],
  bayes:["Inverser un arbre","$P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : on calcule d'abord $P(A\\cap B)$ sur le chemin, puis $P(B)$ par les probabilités totales."],
+ bernoulli:["Schéma de Bernoulli","Une épreuve de Bernoulli a deux issues : succès (probabilité $p$) ou échec ($1-p$). En répétant $n$ épreuves <b>identiques et indépendantes</b>, le nombre $X$ de succès suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$."],
+ coefBin:["Coefficient binomial","$\\binom{n}{k}$ est le nombre de chemins de l'arbre qui réalisent exactement $k$ succès en $n$ épreuves. On l'obtient à la calculatrice."],
+ binomK:["Loi binomiale : P(X = k)","$P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$ ; $P(X=0)=(1-p)^n$ ; $P(X\\geqslant 1)=1-(1-p)^n$."],
+ binomCumul:["Loi binomiale : cumuls","« au plus k » : $X\\leqslant k$ (calculatrice, loi cumulée) ; « au moins k » : $P(X\\geqslant k)=1-P(X\\leqslant k-1)$ ; « plus de k » : $P(X>k)=1-P(X\\leqslant k)$."],
+ binomEsp:["Espérance","Si $X\\sim\\mathcal{B}(n\\,;\\,p)$ : $E(X)=np$, nombre moyen de succès sur un grand nombre de répétitions."],
+ binomVar:["Variance et écart type","$V(X)=np(1-p)$ et $\\sigma(X)=\\sqrt{np(1-p)}$."],
+ seuil:["Seuil","On cherche le plus petit $n$ tel que $1-(1-p)^n\\geqslant$ seuil, à l'aide d'un tableau de valeurs de la calculatrice."],
  totale:["Probabilités totales","$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$."]
 };
 /* ---------- plantes et mutations ---------- */
@@ -304,7 +314,8 @@ const MUTS={
  doree:{n:"dorée",l:"D",c:"#f2b51c",fam:"couleur",x:3},arc:{n:"arc-en-ciel",l:"A",c:"#b06bff",fam:"couleur",x:5},argentee:{n:"argentée",l:"R",c:"#a9b4c2",fam:"couleur",x:2},
  geante:{n:"géante",l:"G",c:"#e5452f",fam:"taille",x:2},
  pollinisee:{n:"pollinisée",l:"P",c:"#f2c21b",fam:"meteo",x:1.5},mouillee:{n:"mouillée",l:"M",c:"#3c8fe0",fam:"meteo",x:1.5},solaire:{n:"solaire",l:"S",c:"#ff8a1e",fam:"meteo",x:1.5},
- electrique:{n:"électrique",l:"E",c:"#8a5cff",fam:"meteo",x:2},givree:{n:"givrée",l:"G",c:"#7cc8ea",fam:"meteo",x:2},lumineuse:{n:"lumineuse",l:"L",c:"#35c9c0",fam:"meteo",x:2}
+ electrique:{n:"électrique",l:"E",c:"#8a5cff",fam:"meteo",x:2},givree:{n:"givrée",l:"G",c:"#7cc8ea",fam:"meteo",x:2},lumineuse:{n:"lumineuse",l:"L",c:"#35c9c0",fam:"meteo",x:2},
+ etoilee:{n:"étoilée",l:"T",c:"#4a5cd6",fam:"rare",x:8}
 };
 // accord de l'adjectif : f = féminin
 function adj(m,f,pl){let s=MUTS[m].n;if(m==="arc")return s;if(!f)s=s.replace(/ée$/,"é").replace(/ante$/,"ant").replace(/ière$/,"ier").replace(/euse$/,"eux");if(pl&&!/[sx]$/.test(s))s+="s";return s;}
@@ -726,6 +737,176 @@ G.condTree=function(r,lv,cl,c){ // retrouver P_A(B) à partir de P(A) et P(A ∩
   corr:M(`P(${t.Lw}\\cap ${t.Lm})=P(${t.Lw})\\times P_{${t.Lw}}(${t.Lm})`)+" donc<br>"+M(`P_{${t.Lw}}(${t.Lm})=\\dfrac{P(${t.Lw}\\cap ${t.Lm})}{P(${t.Lw})}=\\dfrac{${show(x,sm)}}{${show(t.p,sm)}}=${allForms(t.q,"dec")}`),draw:{plant:pk}});
 };
 /* ======================================================================
+   LOI BINOMIALE (Terminale) — réponses décimales arrondies à 10⁻³
+   ====================================================================== */
+function comb(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);let c=1;for(let i=1;i<=k;i++)c=c*(n-k+i)/i;return Math.round(c);}
+function pmf(n,p,k){return comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);}
+function cdf(n,p,k){let s=0;for(let i=0;i<=Math.min(k,n);i++)s+=pmf(n,p,i);return Math.min(1,s);}
+const fx=x=>fmt(x).replace(",","{,}");
+function dnum(x){ // valeur affichée : exacte si ≤ 4 décimales, sinon ≈ 3 décimales
+ for(let d=0;d<=4;d++){const m=Math.pow(10,d);if(Math.abs(x*m-Math.round(x*m))<1e-9)return "="+fmt(Math.round(x*m)/m,d).replace(",","{,}");}
+ return "\\approx "+fmt(Math.round(x*1000)/1000,3).replace(",","{,}");}
+function binPar(r,lv){
+ if(lv===0)return {n:ri(r,2,5),p:pick(r,[.5,.2,.25,.1])};
+ if(lv===1)return {n:ri(r,6,20),p:pick(r,[.1,.15,.2,.25,.3,.35,.4,.45,.6])};
+ return {n:ri(r,20,50),p:pick(r,[.03,.12,.35,.15,.08,.45,.22,.06])};
+}
+function binCtx(r,c,etoile){
+ const pk=plante(r,c),P=PLANTES[pk];const m=etoile?"etoilee":pick(r,COLORS.concat(["geante"]));
+ return {pk,P,m,suc:adj(m,P.f),les:P.les.replace(/^les /,"")};
+}
+const Bnot=(n,p)=>`\\mathcal{B}(${n}\\,;\\,${fx(p)})`;
+function binIntro(b,n,p){return `On sème <b>${n}</b> graines de ${b.les}, identiques et indépendantes. Chacune donne une plante ${adj(b.m,1)} avec la probabilité ${M(fx(p))}. On note $X$ le nombre de plantes ${adj(b.m,1,1)} obtenues.`;}
+// plateau de godets
+function plateau(n,m){
+ const cols=Math.min(10,n),rows=Math.ceil(n/cols);const W=cols*26+16,H=rows*26+16;const c=MUTS[m].c;
+ let s=`<svg class="plateau" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(320,W*1.4)}px" role="img" aria-label="Plateau de ${n} godets"><rect width="${W}" height="${H}" rx="10" fill="#7a5a3a"/>`;
+ for(let i=0;i<n;i++){const x=8+(i%cols)*26,y=8+Math.floor(i/cols)*26;s+=`<rect x="${x}" y="${y}" width="22" height="22" rx="5" fill="#4a3020"/><circle cx="${x+11}" cy="${y+12}" r="4" fill="#c9a06a"/>`;}
+ return s+`</svg><div class="leg"><span><i style="background:${c}"></i>succès : plante ${adj(m,1)}</span><span>${n} godets</span></div>`;
+}
+// diagramme en barres de la loi, barres de l'événement surlignées (hl : fonction k → booléen)
+function barres(n,p,hl,label){
+ const W=320,H=150,bw=Math.max(2,Math.min(22,(W-30)/(n+1)-2));const mx=Math.max(...Array.from({length:n+1},(_,k)=>pmf(n,p,k)));
+ let s=`<svg class="barres" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramme en barres de la loi"><rect width="${W}" height="${H}" rx="10" fill="#f6f9f0"/>`;
+ const step=(W-30)/(n+1);
+ for(let k=0;k<=n;k++){const h=pmf(n,p,k)/mx*(H-40);const x=18+k*step+(step-bw)/2;const on=hl&&hl(k);
+  s+=`<rect x="${x.toFixed(1)}" y="${(H-22-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${on?"#f2a61b":"#9cc27e"}"/>`;
+  if(n<=12||k%5===0)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#4a5a42">${k}</text>`;}
+ s+=`<text x="10" y="16" font-size="11" fill="#4a5a42">P(X = k)${label?" · "+label:""}</text>`;
+ return s+"</svg>";
+}
+const QB=o=>Object.assign({kind:"num",traps:[],calc:true,approx:.0005},o);
+function tn(x,msg){return {v:x,msg};}
+const DRAW=(b,n,p)=>({plant:b.pk,binom:{n,p,m:b.m}});
+G.bern=function(r,lv,cl,c){
+ const b=binCtx(r,c);const {n,p}=binPar(r,Math.min(lv,1));
+ const kind=lv===0?pick(r,["std","std","non"]):pick(r,["std","non","sans"]);
+ let prompt,good,wrong,corr;
+ if(kind==="sans"){const a=ri(r,3,5),t=a+ri(r,3,5),k=ri(r,3,4);
+  prompt=`Nina tire <b>${k}</b> graines de son sachet de ${t} graines (dont ${a} graines qui donnent une plante ${adj(b.m,1)}) <b>sans remise</b>. $X$ = nombre de ces graines tirées. Quelle est la loi de $X$ ?`;
+  good="\\text{Pas une loi binomiale}";wrong=[Bnot(k,a/t),Bnot(t,a/t),Bnot(k,1-a/t)];
+  corr=`Sans remise, la composition du sachet change à chaque tirage : les épreuves <b>ne sont pas indépendantes</b> et n'ont pas la même probabilité de succès. Ce n'est pas un schéma de Bernoulli, donc $X$ ne suit pas une loi binomiale.`;}
+ else if(kind==="non"){prompt=binIntro(b,n,p).replace(/On note \$X\$ le nombre de plantes [^.]*\./,`On note $Y$ le nombre de plantes <b>qui ne sont pas</b> ${adj(b.m,1,1)}.`)+` Quelle est la loi de $Y$ ?`;
+  good=Bnot(n,Math.round((1-p)*100)/100);wrong=[Bnot(n,p),Bnot(Math.round((1-p)*100)/100,n).replace("\\mathcal{B}(","\\mathcal{B}("),"\\text{Pas une loi binomiale}"];
+  corr=`Chaque graine est une épreuve de Bernoulli. Ici le <b>succès</b> est « ne pas être ${adj(b.m,1)} », de probabilité ${M("1-"+fx(p)+"="+fx(Math.round((1-p)*100)/100))}. On répète ${n} épreuves identiques et indépendantes : ${M("Y\\sim "+good)}.`;}
+ else{prompt=binIntro(b,n,p)+` Quelle est la loi de $X$ ?`;good=Bnot(n,p);wrong=[Bnot(n,Math.round((1-p)*100)/100),`\\mathcal{B}(${fx(p)}\\,;\\,${n})`,"\\text{Pas une loi binomiale}"];
+  corr=`Chaque graine est une <b>épreuve de Bernoulli</b> : succès « plante ${adj(b.m,1)} » (probabilité ${M("p="+fx(p))}), échec sinon. On répète ${M("n="+n)} épreuves identiques et indépendantes (<b>schéma de Bernoulli</b>), et $X$ compte les succès : ${M("X\\sim "+good)}.`;}
+ const ch=shuffle(r,[good].concat(wrong.filter((w,i,a)=>w!==good&&a.indexOf(w)===i)).slice(0,4));
+ return QB({kind:"qcm",calc:false,notion:"bernoulli",gen:"bern",prompt:T(prompt),choices:ch.map(x=>M(x)),ok:ch.indexOf(good),
+  msgs:ch.map(x=>x.includes("Pas une")?"Les graines sont identiques et indépendantes : c'est bien un schéma de Bernoulli.":x.includes(fx(p)+"\\,;\\,"+n)?"Dans "+M("\\mathcal{B}(n\\,;\\,p)")+", on écrit d'abord le nombre d'épreuves n, puis la probabilité p du succès.":"Repère bien ce qu'on appelle « succès » : c'est ce que compte la variable."),
+  corr:T(corr),visual:kind==="sans"?null:{type:"plateau",html:plateau(n,b.m)},draw:DRAW(b,n,p)});
+};
+G.arbreBin=function(r,lv,cl,c){
+ const b=binCtx(r,c);const n=lv===0?2:pick(r,[2,3]);const p=lv===0?pick(r,[.5,.2,.1]):pick(r,[.2,.3,.4,.6,.1]);const q=Math.round((1-p)*100)/100;
+ const k=n===2?1:pick(r,[1,2]);const ans=pmf(n,p,k);const L="S",E="\\bar S";
+ let vis=null;if(n===2)vis={type:"arbre",html:arbre([["S",fmt(p)],["S̄",fmt(q)]],[[["S",fmt(p)],["S̄",fmt(q)]],[["S",fmt(p)],["S̄",fmt(q)]]])};
+ const traps=[tn(Math.pow(p,k)*Math.pow(q,n-k),`Tu n'as compté qu'<b>un seul chemin</b>. Combien de chemins de l'arbre contiennent exactement ${k} succès ?`),tn(Math.pow(p,k),"Il faut aussi tenir compte des échecs sur le chemin : multiplie par "+M("(1-p)")+" pour chaque échec."),tn(comb(n,k)*Math.pow(q,k)*Math.pow(p,n-k),"Tu as échangé "+M("p")+" et "+M("1-p")+" : le succès, c'est la plante "+adj(b.m,1)+".")];
+ return QB({notion:"bernoulli",gen:"arbreBin",prompt:T(binIntro(b,n,p)+(n===2?" L'arbre représente les 2 épreuves (S : succès).":" Imagine l'arbre des 3 épreuves (S : succès).")+` Calcule ${M("P(X="+k+")")}.`),
+  visual:vis||{type:"plateau",html:plateau(n,b.m)},num:ans,traps,approx:.0005,
+  corr:T(`Chemins avec exactement ${k} succès : ${comb(n,k)} (${n===2?"S S̄ et S̄ S":k===1?"S S̄ S̄, S̄ S S̄, S̄ S̄ S":"S S S̄, S S̄ S, S̄ S S"}), chacun de probabilité ${M(fx(p)+(k>1?"^"+k:"")+"\\times "+fx(q)+(n-k>1?"^"+(n-k):""))}.<br>${M("P(X="+k+")="+comb(n,k)+"\\times "+fx(p)+(k>1?"^"+k:"")+"\\times "+fx(q)+(n-k>1?"^"+(n-k):"")+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+function binBase(r,lv,c,et){const b=binCtx(r,c,et);const {n,p}=binPar(r,lv);return {b,n,p,q:Math.round((1-p)*100)/100};}
+G.pX0=function(r,lv,cl,c){
+ let {b,n,p,q}=binBase(r,lv,c);while(n>2&&Math.pow(q,n)<.02)n--;const ans=Math.pow(q,n);
+ return QB({notion:"binomK",gen:"pX0",prompt:T(binIntro(b,n,p)+` Quelle est la probabilité qu'<b>aucune</b> plante ne soit ${adj(b.m,1)}, c'est-à-dire ${M("P(X=0)")} ? (arrondie à ${M("10^{-3}")})`),
+  visual:{type:"plateau",html:plateau(n,b.m)},num:ans,traps:[tn(Math.pow(p,n),"Ça, c'est "+M("P(X="+n+")")+" : toutes "+adj(b.m,1,1)+". On veut qu'aucune ne le soit : "+M("(1-p)^n")+"."),tn(n*q,"On ne multiplie pas par n : on élève à la puissance n."),tn(1-Math.pow(q,n),"Ça, c'est "+M("P(X\\geqslant 1)")+", le contraire.")],
+  corr:T(`$X=0$ : les ${n} graines échouent toutes, chacune avec la probabilité ${M("1-p="+fx(q))}, de façon indépendante.<br>${M("P(X=0)=(1-p)^{"+n+"}="+fx(q)+"^{"+n+"}"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+G.pXn=function(r,lv,cl,c){
+ const {b,n,p,q}=binBase(r,Math.min(lv,1),c);let nn=Math.min(n,8);while(nn>2&&Math.pow(p,nn)<.01)nn--;const ans=Math.pow(p,nn);
+ return QB({notion:"binomK",gen:"pXn",prompt:T(binIntro(b,nn,p)+` Quelle est la probabilité que <b>toutes</b> les plantes soient ${adj(b.m,1,1)}, ${M("P(X="+nn+")")} ? (arrondie à ${M("10^{-3}")} si besoin)`),
+  visual:{type:"plateau",html:plateau(nn,b.m)},num:ans,traps:[tn(Math.pow(q,nn),"Ça, c'est "+M("P(X=0)")+"."),tn(nn*p,"On ne multiplie pas par n : on élève à la puissance n.")],
+  corr:T(M("P(X="+nn+")=p^{"+nn+"}="+fx(p)+"^{"+nn+"}"+dnum(ans))),draw:DRAW(b,nn,p)});
+};
+G.coef=function(r,lv,cl,c){
+ const {b,n,p}=binBase(r,Math.max(1,lv),c);const k=ri(r,2,Math.max(2,Math.min(n-1,lv===2?12:6)));const ans=comb(n,k);
+ return QB({notion:"coefBin",gen:"coef",notProba:true,approx:0,prompt:T(binIntro(b,n,p)+` Dans l'arbre de ce schéma de Bernoulli, combien de chemins réalisent <b>exactement ${k} succès</b> ? (Utilise la touche ${M("\\binom{n}{k}")} de la calculatrice.)`),
+  visual:{type:"plateau",html:plateau(n,b.m)},num:ans,traps:[tn(n*k,"On ne multiplie pas n par k : c'est le coefficient binomial "+M("\\binom{"+n+"}{"+k+"}")+"."),tn(comb(n,k-1),"Vérifie k : on veut exactement "+k+" succès."),tn(Math.pow(2,n),"Ça, c'est le nombre total de chemins de l'arbre.")],
+  corr:T(`Le nombre de chemins à ${k} succès parmi ${n} épreuves est le coefficient binomial ${M("\\binom{"+n+"}{"+k+"}")}, obtenu à la calculatrice : ${M("\\binom{"+n+"}{"+k+"}="+ans)}.`),draw:DRAW(b,n,p)});
+};
+G.pXk=function(r,lv,cl,c){
+ let b,n,p,q,k,ans;for(let t=0;t<40;t++){({b,n,p,q}=binBase(r,lv,c));k=ri(r,1,Math.max(1,Math.min(n-1,Math.round(n*p)+2)));if(k>=n)k=n-1;if(k<1)k=1;ans=pmf(n,p,k);if(ans>=.02)break;}
+ const traps=[tn(Math.pow(p,k)*Math.pow(q,n-k),`Il manque le coefficient binomial ${M("\\binom{"+n+"}{"+k+"}")} : il y a ${comb(n,k)} chemins qui donnent ${k} succès.`),tn(comb(n,k)*Math.pow(q,k)*Math.pow(p,n-k),"Tu as échangé "+M("p")+" et "+M("1-p")+"."),tn(cdf(n,p,k),"Ça, c'est "+M("P(X\\leqslant "+k+")")+" (loi cumulée). On veut "+M("P(X="+k+")")+"."),tn(1-cdf(n,p,k-1),"Ça, c'est "+M("P(X\\geqslant "+k+")")+".")];
+ return QB({notion:"binomK",gen:"pXk",prompt:T(binIntro(b,n,p)+` Calcule la probabilité d'obtenir <b>exactement ${k}</b> plante${k>1?"s":""} ${adj(b.m,1,k>1)}, ${M("P(X="+k+")")}, arrondie à ${M("10^{-3}")}.`)+(lv===0?`<p class="small">Aide : ${M("\\binom{"+n+"}{"+k+"}="+comb(n,k))}.</p>`:""),
+  visual:lv<2?{type:"barres",html:barres(n,p,lv===0?(x=>x===k):null)}:{type:"plateau",html:plateau(n,b.m)},num:ans,traps,
+  corr:T(`${M("X\\sim "+Bnot(n,p))}, donc ${M("P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}")}, avec ${M("\\binom{"+n+"}{"+k+"}="+comb(n,k))} (calculatrice) :<br>${M("P(X="+k+")="+comb(n,k)+"\\times "+fx(p)+"^{"+k+"}\\times "+fx(q)+"^{"+(n-k)+"}"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+G.pAuMoins1=function(r,lv,cl,c){
+ let {b,n,p,q}=binBase(r,lv,c);while(n>2&&1-Math.pow(q,n)>.985)n--;const ans=1-Math.pow(q,n);
+ return QB({notion:"binomK",gen:"pAuMoins1",prompt:T(binIntro(b,n,p)+` Quelle est la probabilité d'obtenir <b>au moins une</b> plante ${adj(b.m,1)}, ${M("P(X\\geqslant 1)")} ? (arrondie à ${M("10^{-3}")})`),
+  visual:lv===0?{type:"barres",html:barres(n,p,x=>x>=1,"X ≥ 1")}:{type:"plateau",html:plateau(n,b.m)},num:ans,
+  traps:[tn(pmf(n,p,1),"Ça, c'est "+M("P(X=1)")+" : exactement une. « Au moins une », c'est 1, 2, … ou "+n+"."),tn(Math.pow(q,n),"Ça, c'est "+M("P(X=0)")+" : il faut le contraire."),tn(n*p,"On n'additionne pas "+n+" fois p : passe par le contraire."),tn(1-Math.pow(p,n),"Le contraire de « au moins une » est « aucune » : "+M("(1-p)^n")+", pas "+M("p^n")+".")],
+  corr:T(`« Au moins une » est le contraire de « aucune » ($X=0$) :<br>${M("P(X\\geqslant 1)=1-P(X=0)=1-(1-p)^{"+n+"}=1-"+fx(q)+"^{"+n+"}"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+const TRAD=[["au plus","\\leqslant",0],["au moins","\\geqslant",0],["moins de","<",0],["plus de",">",0]];
+G.traduc=function(r,lv,cl,c){
+ const {b,n,p}=binBase(r,Math.max(1,lv),c);const k=ri(r,2,Math.min(n-2,8));
+ let ph,good;const t=lv===2&&r()<.35?"entre":pick(r,["au plus","au moins","moins de","plus de"]);
+ const all=[`X\\leqslant ${k}`,`X\\geqslant ${k}`,`X<${k}`,`X>${k}`];
+ if(t==="entre"){const k2=k+ri(r,2,4);ph=`entre ${k} et ${k2} (inclus)`;good=`${k}\\leqslant X\\leqslant ${k2}`;all.length=0;all.push(good,`${k}<X<${k2}`,`${k}<X\\leqslant ${k2}`,`${k}\\leqslant X<${k2}`);}
+ else{ph=`${t} ${k}`;good=all[["au plus","au moins","moins de","plus de"].indexOf(t)];}
+ const ch=shuffle(r,all);
+ return QB({kind:"qcm",calc:false,notion:"binomCumul",gen:"traduc",prompt:T(binIntro(b,n,p)+` Malik veut ${ph} plantes ${adj(b.m,1,1)}. Quel événement doit-il écrire ?`),
+  choices:ch.map(x=>M(x)),ok:ch.indexOf(good),msgs:ch.map(x=>x.includes("<")&&!x.includes("leq")&&!good.includes("<")?"« Au plus / au moins » incluent la valeur : l'inégalité est large.":x.includes("leq")||x.includes("geq")?"« Plus de / moins de » excluent la valeur : l'inégalité est stricte.":"Relis : est-ce que la valeur "+k+" elle-même convient ?"),
+  corr:T(`« au plus k » : ${M("X\\leqslant k")} ; « au moins k » : ${M("X\\geqslant k")} ; « moins de k » : ${M("X<k")} ; « plus de k » : ${M("X>k")}. Ici : ${M(good)}.`),draw:DRAW(b,n,p)});
+};
+G.pLeq=function(r,lv,cl,c){
+ let b,n,p,k,ans;for(let t=0;t<40;t++){({b,n,p}=binBase(r,lv,c));k=ri(r,1,Math.max(1,Math.min(n-1,Math.round(n*p)+1)));ans=cdf(n,p,k);if(ans>=.02&&ans<=.98)break;}
+ return QB({notion:"binomCumul",gen:"pLeq",prompt:T(binIntro(b,n,p)+` Calcule la probabilité d'obtenir <b>au plus ${k}</b> plante${k>1?"s":""} ${adj(b.m,1,k>1)}, arrondie à ${M("10^{-3}")}.`),
+  visual:lv<2?{type:"barres",html:barres(n,p,lv===0?(x=>x<=k):null,lv===0?"X ≤ "+k:"")}:null,num:ans,
+  traps:[tn(cdf(n,p,k-1),`Ça, c'est ${M("P(X<"+k+")")} : « au plus ${k} » inclut ${k} (inégalité large).`),tn(pmf(n,p,k),"Ça, c'est "+M("P(X="+k+")")+". Utilise la loi <b>cumulée</b>."),tn(1-cdf(n,p,k),"Ça, c'est "+M("P(X>"+k+")")+".")],
+  corr:T(`« Au plus ${k} » : ${M("X\\leqslant "+k)}. À la calculatrice (loi binomiale cumulée, ${M("n="+n)}, ${M("p="+fx(p))}, ${M("k="+k)}) :<br>${M("P(X\\leqslant "+k+")"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+G.pGeq=function(r,lv,cl,c){
+ let b,n,p,k,ans;for(let t=0;t<40;t++){({b,n,p}=binBase(r,lv,c));if(n<3)continue;k=ri(r,2,Math.max(2,Math.min(n-1,Math.round(n*p)+2)));ans=1-cdf(n,p,k-1);if(ans>=.02&&ans<=.98)break;}
+ return QB({notion:"binomCumul",gen:"pGeq",prompt:T(binIntro(b,n,p)+` Calcule la probabilité d'obtenir <b>au moins ${k}</b> plantes ${adj(b.m,1,1)}, arrondie à ${M("10^{-3}")}.`),
+  visual:lv<2?{type:"barres",html:barres(n,p,lv===0?(x=>x>=k):null,lv===0?"X ≥ "+k:"")}:null,num:ans,
+  traps:[tn(1-cdf(n,p,k),`Tu as calculé ${M("1-P(X\\leqslant "+k+")")}, c'est-à-dire ${M("P(X>"+k+")")}. Pour ${M("X\\geqslant "+k)}, on retire ${M("P(X\\leqslant "+(k-1)+")")}.`),tn(cdf(n,p,k),"Ça, c'est "+M("P(X\\leqslant "+k+")")+" : « au moins » = "+M("\\geqslant")+"."),tn(cdf(n,p,k-1),"Ça, c'est "+M("P(X\\leqslant "+(k-1)+")")+" : il faut son contraire.")],
+  corr:T(`${M("X\\geqslant "+k)} est le contraire de ${M("X\\leqslant "+(k-1)+"")} :<br>${M("P(X\\geqslant "+k+")=1-P(X\\leqslant "+(k-1)+")"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+G.pGt=function(r,lv,cl,c){
+ const {b,n,p}=binBase(r,lv,c);const k=ri(r,2,Math.max(2,Math.min(n-2,Math.round(n*p)+1)));const ans=1-cdf(n,p,k);
+ return QB({notion:"binomCumul",gen:"pGt",prompt:T(binIntro(b,n,p)+` Calcule la probabilité d'obtenir <b>plus de ${k}</b> plantes ${adj(b.m,1,1)}, arrondie à ${M("10^{-3}")}.`),num:ans,
+  traps:[tn(1-cdf(n,p,k-1),`Ça, c'est ${M("P(X\\geqslant "+k+")")} : « plus de ${k} » exclut ${k} (inégalité stricte).`),tn(cdf(n,p,k),"Ça, c'est "+M("P(X\\leqslant "+k+")")+" : il faut le contraire.")],
+  corr:T(`« Plus de ${k} » : ${M("X>"+k)}, contraire de ${M("X\\leqslant "+k)} :<br>${M("P(X>"+k+")=1-P(X\\leqslant "+k+")"+dnum(ans))}`),draw:DRAW(b,n,p)});
+};
+G.pBetween=function(r,lv,cl,c){
+ const {b,n,p}=binBase(r,2,c);const m=Math.round(n*p);const a=Math.max(1,m-ri(r,1,3)),bb=Math.min(n-1,m+ri(r,1,3));const ans=cdf(n,p,bb)-cdf(n,p,a-1);
+ return QB({notion:"binomCumul",gen:"pBetween",prompt:T(binIntro(b,n,p)+` Calcule ${M("P("+a+"\\leqslant X\\leqslant "+bb+")")}, arrondie à ${M("10^{-3}")}.`),num:ans,
+  traps:[tn(cdf(n,p,bb)-cdf(n,p,a),`Tu as calculé ${M("P(X\\leqslant "+bb+")-P(X\\leqslant "+a+")")} : la valeur ${a} est alors exclue. Retire ${M("P(X\\leqslant "+(a-1)+")")}.`),tn(cdf(n,p,bb-1)-cdf(n,p,a-1),`La valeur ${bb} est incluse : utilise ${M("P(X\\leqslant "+bb+")")}.`)],
+  corr:T(M("P("+a+"\\leqslant X\\leqslant "+bb+")=P(X\\leqslant "+bb+")-P(X\\leqslant "+(a-1)+")"+dnum(ans))),draw:DRAW(b,n,p)});
+};
+G.esp=function(r,lv,cl,c){
+ const {b,n,p,q}=binBase(r,lv,c);
+ if(lv===2&&r()<.5){const nn=pick(r,[20,25,40,50]);const E=Math.round(nn*p*100)/100;
+  return QB({notion:"binomEsp",gen:"espInv",notProba:true,approx:0,prompt:T(`Chaque graine de ${b.les} donne une plante ${adj(b.m,1)} avec la probabilité ${M(fx(p))}, indépendamment des autres. Iris veut obtenir en moyenne ${M(fx(E))} plantes ${adj(b.m,1,1)} par plateau. Combien de graines doit compter le plateau ?`),num:nn,
+   traps:[tn(E*p,"On ne multiplie pas : "+M("E(X)=np")+" donc "+M("n=\\dfrac{E(X)}{p}")+"."),tn(E/(1-p),"Utilise p, la probabilité du succès.")],corr:T(M("E(X)=np")+" donc "+M("n=\\dfrac{E(X)}{p}=\\dfrac{"+fx(E)+"}{"+fx(p)+"}="+nn)+"."),draw:DRAW(b,nn,p)});}
+ const ans=n*p;
+ return QB({notion:"binomEsp",gen:"esp",notProba:true,approx:0,prompt:T(binIntro(b,n,p)+` Sur un très grand nombre de plateaux, combien de plantes ${adj(b.m,1,1)} Iris obtiendra-t-elle <b>en moyenne</b> par plateau ? (C'est ${M("E(X)")}.)`),
+  visual:{type:"plateau",html:plateau(n,b.m)},num:Math.round(ans*1e6)/1e6,traps:[tn(p,"Ça, c'est p, la probabilité pour <b>une</b> graine. Pour "+n+" graines : "+M("np")+"."),tn(n*q,"Tu as utilisé "+M("1-p")+" : on compte les succès, de probabilité p."),tn(n*p*q,"Ça, c'est la variance "+M("np(1-p)")+".")],
+  corr:T(`${M("X\\sim "+Bnot(n,p))} donc ${M("E(X)=np="+n+"\\times "+fx(p)+"="+fx(Math.round(ans*1e6)/1e6))}. Sur un grand nombre de plateaux, Iris obtiendra en moyenne ${fmt(Math.round(ans*1e6)/1e6)} plante${ans>=2?"s":""} ${adj(b.m,1,ans>=2)} par plateau.`),draw:DRAW(b,n,p)});
+};
+G.var=function(r,lv,cl,c){
+ const {b,n,p,q}=binBase(r,lv,c);const ans=Math.round(n*p*q*1e6)/1e6;
+ return QB({notion:"binomVar",gen:"var",notProba:true,approx:0,prompt:T(binIntro(b,n,p)+` Calcule la variance ${M("V(X)")}.`),num:ans,
+  traps:[tn(n*p,"Ça, c'est l'espérance "+M("np")+". La variance vaut "+M("np(1-p)")+"."),tn(Math.sqrt(n*p*q),"Ça, c'est l'écart type (la racine de la variance)."),tn(n*p*p,"C'est "+M("np(1-p)")+", pas "+M("np^2")+".")],
+  corr:T(M("V(X)=np(1-p)="+n+"\\times "+fx(p)+"\\times "+fx(q)+"="+fx(ans))),draw:DRAW(b,n,p)});
+};
+G.sigma=function(r,lv,cl,c){
+ const {b,n,p,q}=binBase(r,lv,c);const V=n*p*q,ans=Math.sqrt(V);
+ return QB({notion:"binomVar",gen:"sigma",notProba:true,approx:.005,prompt:T(binIntro(b,n,p)+` Calcule l'écart type ${M("\\sigma(X)")}, arrondi au centième.`),num:ans,
+  traps:[tn(V,"Ça, c'est la variance : l'écart type est sa <b>racine carrée</b>."),tn(Math.sqrt(n*p),"Sous la racine : "+M("np(1-p)")+", pas seulement "+M("np")+"."),tn(n*p,"Ça, c'est l'espérance.")],
+  corr:T(M("\\sigma(X)=\\sqrt{V(X)}=\\sqrt{np(1-p)}=\\sqrt{"+n+"\\times "+fx(p)+"\\times "+fx(q)+"}=\\sqrt{"+fx(Math.round(V*1e6)/1e6)+"}\\approx "+fmt(Math.round(ans*100)/100,2).replace(",","{,}"))),draw:DRAW(b,n,p)});
+};
+G.seuil=function(r,lv,cl,c){
+ const et=lv===2||r()<.4;const b=binCtx(r,c,et);
+ const p=lv===0?.5:lv===1?pick(r,[.1,.2,.15,.25]):pick(r,[.02,.03,.04,.05]);const s=lv===0?.9:lv===1?.95:.99;
+ let n=1;while(1-Math.pow(1-p,n)<s)n++;
+ return QB({notion:"seuil",gen:"seuil",notProba:true,approx:0,prompt:T(`Tim rêve d'une plante ${adj(b.m,1)} ! Chaque graine de ${b.les} donne une plante ${adj(b.m,1)} avec la probabilité ${M(fx(p))}, indépendamment des autres. Combien de graines doit-il planter, <b>au minimum</b>, pour avoir au moins ${fmt(s*100)} % de chances d'obtenir <b>au moins une</b> plante ${adj(b.m,1)} ?`),num:n,
+  traps:[tn(n-1,`Avec ${n-1} graines, ${M("1-"+fx(Math.round((1-p)*100)/100)+"^{"+(n-1)+"}"+dnum(1-Math.pow(1-p,n-1)))}, c'est encore moins que ${M(fx(s))}.`),tn(Math.ceil(s/p),"On n'additionne pas les probabilités : P(au moins une) "+M("=1-(1-p)^n")+".")],
+  corr:T(`On cherche le plus petit n tel que ${M("1-(1-p)^n\\geqslant "+fx(s))}, soit ${M(fx(Math.round((1-p)*100)/100)+"^n\\leqslant "+fx(Math.round((1-s)*100)/100))}. À la calculatrice (tableau de valeurs) :<br>${M("n="+(n-1)+" : 1-"+fx(Math.round((1-p)*100)/100)+"^{"+(n-1)+"}"+dnum(1-Math.pow(1-p,n-1)))} et ${M("n="+n+" : 1-"+fx(Math.round((1-p)*100)/100)+"^{"+n+"}"+dnum(1-Math.pow(1-p,n)))}. Il faut donc <b>${n}</b> graines.`),draw:{plant:b.pk,binom:{n,p,m:b.m}}});
+};
+/* ======================================================================
    PLAN : notions par saison (2 journées de 3 questions + Foire de 3)
    ====================================================================== */
 const PLAN={
@@ -739,6 +920,16 @@ const PLAN={
   [["issues","tableau","tableau"],["arbreSans","tableauUnion","notation"],["tableau","tableauUnion","nini"]],
   [["arbreAvec","cond","cond"],["arbreSans","condInv","tableauUnion"],["cond","condInv","union"]],
   [["arbreCond","cond","union"],["auMoins","arbreCond","condTree"],["arbreCond","cond","inter"]]],
+ "tleB":[
+  [["bern","arbreBin","pX0"],["bern","arbreBin","pXn"],["bern","arbreBin","pX0"]],
+  [["coef","pXk","pAuMoins1"],["bern","pXk","pAuMoins1"],["coef","pXk","pAuMoins1"]],
+  [["traduc","pLeq","pGeq"],["traduc","pGeq","pLeq"],["traduc","pLeq","pGeq"]],
+  [["esp","var","seuil"],["esp","sigma","seuil"],["esp","seuil","pXk"]]],
+ "tleM":[
+  [["arbreAvec","cond","union"],["bern","arbreBin","pX0"],["cond","bern","arbreBin"]],
+  [["coef","totale","pXk"],["arbreCond","condTree","pAuMoins1"],["totale","pXk","pAuMoins1"]],
+  [["traduc","bayes","pGeq"],["totale","pLeq","cond"],["bayes","pGeq","totale"]],
+  [["esp","var","seuil"],["bayes","sigma","seuil"],["pXk","bayes","seuil"]]],
  "1re":[
   [["arbreAvec","notation","union"],["arbreSans","nini","cond"],["notation","union","condInv"]],
   [["arbreSans","tableau","cond"],["arbreAvec","arbreCond","tableauUnion"],["cond","arbreCond","nini"]],
@@ -751,6 +942,7 @@ function plan(cl,lv,season,day,slot){
  if(g==="condTree"&&lv<2)g="cond";
  if(g==="inter"&&lv===0)g=cl==="3e"?"nini":"union";
  if(lv===2&&cl==="3e"&&season>=2&&day===1&&slot===2)g="venn3";
+ if(lv===2&&cl.startsWith("tle")&&season===2&&g==="pLeq")g=day===1?"pBetween":"pGt";
  return g;
 }
 function make(cl,lv,season,day,slot,seed,ctx){
@@ -762,17 +954,24 @@ function check(q,input){
  if(q.kind==="qcm"){const i=+input;if(i===q.ok)return {res:"ok"};return {res:"faux",msg:T((q.msgs&&q.msgs[i])||"Ce n'est pas la bonne réponse.")};}
  const p=parse(input);
  if(!p)return {res:"invalide",msg:"Écris une fraction (3/4), un nombre décimal (0,75) ou un pourcentage (75 %)."};
- const ex=val(q.ans),v=p.v;
+ const ex=q.num!=null?q.num:val(q.ans),v=p.v;
  if(Math.abs(v-ex)<1e-9)return {res:"ok"};
  if(q.approx&&Math.abs(v-ex)<=q.approx+1e-9)return {res:"ok"};
+ if(q.num!=null){
+  for(const t of q.traps||[])if(Math.abs(v-t.v)<=Math.max(q.approx||0,1e-9)+1e-9&&Math.abs(t.v-ex)>1e-9)return {res:"faux",msg:T(t.msg)};
+  if(!q.notProba&&p.kind!=="pct"&&v>1&&Math.abs(v/100-ex)<=.0005)return {res:"presque",msg:"Une probabilité est comprise entre 0 et 1. Si tu penses en pourcentage, ajoute le symbole « % »."};
+  if(q.approx&&Math.abs(v-ex)<Math.max(.006,q.approx*4))return {res:"presque",msg:q.notProba?"Presque : vérifie l'arrondi (au centième).":"Presque : arrondis à "+M("10^{-3}")+" (3 chiffres après la virgule)."};
+  if(!q.notProba&&(v>1||v<0))return {res:"faux",msg:"Une probabilité est toujours comprise entre 0 et 1."};
+  return {res:"faux",msg:"Ce n'est pas la bonne valeur. Repère bien n, p et l'événement demandé."};
+ }
  if(p.kind!=="pct"&&v>1&&Math.abs(v/100-ex)<1e-9)return {res:"presque",msg:"Une probabilité est comprise entre 0 et 1. Si tu penses en pourcentage, ajoute le symbole « % »."};
  if(Math.abs(v-ex)<0.006&&!(p.kind==="frac"))return {res:"presque",msg:"C'est une valeur approchée : donne la valeur <b>exacte</b> (par exemple une fraction)."};
  for(const t of q.traps||[])if(Math.abs(v-t.v)<1e-9)return {res:"faux",msg:T(t.msg)};
  if(v>1||v<0)return {res:"faux",msg:"Une probabilité est toujours comprise entre 0 et 1."};
  return {res:"faux",msg:"Ce n'est pas la bonne valeur. Relis l'énoncé et repère bien l'événement demandé."};
 }
-function answerText(q){if(q.kind==="qcm")return q.ok;const a=q.ans;return a.d===1?String(a.n):a.n+"/"+a.d;}
-return {rng,shuffle,F,val,fmt,dec,pct,texF,allForms,M,T,parse,NOTIONS,PLANTES,MUTS,RARE,COLORS,SECOND,G,PLAN,plan,make,check,answerText,adj,mutLabel,cap};
+function answerText(q){if(q.kind==="qcm")return q.ok;if(q.num!=null)return fmt(q.approx>=.005?Math.round(q.num*100)/100:q.approx?Math.round(q.num*1000)/1000:q.num);const a=q.ans;return a.d===1?String(a.n):a.n+"/"+a.d;}
+return {comb,pmf,cdf,rng,shuffle,F,val,fmt,dec,pct,texF,allForms,M,T,parse,NOTIONS,PLANTES,MUTS,RARE,COLORS,SECOND,G,PLAN,plan,make,check,answerText,adj,mutLabel,cap};
 })();
 
 
@@ -899,6 +1098,7 @@ const RAINBOW=[[0,"#ff5d6d"],[.25,"#ffa83a"],[.45,"#ffe04a"],[.65,"#5fd36a"],[.8
 function fruitFill(base,m){
  if(m.includes("arc"))return lg(RAINBOW,0,0,1,1);
  let c=base;if(m.includes("doree"))c="#f6b91b";else if(m.includes("argentee"))c="#c3ccd8";
+ if(m.includes("etoilee"))c="#3f4fd0";
  if(m.includes("givree"))c=mix(c,"#d8f0ff",.45);
  return rg([[0,sh(c,.55)],[.45,c],[1,sh(c,-.35)]],.38,.32,.75);
 }
@@ -913,6 +1113,7 @@ function plantSVG(pl,sx,sy,st){
  const fill=fruitFill(BASE[pl.pk]||"#e5452f",m);const ripe=stage>=.9;
  let fx=sx,fy=sy-20*k,fr=8*k; // centre du fruit principal (pour les effets)
  // halos (derrière)
+ if(ripe&&m.includes("etoilee"))s+=`<circle class="lueur" cx="${f1(fx)}" cy="${f1(sy-20*k)}" r="${f1(24*k)}" fill="${rg([[0,"#8a9cff",.75],[1,"#8a9cff",0]])}"/>`;
  if(ripe){if(m.includes("solaire"))s+=`<circle cx="${f1(fx)}" cy="${f1(sy-18*k)}" r="${f1(24*k)}" fill="${rg([[0,"#ffb04a",.7],[1,"#ffb04a",0]])}"/>`;
   if(m.includes("lumineuse")||pl.pk==="lanterne")s+=`<circle class="lueur" cx="${f1(fx)}" cy="${f1(sy-22*k)}" r="${f1(26*k)}" fill="${rg([[0,"#7af0e6",.75],[1,"#7af0e6",0]])}"/>`;
   if(m.includes("electrique"))s+=`<circle cx="${f1(fx)}" cy="${f1(sy-18*k)}" r="${f1(22*k)}" fill="${rg([[0,"#b08aff",.6],[1,"#b08aff",0]])}"/>`;
@@ -949,6 +1150,7 @@ function plantSVG(pl,sx,sy,st){
   if(m.includes("givree"))[[-10,-8],[9,-12],[2,6],[12,3]].forEach(([a,b])=>{const x=fx+a*k,y=fy+b*k,r=3.2;s+=`<path d="M${f1(x-r)},${f1(y)} h${2*r} M${f1(x)},${f1(y-r)} v${2*r} M${f1(x-r*.7)},${f1(y-r*.7)} l${f1(1.4*r)},${f1(1.4*r)} M${f1(x+r*.7)},${f1(y-r*.7)} l${f1(-1.4*r)},${f1(1.4*r)}" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`;});
   if(m.includes("pollinisee"))s+=[[-9,-6],[8,-9],[3,7],[-4,9],[11,2]].map(([a,b])=>`<circle cx="${f1(fx+a*k)}" cy="${f1(fy+b*k)}" r="1.6" fill="#ffd21a"/>`).join("")+bee(fx+14*k,fy-16*k,.8);
   if(m.includes("solaire"))s+=[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${f1(fx+Math.cos(a)*(fr+4))},${f1(fy+Math.sin(a)*(fr+4))} l${f1(Math.cos(a)*5)},${f1(Math.sin(a)*5)}" stroke="#ffb04a" stroke-width="1.8" stroke-linecap="round"/>`;}).join("");
+  if(m.includes("etoilee"))s+=star(fx+11*k,fy-11*k,6*k,"#ffffff")+star(fx-10*k,fy-4*k,4*k,"#dfe4ff")+star(fx+3*k,fy+2*k,2.6*k,"#ffffff")+star(fx-4*k,fy-14*k,2.4*k,"#fff6c0");
   if(m.includes("lumineuse"))s+=star(fx-10*k,fy-12*k,4*k,"#e8fffb")+star(fx+11*k,fy+4*k,3*k,"#e8fffb");
  }
  if(pl.fane){const a=pl.fane>1?14:7;return `<g transform="rotate(${a} ${f1(sx)} ${f1(sy)})" style="filter:saturate(${pl.fane>1?.25:.55}) sepia(${pl.fane>1?.6:.3})">${s}</g>`;}
@@ -1396,7 +1598,7 @@ return {init,resume,play,stop,setIntensity,soir,ambiance,sfx,setMusic,setSound,g
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 3 · 30/11/2026";
+const VERSION="Version 4 · 30/11/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const COEF=[1,1.5,2.5],MAXP=[3,2,1],NIV=["Jeune pousse","Main verte","Botaniste"],NIVIC=["🌱","🌿","🌳"];
@@ -1411,7 +1613,10 @@ const TEST=location.hash==="#test";
 const AUTO=()=>TEST&&!window.MGslow;
 const wait=ms=>new Promise(r=>setTimeout(r,TEST?Math.min(ms,20):ms));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const CLN=c=>c==="1re"?"1re – Tle":c;
+const CLN=c=>c==="1re"?"1re – Tle (conditionnelles)":c==="tleB"?"Tle (loi binomiale)":c==="tleM"?"Tle (conditionnelles + binomiale)":c;
+const CLS=["3e","2de","1re","tleB","tleM"];
+const clGroup=c=>["1re","tleB","tleM"].includes(c)?"1re":c;
+const isTle=c=>c==="tleB"||c==="tleM";
 /* ---------------- répliques (tirées sans remise) ---------------- */
 const BANK={
  irisOk:["Parfait ! Tu as l'œil du botaniste.","Exactement. Les probabilités ne mentent pas.","Bravo, raisonnement impeccable.","C'est ça ! Mendel aurait été fier de toi.","Très bien, on récolte !","Juste ! Tu prends le coup de main.","Impeccable. Le hasard n'a plus de secret pour toi.","Oui ! Belle maîtrise.","Bien vu. On passe à la cueillette !","Voilà une réponse qui pousse droit !","C'est exactement ce que j'aurais écrit.","Excellent, rien à redire."],
@@ -1474,10 +1679,11 @@ let HERB=new Set();try{HERB=new Set(JSON.parse(LS.get("mutationGarden_herbier")|
 function herbAdd(pk,muts){const k=muts.length?muts.map(m=>pk+":"+m):[pk+":"];let nw=[];for(const x of k)if(!HERB.has(x)){HERB.add(x);nw.push(x);}if(nw.length)LS.set("mutationGarden_herbier",JSON.stringify([...HERB]));return nw;}
 /* ---------------- code de reprise ---------------- */
 const ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const FIELDS=[["v",2],["cl",2],["lv",2],["ver",1],["look",1],["season",2],["day",2],["parcels",2],["coins",10],["earned",10],["tools",9],["rubans",3],["nQ",7],["nOK",7],["nWrong",8],["nFirst",7],["seed",16],["reprises",4]];
+const FIELDS2=[["v",2],["cl",2],["lv",2],["ver",1],["look",1],["season",2],["day",2],["parcels",2],["coins",10],["earned",10],["tools",9],["rubans",3],["nQ",7],["nOK",7],["nWrong",8],["nFirst",7],["seed",16],["reprises",4]];
+const FIELDS=FIELDS2.map(f=>f[0]==="cl"?["cl",3]:f);
 function crc8(bits){let c=0;for(const b of bits){const x=((c>>7)&1)^b;c=((c<<1)&255);if(x)c^=0x07;}return c;}
 function encode(st){
- const val={v:2,cl:st.cl==="2de"?1:st.cl==="1re"?2:0,lv:st.lv,ver:st.ver==="courte"?1:0,look:st.look==="sacha2"?1:0,season:st.season,day:st.day,parcels:st.parcels,coins:Math.min(1023,st.coins),earned:Math.min(1023,st.earned),tools:TOOLK.reduce((a,k,i)=>a|(st.tools[k]?1<<i:0),0),rubans:Math.min(7,st.rubans),nQ:Math.min(127,st.nQ),nOK:Math.min(127,st.nOK),nWrong:Math.min(255,st.nWrong),nFirst:Math.min(127,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises)};
+ const val={v:3,cl:Math.max(0,CLS.indexOf(st.cl)),lv:st.lv,ver:st.ver==="courte"?1:0,look:st.look==="sacha2"?1:0,season:st.season,day:st.day,parcels:st.parcels,coins:Math.min(1023,st.coins),earned:Math.min(1023,st.earned),tools:TOOLK.reduce((a,k,i)=>a|(st.tools[k]?1<<i:0),0),rubans:Math.min(7,st.rubans),nQ:Math.min(127,st.nQ),nOK:Math.min(127,st.nOK),nWrong:Math.min(255,st.nWrong),nFirst:Math.min(127,st.nFirst),seed:st.seed&65535,reprises:Math.min(15,st.reprises)};
  const bits=[];for(const [k,n] of FIELDS)for(let i=n-1;i>=0;i--)bits.push((val[k]>>i)&1);
  const c=crc8(bits);for(let i=7;i>=0;i--)bits.push((c>>i)&1);
  while(bits.length%5)bits.push(0);
@@ -1487,12 +1693,13 @@ function encode(st){
 function decode(code){
  let s=String(code||"").toUpperCase().replace(/^MG/,"").replace(/[\s-]/g,"").replace(/[IL]/g,"1").replace(/O/g,"0").replace(/U/g,"V");
  const bits=[];for(const ch of s){const v=ALPH.indexOf(ch);if(v<0)return null;for(let j=4;j>=0;j--)bits.push((v>>j)&1);}
- const total=FIELDS.reduce((a,f)=>a+f[1],0);if(bits.length<total+8)return null;
+ const ver=bits.length>=2?bits[0]*2+bits[1]:0;const FL=ver===2?FIELDS2:FIELDS;
+ const total=FL.reduce((a,f)=>a+f[1],0);if(bits.length<total+8)return null;
  const data=bits.slice(0,total),c=bits.slice(total,total+8).reduce((a,b)=>a*2+b,0);
  if(crc8(data)!==c)return null;
- const val={};let p=0;for(const [k,n] of FIELDS){let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];val[k]=v;}
- if(val.v!==2||val.cl>2||val.lv>2||val.parcels<1||val.parcels>MAXP[val.lv]||val.day>2||(val.ver&&val.day>1))return null;
- const st=newState(["3e","2de","1re"][val.cl],val.lv,val.ver?"courte":"longue",val.look?"sacha2":"sacha");
+ const val={};let p=0;for(const [k,n] of FL){let v=0;for(let i=0;i<n;i++)v=v*2+data[p++];val[k]=v;}
+ if((val.v!==2&&val.v!==3)||val.cl>4||(val.v===2&&val.cl>2)||val.lv>2||val.parcels<1||val.parcels>MAXP[val.lv]||val.day>2||(val.ver&&val.day>1))return null;
+ const st=newState(CLS[val.cl],val.lv,val.ver?"courte":"longue",val.look?"sacha2":"sacha");
  Object.assign(st,{season:val.season,day:val.day,parcels:val.parcels,coins:val.coins,earned:val.earned,rubans:val.rubans,nQ:val.nQ,nOK:val.nOK,nWrong:val.nWrong,nFirst:val.nFirst,seed:val.seed||1,reprises:val.reprises});
  TOOLK.forEach((k,i)=>{if(val.tools&(1<<i))st.tools[k]=1;});
  st.tier=st.tools.t3?3:st.tools.t2?2:st.tools.t1?1:0;
@@ -1505,7 +1712,7 @@ function hud(){
  if(!S){$("hJour").textContent="Mutation Garden";$("hVies").innerHTML="";$("hCoins").textContent="";$("hRub").textContent="";$("bPause").hidden=true;$("bCalc").hidden=true;return;}
  $("hJour").textContent=SAISONS[Math.min(3,S.season)]+" · "+(S.day<nDays()?"Jour "+(S.day+1):"Foire");
  let v="";for(let i=0;i<MAXP[S.lv];i++)v+=i<S.parcels?"🌱":"<span class='vide'>🌱</span>";$("hVies").innerHTML=v;$("hVies").title="Parcelles saines (vies)";
- $("hCoins").textContent="🪙 "+S.coins;$("hRub").textContent=S.rubans?"🎀 "+S.rubans:"";$("bPause").hidden=false;$("bCalc").hidden=!calcAide;
+ $("hCoins").textContent="🪙 "+S.coins;$("hRub").textContent=S.rubans?"🎀 "+S.rubans:"";$("bPause").hidden=false;$("bCalc").hidden=!(calcAide||isTle(S.cl));
 }
 function sonBtns(){$("bMus").classList.toggle("off",!SND.musicOn);$("bSon").classList.toggle("off",!SND.soundOn);}
 $("bMus").onclick=()=>{SND.init();SND.setMusic(!SND.musicOn);LS.set("mutationGarden_son",(SND.musicOn?"1":"0")+(SND.soundOn?"1":"0"));sonBtns();};
@@ -1540,20 +1747,33 @@ function coinsFx(n,at){
 }
 function chip(x,y,z,text,col){const p=scrPos(x,y,z);const c=document.createElement("div");c.className="chip";c.style.left=p[0]+"%";c.style.top=p[1]+"%";c.style.color=col||"#2f6a3a";c.innerHTML=text;$("fx").appendChild(c);setTimeout(()=>c.remove(),2700);}
 /* ---------------- calculatrice ---------------- */
-(function(){const g=$("calcG");const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","C","⌫","+","="];
- g.innerHTML=K.map(k=>`<button class="${"÷×−+".includes(k)?"o":k==="="?"e":k==="C"?"c":""}">${k}</button>`).join("");
+(function(){const g=$("calcG");const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",",","(",")","xʸ","√",";","+","C(n;k)","P(X=k)","P(X≤k)","=","AC","⌫"];
+ const INS={"xʸ":"^","√":"√(","C(n;k)":"C(","P(X=k)":"Bin(","P(X≤k)":"BinC("};
+ g.innerHTML=K.map(k=>`<button class="${"÷×−+^".includes(k)||k==="xʸ"||k==="√"?"o":k==="="?"e":k==="AC"?"c":INS[k]?"f":""}" title="${{"C(n;k)":"Coefficient binomial : C(n;k)","P(X=k)":"Loi binomiale : Bin(n;p;k) = P(X = k)","P(X≤k)":"Loi binomiale cumulée : BinC(n;p;k) = P(X ≤ k)"}[k]||""}">${k}</button>`).join("");
  const inp=$("calcIn"),res=$("calcRes");
  function evalc(s){s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/\s/g,"");let i=0;
   function num(){let m=s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);}
-  function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}return num();}
+  function args(){const a=[add()];while(s[i]===";"){i++;a.push(add());}if(s[i]===")")i++;return a;}
+  function prim(){
+   if(s[i]==="("){i++;const v=add();if(s[i]===")")i++;return v;}
+   if(s[i]==="√"){i++;return Math.sqrt(prim());}
+   const m=s.slice(i).match(/^(BinC|Bin|C)\(/i);
+   if(m){i+=m[0].length;const a=args();const f=m[1].toLowerCase();
+    if(f==="c"){if(a.length!==2)throw 0;return PR.comb(Math.round(a[0]),Math.round(a[1]));}
+    if(a.length!==3)throw 0;const n=Math.round(a[0]),p=a[1],k=Math.round(a[2]);if(p<0||p>1||n<0)throw 0;
+    return f==="bin"?PR.pmf(n,p,k):PR.cdf(n,p,k);}
+   return num();}
+  function pw(){const b=prim();if(s[i]==="^"){i++;return Math.pow(b,fac());}return b;}
+  function fac(){if(s[i]==="-"){i++;return -fac();}if(s[i]==="+"){i++;return fac();}return pw();}
   function mul(){let v=fac();while(s[i]==="*"||s[i]==="/"){const o=s[i++];const w=fac();v=o==="*"?v*w:v/w;}return v;}
   function add(){let v=mul();while(s[i]==="+"||s[i]==="-"){const o=s[i++];const w=mul();v=o==="+"?v+w:v-w;}return v;}
   const v=add();if(i<s.length)throw 0;return v;}
- function calc(){try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+PR.fmt(Math.round(v*1e8)/1e8):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}}
+ function calc(){try{const v=evalc(inp.value);res.textContent=isFinite(v)?"= "+PR.fmt(Math.round(v*1e6)/1e6):"Erreur";}catch(e){res.textContent=inp.value?"Erreur":"";}}
  g.onclick=e=>{const k=e.target.textContent;if(e.target.tagName!=="BUTTON")return;
-  if(k==="C"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();else inp.value+=k;inp.focus();};
+  if(k==="AC"){inp.value="";res.textContent="";}else if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="=")calc();else inp.value+=(INS[k]||k);inp.focus();};
  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();calc();}if(e.key==="Escape"){inp.value="";res.textContent="";}e.stopPropagation();});
- inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷");});
+ inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\*/g,"×").replace(/\//g,"÷").replace(/\bbinc\(/gi,"BinC(").replace(/\bbin\(/gi,"Bin(");});
+ window.MGcalc=evalc;
  $("calcX").onclick=()=>$("calc").classList.remove("on");
 })();
 /* ---------------- dialogues ---------------- */
@@ -1583,11 +1803,12 @@ function ask(q,ctx){
   if(q.visual&&q.visual.html)h+=`<div class="vis">${q.visual.html}</div>`;
   h+=`<div class="rap ${rappelVisible(0)?"on":""}" id="rap">📘 <b>${N[0]}</b> — ${PR.T(N[1])}</div>`;
   if(q.kind==="qcm")h+=`<div class="qcm">${q.choices.map((c,i)=>`<button class="b" data-i="${i}">${i+1}. ${c}</button>`).join("")}</div>`;
-  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse" placeholder="ex. 3/4"><button class="b pri" id="valid">Valider</button><span class="u">fraction, décimal ou %</span></div>`;
+  else{h+=`<div class="ans"><input id="rep" inputmode="decimal" autocomplete="off" aria-label="Réponse" placeholder="${q.notProba?"ex. 12":q.num!=null?"ex. 0,234":"ex. 3/4"}"><button class="b pri" id="valid">Valider</button><span class="u">${q.notProba?(q.approx>=.005?"arrondi au centième":"nombre"):q.num!=null?"décimal arrondi à 0,001 (ou %)":"fraction, décimal ou %"}</span></div>`;
    h+=`<div class="pad" id="pad">${["7","8","9","/","⌫","4","5","6",",","C","1","2","3","%","","0"].map(k=>k?`<button class="${k==="C"||k==="⌫"?"c":"/,%".includes(k)?"op":""}">${k}</button>`:"<span></span>").join("")}<button class="ok" style="grid-column:span 4">OK</button></div>`;}
   if(ctx.ondine)h+=ctx.ondine;
   h+=`</div><div class="fb" id="fb"></div><div id="after"></div>`;
   pan.innerHTML=h;
+  if(q.calc){$("calc").classList.add("on");$("bCalc").hidden=false;}
   triesUI();
   if(q.kind==="qcm")pan.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>submit(b.dataset.i,b));
   else{const inp=$("rep");
@@ -1619,6 +1840,7 @@ function submit(v,btn){
 /* tirage réel des mutations */
 function sampleOut(q){
  const W=scn?scn.weather:"soleil";
+ if(q.draw&&q.draw.binom){const B=q.draw.binom;return Math.random()<B.p?[B.m]:[];}
  let out=q.draw&&q.draw.out;
  if(!out){const met={soleil:S.season===0?"pollinisee":null,pluie:"mouillee",canicule:"solaire",orage:"electrique",vent:null,brume:"mouillee",neige:"givree",lune:"lumineuse"}[W];
   out=null;const r=Math.random();let m=[];if(r<.1)m.push("doree");else if(r<.13)m.push("arc");else if(r<.18)m.push("argentee");if(Math.random()<.15&&S.season!==3)m.push("geante");if(met&&Math.random()<.25)m.push(met);return bonus(m);}
@@ -1643,6 +1865,7 @@ async function harvest(bed,q){
  html+=`</div>`;
  draw(scn);SND.sfx(anyMut?"mutation":"recolte");
  b.plants.forEach((pl,k)=>{if(pl&&pl.muts.length)setTimeout(()=>chip(sp[k][0],sp[k][1],4.5,"✨ "+pl.muts.map(m=>PR.mutLabel(m,PR.PLANTES[pl.pk].f)).join(" "),PR.MUTS[pl.muts[0]].c),k*180);});
+ if(q.draw&&q.draw.binom){const B=q.draw.binom;let X=0;for(let i=0;i<B.n;i++)if(Math.random()<B.p)X++;html+=`<p class="small">🌱 Sur tout le plateau de ${B.n} graines : <b>X = ${X}</b> plante${X>1?"s":""} ${PR.adj(B.m,1,X>1)} (en moyenne : E(X) = ${PR.fmt(Math.round(B.n*B.p*100)/100)}).</p>`;if(X>0&&!b.plants.some(p=>p&&p.muts.includes(B.m)))nwAll=nwAll.concat(herbAdd(b.plants[0].pk,[B.m]));}
  S.herbJ=S.herbJ.concat(nwAll);S.dayStats.newHerb+=nwAll.length;
  const resume=Object.entries(cnt).map(([k,n])=>`${n} ${k}`).join(", ");
  return `<p class="small"><b>Ta récolte :</b> ${resume}.${nwAll.length?` <b>${nwAll.length} nouvelle${nwAll.length>1?"s":""} carte${nwAll.length>1?"s":""}</b> dans l'herbier !`:""}</p>`+html;
@@ -1652,7 +1875,7 @@ async function success(){
  S.nQ++;S.nOK++;if(cur.tries===0){S.nFirst++;S.streak++;}else S.streak=0;
  const el=(performance.now()-cur.t0)/1000;
  let n=[5,3,2][cur.tries];const extra=[];
- if(el<45){n+=2;extra.push("rapidité +2");}
+ if(el<(q.calc?75:45)){n+=2;extra.push("rapidité +2");}
  if(S.streak>=3){n+=1;extra.push("série +1");}
  if(ctx.bed!=null&&S.tools.ruche){n+=1;extra.push("ruche +1");}
  S.coins+=n;S.earned+=n;if(S.dayStats)S.dayStats.coins+=n;
@@ -1751,6 +1974,8 @@ async function runDay(){
  // récolte B (Iris, Tim ou Malik)
  let who="iris",intro=line("irisB"),okLine=null;
  if(["arbreCond","totale","condTree","bayes","bayesNeg"].includes(qb.gen))who="malik",intro="Mes relevés météo peuvent t'aider pour la parcelle B :";
+ else if(["pLeq","pGeq","pGt","pBetween","var","sigma","traduc"].includes(qb.gen))who="malik",intro="J'ai noté les résultats de tous les plateaux du jardin. Regarde :";
+ else if(["seuil","pAuMoins1"].includes(qb.gen)){who="tim";intro=line("timDefi");okLine=line("timOk");}
  else if(S.day===1||qb.gen==="auMoins"||(S.ver==="courte"&&S.season%2===1)){who="tim";intro=line("timDefi");okLine=line("timOk");}
  if(who!=="iris")st.figs.push({key:who,x:ART.SPOTS[who][0],y:ART.SPOTS[who][1],emo:"neutre"});
  st.focusBed=1;draw(st);await tween(fig(me()),ART.SPOTS.bedFront[1],1000);
@@ -1923,6 +2148,8 @@ async function playScene(name){
 /* ---------------- accueil ---------------- */
 let choix={cl:LS.get("mutationGarden_classe")||"3e",look:"sacha",ver:"longue"};
 const NOTIONS_CL={"3e":"<b>Notions abordées en 3e :</b> expérience aléatoire, issues, équiprobabilité, événement contraire, événements incompatibles, réunion « A ou B » avec $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$, « ni… ni », « … mais pas … », diagramme de Venn, arbres pondérés à 2 épreuves (avec et sans remise), « au moins un ».",
+ "tleB":"<b>Notions abordées en Terminale (loi binomiale) :</b> épreuve et schéma de Bernoulli (succès, paramètres $n$ et $p$), arbre pour $n=2$ ou $3$, coefficient binomial $\\binom{n}{k}$ à la calculatrice, $P(X=k)$, $P(X=0)$, $P(X\\geqslant 1)=1-(1-p)^n$, $P(X\\leqslant k)$ et $P(X\\geqslant k)$ à la calculatrice (inégalités larges ou strictes), espérance $np$, variance et écart type, seuil (« combien de graines planter ? »). <b>Calculatrice affichée d'office</b> (touches $\\binom{n}{k}$, $P(X=k)$, $P(X\\leqslant k)$). Réponses arrondies à $10^{-3}$.",
+ "tleM":"<b>Notions abordées en Terminale (les deux chapitres) :</b> moitié probabilités conditionnelles (arbres, tableaux, $P_A(B)$, probabilités totales, inversion d'arbre) et moitié loi binomiale (schéma de Bernoulli, $\\binom{n}{k}$ à la calculatrice, $P(X=k)$, cumuls, espérance, écart type, seuil). Calculatrice affichée pour les questions de loi binomiale.",
  "2de":"<b>Notions abordées en 2de :</b> tout le programme de 3e (contraire, incompatibles, réunion et intersection, diagrammes de Venn, arbres avec et sans remise), plus : notations $A\\cap B$, $A\\cup B$, $\\overline{A}$, tableau à double entrée, probabilité conditionnelle $P_A(B)$, arbre pondéré avec conditionnelles, $P(A\\cap B)=P(A)\\times P_A(B)$.",
  "1re":"<b>Notions abordées en 1re – Tle :</b> révisions de 3e et de 2de (réunion, intersection, contraire, Venn, tableaux, conditionnelles $P_A(B)$), plus : <b>formule des probabilités totales</b> $P(B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$ et <b>inversion d'un arbre pondéré</b> (formule de Bayes) $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$."};
 function accueil(){
@@ -1935,16 +2162,17 @@ function accueil(){
  let h=`<h1>Mutation Garden</h1><p class="small" style="margin-top:0">Le Potager des Possibles · Probabilités</p>
  <p>Quatre saisons pour faire revivre la parcelle n°11 ! Plante, récolte et fais <b>muter</b> tes légumes : dorés, géants, arc-en-ciel, givrés… Avant chaque récolte, calcule la bonne probabilité.</p>`;
  if(save&&save.cl)h+=`<div class="qcard"><b>Partie en cours :</b> ${CLN(save.cl)} · ${NIV[save.lv]} · version ${save.ver} · ${SAISONS[Math.min(3,save.season)]}<div class="btns"><button class="b pri" id="reprendre">Reprendre</button><button class="b ghost" id="effacer">Effacer</button></div></div>`;
- h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de","1re"].map(c=>`<button class="b ${choix.cl===c?"sel":""}" data-cl="${c}">${CLN(c)}</button>`).join("")}</div><div class="notions">📚 ${PR.T(NOTIONS_CL[choix.cl])}</div>
+ h+=`<h3>1. Ta classe</h3><div class="btns">${["3e","2de","1re"].map(c=>`<button class="b ${clGroup(choix.cl)===c?"sel":""}" data-cl="${c}">${c==="1re"?"1re – Tle":c}</button>`).join("")}</div>${clGroup(choix.cl)==="1re"?`<h3>Chapitre</h3><div class="btns">${[["1re","🌿 Probabilités conditionnelles <span class=small style=color:inherit>(1re – Tle)</span>"],["tleB","🎲 Loi binomiale <span class=small style=color:inherit>(Tle)</span>"],["tleM","🌗 Les deux <span class=small style=color:inherit>(Tle)</span>"]].map(([k,t])=>`<button class="b ${choix.cl===k?"sel":""}" data-chap="${k}">${t}</button>`).join("")}</div>`:""}<div class="notions">📚 ${PR.T(NOTIONS_CL[choix.cl])}</div>
  <h3>2. Ton apparence</h3><div class="look">${["sacha","sacha2"].map(k=>`<button class="b ${choix.look===k?"sel":""}" data-look="${k}" aria-label="Apparence">${ART.portrait(k,"joie")}</button>`).join("")}</div>
  <h3>3. Durée</h3><div class="btns"><button class="b ${choix.ver==="longue"?"sel":""}" data-ver="longue">🌳 Version longue <span class="small" style="color:inherit">(36 questions, 40 à 60 min, code de sauvegarde)</span></button><button class="b ${choix.ver==="courte"?"sel":""}" data-ver="courte">🌱 Version courte <span class="small" style="color:inherit">(20 questions, 20 à 30 min)</span></button></div>
  <h3>4. Ton niveau</h3>
- ${[0,1,2].map(lv=>`<button class="b lvl" data-lv="${lv}"><b>${NIVIC[lv]} ${NIV[lv]}</b> · ${"🌱".repeat(MAXP[lv])} · ×${PR.fmt(COEF[lv])}<span class="d">${["Petites fractions (1/2, 1/4, 1/10), 10 %, 25 %, 50 % ; rappel de cours toujours affiché.","Pourcentages et décimaux, « ni… ni », sans remise ; rappel après une erreur.","Calculs costauds : 12,5 %, grandes fractions, intersection à retrouver ; rappel après deux erreurs."][lv]}${rec(lv)}</span></button>`).join("")}
+ ${[0,1,2].map(lv=>`<button class="b lvl" data-lv="${lv}"><b>${NIVIC[lv]} ${NIV[lv]}</b> · ${"🌱".repeat(MAXP[lv])} · ×${PR.fmt(COEF[lv])}<span class="d">${(choix.cl==="tleB"?["n ≤ 5 ; p = 0,5, 0,2, 0,25 ou 0,1 ; diagramme de la loi avec barres surlignées ; rappel toujours affiché.","n de 6 à 20 ; cumuls, variance, écart type ; rappel après une erreur.","n jusqu'à 50 ; P(X > k), P(a ≤ X ≤ b), retrouver n, seuil à 99 % ; rappel après deux erreurs."]:["Petites fractions (1/2, 1/4, 1/10), 10 %, 25 %, 50 % ; rappel de cours toujours affiché.","Pourcentages et décimaux, « ni… ni », sans remise ; rappel après une erreur.","Calculs costauds : 12,5 %, grandes fractions, intersection à retrouver ; rappel après deux erreurs."])[lv]}${rec(lv)}</span></button>`).join("")}
  <label style="display:block;margin:8px 0"><input type="checkbox" id="cbCalc" ${calcAide?"checked":""}> Afficher la calculatrice pendant la partie</label>
  <div class="btns"><button class="b ghost" id="code">🔑 J'ai un code de reprise</button><button class="b ghost" id="herb">📗 Herbier (${HERB.size})</button><button class="b ghost" id="intro">🎬 Revoir l'intro</button><a class="b ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>
  <p class="mention">Gameplay librement inspiré de <i>Grow a Garden</i> (Roblox). Personnages, graphismes, musiques et textes originaux.<br>${VERSION}</p>`;
  pan.innerHTML=h;
- pan.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{choix.cl=b.dataset.cl;LS.set("mutationGarden_classe",choix.cl);accueil();});
+ pan.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{const c=b.dataset.cl;if(!(c==="1re"&&clGroup(choix.cl)==="1re"))choix.cl=c;LS.set("mutationGarden_classe",choix.cl);accueil();});
+ pan.querySelectorAll("[data-chap]").forEach(b=>b.onclick=()=>{choix.cl=b.dataset.chap;LS.set("mutationGarden_classe",choix.cl);accueil();});
  pan.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{choix.look=b.dataset.look;accueil();});
  pan.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{choix.ver=b.dataset.ver;accueil();});
  pan.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
