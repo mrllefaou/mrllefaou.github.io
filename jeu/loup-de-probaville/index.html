@@ -274,15 +274,15 @@ function parse(str){
 
 /* ---------- notions : nom + rappel de cours ---------- */
 const NOTIONS={
- equi:["Équiprobabilité","Quand toutes les issues ont la même chance : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$, où $\\text{Card}(A)$ est le nombre d'issues favorables et $\\text{Card}(\\Omega)$ le nombre d'issues possibles : ici les suspects <b>restants</b> (cartes encore face visible)."],
- contraire:["Événement contraire","$\\overline{A}$ se réalise quand $A$ ne se réalise pas : $P(\\overline{A})=1-P(A)$, et $\\text{Card}(\\overline{A})=\\text{Card}(\\Omega)-\\text{Card}(A)$."],
- incompat:["Événements incompatibles","$A$ et $B$ sont incompatibles s'ils ne peuvent pas se réaliser en même temps ($A\\cap B=\\varnothing$). Alors $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)$ et $P(A\\cup B)=P(A)+P(B)$."],
- union:["Réunion « A ou B »","$A\\cup B$ : au moins un des deux. $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)-\\text{Card}(A\\cap B)$ (les issues de $A\\cap B$ sont dans les deux, on ne les compte qu'une fois), puis $P(A\\cup B)=\\dfrac{\\text{Card}(A\\cup B)}{\\text{Card}(\\Omega)}=P(A)+P(B)-P(A\\cap B)$."],
- inter:["Intersection « A et B »","$A\\cap B$ : les deux à la fois. $P(A\\cap B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(\\Omega)}$. Sur un diagramme, c'est la zone commune (grisée)."],
+ equi:["Équiprobabilité","Quand toutes les issues ont la même chance : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$, où $\\text{Card}(A)$ (« cardinal de $A$ ») est le <b>nombre d'issues de l'événement</b> $A$ (issues favorables) et $\\text{Card}(\\Omega)$ le nombre d'issues possibles. Exemple : si 5 suspects restants portent une écharpe, $\\text{Card}(E)=5$ (5 issues) : ici les suspects <b>restants</b> (cartes encore face visible)."],
+ contraire:["Événement contraire","<small>(Card = nombre d'issues d'un événement)</small> $\\overline{A}$ se réalise quand $A$ ne se réalise pas : $P(\\overline{A})=1-P(A)$, et $\\text{Card}(\\overline{A})=\\text{Card}(\\Omega)-\\text{Card}(A)$."],
+ incompat:["Événements incompatibles","$A$ et $B$ sont incompatibles s'ils ne peuvent pas se réaliser en même temps ($A\\cap B=\\varnothing$). Alors (Card = nombre d'issues) $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)$ et $P(A\\cup B)=P(A)+P(B)$."],
+ union:["Réunion « A ou B »","<small>(Card = nombre d'issues d'un événement)</small> $A\\cup B$ : au moins un des deux. $\\text{Card}(A\\cup B)=\\text{Card}(A)+\\text{Card}(B)-\\text{Card}(A\\cap B)$ (les issues de $A\\cap B$ sont dans les deux, on ne les compte qu'une fois), puis $P(A\\cup B)=\\dfrac{\\text{Card}(A\\cup B)}{\\text{Card}(\\Omega)}=P(A)+P(B)-P(A\\cap B)$."],
+ inter:["Intersection « A et B »","<small>(Card = nombre d'issues d'un événement)</small> $A\\cap B$ : les deux à la fois. $P(A\\cap B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(\\Omega)}$. Sur un diagramme, c'est la zone commune (grisée)."],
  arbreAvec:["Arbre pondéré (avec remise)","On multiplie les probabilités le long d'une branche ; on additionne les probabilités des chemins qui réalisent l'événement. Avec remise, les probabilités du 2e tirage sont les mêmes qu'au 1er."],
  arbreSans:["Arbre pondéré (sans remise)","Sans remise, au 2e tirage il reste un élément de moins : les dénominateurs passent de $n$ à $n-1$. On multiplie le long d'une branche."],
  tableau:["Tableau à double entrée","Chaque case compte les issues qui vérifient la ligne ET la colonne ; les totaux s'obtiennent en additionnant."],
- cond:["Probabilité conditionnelle","$P_A(B)$ : probabilité de $B$ <b>sachant</b> $A$. Dans un tableau : $P_A(B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(A)}$. L'univers devient $A$."],
+ cond:["Probabilité conditionnelle","<small>(Card = nombre d'issues d'un événement)</small> $P_A(B)$ : probabilité de $B$ <b>sachant</b> $A$. Dans un tableau : $P_A(B)=\\dfrac{\\text{Card}(A\\cap B)}{\\text{Card}(A)}$. L'univers devient $A$."],
  mult:["Formule des probabilités composées","$P(A\\cap B)=P(A)\\times P_A(B)$ : on multiplie le long de la branche."],
  totales:["Probabilités totales","$P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$ : on additionne toutes les branches qui mènent à $B$."],
  inverse:["Retourner le conditionnement","$P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : on divise la branche qui nous intéresse par le total de $B$."],
@@ -428,7 +428,7 @@ function venn(A,B,a,b,ab,n){
  <text x="95" y="99" class="vn">${a-ab}</text><text x="160" y="99" class="vn">${ab}</text><text x="225" y="99" class="vn">${b-ab}</text>
  <text x="96" y="114" class="vs2">${A} seul</text><text x="160" y="114" class="vs2">${A} et ${B}</text><text x="225" y="114" class="vs2">${B} seul</text>
  <text x="300" y="182" class="vn vr">${out}</text><text x="252" y="182" class="vs2 vr">ni l'un ni l'autre :</text></svg>
- <div class="vleg">Chaque nombre compte les suspects d'<b>une seule zone</b>. La zone grisée, c'est $${A}\\cap ${B}$ : ces suspects sont dans les <b>deux</b> cercles. Donc $\\text{Card}(${A})=${a-ab}+${ab}$ et $\\text{Card}(${B})=${ab}+${b-ab}$.</div>`;
+ <div class="vleg">Chaque nombre compte les suspects d'<b>une seule zone</b>. La zone grisée, c'est $${A}\\cap ${B}$ : ces suspects sont dans les <b>deux</b> cercles. $\\text{Card}(${A})$ (cardinal de $${A}$) = nombre d'issues de $${A}$ = nombre de suspects dans tout le cercle $${A}$ : $\\text{Card}(${A})=${a-ab}+${ab}=${a}$ et $\\text{Card}(${B})=${ab}+${b-ab}=${b}$.</div>`;
 }
 // tableau : lignes / colonnes ; cells[i][j] nombres (null = case à remplir, avec indice d'entrée)
 function table(rows,cols,cells,opt){
@@ -462,7 +462,11 @@ function pool(ctx,min){
  return {set:ctx.rem,txt:`les ${n} suspects restants`,un:`un des ${n} suspects restants`,N:n,isRem:true};
 }
 // rappel des cardinaux (univers = suspects restants)
-function cardLine(n,parts){return `Ici, l'univers $\\Omega$ est formé des ${n} suspects restants : $\\text{Card}(\\Omega)=${n}$`+parts.map(([k,v])=>`, $\\text{Card}(${k})=${v}$`).join("")+". ";}
+const CARDDEF="<i>Rappel : $\\text{Card}(A)$, le « cardinal de $A$ », c'est le <b>nombre d'issues</b> de l'événement $A$ (ici, le nombre de suspects qui le réalisent).</i> ";
+function cardLine(n,parts){
+ let t=CARDDEF+`Ici, l'univers $\\Omega$ est formé des ${n} suspects restants : $\\text{Card}(\\Omega)=${n}$`+parts.map(([k,v])=>`, $\\text{Card}(${k})=${v}$`).join("")+". ";
+ if(parts.length){const [k,v]=parts[0];t+=`Par exemple, $\\text{Card}(${k})=${v}$ car ${v} suspect${v>1?"s":""} restant${v>1?"s réalisent":" réalise"} $${k}$ : ce sont ${v} issue${v>1?"s":""} (événements élémentaires). `;}
+ return t+"<br>";}
 // choisir 2 événements compatibles avec intersection non vide, réunion < n
 function pairCompat(r,set,lv,needUnionLtN){
  const n=set.length;const res=[];
@@ -1682,7 +1686,7 @@ var TX={
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 2 · 30/11/2026";
+const VERSION="Version 3 · 30/11/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
@@ -2199,7 +2203,7 @@ function regles(next,label){
   <tr><td>${ic("bonnet")}</td><td>porte un bonnet</td></tr>
   <tr><td>${ic("veille")}</td><td>était à la veillée</td></tr>
   </table></li>
- <li><b>Répondre :</b> valeur exacte en fraction (3/4), en décimal (0,75) ou en pourcentage (75 %). ${PR.T("Rappel : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$, où $\\text{Card}(\\Omega)$ est le nombre de suspects restants.")}</li>
+ <li><b>Répondre :</b> valeur exacte en fraction (3/4), en décimal (0,75) ou en pourcentage (75 %). ${PR.T("Rappel : $P(A)=\\dfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$. Le <b>cardinal</b> $\\text{Card}(A)$ est le <b>nombre d'issues</b> de l'événement $A$ ; $\\text{Card}(\\Omega)$ est le nombre de toutes les issues, ici le nombre de suspects restants. Exemple : s'il reste 8 suspects et que 5 portent une écharpe, $\\text{Card}(E)=5$ (5 issues) et $P(E)=\\dfrac{5}{8}$.")}</li>
  <li><b>3 essais par question.</b> Après 3 erreurs, le Loup frappe encore : une lanterne 🏮 s'éteint (3, 2 ou 1 lanterne selon le niveau) et la correction s'affiche. Plus de lanterne : le Loup s'enfuit.</li>
  <li><b>Récompenses :</b> chaque bonne réponse libère des lucioles ✨ (davantage au premier essai ou en répondant vite) ; une nuit sans erreur rapporte une pièce à conviction 🔍.</li>
  <li><b>Le conseil du village :</b> chaque jour, on peut attendre la nuit suivante ou, à partir du jour ${ver==="courte"?3:5}, sonner la cloche pour accuser un suspect. Bonne accusation : victoire anticipée. Mauvaise accusation : une lanterne s'éteint. Mélisse offre une tisane (rallume une lanterne) et une fiole (écarte un innocent), une fois chacune.</li>
