@@ -1,0 +1,123 @@
+/* ===== Style « cahier d'école » : papier quadrillé, marge rouge, encre, fiches bristol =====
+   Mode clair = feuille de cahier · mode sombre = ardoise. */
+
+@font-face {
+  font-family: "Caveat";
+  src: url("polices/caveat.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --manuscrit: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --papier: #18212d;
+  --carreau: rgba(255, 255, 255, .055);
+  --marge: rgba(248, 113, 113, .4);
+  --encre: #93c5fd;
+  --encre-rouge: #fca5a5;
+  --texte-cahier: #eef2f7;
+  --muted-cahier: #b4bfcf;
+  --fluo: rgba(250, 204, 21, .38);
+  --bristol: #222d3c;
+  --bristol-ligne: rgba(255, 255, 255, .08);
+  --bristol-rouge: rgba(248, 113, 113, .7);
+}
+html.theme-clair {
+  --papier: #fbfaf4;
+  --carreau: rgba(96, 140, 220, .17);
+  --marge: rgba(220, 38, 38, .42);
+  --encre: #1e40af;
+  --encre-rouge: #b91c1c;
+  --texte-cahier: #1f2a44;
+  --muted-cahier: #4f5a70;
+  --fluo: rgba(253, 224, 71, .7);
+  --bristol: #ffffff;
+  --bristol-ligne: rgba(96, 140, 220, .3);
+  --bristol-rouge: #e11d48;
+}
+
+/* ----- Feuille quadrillée + marge ----- */
+@media screen {
+  body.cahier {
+    background-color: var(--papier);
+    background-image: linear-gradient(var(--carreau) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  body.cahier::before {
+    content: "";
+    position: fixed;
+    top: 0; bottom: 0;
+    left: clamp(14px, 6vw, 88px);
+    width: 8px;
+    border-left: 2px solid var(--marge);
+    border-right: 1px solid var(--marge);
+    opacity: .8;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* ----- Fiches bristol (grille de chapitres) ----- */
+.chapter-grid.fiches { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.1rem 1rem; }
+.fiches .chapter-card {
+  position: relative;
+  min-height: 132px;
+  padding: .55rem .9rem .8rem;
+  gap: .35rem;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--bristol);
+  background-image: linear-gradient(var(--bristol-rouge), var(--bristol-rouge)),
+                    repeating-linear-gradient(transparent 0 23px, var(--bristol-ligne) 23px 24px);
+  background-size: 100% 2px, 100% 100%;
+  background-position: 0 2.35rem, 0 2.35rem;
+  background-repeat: no-repeat;
+  box-shadow: 0 8px 16px -10px rgba(10, 20, 50, .55);
+  transform: rotate(var(--penche, 0deg));
+  transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s ease;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.fiches .chapter-card::before, .fiches .chapter-card::after { display: none; }
+.fiches li:nth-child(5n+1) .chapter-card { --penche: -1.4deg; }
+.fiches li:nth-child(5n+2) .chapter-card { --penche: .9deg; }
+.fiches li:nth-child(5n+3) .chapter-card { --penche: -.5deg; }
+.fiches li:nth-child(5n+4) .chapter-card { --penche: 1.3deg; }
+.fiches li:nth-child(5n+5) .chapter-card { --penche: -.9deg; }
+.fiches a.chapter-card:hover, .fiches a.chapter-card:focus-visible {
+  transform: rotate(0deg) translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 30px -16px rgba(10, 20, 50, .6);
+}
+.fiches .chapter-card .ch-top { min-height: 1.9rem; }
+.fiches .chapter-card .ch-num {
+  font-family: var(--manuscrit);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  color: var(--encre);
+  background: none;
+  padding: 0;
+}
+.fiches .chapter-card .ch-icon { font-size: 1.25rem; }
+.fiches .chapter-card .ch-title { margin-top: .45rem; font-size: 1.02rem; line-height: 24px; color: var(--texte-cahier); }
+.fiches .chapter-card .ch-desc { display: none; }
+.fiches .chapter-card .ch-foot { margin-top: auto; }
+.fiches .chapter-card .status {
+  background: none;
+  padding: 0;
+  font-family: var(--manuscrit);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--encre-rouge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiches .chapter-card { transition: none; }
+}
+@media print {
+  .fiches .chapter-card { transform: none; box-shadow: none; border: 1px solid #999; background: #fff; }
+  .fiches .chapter-card .ch-desc { display: block; }
+}
