@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Block Transform — La Tour de Quadra</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+@font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{--ink:#3d2f24;--mut:#7a6654;--paper:#fffaf0;--cream:#f6eddc;--terra:#e07a5f;--navy:#3d405b;--sage:#81b29a;--gold:#e9b44c;--good:#2e9e5b;--bad:#c0392b;--font:"Fredoka","Trebuchet MS",Verdana,sans-serif;--sh:0 4px 0 #0000001a,0 8px 22px #5b3e2c22}
+html,body{margin:0;color:var(--ink);font-family:var(--font)}
+body{min-height:100vh;background:#f6e7c8 center/cover fixed no-repeat}
+button{font-family:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:15px}
+.top a{color:#8e3b25;text-decoration:none;font-weight:600;background:#fffaf0cc;border-radius:10px;padding:3px 10px}.top a:hover{text-decoration:underline}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-size:16px;font-weight:600;cursor:pointer;background:#f1e6d0;box-shadow:0 3px 0 #00000022;transition:transform .08s;min-height:42px}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.main{background:var(--terra);color:#fff}.btn.navy{background:var(--navy);color:#fff}.btn.sage{background:var(--sage);color:#fff}
+.btn.sel{background:var(--navy);color:#fff}
+a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn small{font-weight:500;opacity:.8}
+.katex{font-size:1.05em}
+/* ---------- jeu ---------- */
+#app{max-width:1280px;margin:0 auto 18px;padding:0 10px}
+#hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffaf0ee;border-radius:14px;padding:6px 12px;font-size:15px;box-shadow:var(--sh);margin-bottom:10px}
+#hud .w{font-weight:700;font-size:17px}#hud .sp{flex:1}
+#hud .hb{display:inline-flex;align-items:center;gap:5px;background:#3d2f240d;border-radius:10px;padding:3px 9px;white-space:nowrap;font-weight:600}
+#hud button{background:#3d2f2412;border:0;border-radius:10px;padding:4px 10px;font-size:16px;cursor:pointer;min-height:34px;min-width:38px}
+#hud button.off{opacity:.35}
+.life{display:inline-block;width:14px;height:18px;border-radius:4px;background:#3ec46d;margin-left:3px;vertical-align:middle;transition:background .4s}.life.off{background:#cbbfa8}
+.brk{display:inline-block;width:18px;height:13px;background:linear-gradient(#fff2a8,#d99a1a);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);vertical-align:middle}
+#main{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,520px);gap:14px;align-items:start}
+@media (max-width:900px){#main{grid-template-columns:1fr}}
+#left{position:relative;min-width:0}
+#boardWrap{position:relative;max-width:min(100%, calc((100vh - 150px) * .79));margin:0 auto}
+@media (max-width:900px){#boardWrap{max-width:min(100%,520px)}}
+#board{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#fx{position:absolute;inset:0;pointer-events:none}
+#fx .gold{position:absolute;width:34px;height:26px;margin:-13px 0 0 -17px;background:linear-gradient(#fff2a8,#d99a1a);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);pointer-events:auto;cursor:pointer;border:0;animation:pop .35s ease-out;transition:left .6s ease-in,top .6s ease-in,opacity .6s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#fx .banner{position:absolute;left:50%;top:22%;transform:translateX(-50%) rotate(-6deg);background:var(--navy);color:#fff;font-weight:700;font-size:clamp(22px,4vw,38px);padding:8px 22px;border-radius:10px;box-shadow:var(--sh);animation:pop .3s ease-out;white-space:nowrap}
+#fx .banner.red{background:var(--terra)}
+#bazar{position:absolute;right:-6px;top:-14px;width:76px;height:76px;transition:transform .6s}
+#bazar.laugh{animation:shake .5s 2}
+#bonus{height:8px;background:#fffaf0aa;border-radius:5px;margin:8px auto 0;max-width:min(100%, calc((100vh - 150px) * .79));overflow:hidden}
+#bonus div{height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));width:100%}
+#panel{background:var(--paper);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;min-height:300px}
+#talk{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+#pface{flex:0 0 auto;width:92px;height:92px}
+#pface.joie{animation:hop .6s 2}#pface.grimace{animation:shake .4s 2}#pface.triste{animation:slump 1s forwards}#pface.surprise{animation:hop .3s 1}
+@keyframes hop{50%{transform:translateY(-8px)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes slump{to{transform:translateY(5px) scale(.97)}}
+#bubble{flex:1;background:var(--cream);border-radius:12px;padding:8px 12px;position:relative;min-height:70px}
+#bubble:before{content:'';position:absolute;left:-10px;top:22px;border:6px solid transparent;border-right:10px solid var(--cream);border-left:0}
+#bubble b{color:#c45f45;font-size:14px}#bubble p{margin:2px 0 0;font-size:16px;line-height:1.35}
+#q .qt{font-size:17px;line-height:1.4;margin:6px 0 10px;background:#f6eddc;border-radius:10px;padding:8px 12px}
+#q h4{margin:10px 0 6px;font-size:15px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .btn{min-width:48px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+.pad .btn{padding:6px 0;font-size:20px}
+.num{font:inherit;font-size:22px;width:150px;padding:6px 10px;border-radius:10px;border:2px solid #d9c7a7;background:#fff}
+.num.bad{border-color:var(--bad)}
+#fb{margin:10px 0;min-height:0}
+#fb .msg{display:flex;gap:8px;align-items:flex-start;background:#fdeee8;border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.35}
+#fb .msg.ok{background:#e3f5e9}
+#fb .msg .pf{flex:0 0 54px}
+.rappel{background:#eef3fb;border-radius:12px;padding:8px 12px;font-size:14.5px;line-height:1.4;margin-top:8px}
+.rappel b{color:var(--navy)}
+#actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#actions .sp{flex:1}
+.essai{color:var(--mut);font-size:14px}
+.corr{background:#e3f5e9;border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.4}
+.code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:17px;letter-spacing:1px;background:#fff;border:2px dashed #d9c7a7;border-radius:10px;padding:6px 10px;display:inline-block;user-select:all}
+.claim{background:#efe6fb;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4;margin:6px 0}
+/* ---------- calculatrice ---------- */
+#calc{margin-top:10px;background:#f6eddc;border-radius:12px;padding:8px;max-width:290px}
+#calc input{width:100%;font:inherit;font-size:18px;padding:5px 8px;border-radius:8px;border:2px solid #d9c7a7;margin-bottom:6px}
+#calc .k{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#calc .k button{min-height:36px;border:0;border-radius:8px;background:#fff;font-size:16px;cursor:pointer}
+/* ---------- surcouches ---------- */
+.ov{position:fixed;inset:0;background:#3d2f2466;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 10px;z-index:20}
+.card{background:var(--paper);border-radius:18px;box-shadow:var(--sh);padding:18px 22px;max-width:760px;width:100%}
+.card h1{margin:0;font-size:clamp(30px,6vw,48px);color:#c45f45;line-height:1.05}.card h2{margin:2px 0 8px;font-size:20px}
+.card h3{margin:14px 0 6px;font-size:16px;color:var(--mut)}
+.hero{display:flex;gap:12px;align-items:center}
+.box{background:var(--cream);border-radius:12px;padding:8px 14px;font-size:15px;line-height:1.45}
+.box ul{margin:4px 0;padding-left:20px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:15px;cursor:pointer}
+.mention{font-size:13px;color:var(--mut);margin:14px 0 0}
+.looks .btn{padding:4px}
+.cast{display:flex;gap:6px;flex-wrap:wrap}
+/* ---------- scènes ---------- */
+#scene{background:#1c1a2bdd;align-items:center}
+.scbox{max-width:980px;width:100%}
+#scsvg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--sh);background:#f6e7c8}
+.scctl{display:flex;gap:8px;justify-content:flex-end;margin:8px 0}
+.sctext{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:14px;padding:10px 14px;min-height:96px}
+.sctext p{margin:0;font-size:clamp(16px,2.2vw,20px);line-height:1.35}.sctext b{color:#c45f45}
+.fly{animation:fly 1.6s ease-in forwards;animation-delay:var(--d,0s)}
+@keyframes fly{to{transform:translate(var(--fx,300px),var(--fy,-500px)) rotate(var(--fr,200deg));opacity:0}}
+.back{opacity:0;animation:back 1.2s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes back{from{opacity:0;transform:translate(var(--fx,300px),var(--fy,-500px)) rotate(var(--fr,200deg))}to{opacity:1;transform:none}}
+.swirl{animation:swirl 3s ease-in-out infinite}@keyframes swirl{50%{transform:translate(-40px,20px) rotate(-8deg)}}
+.glow{animation:glow 1.6s ease-in-out infinite}@keyframes glow{50%{opacity:.4}}
+.fw{animation:fw 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center;animation-delay:var(--d,0s)}@keyframes fw{from{transform:scale(.1);opacity:1}to{transform:scale(1.6);opacity:0}}
+.rise{animation:rise 2.4s ease-in forwards}@keyframes rise{from{transform:translateY(120px)}to{transform:none}}
+.reduced .fly,.reduced .back,.reduced .swirl,.reduced .fw,.reduced .rise{animation:none!important;opacity:1}
+.reduced .fly{opacity:0}
+.reduced #pface,.reduced #bazar{animation:none!important}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a></div>
+<div id="app" hidden>
+  <div id="hud"></div>
+  <div id="main">
+    <section id="left"><div id="boardWrap"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg><div id="fx"></div><div id="bazar" aria-hidden="true"></div></div><div id="bonus" title="Bonus de rapidité"><div></div></div></section>
+    <section id="panel" aria-live="polite">
+      <div id="talk"><div id="pface"></div><div id="bubble"><b id="pname"></b><p id="ptext"></p></div></div>
+      <div id="q"></div><div id="fb"></div><div id="actions"></div>
+    </section>
+  </div>
+</div>
+<div id="home" class="ov"></div>
+<div id="modal" class="ov" hidden></div>
+<div id="scene" class="ov" hidden><div class="scbox"><svg id="scsvg" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="scctl"><button class="btn sage" id="scNext">Suite ▶</button><button class="btn" id="scSkip">Passer ⏭</button></div>
+  <div class="sctext"><div id="scface"></div><p id="sctext"></p></div></div></div>
+<script>
+/* Block Transform — moteur géométrique (sans DOM, testable sous Node).
+   Repère : x vers la droite, y vers le BAS (comme l'écran). Les nœuds du quadrillage sont à coordonnées entières,
+   la case (c, r) est le carré [c, c+1] × [r, r+1]. Dans ce repère, un angle positif tourne dans le sens horaire à l'écran. */
+const GEO = (() => {
+  const COLS = 14, ROWS = 18;
+
+  /* ---------- hasard reproductible ---------- */
+  function RNG(seed) { let a = seed >>> 0 || 1; const f = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    f.int = (lo, hi) => lo + Math.floor(f() * (hi - lo + 1)); f.pick = arr => arr[Math.floor(f() * arr.length)];
+    f.shuffle = arr => { const b = arr.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }; return f; }
+
+  /* ---------- pièces ---------- */
+  const SHAPES = {
+    // sans aucune symétrie (une seule transformation possible)
+    L4: [[0, 0], [0, 1], [0, 2], [1, 2]], J4: [[1, 0], [1, 1], [1, 2], [0, 2]],
+    F5: [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]], N5: [[1, 0], [1, 1], [0, 2], [1, 2], [0, 3]], P5: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]],
+    Y5: [[1, 0], [0, 1], [1, 1], [1, 2], [1, 3]], L5: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3]], R6: [[0, 0], [1, 0], [1, 1], [2, 1], [1, 2], [1, 3]],
+    // petites pièces pour les homothéties (images grandes)
+    L3: [[0, 0], [0, 1], [1, 1]], I2L: [[0, 0], [1, 0], [0, 1], [0, 2]], T3: [[0, 0], [1, 0], [2, 0], [1, 1]], S3: [[0, 0], [1, 0], [1, 1]],
+  };
+  const norm = cells => { const mx = Math.min(...cells.map(c => c[0])), my = Math.min(...cells.map(c => c[1])); return cells.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0]); };
+  const rot90 = cells => norm(cells.map(([x, y]) => [-y, x]));
+  const flipX = cells => norm(cells.map(([x, y]) => [-x, y]));
+  function variant(name, rng, allowFlip = true) { let c = norm(SHAPES[name]); const k = rng.int(0, 3); for (let i = 0; i < k; i++) c = rot90(c); if (allowFlip && rng() < .5) c = flipX(c); return c; }
+  const key = c => c[0] + ',' + c[1];
+  const setOf = cells => new Set(cells.map(key));
+  const sameSet = (a, b) => { if (a.length !== b.length) return false; const s = setOf(a); return b.every(c => s.has(key(c))); };
+  const shift = (cells, dx, dy) => cells.map(([x, y]) => [x + dx, y + dy]);
+  const sortCells = cells => cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  const sameShapeShift = (a, b) => sameSet(norm(a), norm(b)); // même forme, même orientation
+  const corners = cells => { // sommets du contour (nœuds où le contour tourne)
+    const s = setOf(cells), out = [];
+    const nodes = new Set(); cells.forEach(([x, y]) => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]].forEach(n => nodes.add(key(n))));
+    nodes.forEach(k => { const [x, y] = k.split(',').map(Number); const q = [s.has(key([x - 1, y - 1])), s.has(key([x, y - 1])), s.has(key([x - 1, y])), s.has(key([x, y]))]; const n = q.filter(Boolean).length; if (n === 1 || n === 3 || (n === 2 && q[0] === q[3])) out.push([x, y]); });
+    return out;
+  };
+
+  /* ---------- transformations ---------- */
+  // f = {t:'sym', dir:'h'|'v'|'d1'|'d2', a} (h : y=a ; v : x=a ; d1 : y=x+a ; d2 : x+y=a)
+  //     {t:'cen', c:[x,y]} {t:'tra', v:[dx,dy]} {t:'rot', c, ang:90|180, s:1 (horaire)|-1}
+  //     {t:'hom', c, k} {t:'comp', f:[f1,f2]} (f1 d'abord)
+  function ap(f, [x, y]) {
+    switch (f.t) {
+      case 'sym': if (f.dir === 'h') return [x, 2 * f.a - y]; if (f.dir === 'v') return [2 * f.a - x, y]; if (f.dir === 'd1') return [y - f.a, x + f.a]; return [f.a - y, f.a - x];
+      case 'cen': return [2 * f.c[0] - x, 2 * f.c[1] - y];
+      case 'tra': return [x + f.v[0], y + f.v[1]];
+      case 'rot': { const dx = x - f.c[0], dy = y - f.c[1]; if (f.ang === 180) return [f.c[0] - dx, f.c[1] - dy]; return f.s > 0 ? [f.c[0] - dy, f.c[1] + dx] : [f.c[0] + dy, f.c[1] - dx]; }
+      case 'hom': return [f.c[0] + f.k * (x - f.c[0]), f.c[1] + f.k * (y - f.c[1])];
+      case 'comp': return ap(f.f[1], ap(f.f[0], [x, y]));
+    }
+  }
+  const det = f => f.t === 'sym' ? -1 : f.t === 'comp' ? det(f.f[0]) * det(f.f[1]) : 1;
+  function img(f, cells) {
+    if (f.t === 'hom' && Math.abs(f.k) < 1) { // réduction : une case de l'image = un bloc k×k… de la pièce
+      const s = setOf(cells), res = []; const inv = { t: 'hom', c: f.c, k: 1 / f.k };
+      for (let x = -2; x < COLS + 2; x++) for (let y = -2; y < ROWS + 2; y++) { const p = ap(inv, [x + .5, y + .5]); if (s.has(key([Math.floor(p[0]), Math.floor(p[1])]))) res.push([x, y]); }
+      if (Math.abs(res.length - cells.length * f.k * f.k) > 1e-9) return null;
+      const back = img(inv, res); if (!back || !sameSet(back, cells)) return null; return sortCells(res);
+    }
+    const out = new Map();
+    for (const [x, y] of cells) {
+      const P = [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]].map(p => ap(f, p));
+      const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      if ([x0, x1, y0, y1].some(v => Math.abs(v - Math.round(v)) > 1e-9)) return null;
+      for (let i = Math.round(x0); i < Math.round(x1); i++) for (let j = Math.round(y0); j < Math.round(y1); j++) out.set(i + ',' + j, [i, j]);
+    }
+    return sortCells([...out.values()]);
+  }
+  const inside = cells => cells.every(([x, y]) => x >= 0 && y >= 0 && x < COLS && y < ROWS);
+  const insideNode = ([x, y]) => x >= 0 && y >= 0 && x <= COLS && y <= ROWS;
+  function near(a, b, gap = 1) { const s = setOf(b); for (const [x, y] of a) for (let dx = -gap; dx <= gap; dx++) for (let dy = -gap; dy <= gap; dy++) if (s.has(key([x + dx, y + dy]))) return true; return false; }
+  const fmtK = k => { const s = k < 0 ? '−' : ''; const a = Math.abs(k); if (Math.abs(a - .5) < 1e-9) return s + '½'; if (Math.abs(a - 1 / 3) < 1e-9) return s + '⅓'; return s + String(a).replace('.', ','); };
+  const texK = k => { const s = k < 0 ? '-' : ''; const a = Math.abs(k); if (Math.abs(a - .5) < 1e-9) return s + '\\tfrac{1}{2}'; if (Math.abs(a - 1 / 3) < 1e-9) return s + '\\tfrac{1}{3}'; return s + String(a).replace('.', '{,}'); };
+  const ANG = f => `${f.ang}°${f.ang === 90 ? (f.s > 0 ? ', sens horaire' : ', sens anti-horaire') : ''}`;
+
+  /* ---------- texte d'une transformation ---------- */
+  function describe(f, q, cl) {
+    const P = q && q.names || {};
+    switch (f.t) {
+      case 'sym': return `la symétrie d'axe $(${P.axis || 'd'})$`;
+      case 'cen': return `la symétrie de centre $${P.c || 'O'}$`;
+      case 'tra': return cl === '4e' ? `le glissement qui amène le point $${P.A || 'A'}$ sur le point $${P.B || 'B'}$` : `la translation de vecteur $\\overrightarrow{${P.A || 'A'}${P.B || 'B'}}$`;
+      case 'rot': return `la rotation de centre $${P.c || 'O'}$, d'angle ${ANG(f)}`;
+      case 'hom': return `l'homothétie de centre $${P.c || 'O'}$ et de rapport $${texK(f.k)}$`;
+      case 'comp': return `${describe(f.f[0], q, cl)}, puis ${describe(f.f[1], Object.assign({}, q, { names: P.second || {} }), cl)}`;
+    }
+  }
+  const TYPE_NOM = { sym: 'Symétrie axiale', cen: 'Symétrie centrale', tra: 'Translation', rot: 'Rotation', hom: 'Homothétie' };
+
+  /* ---------- plateau (pile de blocs avec trous) ---------- */
+  function buildBoard(piece, holes, rng, gaps = true) {
+    const all = holes.flat(); const holeTop = Math.min(...all.map(c => c[1])), holeBot = Math.max(...all.map(c => c[1]));
+    const top = []; const hs = setOf(all);
+    for (let c = 0; c < COLS; c++) top[c] = Math.min(holeTop, ROWS - 3);
+    const pc = {}; piece.forEach(([x, y]) => pc[x] = Math.max(pc[x] ?? -1, y));
+    for (const c in pc) { top[c] = Math.max(top[c], pc[c] + 2); if (top[c] > ROWS - 2) return null; }
+    // un trou ne doit jamais être au-dessus de la pile (il doit être creusé dedans)
+    for (const [x, y] of all) if (y < top[x]) return null;
+    const stack = [];
+    for (let c = 0; c < COLS; c++) for (let r = top[c]; r < ROWS; r++) if (!hs.has(key([c, r]))) stack.push([c, r]);
+    // un trou par ligne sous les trous (une ligne pleine aurait déjà été effacée), loin des trous
+    if (gaps && holeBot < ROWS - 1) {
+      const cand = []; for (let c = 0; c < COLS; c++) { let ok = true; for (let r = holeBot + 1; r < ROWS; r++) if (near([[c, r]], all, 1) || r < top[c]) ok = false; if (ok) cand.push(c); }
+      if (!cand.length) return null; const c = rng.pick(cand.filter(c => c === 0 || c === COLS - 1).length ? cand.filter(c => c === 0 || c === COLS - 1) : cand);
+      for (let r = holeBot + 1; r < ROWS; r++) { const i = stack.findIndex(s => s[0] === c && s[1] === r); if (i >= 0) stack.splice(i, 1); }
+    }
+    // lignes déjà pleines au-dessus ? (impossible normalement) -> refus
+    for (let r = 0; r < ROWS; r++) { let n = 0; for (const s of stack) if (s[1] === r) n++; if (n === COLS) return null; }
+    return { stack: sortCells(stack), top };
+  }
+  function linesAfter(stack, cells) { const s = setOf(stack.concat(cells)); const rows = []; for (let r = 0; r < ROWS; r++) { let ok = true; for (let c = 0; c < COLS; c++) if (!s.has(c + ',' + r)) { ok = false; break; } if (ok) rows.push(r); } return rows; }
+
+  /* ---------- paramètres selon le niveau ---------- */
+  const PIECES = [['L4', 'J4', 'F5', 'P5'], ['L4', 'J4', 'F5', 'N5', 'P5', 'Y5', 'L5'], ['F5', 'N5', 'P5', 'Y5', 'L5', 'R6']];
+  const SMALL = [['L3', 'S3'], ['L3', 'S3', 'I2L'], ['L3', 'I2L', 'T3']];
+  function randTransform(type, L, rng, opts = {}) {
+    const node = () => [rng.int(1, COLS - 1), rng.int(2, ROWS - 4)];
+    switch (type) {
+      case 'sym': { const dirs = L === 0 ? ['h', 'h', 'v'] : ['h', 'v', 'd1', 'd2']; const dir = rng.pick(dirs);
+        if (dir === 'h') return { t: 'sym', dir, a: rng.int(6, 11) }; if (dir === 'v') return { t: 'sym', dir, a: rng.int(4, 10) };
+        if (dir === 'd1') return { t: 'sym', dir, a: rng.int(-2, 8) }; return { t: 'sym', dir, a: rng.int(10, 22) }; }
+      case 'cen': return { t: 'cen', c: node() };
+      case 'tra': return { t: 'tra', v: [rng.int(-6, 6), rng.int(L === 0 ? 5 : 4, 12)] };
+      case 'rot': return { t: 'rot', c: node(), ang: (opts.only90 || rng() < .7) ? 90 : 180, s: rng() < .5 ? 1 : -1 };
+      case 'hom': { const pool = opts.neg ? [[-2, -1], [-2, -3], [-2, -3, -.5]][L] : opts.pos ? [[2], [2, 3], [2, 3, .5]][L] : [2, -2]; return { t: 'hom', c: node(), k: opts.k || rng.pick(pool) }; }
+    }
+  }
+  // erreurs typiques (images « leurres » et diagnostics)
+  function variants(f) {
+    const v = [];
+    if (f.t === 'rot') { if (f.ang === 90) v.push({ f: Object.assign({}, f, { s: -f.s }), e: 'sens' }); v.push({ f: Object.assign({}, f, { ang: f.ang === 90 ? 180 : 90, s: 1 }), e: 'angle' }); v.push({ f: Object.assign({}, f, { c: [f.c[0] + 1, f.c[1]] }), e: 'centre' }); v.push({ f: { t: 'sym', dir: 'v', a: f.c[0] }, e: 'type' }); }
+    if (f.t === 'cen') { v.push({ f: { t: 'sym', dir: 'h', a: f.c[1] }, e: 'type' }); v.push({ f: { t: 'sym', dir: 'v', a: f.c[0] }, e: 'type' }); v.push({ f: { t: 'cen', c: [f.c[0] + 1, f.c[1] - 1] }, e: 'centre' }); }
+    if (f.t === 'sym') { if (f.dir === 'h' || f.dir === 'v') { v.push({ f: { t: 'cen', c: f.dir === 'h' ? [7, f.a] : [f.a, 12] }, e: 'type' }); v.push({ f: Object.assign({}, f, { a: f.a + 1 }), e: 'axe' }); v.push({ f: Object.assign({}, f, { a: f.a - 1 }), e: 'axe' }); } else { v.push({ f: Object.assign({}, f, { dir: f.dir === 'd1' ? 'd2' : 'd1' }), e: 'axe' }); v.push({ f: Object.assign({}, f, { a: f.a + 2 }), e: 'axe' }); } }
+    if (f.t === 'tra') { v.push({ f: { t: 'tra', v: [-f.v[0], -f.v[1]] }, e: 'sens' }); if (f.v[0] !== f.v[1]) v.push({ f: { t: 'tra', v: [f.v[1], f.v[0]] }, e: 'composantes' }); v.push({ f: { t: 'tra', v: [f.v[0] + (f.v[0] > 0 ? -1 : 1), f.v[1]] }, e: 'compte' }); }
+    if (f.t === 'hom') { if (Math.abs(f.k) !== 1) v.push({ f: Object.assign({}, f, { k: -f.k }), e: 'signe' }); v.push({ f: Object.assign({}, f, { c: [f.c[0] + 1, f.c[1]] }), e: 'centre' }); if (Math.abs(f.k) !== 1) v.push({ f: Object.assign({}, f, { k: 1 / f.k }), e: 'inverse' }); }
+    if (f.t === 'comp') { v.push({ f: f.f[0], e: 'moitie' }); v.push({ f: f.f[1], e: 'moitie' }); v.push({ f: { t: 'comp', f: [f.f[1], f.f[0]] }, e: 'ordre' }); }
+    return v;
+  }
+  const DIAG = {
+    sens: { rot: 'Regarde le sens : « horaire » = le sens des aiguilles d\'une montre. Ta pièce a tourné dans l\'autre sens.', tra: 'Le déplacement est dans le mauvais sens : on part du premier point pour aller vers le second.' },
+    angle: 'L\'angle n\'est pas le bon : un quart de tour, c\'est 90°, un demi-tour, c\'est 180°.',
+    centre: 'Bonne forme et bonne orientation, mais pas au bon endroit : vérifie le centre.',
+    type: 'Regarde l\'orientation de la pièce : une symétrie axiale la retourne (comme un miroir), une rotation ou une symétrie centrale la fait seulement tourner.',
+    axe: 'Le bon axe ? Chaque point et son image doivent être à la même distance de l\'axe, de part et d\'autre.',
+    composantes: 'Tu as échangé les déplacements horizontal et vertical : compte d\'abord les carreaux vers la droite ou la gauche, puis vers le haut ou le bas.',
+    compte: 'Presque : recompte les carreaux du déplacement.',
+    signe: { neg: 'Avec un rapport négatif, l\'image passe de l\'autre côté du centre O.', pos: 'Avec un rapport positif, l\'image reste du même côté du centre O que la pièce.' },
+    inverse: 'Le rapport est inversé : si l\'image est plus grande que la pièce, le rapport (sans son signe) est plus grand que 1.',
+    moitie: 'Il manque une des deux transformations : applique la première, puis la seconde à l\'image obtenue.',
+    ordre: 'L\'ordre compte : applique d\'abord la première transformation, puis la seconde.',
+    retourne: 'La pièce du trou est retournée (comme dans un miroir) : ici, seule une symétrie axiale peut faire ça.',
+    pasRetourne: 'La pièce du trou n\'est pas retournée : une symétrie axiale retournerait la pièce.',
+    taille: 'La taille ne va pas : regarde de combien de fois l\'image est plus grande (ou plus petite) que la pièce.',
+    rien: 'Ce n\'est pas ça : compare bien la position et l\'orientation de la pièce et du trou.',
+  };
+  function diagText(e, f) { const d = DIAG[e]; if (!d) return DIAG.rien; if (typeof d === 'string') return d; if (e === 'signe') return f.k < 0 ? d.neg : d.pos; return d[f.t] || d.rot || DIAG.rien; }
+
+  /* ---------- génération d'une situation (pièce, transformation, trou, leurres, pile) ---------- */
+  function situation(type, L, rng, opts = {}) {
+    for (let tries = 0; tries < 6000; tries++) {
+      let f;
+      if (type === 'comp') { const t1 = rng.pick(['sym', 'rot']); const f1 = randTransform(t1, 1, rng, { only90: true }); const f2 = { t: 'tra', v: [rng.int(-5, 5), rng.int(2, 6)] }; f = { t: 'comp', f: [f1, f2] }; }
+      else f = randTransform(type, L, rng, opts);
+      const small = type === 'hom';
+      const shape = variant(rng.pick((small ? SMALL : PIECES)[L]), rng, true);
+      let piece, hole;
+      if (type === 'hom' && Math.abs(f.k) < 1) { // pièce grande (2×2 par case), trou petit
+        hole = shift(shape, rng.int(0, COLS - 3), rng.int(ROWS - 7, ROWS - 3)); piece = img({ t: 'hom', c: f.c, k: 1 / f.k }, hole);
+      } else { piece = shift(shape, rng.int(0, COLS - 3), rng.int(0, 8)); hole = img(f, piece); }
+      if (!piece || !hole || !inside(piece) || !inside(hole)) continue;
+      if (near(piece, hole, 1)) continue;
+      const holeTop = Math.min(...hole.map(c => c[1])), holeBot = Math.max(...hole.map(c => c[1]));
+      if (holeBot < ROWS - 6 || holeTop < 7) continue;
+      if (Math.min(...piece.map(c => c[1])) < 1) continue;
+      if (f.t === 'cen' || f.t === 'rot' || f.t === 'hom') { if (!insideNode(f.c) || f.c[0] < 1 || f.c[0] > COLS - 1) continue; const cs = setOf(piece.concat(hole)); if (cs.has(key(f.c)) && f.t !== 'rot') { /* centre sur un sommet : ok */ } }
+      if (f.t === 'rot' && L >= 1 && corners(piece).map(key).includes(key(f.c)) && rng() < .7) continue;
+      if (f.t === 'hom') { const cs = setOf(piece.concat(hole)); if (cs.has(key([f.c[0], f.c[1]])) || cs.has(key([f.c[0] - 1, f.c[1] - 1]))) continue; }
+      if (f.t === 'sym' && f.dir !== 'h' && f.dir !== 'v') { const d = Math.min(...piece.map(([x, y]) => f.dir === 'd1' ? (y - x - f.a) : (f.a - x - y))); if (L === 2 && d < 1 && rng() < .6) continue; }
+      if (opts.needDecoys > 0) {
+        const dec = []; const occ = [piece, hole];
+        for (const v of rng.shuffle(variants(f))) { const h = img(v.f, piece); if (!h || !inside(h) || sameSet(h, hole) || dec.some(d => sameSet(d.cells, h))) continue; if (occ.some(o => near(o, h, 1))) continue; const ht = Math.min(...h.map(c => c[1])), hb = Math.max(...h.map(c => c[1])); if (ht < 7 || hb < ROWS - 6) continue; dec.push({ cells: h, e: v.e, f: v.f }); occ.push(h); if (dec.length >= opts.needDecoys) break; }
+        if (dec.length < Math.min(opts.needDecoys, 1)) continue;
+        const B = buildBoard(piece, [hole, ...dec.map(d => d.cells)], rng); if (!B) continue;
+        return { f, piece, hole, decoys: dec, ...B, lines: linesAfter(B.stack, hole) };
+      }
+      const B = buildBoard(piece, [hole], rng); if (!B) continue;
+      const lines = linesAfter(B.stack, hole); if (!lines.length && rng() < .8) continue;
+      return { f, piece, hole, decoys: [], ...B, lines };
+    }
+    return null;
+  }
+
+  /* ---------- éléments dessinés sur la grille ---------- */
+  const LET = 'ABCDEFGHJKLMNPRSTUVW'.split('');
+  function axesFor(f, rng, n, L) { // axes proposés (le bon s'il s'agit d'une symétrie axiale + leurres)
+    const list = []; const add = a => { if (!list.some(b => b.dir === a.dir && b.a === a.a)) list.push(a); };
+    if (f.t === 'sym') add({ dir: f.dir, a: f.a });
+    const dirs = L === 0 ? ['h', 'v'] : ['h', 'v', 'd1', 'd2'];
+    let guard = 0; while (list.length < n && guard++ < 200) { const d = rng.pick(dirs); const a = d === 'h' ? rng.int(4, 12) : d === 'v' ? rng.int(3, 11) : d === 'd1' ? rng.int(-3, 8) : rng.int(9, 22); add({ dir: d, a }); }
+    return rng.shuffle(list);
+  }
+  function axisSeg(ax) { // segment visible dans le plateau
+    if (ax.dir === 'h') return [[0, ax.a], [COLS, ax.a]]; if (ax.dir === 'v') return [[ax.a, 0], [ax.a, ROWS]];
+    const pts = []; const tryP = p => { if (p[0] >= -1e-9 && p[0] <= COLS + 1e-9 && p[1] >= -1e-9 && p[1] <= ROWS + 1e-9) pts.push(p); };
+    if (ax.dir === 'd1') { tryP([0, ax.a]); tryP([COLS, COLS + ax.a]); tryP([-ax.a, 0]); tryP([ROWS - ax.a, ROWS]); } else { tryP([0, ax.a]); tryP([COLS, ax.a - COLS]); tryP([ax.a, 0]); tryP([ax.a - ROWS, ROWS]); }
+    const u = []; pts.forEach(p => { if (!u.some(q => Math.abs(q[0] - p[0]) < 1e-6 && Math.abs(q[1] - p[1]) < 1e-6)) u.push(p); }); return u.length >= 2 ? [u[0], u[1]] : null;
+  }
+  function freeNode(rng, avoid, used) { for (let i = 0; i < 400; i++) { const p = [rng.int(1, COLS - 1), rng.int(1, ROWS - 1)]; if (used.some(u => Math.abs(u[0] - p[0]) + Math.abs(u[1] - p[1]) < 2)) continue; return p; } return null; }
+
+  /* ---------- questions ---------- */
+  const RAPPEL = {
+    sym: 'Symétrie axiale d\'axe $(d)$ : chaque point et son image sont à la même distance de $(d)$, sur une même perpendiculaire à $(d)$. La figure est retournée (comme dans un miroir).',
+    cen: 'Symétrie de centre $O$ : $O$ est le milieu du segment qui joint un point et son image. C\'est un demi-tour autour de $O$.',
+    tra: { '3e': 'Translation de vecteur $\\overrightarrow{AB}$ : chaque point glisse dans la même direction, le même sens et de la même longueur que de $A$ vers $B$.', '4e': 'Translation (glissement) : toute la figure glisse de la même façon, sans tourner ni se retourner, comme le point $A$ qui va en $B$.' },
+    rot: 'Rotation de centre $O$ : chaque point tourne autour de $O$ du même angle, dans le même sens. Sens horaire = sens des aiguilles d\'une montre. Une rotation de 180° est une symétrie centrale.',
+    hom: 'Homothétie de centre $O$ et de rapport $k$ : $O$, $M$ et son image $M\'$ sont alignés et $OM\' = |k| \\times OM$. Si $k > 0$, $M\'$ est du même côté que $M$ ; si $k < 0$, de l\'autre côté de $O$.',
+    agr: 'Agrandissement ou réduction de rapport $k$ : les longueurs sont multipliées par $k$, les aires par $k^2$ et les volumes par $k^3$.',
+    comp: 'Composée : on applique la première transformation, puis la seconde à la figure obtenue.',
+  };
+  const COURT = { sym: 'Symétrie axiale : la figure est retournée, comme dans un miroir, de part et d\'autre de l\'axe.', cen: 'Symétrie centrale : un demi-tour autour du centre (le centre est le milieu d\'un point et de son image).', rot: 'Rotation : la figure tourne autour d\'un centre, d\'un angle et dans un sens donnés.', tra: 'Translation : la figure glisse, sans tourner ni se retourner.', hom: 'Homothétie : la figure est agrandie ou réduite depuis un centre ; avec un rapport négatif, elle passe de l\'autre côté du centre.' };
+  const rappelOf = (t, cl) => { const r = RAPPEL[t]; return typeof r === 'string' ? r : r[cl] || r['3e']; };
+
+  function names(rng, n) { return rng.shuffle(LET).slice(0, n); }
+
+  // T1 : quelle transformation envoie la pièce dans le trou ?
+  function qT1(type, ctx) {
+    const { L, rng, cl } = ctx; const S = situation(type, L, rng, type === 'hom' ? { neg: ctx.neg, pos: ctx.pos } : { only90: L === 0 }); if (!S) return null;
+    const f = S.f; const used = []; const pts = [];
+    const addPt = p => { if (p && insideNode(p) && !used.some(u => u[0] === p[0] && u[1] === p[1])) { used.push(p); pts.push(p); return true; } return false; };
+    if (f.t === 'cen' || f.t === 'rot' || f.t === 'hom') addPt(f.c);
+    let traA = null;
+    if (f.t === 'tra') { const cr = corners(S.piece); traA = L === 0 ? rng.pick(cr) : freeNode(rng, [], used); if (!traA) return null; const B = [traA[0] + f.v[0], traA[1] + f.v[1]]; if (!insideNode(B)) return null; addPt(traA); addPt(B); addPt([traA[0] - f.v[0], traA[1] - f.v[1]]); }
+    const want = 4 + (L > 0 ? 1 : 0);
+    // leurres : centres plausibles
+    const cands = []; if (f.c) { cands.push([f.c[0] + 1, f.c[1]], [f.c[0], f.c[1] - 2], [f.c[0] - 2, f.c[1] + 1]); } corners(S.piece).forEach(c => cands.push(c));
+    for (const c of rng.shuffle(cands)) { if (pts.length >= want) break; addPt(c); }
+    let g = 0; while (pts.length < want && g++ < 50) addPt(freeNode(rng, [], used));
+    const nm = names(rng, pts.length); const P = pts.map((p, i) => ({ n: nm[i], p }));
+    const axes = axesFor(f, rng, 3, L).map((a, i) => Object.assign(a, { n: 'd' + '₁₂₃₄'[i] }));
+    if (axes.some(a => !axisSeg(a))) return null;
+    // un leurre ne doit pas donner la bonne réponse (sauf s'il s'agit de la bonne transformation)
+    const types = ctx.types;
+    const ks = f.t === 'hom' ? rng.shuffle(uniq([f.k, -f.k, 1 / f.k, f.k > 0 ? f.k + 1 : f.k - 1, f.k > 0 ? -f.k - 1 : -f.k + 1].filter(k => Math.abs(k) >= .5 && Math.abs(k) <= 4 && (Math.abs(k) !== 1 || k === f.k)))) : rng.shuffle(ctx.neg ? [-2, -3, -.5, 2] : [2, 3, -2, .5]);
+    const ks4 = ks.slice(0, 4); if (f.t === 'hom' && !ks4.some(k => Math.abs(k - f.k) < 1e-9)) ks4[0] = f.k;
+    return { kind: 'T1', type, f, S, pts: P, axes, ks: rng.shuffle(ks4), types, rappel: types.map(t => COURT[t]).join('\n'), cl,
+      text: 'Quelle transformation envoie la pièce dans le trou en pointillés ?', names: {} };
+  }
+  const uniq = a => a.filter((x, i) => a.findIndex(y => Math.abs(y - x) < 1e-9) === i);
+
+  // construit la transformation choisie par l'élève (T1)
+  function buildChoice(q, ch) {
+    const P = n => (q.pts.find(p => p.n === n) || {}).p;
+    switch (ch.type) {
+      case 'sym': { const a = q.axes.find(x => x.n === ch.axis); return a ? { t: 'sym', dir: a.dir, a: a.a } : null; }
+      case 'cen': return P(ch.c) ? { t: 'cen', c: P(ch.c) } : null;
+      case 'rot': return P(ch.c) && ch.ang ? { t: 'rot', c: P(ch.c), ang: ch.ang, s: ch.ang === 180 ? 1 : ch.s } : null;
+      case 'tra': { const A = P(ch.A), B = P(ch.B); return A && B ? { t: 'tra', v: [B[0] - A[0], B[1] - A[1]] } : null; }
+      case 'hom': return P(ch.c) && ch.k ? { t: 'hom', c: P(ch.c), k: ch.k } : null;
+    }
+    return null;
+  }
+  // diagnostic général : transformation s proposée par l'élève, vraie transformation f
+  function diagnose(s, f, piece, hole) {
+    const im = s ? img(s, piece) : null;
+    if (im && sameSet(im, hole)) return { ok: true };
+    // détection par comparaison structurelle
+    for (const v of variants(f)) if (s && JSON.stringify(normF(v.f)) === JSON.stringify(normF(s))) return { ok: false, e: v.e, msg: diagText(v.e, f) };
+    if (s && det(s) !== det(f) && s.t !== 'hom' && f.t !== 'hom') return { ok: false, e: 'type', msg: det(f) < 0 ? DIAG.retourne : DIAG.pasRetourne };
+    if (im && sameShapeShift(im, hole)) return { ok: false, e: 'centre', msg: s.t === 'tra' ? DIAG.compte : s.t === 'sym' ? DIAG.axe : DIAG.centre };
+    if (s && s.t === 'hom' && f.t === 'hom') { if (Math.sign(s.k) !== Math.sign(f.k)) return { ok: false, e: 'signe', msg: diagText('signe', f) }; if (Math.abs(Math.abs(s.k) - Math.abs(f.k)) > 1e-9) return { ok: false, e: 'taille', msg: Math.abs(s.k * f.k - 1) < 1e-9 ? DIAG.inverse : DIAG.taille }; return { ok: false, e: 'centre', msg: DIAG.centre }; }
+    if (s && s.t === 'rot' && f.t === 'rot' && s.c[0] === f.c[0] && s.c[1] === f.c[1]) return { ok: false, e: 'angle', msg: s.ang !== f.ang ? DIAG.angle : diagText('sens', f) };
+    if (s && s.t === 'tra' && f.t === 'tra' && s.v[0] === -f.v[0] && s.v[1] === -f.v[1]) return { ok: false, e: 'sens', msg: diagText('sens', f) };
+    return { ok: false, e: 'rien', msg: DIAG.rien };
+  }
+  const normF = f => { const o = Object.assign({}, f); if (o.t === 'rot' && o.ang === 180) o.s = 1; return o; };
+
+  // T2 : placer la pièce (déplacer / tourner / retourner) ou colorier (homothétie)
+  function qT2(type, ctx) {
+    const { L, rng, cl } = ctx; const nd = type === 'hom' ? 0 : L === 0 ? 1 : 2;
+    const S = situation(type, L, rng, Object.assign({ needDecoys: nd, only90: L === 0 }, type === 'hom' ? { neg: ctx.neg, pos: ctx.pos, k: ctx.neg ? -2 : 2 } : {})); if (!S) return null;
+    const f = S.f; const q = { kind: 'T2', type, f, S, cl, rappel: rappelOf(type === 'comp' ? 'comp' : type, cl), names: {} };
+    if (f.t === 'sym') q.axes = [{ dir: f.dir, a: f.a, n: '(d)' }];
+    if (f.t === 'cen' || f.t === 'rot' || f.t === 'hom') q.pts = [{ n: 'O', p: f.c, centre: true }];
+    if (f.t === 'tra') { const A = cl === '4e' || L === 0 ? rng.pick(corners(S.piece)) : freeNode(rng, [], [f.c || [0, 0]]); if (!A) return null; const B = [A[0] + f.v[0], A[1] + f.v[1]]; if (!insideNode(B)) return null; q.pts = [{ n: 'A', p: A }, { n: 'B', p: B }]; q.vec = cl !== '4e'; q.names = { A: 'A', B: 'B' }; }
+    if (f.t === 'comp') { const [f1, f2] = f.f; q.axes = f1.t === 'sym' ? [{ dir: f1.dir, a: f1.a, n: '(d)' }] : []; q.pts = f1.t === 'rot' ? [{ n: 'O', p: f1.c, centre: true }] : []; const A = freeNode(rng, [], q.pts.map(p => p.p)); if (!A) return null; const B = [A[0] + f2.v[0], A[1] + f2.v[1]]; if (!insideNode(B)) return null; q.pts.push({ n: 'A', p: A }, { n: 'B', p: B }); q.vec = true; q.names = { second: { A: 'A', B: 'B' } }; }
+    q.paint = f.t === 'hom';
+    const desc = describe(f, q, cl);
+    q.text = q.paint ? `Colorie l'image de la pièce par ${desc}.` : (cl === '4e' && f.t === 'tra' ? 'Glisse la pièce pour que le point $A$ arrive sur le point $B$.' : `Place la pièce là où l'envoie ${desc}.`);
+    q.hint = q.paint ? 'Touche ou fais glisser sur les cases pour les colorier, puis valide.' : 'Déplace la pièce avec les flèches, tourne-la ou retourne-la si besoin, puis valide.';
+    return q;
+  }
+  // vérifie une proposition de placement (cases)
+  function checkPlace(q, cells) {
+    const S = q.S;
+    if (sameSet(cells, S.hole)) return { ok: true };
+    const d = S.decoys.find(d => sameSet(d.cells, cells)); if (d) return { ok: false, e: d.e, msg: diagText(d.e, q.f) };
+    for (const v of variants(q.f)) { const h = img(v.f, S.piece); if (h && sameSet(h, cells)) return { ok: false, e: v.e, msg: diagText(v.e, q.f) }; }
+    if (q.paint) { const hs = setOf(S.hole); if (cells.length && cells.length < S.hole.length && cells.every(c => hs.has(key(c)))) return { ok: false, partial: true, msg: `Il manque ${S.hole.length - cells.length} case${S.hole.length - cells.length > 1 ? 's' : ''} : continue de colorier.` }; if (!cells.length) return { ok: false, partial: true, msg: 'Colorie d\'abord les cases de l\'image.' }; }
+    if (!q.paint) { if (sameShapeShift(cells, S.hole)) return { ok: false, e: 'centre', msg: 'Bonne orientation, mais pas au bon endroit : suis bien la transformation.' }; if (sameSet(norm(cells), norm(S.hole))) return { ok: false, e: 'pos', msg: DIAG.rien }; if (det(q.f) < 0 && sameSet(norm(cells), norm(S.piece))) return { ok: false, e: 'type', msg: DIAG.retourne }; }
+    return { ok: false, e: 'rien', msg: q.paint ? 'Ce n\'est pas l\'image : relie chaque sommet à O et continue de l\'autre côté (ou du même côté) en multipliant la distance.' : DIAG.rien };
+  }
+
+  // T3 : image d'un point
+  function qT3(type, ctx) {
+    const { L, rng, cl } = ctx; const S = situation(type, L, rng, type === 'hom' ? { neg: ctx.neg, pos: ctx.pos } : { only90: L === 0 }); if (!S) return null; const f = S.f;
+    if (f.t === 'hom' && Math.abs(f.k) < 1) return null;
+    const cr = rng.shuffle(corners(S.piece)); const M = cr[0]; const M2 = ap(f, M); if (!insideNode(M2)) return null;
+    const q = { kind: 'T3', type, f, S, cl, rappel: rappelOf(type, cl), M, M2, names: {} };
+    if (f.t === 'sym') q.axes = [{ dir: f.dir, a: f.a, n: '(d)' }];
+    if (f.c) q.pts = [{ n: 'O', p: f.c, centre: true }];
+    if (f.t === 'tra') { const A = freeNode(rng, [], [M]); if (!A) return null; const B = [A[0] + f.v[0], A[1] + f.v[1]]; if (!insideNode(B)) return null; q.pts = [{ n: 'A', p: A }, { n: 'B', p: B }]; q.vec = cl !== '4e'; q.names = { A: 'A', B: 'B' }; }
+    q.wrong = variants(f).map(v => ({ p: ap(v.f, M), e: v.e })).filter(w => insideNode(w.p));
+    q.text = `Le sommet $M$ de la pièce est transformé par ${describe(f, q, cl)}. Touche son image $M'$ sur la grille.`;
+    return q;
+  }
+  function checkPoint(q, p) {
+    if (p[0] === q.M2[0] && p[1] === q.M2[1]) return { ok: true };
+    const w = q.wrong.find(w => w.p[0] === p[0] && w.p[1] === p[1]); if (w) return { ok: false, e: w.e, msg: diagText(w.e, q.f) };
+    if (corners(q.S.hole).some(c => c[0] === p[0] && c[1] === p[1])) return { ok: false, e: 'sommet', msg: 'C\'est bien un sommet de l\'image, mais pas celui de $M$ : suis le point $M$ lui-même.' };
+    return { ok: false, e: 'rien', msg: q.f.t === 'hom' ? 'Trace la droite $(OM)$ : $M\'$ est dessus, à une distance de $O$ égale à $|k| \\times OM$.' : DIAG.rien };
+  }
+
+  // T4 : paramètre manquant
+  function qT4(sub, ctx) {
+    const { L, rng, cl } = ctx; let type = { sens: 'rot', centre: rng.pick(['cen', 'rot']), k: 'hom', kneg: 'hom', vec: 'tra', centreH: 'hom' }[sub];
+    const S = situation(type, L, rng, type === 'rot' ? { only90: sub === 'sens' } : type === 'hom' ? { neg: ctx.neg, pos: ctx.pos } : {}); if (!S) return null; const f = S.f;
+    const q = { kind: 'T4', sub, type, f, S, cl, rappel: rappelOf(type, cl), names: {} };
+    if (sub === 'sens') { q.pts = [{ n: 'O', p: f.c, centre: true }]; q.opts = [['90h', '90° sens horaire ↻'], ['90a', '90° sens anti-horaire ↺'], ['180', '180° (demi-tour)']]; q.ans = f.ang === 180 ? '180' : f.s > 0 ? '90h' : '90a'; q.text = 'La pièce tourne autour du point $O$ pour tomber dans le trou. De quel angle, et dans quel sens ?'; }
+    if (sub === 'centre' || sub === 'centreH') { q.tapCentre = true; q.text = f.t === 'cen' ? 'Une symétrie centrale envoie la pièce dans le trou. Touche son centre sur la grille.' : f.t === 'rot' ? `Une rotation d'angle ${ANG(f)} envoie la pièce dans le trou. Touche son centre sur la grille.` : `Une homothétie de rapport $${texK(f.k)}$ envoie la pièce dans le trou. Touche son centre sur la grille.`; }
+    if (sub === 'k' || sub === 'kneg') { q.pts = [{ n: 'O', p: f.c, centre: true }]; q.num = true; q.ans = f.k; q.text = 'Une homothétie de centre $O$ envoie la pièce dans le trou. Quel est son rapport $k$ ?'; q.hintNum = 'Exemples d\'écriture : 3 ; −2 ; 0,5 ; 1/2 ; −1/2'; }
+    if (sub === 'vec') { const A = rng.pick(corners(S.piece)); q.pts = [{ n: 'A', p: A }]; q.tapB = true; q.A = A; q.B = [A[0] + f.v[0], A[1] + f.v[1]]; if (!insideNode(q.B)) return null; q.text = cl === '4e' ? 'On glisse la pièce jusqu\'au trou. Touche le point où arrive le sommet $A$.' : 'La pièce est envoyée dans le trou par une translation de vecteur $\\overrightarrow{AB}$. Touche le point $B$.'; }
+    return q;
+  }
+  function checkT4(q, a) {
+    const f = q.f;
+    if (q.sub === 'sens') { if (a === q.ans) return { ok: true }; if (q.ans !== '180' && a !== '180') return { ok: false, e: 'sens', msg: diagText('sens', f) }; return { ok: false, e: 'angle', msg: DIAG.angle }; }
+    if (q.tapCentre) { const s = Object.assign({}, f, { c: a }); if (sameSet(img(s, q.S.piece) || [], q.S.hole)) return { ok: true }; return { ok: false, e: 'centre', msg: f.t === 'cen' ? 'Le centre est le milieu du segment qui relie un sommet de la pièce à son image dans le trou.' : f.t === 'hom' ? 'Relie deux sommets de la pièce à leurs images : le centre est à l\'intersection des droites.' : 'Le centre est à égale distance d\'un sommet de la pièce et de son image, et l\'angle formé doit être droit (90°).' }; }
+    if (q.num) { if (a === null || isNaN(a)) return { ok: false, partial: true, msg: 'Écris un nombre (par exemple −2 ou 1/2).' }; if (Math.abs(a - f.k) < 1e-9) return { ok: true }; if (Math.abs(a + f.k) < 1e-9) return { ok: false, e: 'signe', msg: diagText('signe', f) }; if (Math.abs(a * f.k - 1) < 1e-9 || Math.abs(a * f.k + 1) < 1e-9) return { ok: false, e: 'inverse', msg: DIAG.inverse }; return { ok: false, e: 'taille', msg: 'Compare une longueur de l\'image et la longueur correspondante de la pièce : combien de fois plus grande ? Et de quel côté de O ?' }; }
+    if (q.tapB) { if (a[0] === q.B[0] && a[1] === q.B[1]) return { ok: true }; if (a[0] === q.A[0] - f.v[0] && a[1] === q.A[1] - f.v[1]) return { ok: false, e: 'sens', msg: diagText('sens', f) }; if (corners(q.S.hole).some(c => c[0] === a[0] && c[1] === a[1])) return { ok: false, e: 'sommet', msg: 'C\'est un sommet du trou, mais pas celui qui correspond à $A$ : repère la place de $A$ dans la pièce.' }; return { ok: false, e: 'rien', msg: 'Repère où se trouve $A$ dans la pièce, puis cherche la même place dans le trou.' }; }
+    return { ok: false, e: 'rien', msg: DIAG.rien };
+  }
+
+  // T5 : calculs d'agrandissement / réduction
+  const KAGR = [[2, 3], [2, 3, .5, 1.5], [1.5, 2.5, .5, 3, .4]];
+  function qT5(sub, ctx) {
+    const { L, rng, cl } = ctx; let k = rng.pick(KAGR[L]); const shape = variant(rng.pick(PIECES[Math.min(L, 1)]), rng);
+    const q = { kind: 'T5', sub, k, cl, rappel: rappelOf('agr', cl), names: {} };
+    if (sub === 'aire') { const unit = L === 0 ? 1 : rng.pick([1, 2, 4]); const A = shape.length * unit; q.shape = shape; q.A = A; q.ans = round(A * k * k); q.unit = 'cm²'; q.text = `Léon ${k > 1 ? 'agrandit' : 'réduit'} cette pièce avec un coefficient $${texK(k)}$. Son aire est de ${String(A).replace('.', ',')} cm². Quelle est l'aire de la pièce ${k > 1 ? 'agrandie' : 'réduite'} ?`; q.wrong = [[round(A * k), 'aireK'], [round(A * k * k * k), 'aireK3'], [round(A / k / k), 'inv'], [round(A + k), 'add']]; }
+    if (sub === 'vol') { const V = rng.pick([4, 5, 6, 8]); const cube = L === 0 ? 1 : rng.pick([1, 2, 8]); q.V = V * cube; q.cubes = rng.pick([[[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1], [0, 1, 0], [0, 0, 1]]]); q.V = q.cubes.length * cube; if (L === 0) k = rng.pick([2, 3]); q.k = k; q.ans = round(q.V * k * k * k); q.unit = 'cm³'; q.text = `Léon fabrique la maquette de cette tour à l'échelle $${texK(k)}$ (coefficient d'${k > 1 ? 'agrandissement' : 'réduction'}). Le modèle a un volume de ${String(q.V).replace('.', ',')} cm³. Quel est le volume de la maquette ?`; q.wrong = [[round(q.V * k), 'volK'], [round(q.V * k * k), 'volK2'], [round(q.V / k / k / k), 'inv']]; }
+    if (sub === 'long') { const l = rng.pick([3, 4, 5, 6, 8]); q.ans = round(l * k); q.unit = 'cm'; q.text = `Un côté de la pièce mesure ${l} cm. Léon l'agrandit avec un coefficient $${texK(k)}$. Combien mesure ce côté sur la pièce agrandie ?`; q.wrong = [[round(l * k * k), 'longK2'], [round(l + k), 'add']]; q.shape = shape; }
+    if (sub === 'k') { // retrouver le coefficient à partir de deux figures
+      const kk = rng.pick(L === 0 ? [2, 3] : L === 1 ? [2, 3, .5] : [3, .5, 1.5]); q.k = kk; const sh = variant(rng.pick(['L3', 'S3', 'I2L', 'L4']), rng);
+      q.shape = sh; q.shapeImg = kk; q.ans = kk; q.text = kk >= 1 ? 'La grande pièce est un agrandissement de la petite. Quel est le coefficient d\'agrandissement ?' : 'La petite pièce est une réduction de la grande. Quel est le coefficient de réduction ?'; q.wrong = [[round(1 / kk), 'inv'], [round(kk * kk), 'aireK']]; q.unit = '';
+      if (kk === 1.5) { q.shape = [[0, 0], [1, 0], [0, 1], [1, 1]]; } // carré 2×2 → 3×3
+      q.left = kk >= 1;
+    }
+    q.num = true; q.hintNum = 'Tu peux écrire un nombre décimal avec une virgule (ex. 4,5).';
+    return q;
+  }
+  const round = x => Math.round(x * 1000) / 1000;
+  const DT5 = { aireK: 'Tu as multiplié l\'aire par $k$. Mais une aire est multipliée par $k^2$ : un carreau devient un carré de $k$ sur $k$.', aireK3: 'Une aire est multipliée par $k^2$ (et non $k^3$, qui sert pour les volumes).', inv: 'Attention au sens : on part de la pièce de départ et on applique le coefficient donné.', add: 'Un agrandissement multiplie (il n\'ajoute pas).', volK: 'Un volume est multiplié par $k^3$ : un petit cube devient un cube de $k$ sur $k$ sur $k$.', volK2: 'Presque : $k^2$ sert pour les aires ; pour un volume, c\'est $k^3$.', longK2: 'Une longueur est simplement multipliée par $k$ ($k^2$, c\'est pour les aires).' };
+  function checkT5(q, a) { if (a === null || isNaN(a)) return { ok: false, partial: true, msg: 'Écris un nombre.' }; if (Math.abs(a - q.ans) < 1e-6) return { ok: true }; const w = q.wrong.find(w => Math.abs(w[0] - a) < 1e-6); if (w) return { ok: false, e: w[1], msg: DT5[w[1]] || DIAG.rien }; return { ok: false, e: 'rien', msg: q.sub === 'k' ? 'Compare la longueur d\'un même côté sur les deux pièces : combien de fois plus grande (ou plus petite) ?' : `Rappel : longueurs × $k$, aires × $k^2$, volumes × $k^3$. Ici $k = ${texK(q.k)}$.` }; }
+
+  // T6 : défi d'Axel (trouver l'erreur)
+  const ERRLAB = { ok: 'Axel a raison', sens: 'Le sens de rotation est inversé', angle: 'L\'angle n\'est pas le bon', centre: 'Le centre n\'est pas le bon', type: 'Ce n\'est pas ce type de transformation', axe: 'Ce n\'est pas le bon axe', composantes: 'Le déplacement horizontal et le vertical sont échangés', signe: 'Le rapport n\'a pas le bon signe', inverse: 'Le rapport est inversé (il faudrait 1 divisé par ce nombre)', compte: 'Le déplacement n\'a pas la bonne longueur', trasens: 'Le glissement est dans le mauvais sens' };
+  function qT6(type, ctx) {
+    const { L, rng, cl } = ctx; const S = situation(type, L, rng, type === 'hom' ? { neg: true, k: rng.pick([-2, -3]) } : { only90: true }); if (!S) return null; const f = S.f;
+    const vs = variants(f).filter(v => { const h = img(v.f, S.piece); return !h || !sameSet(h, S.hole); }).filter(v => v.e !== 'type' || f.t !== 'hom');
+    const right = rng() < .25 || !vs.length; const pick = right ? null : rng.pick(vs);
+    const claim = right ? f : pick.f; let e = right ? 'ok' : pick.e; if (e === 'sens' && f.t === 'tra') e = 'trasens';
+    const pool = Object.keys(ERRLAB).filter(k => k !== e && k !== 'ok' && relevant(k, f)); const opts = rng.shuffle([e, ...(e === 'ok' ? [] : ['ok']), ...rng.shuffle(pool).slice(0, e === 'ok' ? 3 : 2)]);
+    const q = { kind: 'T6', type, f, claim, S, cl, rappel: rappelOf(type, cl), ans: e, opts: opts.map(k => [k, ERRLAB[k]]), names: {} };
+    if (claim.t === 'sym') q.axes = [{ dir: claim.dir, a: claim.a, n: '(d)' }];
+    const cc = claim.c || (claim.t === 'sym' ? null : null); if (cc) q.pts = [{ n: 'O', p: cc, centre: true }];
+    if (claim.t === 'tra') { const A = rng.pick(corners(S.piece)); const B = [A[0] + claim.v[0], A[1] + claim.v[1]]; if (!insideNode(B)) return null; q.pts = [{ n: 'A', p: A }, { n: 'B', p: B }]; q.vec = cl !== '4e'; q.names = { A: 'A', B: 'B' }; }
+    q.claimText = `C'est ${describe(claim, q, cl)} qui envoie la pièce dans le trou !`;
+    q.text = 'Axel affirme quelque chose. A-t-il raison ? Sinon, quelle est son erreur ?';
+    return q;
+  }
+  function relevant(k, f) { const m = { rot: ['sens', 'angle', 'centre', 'type'], cen: ['centre', 'type', 'axe'], sym: ['axe', 'type', 'centre'], tra: ['trasens', 'composantes', 'compte'], hom: ['signe', 'inverse', 'centre'] }; return (m[f.t] || []).includes(k); }
+
+  // T7 : composée (placer)
+  const qT7 = ctx => qT2('comp', ctx);
+
+  /* ---------- plans de partie ---------- */
+  const WORLDS = {
+    fond: { nom: 'Les Fondations', perso: 'isa' }, arc: { nom: 'Les Arcades', perso: 'victor' }, horl: { nom: 'La Grande Horloge', perso: 'aiguille' },
+    atel: { nom: 'L\'Atelier des Maquettes', perso: 'leon' }, obs: { nom: 'L\'Observatoire', perso: 'heloise' }, phare: { nom: 'Le Sommet du Phare', perso: 'isa' },
+  };
+  // chaque entrée : [genre de question, transformation / sous-type, options]
+  const PLAN = {
+    '3e': {
+      short: [['fond', [['T1', 'iso1'], ['T2', 'iso2']]], ['atel', [['T5', 'aire'], ['T5', 'k']]], ['obs', [['T1', 'homP'], ['T2', 'homP'], ['T3', 'homP']]], ['phare', [['T2', 'homN'], ['T4', 'kneg'], ['T6', 'homN']]]],
+      long: [['fond', [['T1', 'iso1'], ['T2', 'sym'], ['T3', 'cen']]], ['arc', [['T1', 'tra'], ['T2', 'tra']]], ['horl', [['T1', 'rot'], ['T2', 'rot'], ['T4', 'sens']]], ['atel', [['T5', 'aire'], ['T5', 'vol'], ['T5', 'k']]], ['obs', [['T1', 'homP'], ['T2', 'homP'], ['T3', 'homP'], ['T4', 'k']]], ['phare', [['T1', 'homN'], ['T2', 'homN'], ['T6', 'homN'], ['T7', 'comp', { L: 2 }]]]],
+    },
+    '4e': {
+      short: [['fond', [['T1', 'iso1'], ['T2', 'sym']]], ['horl', [['T1', 'rot'], ['T2', 'tra'], ['T4', 'sens']]], ['atel', [['T5', 'aire'], ['T5', 'k'], ['T6', 'iso6']]]],
+      long: [['fond', [['T1', 'iso1'], ['T2', 'sym'], ['T3', 'cen']]], ['arc', [['T1', 'tra'], ['T2', 'tra']]], ['horl', [['T1', 'rot'], ['T2', 'rot'], ['T4', 'sens']]], ['atel', [['T5', 'aire'], ['T5', 'vol'], ['T5', 'k']]], ['phare', [['T6', 'iso6'], ['T2', 'mix'], ['T7', 'comp', { L: 2 }]]]],
+    },
+  };
+  const NOTIONS = {
+    '4e': ['Symétries axiale et centrale (révisions)', 'Translations : faire glisser une figure', 'Rotations : centre, angle, sens horaire ou anti-horaire', 'Agrandissement et réduction : longueurs × k, aires × k², volumes × k³'],
+    '3e': ['Révisions : symétries axiale et centrale, rotations', 'Translations définies par un vecteur', 'Agrandissement et réduction : longueurs × k, aires × k², volumes × k³', 'Homothéties de rapport positif et négatif (le cœur du jeu)'],
+  };
+  function planFor(cl, mode, L) { return PLAN[cl][mode].map(([w, qs]) => [w, qs.filter(q => !(q[2] && q[2].L !== undefined && L < q[2].L))]); }
+  function count(cl, mode, L) { return planFor(cl, mode, L).reduce((a, w) => a + w[1].length, 0); }
+
+  function make(entry, ctx) {
+    const [kind, what] = entry; const c = Object.assign({}, ctx);
+    const isoT = c.cl === '4e' ? ['sym', 'cen', 'rot'] : ['sym', 'cen', 'rot'];
+    c.types = c.cl === '4e' ? ['sym', 'cen', 'rot', 'tra'] : ['sym', 'cen', 'rot', 'tra', 'hom'];
+    if (what === 'homP') c.pos = true; if (what === 'homN' || what === 'kneg') c.neg = true;
+    const pickIso = () => c.rng.pick(isoT);
+    for (let i = 0; i < 30; i++) {
+      let q = null;
+      if (kind === 'T1') q = qT1(what === 'iso1' ? pickIso() : what.startsWith('hom') ? 'hom' : what, c);
+      if (kind === 'T2') q = qT2(what === 'iso2' || what === 'mix' ? c.rng.pick(c.cl === '4e' ? ['sym', 'cen', 'rot', 'tra'] : isoT) : what.startsWith('hom') ? 'hom' : what, c);
+      if (kind === 'T3') q = qT3(what.startsWith('hom') ? 'hom' : what, c);
+      if (kind === 'T4') q = qT4(what, c);
+      if (kind === 'T5') q = qT5(what, c);
+      if (kind === 'T6') q = qT6(what === 'iso6' ? c.rng.pick(['rot', 'tra', 'sym']) : 'hom', c);
+      if (kind === 'T7') q = qT7(c);
+      if (q) { q.world = ctx.world; return q; }
+    }
+    throw new Error('génération impossible : ' + kind + ' ' + what);
+  }
+
+  /* ---------- correction détaillée ---------- */
+  function correction(q) {
+    const f = q.f, cl = q.cl; let qq = q;
+    if (q.kind === 'T1') { const lab = p => (q.pts.find(x => x.p[0] === p[0] && x.p[1] === p[1]) || {}).n; const n = {};
+      if (f.c) n.c = lab(f.c); if (f.t === 'sym') { const a = q.axes.find(a => a.dir === f.dir && a.a === f.a); if (a) n.axis = 'd_' + ('₁₂₃₄'.indexOf(a.n.slice(1)) + 1); }
+      if (f.t === 'tra') for (const A of q.pts) for (const B of q.pts) if (B.p[0] - A.p[0] === f.v[0] && B.p[1] - A.p[1] === f.v[1]) { n.A = A.n; n.B = B.n; }
+      qq = Object.assign({}, q, { names: n }); }
+    const d = f ? describe(f, qq, cl) : '';
+    switch (q.kind) {
+      case 'T1': return `La pièce arrive dans le trou par ${d}.` + (f.t === 'hom' ? ` La pièce est ${Math.abs(f.k) > 1 ? 'agrandie' : 'réduite'} ${Math.abs(f.k) === 1 ? '' : `(longueurs × ${fmtK(Math.abs(f.k))}) `}et ${f.k < 0 ? 'passe de l\'autre côté de son centre' : 'reste du même côté de son centre'}.` : f.t === 'sym' ? ' La pièce est retournée, comme dans un miroir.' : '');
+      case 'T2': case 'T7': return `Voici l'image de la pièce par ${d}. ` + (q.paint ? 'Chaque sommet $M$ de la pièce est relié à $O$ ; son image $M\'$ est sur la droite $(OM)$, à une distance $|k| \\times OM$ de $O$' + (f.k < 0 ? ', de l\'autre côté de $O$.' : ', du même côté.') : 'Observe le mouvement : c\'est exactement le trou entouré en vert.');
+      case 'T3': return `L'image de $M$ par ${d} est le point entouré en vert.`;
+      case 'T4': if (q.sub === 'sens') return `C'est une rotation de ${ANG(f)} autour de $O$.`; if (q.tapCentre) return `Le centre est le point entouré en vert.`; if (q.num) return `Le rapport est $k = ${texK(f.k)}$ : les longueurs sont multipliées par ${fmtK(Math.abs(f.k))}${f.k < 0 ? ' et l\'image est de l\'autre côté de $O$' : ''}.`; return `Le point cherché est entouré en vert.`;
+      case 'T5': { const k = texK(q.k), K = String(q.k).replace('.', ','); if (q.sub === 'aire') return `Les aires sont multipliées par $k^2 = ${k}^2 = ${String(round(q.k * q.k)).replace('.', ',')}$, donc ${String(q.A).replace('.', ',')} × ${String(round(q.k * q.k)).replace('.', ',')} = **${String(q.ans).replace('.', ',')} cm²**.`; if (q.sub === 'vol') return `Les volumes sont multipliés par $k^3 = ${k}^3 = ${String(round(q.k ** 3)).replace('.', ',')}$, donc ${String(q.V).replace('.', ',')} × ${String(round(q.k ** 3)).replace('.', ',')} = **${String(q.ans).replace('.', ',')} cm³**.`; if (q.sub === 'long') return `Les longueurs sont multipliées par $k$ : **${String(q.ans).replace('.', ',')} cm**.`; return `Chaque longueur est multipliée par **${K}** : c'est le coefficient ${q.k >= 1 ? 'd\'agrandissement' : 'de réduction'}.`; }
+      case 'T6': return q.ans === 'ok' ? 'Axel avait raison : sa transformation envoie bien la pièce dans le trou.' : `Erreur d'Axel : ${ERRLAB[q.ans].toLowerCase()}. La bonne transformation est ${d}.`;
+    }
+    return '';
+  }
+  function parseNum(s) { s = String(s).trim().replace(/\s/g, '').replace('−', '-').replace(',', '.'); if (!s) return null; const m = s.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) { const v = (+m[2]) / (+m[3]); return m[1] ? -v : v; } if (!/^-?\d*\.?\d+$/.test(s)) return NaN; return +s; }
+
+  return { COLS, ROWS, RNG, SHAPES, ap, img, det, describe, TYPE_NOM, situation, buildChoice, diagnose, checkPlace, checkPoint, checkT4, checkT5, correction, make, planFor, count, WORLDS, NOTIONS, RAPPEL, rappelOf, axisSeg, corners, sameSet, setOf, key, norm, rot90, flipX, shift, linesAfter, fmtK, texK, parseNum, variants, ERRLAB };
+})();
+if (typeof module !== 'undefined') module.exports = GEO;
+
+/* Block Transform — graphismes, style C « jouets en bois & papier » (validé). SVG généré, aucune image externe. */
+const ART = (() => {
+  let UID = 0; const uid = p => 'bt' + p + (++UID); // ne jamais remettre à zéro (plusieurs SVG dans la page)
+  const shade = (hex, a) => { const n = parseInt(hex.slice(1), 16); const r = n >> 16, g = n >> 8 & 255, b = n & 255; const f = c => Math.max(0, Math.min(255, Math.round(a < 0 ? c * (1 + a) : c + (255 - c) * a))); return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+  const INK = '#3d2f24', SOFT = '#7a6654', PAPER = '#fffaf0', CREAM = '#fbf6ea';
+  const WOOD = ['#e07a5f', '#e9b44c', '#f2cc8f', '#81b29a', '#6d9dc5', '#3d405b', '#c97b9b'];
+  const ACTIVE = '#3d405b', HOLE = '#e07a5f', GOOD = '#2e9e5b';
+
+  /* ---------- bloc de bois ---------- */
+  function block(x, y, s, c, op = 1) {
+    const b = s * .16, w = s - 1;
+    return `<g opacity="${op}"><rect x="${x + 1}" y="${y + 2}" width="${w}" height="${w}" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${c}"/>` +
+      `<path d="M${x} ${y}h${w}l-${b} ${b}h-${w - 2 * b}v${w - 2 * b}l-${b} ${b}z" fill="#fff" opacity=".28"/>` +
+      `<path d="M${x + w} ${y + w}h-${w}l${b} -${b}h${w - 2 * b}v-${w - 2 * b}l${b} -${b}z" fill="#000" opacity=".16"/>` +
+      `<path d="M${x + b + 2} ${y + s * .45}q${s * .2} -3 ${s * .4} 0" stroke="#000" stroke-width=".7" fill="none" opacity=".15"/></g>`;
+  }
+  const STK = ['#e07a5f', '#e9b44c', '#f2cc8f', '#81b29a', '#9cc3e0', '#c97b9b'];
+  const stackColor = (c, r) => STK[(c * 3 + r * 5 + (c * r) % 4) % STK.length];
+
+  /* ---------- personnages (aplats sans contour, ombre portée douce) ---------- */
+  const P = (d, c) => `<path d="${d}" fill="#000" opacity=".13" transform="translate(2.5,3)"/><path d="${d}" fill="${c}"/>`;
+  const CH = {
+    robinA: { nom: 'Robin', skin: '#f2c6a0', hair: '#5a3825', cloth: '#f08a24', bg: '#f08a24' },
+    robinB: { nom: 'Robin', skin: '#d9a47c', hair: '#2d2420', cloth: '#5f9e7d', bg: '#81b29a' },
+    isa: { nom: 'Isa Métrie', skin: '#b97a55', hair: '#cfcfd6', cloth: '#2f6db5', bg: '#f5c518' },
+    axel: { nom: 'Axel Miroir', skin: '#efc29a', hair: '#f0d264', cloth: '#7d4fc4', bg: '#a98bd9' },
+    leon: { nom: 'Léon Échelle', skin: '#8d5a3b', hair: '#f2f2f2', cloth: '#9a6b3f', bg: '#c96b4b' },
+    heloise: { nom: 'Dr Héloïse Foyer', skin: '#6b4429', hair: '#1f1a1a', cloth: '#26306b', bg: '#6d7fd8' },
+    victor: { nom: 'Victor Glisse', skin: '#d9a27a', hair: '#2b2b2b', cloth: '#3f7f5f', bg: '#81b29a' },
+    aiguille: { nom: 'Mme Aiguille', skin: '#f0cfb0', hair: '#e8e2da', cloth: '#7a3f5a', bg: '#c97b9b' },
+    pivot: { nom: 'Pivot', bg: '#2ec4b6' }, bazar: { nom: 'Bazar', bg: '#8e5cd9' },
+  };
+  function face(emo, cx, cy, E = INK, hi = '#fff', blush = true) {
+    let s = ''; const ey = cy, ex = 10;
+    const eye = (x, flip) => {
+      if (emo === 'joie') return `<path d="M${x - 5} ${ey + 2}q5 -7 10 0" stroke="${E}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+      if (emo === 'concentre') return `<path d="M${x - 5} ${ey}h10" stroke="${E}" stroke-width="3" stroke-linecap="round"/><path d="M${x - 6} ${ey - 7}l12 ${flip ? -3 : 3}" stroke="${E}" stroke-width="2.4" stroke-linecap="round"/>`;
+      if (emo === 'grimace') return `<ellipse cx="${x}" cy="${ey}" rx="3.4" ry="4" fill="${E}"/><path d="M${x - 7} ${ey - 10}l13 ${flip ? -4 : 4}" stroke="${E}" stroke-width="2.8" stroke-linecap="round"/>`;
+      if (emo === 'surprise') return `<circle cx="${x}" cy="${ey}" r="5" fill="#fff" stroke="${E}" stroke-width="1.6"/><circle cx="${x}" cy="${ey}" r="2.4" fill="${E}"/>`;
+      if (emo === 'triste') return `<ellipse cx="${x}" cy="${ey + 1}" rx="3.2" ry="4" fill="${E}"/><path d="M${x - 6} ${ey - 6}l12 ${flip ? 3 : -3}" stroke="${E}" stroke-width="2.2" stroke-linecap="round"/>`;
+      return `<ellipse cx="${x}" cy="${ey}" rx="3.6" ry="4.6" fill="${E}"/><circle cx="${x + 1.3}" cy="${ey - 1.8}" r="1.4" fill="${hi}"/>`;
+    };
+    s += eye(cx - ex, false) + eye(cx + ex, true);
+    const my = cy + 13;
+    if (emo === 'joie') s += `<path d="M${cx - 8} ${my - 2}q8 10 16 0z" fill="#7a2d2d"/>`;
+    else if (emo === 'grimace') s += `<rect x="${cx - 8}" y="${my - 3}" width="16" height="7" rx="2" fill="#fff" stroke="${E}" stroke-width="1.6"/><path d="M${cx - 8} ${my + .5}h16" stroke="${E}" stroke-width="1"/>`;
+    else if (emo === 'surprise') s += `<ellipse cx="${cx}" cy="${my}" rx="4" ry="5" fill="#7a2d2d"/>`;
+    else if (emo === 'triste') s += `<path d="M${cx - 6} ${my + 3}q6 -6 12 0" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${cx + ex + 2} ${ey + 6}q-3 6 0 8q3 -2 0 -8z" fill="#7cc6ff"/>`;
+    else if (emo === 'concentre') s += `<path d="M${cx - 5} ${my}h10" stroke="${E}" stroke-width="2.4" stroke-linecap="round"/>`;
+    else s += `<path d="M${cx - 6} ${my - 1}q6 5 12 0" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    if (blush) s += `<ellipse cx="${cx - ex - 5}" cy="${my - 4}" rx="4" ry="2.2" fill="#ff7a7a" opacity=".35"/><ellipse cx="${cx + ex + 5}" cy="${my - 4}" rx="4" ry="2.2" fill="#ff7a7a" opacity=".35"/>`;
+    return s;
+  }
+  function bust(key, emo) {
+    const c = CH[key] || CH.isa; let g = '';
+    const hr = 25, hy = 50, hry = 28;
+    const head = `M${50 - hr} ${hy}a${hr} ${hry} 0 1 0 ${2 * hr} 0a${hr} ${hry} 0 1 0 ${-2 * hr} 0z`;
+    if (key === 'pivot') {
+      g += P('M46 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z', '#ffcf3d') + `<path d="M50 14v8" stroke="${INK}" stroke-width="2.4"/>`;
+      g += P('M50 20C78 22 88 44 84 56C80 70 62 86 50 96C38 86 20 70 16 56C12 44 22 22 50 20Z', '#2ec4b6');
+      g += P('M26 42h48a6 6 0 0 1 6 6v10a6 6 0 0 1 -6 6h-48a6 6 0 0 1 -6 -6v-10a6 6 0 0 1 6 -6z', '#123a46');
+      g += face(emo, 50, 51, '#7dffea', '#123a46', false);
+      return g;
+    }
+    if (key === 'bazar') {
+      g += P('M50 22C74 18 90 38 84 58C80 78 60 90 44 86C22 82 10 62 18 44C22 32 34 24 50 22Z', '#4a2d78');
+      for (let i = 0; i < 9; i++) { const a = i * .7 + .3, r = 34 + (i % 3) * 6; const bx = 50 + Math.cos(a) * r - 5, by = 54 + Math.sin(a) * r * .8 - 5; g += `<g transform="rotate(${i * 23} ${bx + 5} ${by + 5})">${block(bx, by, 10, WOOD[i % 7])}</g>`; }
+      const ey = 54, Y = '#ffe45c';
+      if (emo === 'grimace') g += `<path d="M30 ${ey - 4}l14 6l-14 4z M70 ${ey - 4}l-14 6l14 4z" fill="${Y}"/><path d="M38 70q12 -6 24 0" stroke="${Y}" stroke-width="3" fill="none"/>`;
+      else if (emo === 'joie') g += `<path d="M30 ${ey + 2}q7 -9 14 0M56 ${ey + 2}q7 -9 14 0" stroke="${Y}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 66q12 12 24 0" stroke="${Y}" stroke-width="3" fill="none"/>`;
+      else if (emo === 'triste') g += `<path d="M30 ${ey}q7 5 14 0M56 ${ey}q7 5 14 0" stroke="${Y}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 72q10 -8 20 0" stroke="${Y}" stroke-width="3" fill="none"/>`;
+      else if (emo === 'surprise') g += `<circle cx="38" cy="${ey}" r="7" fill="${Y}"/><circle cx="62" cy="${ey}" r="7" fill="${Y}"/><circle cx="38" cy="${ey}" r="2.5" fill="#4a2d78"/><circle cx="62" cy="${ey}" r="2.5" fill="#4a2d78"/><ellipse cx="50" cy="72" rx="5" ry="6" fill="${Y}"/>`;
+      else g += `<ellipse cx="38" cy="${ey}" rx="6" ry="8" fill="${Y}"/><ellipse cx="62" cy="${ey}" rx="6" ry="8" fill="${Y}"/><circle cx="40" cy="${ey - 2}" r="2.4" fill="#4a2d78"/><circle cx="64" cy="${ey - 2}" r="2.4" fill="#4a2d78"/><path d="M40 70q10 6 20 -2" stroke="${Y}" stroke-width="3" fill="none"/>`;
+      return g;
+    }
+    if (key === 'heloise') g += P('M14 50a36 34 0 1 1 72 0a36 34 0 0 1 -10 20h-52a36 34 0 0 1 -10 -20z', c.hair);
+    if (key === 'isa') g += P('M20 52q-6 -10 4 -18q-2 14 6 22zM80 52q6 -10 -4 -18q2 14 -6 22z', c.hair);
+    if (key === 'robinB') g += P('M70 40q22 6 16 34q-6 -14 -16 -18z', c.hair);
+    if (key === 'aiguille') g += P('M50 14a12 10 0 1 1 -0.1 0z', c.hair);
+    g += P('M14 100Q16 80 50 77Q84 80 86 100Z', c.cloth);
+    if (key === 'isa') g += P('M24 92h52v5h-52z', '#ffe066');
+    if (key === 'robinA') g += P('M32 80q18 12 36 0q-2 -6 -18 -6q-16 0 -18 6z', shade(c.cloth, -.2));
+    if (key === 'robinB') g += P('M40 78l10 10l10 -10z', '#fffaf0');
+    if (key === 'leon') g += P('M34 82h32v18h-32z', '#e8d9c0');
+    if (key === 'axel') g += P('M44 80l6 8l6 -8z', '#ffffff') + P('M60 88a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z', '#bfe9ff');
+    if (key === 'heloise') g += P('M30 88l2 4l4 1l-4 1l-2 4l-2 -4l-4 -1l4 -1z', '#ffe066');
+    if (key === 'aiguille') g += P('M22 86q28 -14 56 0l-4 14h-48z', '#a86a86') + P('M48 84h4v10h-4z', '#e9b44c');
+    g += P(`M43 ${hy + hry - 6}h14v12h-14z`, shade(c.skin, -.12));
+    g += P(head, c.skin);
+    if (key === 'robinA') g += P(`M${50 - hr - 2} ${hy - 2}C${50 - hr} ${hy - hry - 4} 40 ${hy - hry - 10} 52 ${hy - hry - 8}L56 ${hy - hry - 16}L60 ${hy - hry - 6}L68 ${hy - hry - 12}L68 ${hy - hry - 2}C${50 + hr} ${hy - hry + 4} ${50 + hr + 2} ${hy - 6} ${50 + hr + 1} ${hy}C${50 + hr - 6} ${hy - 14} 52 ${hy - 16} 44 ${hy - 14}C38 ${hy - 10} ${50 - hr + 4} ${hy - 6} ${50 - hr - 2} ${hy - 2}Z`, c.hair);
+    if (key === 'robinB') { g += P(`M${50 - hr - 2} ${hy}C${50 - hr - 2} ${hy - hry - 8} ${50 + hr + 2} ${hy - hry - 8} ${50 + hr + 2} ${hy}C${50 + hr - 4} ${hy - 16} ${50 - hr + 6} ${hy - 18} ${50 - hr - 2} ${hy}Z`, c.hair); g += `<rect x="31" y="${hy - 4}" width="15" height="11" rx="4" fill="none" stroke="${INK}" stroke-width="2"/><rect x="54" y="${hy - 4}" width="15" height="11" rx="4" fill="none" stroke="${INK}" stroke-width="2"/><path d="M46 ${hy}h8" stroke="${INK}" stroke-width="2"/>`; }
+    if (key === 'isa') {
+      g += P(`M${50 - hr - 4} ${hy - 8}C${50 - hr - 2} ${hy - hry - 14} ${50 + hr + 2} ${hy - hry - 14} ${50 + hr + 4} ${hy - 8}Z`, '#f5c518');
+      g += P(`M${50 - hr - 8} ${hy - 8}h${2 * hr + 16}v5h-${2 * hr + 16}z`, '#e0ad00');
+      g += `<circle cx="40" cy="${hy + 2}" r="7.5" fill="none" stroke="#3a3030" stroke-width="2"/><circle cx="60" cy="${hy + 2}" r="7.5" fill="none" stroke="#3a3030" stroke-width="2"/>`;
+    }
+    if (key === 'axel') g += P(`M${50 - hr - 2} ${hy - 4}C${50 - hr} ${hy - hry - 8} ${50 + hr + 6} ${hy - hry - 10} ${50 + hr + 3} ${hy + 6}C${50 + hr - 4} ${hy - 4} 58 ${hy - 12} 50 ${hy - 14}C42 ${hy - 12} ${50 - hr + 2} ${hy - 6} ${50 - hr - 2} ${hy - 4}Z`, c.hair);
+    if (key === 'leon') { g += P(`M${50 - hr - 2} ${hy - 12}C${50 - hr} ${hy - hry - 10} ${50 + hr + 6} ${hy - hry - 10} ${50 + hr + 4} ${hy - 10}Z`, '#8e2c3a'); g += P(`M${50 - hr + 2} ${hy + 6}C${50 - hr + 4} ${hy + hry + 10} ${50 + hr - 4} ${hy + hry + 10} ${50 + hr - 2} ${hy + 6}C60 ${hy + 18} 40 ${hy + 18} ${50 - hr + 2} ${hy + 6}Z`, c.hair); }
+    if (key === 'heloise') g += P(`M${50 - hr - 3} ${hy - 4}C${50 - hr} ${hy - hry - 8} ${50 + hr} ${hy - hry - 8} ${50 + hr + 3} ${hy - 4}C${50 + hr - 8} ${hy - 14} ${50 - hr + 8} ${hy - 14} ${50 - hr - 3} ${hy - 4}Z`, c.hair);
+    if (key === 'victor') { g += P(`M${50 - hr - 3} ${hy - 6}C${50 - hr} ${hy - hry - 6} ${50 + hr} ${hy - hry - 6} ${50 + hr + 3} ${hy - 6}Z`, '#e07a5f') + P(`M44 ${hy - 9}h${hr + 20}v5h-${hr + 20}z`, '#c45f45'); g += P(`M40 ${hy + 9}q10 -5 20 0q-10 4 -20 0z`, c.hair); }
+    if (key === 'aiguille') { g += P(`M${50 - hr - 2} ${hy - 2}C${50 - hr} ${hy - hry - 6} ${50 + hr} ${hy - hry - 6} ${50 + hr + 2} ${hy - 2}C${50 + hr - 6} ${hy - 12} ${50 - hr + 6} ${hy - 12} ${50 - hr - 2} ${hy - 2}Z`, c.hair); g += `<circle cx="61" cy="${hy + 2}" r="8" fill="#bfe9ff" opacity=".35" stroke="#b08a2e" stroke-width="2"/><path d="M69 ${hy + 4}q8 10 2 24" stroke="#b08a2e" stroke-width="1.5" fill="none"/>`; }
+    g += face(emo, 50, hy + 2);
+    return g;
+  }
+  function portrait(key, emo = 'neutre', size = 100, withBg = true) {
+    const c = CH[key] || CH.isa;
+    const bg = withBg ? `<circle cx="51" cy="52" r="48" fill="#000" opacity=".1"/><circle cx="50" cy="50" r="48" fill="${shade(c.bg, .6)}"/>` : '';
+    const clip = uid('c');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="${clip}"><circle cx="50" cy="50" r="49"/></clipPath></defs>${bg}<g clip-path="${withBg ? `url(#${clip})` : ''}">${bust(key, emo)}</g></svg>`;
+  }
+
+  /* ---------- décors (papier découpé), utilisés en fond de page ---------- */
+  const W = 960, H = 540;
+  const D = (d, c) => `<path d="${d}" fill="#000" opacity=".08" transform="translate(4,5)"/><path d="${d}" fill="${c}"/>`;
+  const SKY = { home: ['#f6e7c8', '#efc9a0'], fond: ['#fbe3c4', '#f0c9a3'], arc: ['#f8ead2', '#eed3ae'], horl: ['#f3e2c6', '#e2c08f'], atel: ['#e9d6c3', '#c9a7a0'], obs: ['#2f3557', '#1c2140'], phare: ['#3b3f6b', '#e9a07a'] };
+  function gear(X, Y, R, n) { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + .5) / n * Math.PI * 2; d += `${i ? 'L' : 'M'}${X + Math.cos(a) * R} ${Y + Math.sin(a) * R}L${X + Math.cos(a) * R * 1.15} ${Y + Math.sin(a) * R * 1.15}L${X + Math.cos(b - .15) * R * 1.15} ${Y + Math.sin(b - .15) * R * 1.15}L${X + Math.cos(b) * R} ${Y + Math.sin(b) * R}`; } return d + `ZM${X + R * .35} ${Y}a${R * .35} ${R * .35} 0 1 0 ${-R * .7} 0a${R * .35} ${R * .35} 0 1 0 ${R * .7} 0Z`; }
+  function stars(n, maxY) { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 137) % W, y = (i * 71) % maxY; s += `<circle cx="${x}" cy="${y}" r="${i % 5 === 0 ? 1.8 : 1}" fill="#fff" opacity="${.4 + (i % 3) * .2}"/>`; } return s; }
+  function decor(world, step = 0) {
+    const [c1, c2] = SKY[world] || SKY.home; const g = uid('g');
+    let s = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${g})"/>`;
+    if (world === 'fond') { s += `<circle cx="820" cy="${120 - step * 8}" r="44" fill="#ffe6a8" opacity=".85"/>` + D('M0 540L90 400L170 440L260 330L380 400L470 300L560 380L660 290L770 370L880 300L960 340V540Z', '#c9a27a') + D('M0 540L120 470L240 490L360 440L480 480L600 430L720 470L840 420L960 460V540Z', '#a8805c'); }
+    if (world === 'arc') { let d = ''; for (let i = 0; i < 8; i++) { const x = 20 + i * 120; d += `M${x} 540V330a50 50 0 0 1 100 0V540h20V300H${x - 20}V540Z`; } s += D('M0 300h960v-40H0Z', '#c9a27a') + D(d, '#e2c49a') + D('M0 520h960v20H0Z', '#b88f62'); }
+    if (world === 'horl') { s += D(gear(860, 470, 110, 14), '#9c6a3c') + D(gear(690, 530, 70, 10), '#b88450') + D(gear(110, 90, 60, 9), '#a8754a') + D(gear(60, 480, 90, 12), '#b88450'); }
+    if (world === 'atel') { s += D('M0 470h960v70H0Z', '#5b3e2c') + D('M820 60v120M790 180h60l-12 20h-36z', '#e8c07a') + `<path d="M790 200L700 470H940L850 200Z" fill="#ffe7a6" opacity=".18"/>` + D('M40 360h70v110h-70zM130 400h50v70h-50zM60 320l15 -30l15 30z', '#8f6b4b'); }
+    if (world === 'obs') { s += stars(90, 330) + D('M560 540V430a290 200 0 0 1 400 0V540Z', '#4a527e') + D('M760 270l120 -60l14 26l-120 60z', '#c9b37a') + D('M0 540V470q120 -40 240 0V540Z', '#3a4170'); }
+    if (world === 'phare') { s += stars(40, 200) + D('M0 540L160 430L300 470L480 400L640 460L800 410L960 450V540Z', '#5b4a6e') + D('M840 540V250h50V540Z', '#f2cc8f') + D('M830 250h70l-10 -30h-50z', '#e07a5f') + `<circle cx="865" cy="235" r="${10 + step * 3}" fill="#fff6b8" opacity=".9"/>`; }
+    if (world === 'home') { s += stars(40, 220) + D('M0 540L160 450L320 490L480 430L640 480L800 440L960 470V540Z', '#c9a27a'); }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+  }
+  const decorURL = (w, step) => 'url("data:image/svg+xml,' + encodeURIComponent(decor(w, step)) + '")';
+
+  /* ---------- tour (accueil, scènes) ---------- */
+  function tower(x0, base, rows, missing = [], k0 = 0) {
+    let s = '', k = k0;
+    for (let r = 0; r < rows; r++) { const wd = 6 - Math.floor(r / 4); const xs = x0 + (6 - wd) * 13; for (let c = 0; c < wd; c++) { const id = r + ',' + c; if ((r * 7 + c * 3) % 11 === 0) continue; s += `<g class="tb" data-id="${id}" style="--d:${(r * 6 + c) * .05}s"${missing.includes(id) ? ' opacity="0"' : ''}>${block(xs + c * 26, base - r * 26, 26, WOOD[(k++ * 3) % 7])}</g>`; } }
+    return s;
+  }
+
+  return { block, stackColor, portrait, bust, decor, decorURL, tower, CH, WOOD, ACTIVE, HOLE, GOOD, INK, SOFT, PAPER, CREAM, shade, uid };
+})();
+if (typeof module !== 'undefined') module.exports = ART;
+
+/* Block Transform — musique et bruitages synthétisés (Web Audio, aucun fichier audio).
+   Timbres « jouets en bois » : marimba, xylophone, contrebasse pincée, wood-block, grelots. */
+const AU = (() => {
+  let ctx = null, master, musicBus, sfxBus, comp, timer = null, theme = null, nextT = 0, step = 0, tempoMul = 1, musicOn = true, allOn = true;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 6; comp.attack.value = .005; comp.release.value = .2;
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .1;
+    master = ctx.createGain(); master.gain.value = allOn ? .9 : 0;
+    musicBus = ctx.createGain(); musicBus.gain.value = musicOn ? .42 : 0;
+    sfxBus = ctx.createGain(); sfxBus.gain.value = .5;
+    musicBus.connect(comp); sfxBus.connect(comp); comp.connect(lim); lim.connect(master); master.connect(ctx.destination);
+  }
+  const env = (g, t, a, d, peak) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+  function marimba(t, m, v = .3, bus = musicBus, dec = .55) {
+    const f = mtof(m); const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 4; env(g, t, .004, dec, v); env(g2, t, .002, .08, v * .25);
+    o.connect(g); o2.connect(g2); g.connect(bus); g2.connect(bus); o.start(t); o2.start(t); o.stop(t + dec + .05); o2.stop(t + .12);
+  }
+  function bell(t, m, v = .18, bus = musicBus) { const f = mtof(m); [1, 2.76, 5.4].forEach((r, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * r; env(g, t, .003, 1.2 / (i + 1), v / (i + 1.5)); o.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.4); }); }
+  function bass(t, m, v = .32, dur = .3) { const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = mtof(m); lp.type = 'lowpass'; lp.frequency.value = 700; env(g, t, .01, dur, v); o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + .05); }
+  function pad(t, ms, dur, v = .05) { ms.forEach(m => { [-6, 6].forEach(dt => { const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = dt; lp.type = 'lowpass'; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * .3); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + .05); }); }); }
+  let noiseBuf = null; const noise = () => { if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate * .5, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(); s.buffer = noiseBuf; return s; };
+  function wood(t, f = 1100, v = .22, bus = musicBus) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .6, t + .05); env(g, t, .001, .06, v); o.connect(g); g.connect(bus); o.start(t); o.stop(t + .09); }
+  function shaker(t, v = .05) { const s = noise(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type = 'highpass'; hp.frequency.value = 6500; env(g, t, .002, .05, v); s.connect(hp); hp.connect(g); g.connect(musicBus); s.start(t); s.stop(t + .08); }
+  function kick(t, v = .35) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + .15); env(g, t, .002, .2, v); o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + .25); }
+
+  /* ---------- thèmes ---------- */
+  const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10];
+  const T = {
+    menu: { bpm: 88, root: 60, sc: MAJ, ch: [0, 5, 3, 4], kit: 'soft', lead: 'marimba' },
+    fond: { bpm: 92, root: 62, sc: MAJ, ch: [0, 3, 5, 4], kit: 'wood', lead: 'marimba' },
+    arc: { bpm: 100, root: 65, sc: MAJ, ch: [0, 1, 4, 0], kit: 'swing', lead: 'marimba' },
+    horl: { bpm: 104, root: 57, sc: DOR, ch: [0, 6, 5, 6], kit: 'tic', lead: 'marimba' },
+    atel: { bpm: 110, root: 58, sc: MAJ, ch: [0, 5, 1, 4], kit: 'swing', lead: 'marimba', sev: true },
+    obs: { bpm: 112, root: 52, sc: MIN, ch: [0, 5, 2, 6], kit: 'soft', lead: 'bell' },
+    phare: { bpm: 124, root: 55, sc: MAJ, ch: [0, 4, 5, 3], kit: 'drive', lead: 'marimba' },
+    fin: { bpm: 132, root: 60, sc: MAJ, ch: [0, 3, 4, 0], kit: 'drive', lead: 'marimba' },
+    perdu: { bpm: 68, root: 57, sc: MIN, ch: [0, 5, 3, 4], kit: 'none', lead: 'bell' },
+    intro: { bpm: 84, root: 57, sc: DOR, ch: [0, 3, 6, 4], kit: 'tic', lead: 'marimba' },
+  };
+  const RHY = [[1, 0, 1, 0, 1, 0, 1, 1], [1, 0, 0, 1, 1, 0, 1, 0], [1, 1, 0, 1, 0, 1, 1, 0], [1, 0, 1, 1, 0, 0, 1, 0], [0, 1, 1, 0, 1, 1, 0, 1]];
+  let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const deg = (th, d, oct = 0) => { const n = th.sc.length; const o = Math.floor(d / n); return th.root + th.sc[((d % n) + n) % n] + 12 * (o + oct); };
+  let melRhy = RHY[0], lastNote = 0;
+  function tick() {
+    if (!ctx || !theme) return;
+    const th = T[theme]; const spb = 60 / (th.bpm * tempoMul) / 4; // durée d'une double-croche
+    while (nextT < ctx.currentTime + .15) {
+      const s16 = step % 16, bar = Math.floor(step / 16), ch = th.ch[bar % th.ch.length];
+      if (s16 === 0) { melRhy = RHY[Math.floor(rnd() * RHY.length)]; if (th.kit !== 'none' || bar % 2 === 0) pad(nextT, [deg(th, ch, -1), deg(th, ch + 2, -1), deg(th, ch + 4, -1)].concat(th.sev ? [deg(th, ch + 6, -1)] : []), spb * 16, th.kit === 'drive' ? .03 : .045); }
+      // basse
+      const bp = th.kit === 'swing' ? [0, 4, 8, 12] : th.kit === 'none' ? [0] : [0, 6, 8, 14];
+      if (bp.includes(s16)) bass(nextT, deg(th, ch + (s16 === 8 && th.kit === 'swing' ? 4 : s16 === 6 ? 4 : 0), -2), .3, spb * (th.kit === 'none' ? 12 : 3));
+      // mélodie (croches)
+      if (s16 % 2 === 0 && melRhy[s16 / 2] && (th.kit !== 'none' || s16 % 4 === 0)) {
+        const tones = [ch, ch + 2, ch + 4, ch + 7]; let d = rnd() < .65 ? tones[Math.floor(rnd() * tones.length)] : lastNote + (rnd() < .5 ? 1 : -1);
+        if (Math.abs(d - lastNote) > 5) d = lastNote + Math.sign(d - lastNote) * 2; lastNote = d;
+        const m = deg(th, d, 1); const sw = th.kit === 'swing' && s16 % 4 === 2 ? spb * .5 : 0;
+        if (th.lead === 'bell') bell(nextT + sw, m, .12); else marimba(nextT + sw, m, .2);
+      }
+      // percussions
+      if (th.kit === 'wood' && (s16 % 4 === 0)) wood(nextT, s16 === 0 ? 900 : 1300, .12);
+      if (th.kit === 'tic' && s16 % 2 === 0) wood(nextT, s16 % 4 === 0 ? 1500 : 1100, .09);
+      if (th.kit === 'swing') { if (s16 % 4 === 0) shaker(nextT, .05); if (s16 === 4 || s16 === 12) wood(nextT, 800, .1); }
+      if (th.kit === 'drive') { if (s16 % 4 === 0) kick(nextT, .3); if (s16 % 2 === 1) shaker(nextT, .04); if (s16 === 4 || s16 === 12) wood(nextT, 700, .14); }
+      if (th.kit === 'soft' && s16 === 0) wood(nextT, 1000, .06);
+      nextT += spb; step++;
+    }
+  }
+  function play(name) {
+    init(); if (!ctx) return; if (theme === name) return; theme = name; step = 0; nextT = ctx.currentTime + .08; tempoMul = 1; seed = name.length * 977 + 13; lastNote = 0;
+    if (!timer) timer = setInterval(tick, 30);
+  }
+  function stop() { theme = null; }
+  function tempo(m) { tempoMul = m; }
+  function sfx(name) {
+    if (!ctx || !allOn) return; const t = ctx.currentTime + .01;
+    const M = (dt, m, v = .3, d = .5) => marimba(t + dt, m, v, sfxBus, d);
+    switch (name) {
+      case 'click': wood(t, 1400, .15, sfxBus); break;
+      case 'place': { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(110, t + .12); env(g, t, .002, .18, .4); o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + .22); wood(t, 600, .2, sfxBus); break; }
+      case 'line': [72, 76, 79, 84, 88].forEach((m, i) => M(i * .07, m, .25, .4)); break;
+      case 'brick': M(0, 88, .2, .2); M(.06, 91, .2, .25); break;
+      case 'error': M(0, 64, .3, .3); M(.14, 63, .3, .5); break;
+      case 'life': [67, 64, 60, 55, 48].forEach((m, i) => M(i * .12, m, .3, .5)); setTimeout(() => { if (ctx) kickS(); }, 600); break;
+      case 'star': [79, 83, 86, 91].forEach((m, i) => bell(t + i * .09, m, .2, sfxBus)); break;
+      case 'swoosh': { const s = noise(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = 2; bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(2500, t + .5); env(g, t, .1, .45, .12); s.connect(bp); bp.connect(g); g.connect(sfxBus); s.start(t); s.stop(t + .6); break; }
+      case 'paint': M(0, 79 + Math.floor(Math.random() * 5), .1, .12); break;
+      case 'win': [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => M(i * .09, m, .25, .6)); break;
+    }
+  }
+  function kickS() { const t = ctx.currentTime; const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(35, t + .3); env(g, t, .002, .35, .5); o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + .4); }
+  function setMusic(on) { musicOn = on; if (musicBus) musicBus.gain.setTargetAtTime(on ? .42 : 0, ctx.currentTime, .05); }
+  function setAll(on) { allOn = on; if (master) master.gain.setTargetAtTime(on ? .9 : 0, ctx.currentTime, .05); }
+  return { init, play, stop, tempo, sfx, setMusic, setAll, get musicOn() { return musicOn; }, get allOn() { return allOn; } };
+})();
+
+/* Block Transform — déroulé du jeu, interface, sauvegarde. */
+const VERSION = 'Version 1 · 01/12/2026';
+const $ = id => document.getElementById(id);
+const LS = { get: (k, d) => { try { const v = localStorage.getItem('blockTransform_' + k); return v === null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem('blockTransform_' + k, v); } catch (e) { } }, del: k => { try { localStorage.removeItem('blockTransform_' + k); } catch (e) { } } };
+const TEST = location.hash === '#test';
+const kx = t => { try { return katex.renderToString(t, { throwOnError: false }); } catch (e) { return t; } };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const md = s => esc(String(s).replace(/\n/g, '\u0001')).replace(/\$([^$]+)\$/g, (m, t) => kx(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\u0001/g, '<br>• ');
+const CLS = ['4e', '3e'], LVN = ['Poseur·se de blocs', 'Bâtisseur·se', 'Architecte'], COEF = [1, 1.5, 2.5], LIVES = [3, 2, 1];
+const DUR = { short: 'Courte (≈ 12 min)', long: 'Longue (≈ 25 min)' };
+const C = 26, M = 10, BW = GEO.COLS * C + 2 * M, BH = GEO.ROWS * C + 2 * M;
+const px = x => M + x * C;
+let FAST = TEST ? 0.05 : 1;
+const wait = ms => new Promise(r => setTimeout(r, ms * FAST));
+const opt = { cl: LS.get('classe', '3e'), L: +LS.get('niveau', '0'), mode: LS.get('duree', 'short'), look: LS.get('look', 'A'), reduced: LS.get('effets', '0') === '1', calc: LS.get('calcAide', '0') === '1' };
+if (!CLS.includes(opt.cl)) opt.cl = '3e'; if (!(opt.L >= 0 && opt.L <= 2)) opt.L = 0; if (!DUR[opt.mode]) opt.mode = 'short';
+try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && LS.get('effets', null) === null) opt.reduced = true; } catch (e) { }
+const robin = () => opt.look === 'B' ? 'robinB' : 'robinA';
+const pool = {}; function draw(name, arr) { if (!pool[name] || !pool[name].length) pool[name] = arr.slice().sort(() => Math.random() - .5); return pool[name].pop(); }
+
+/* ---------- répliques (tirées sans remise) ---------- */
+const R = {
+  bravo: ['Pile dans le trou !', 'Parfait, le bloc est en place.', 'Ça s\'emboîte au millimètre !', 'Bien vu, la tour grandit.', 'Exactement ce qu\'il fallait !', 'Joli travail de bâtisseur·se !', 'Un bloc de plus, Bazar recule !', 'Impeccable : rien ne dépasse.', 'Bien joué, c\'est solide.', 'Voilà comment on construit !', 'Superbe, on continue !', 'Clac ! Ça tient.'],
+  premier: ['Du premier coup !', 'Sans hésiter, bravo !', 'Premier essai, en plein dans le mille !'],
+  ligne: ['Une ligne complète, elle s\'efface !', 'Ligne effacée, la tour respire !', 'Et hop, une ligne en moins !'],
+  serie: ['Quelle série !', 'Rien ne t\'arrête !', 'Tu enchaînes comme un·e pro !'],
+  bazarRate: ['Hé hé, ça ne rentre pas !', 'Oups ! Encore un peu de désordre !', 'Raté ! J\'adore quand ça dépasse.', 'Ha ! Ce bloc n\'est pas à sa place.', 'Hi hi, essaie encore !'],
+  bazarBravo: ['Hein ? Déjà rangé ?', 'Grrr… trop d\'ordre ici !', 'Pas juste, ça s\'emboîte trop bien !', 'Mes beaux trous disparaissent…'],
+  pivot: ['Regarde bien :', 'Petit conseil :', 'Un indice :', 'Attention :'],
+};
+const WORLD_TALK = {
+  fond: [['isa', 'neutre', 'Bienvenue aux Fondations ! Ici, on révise les symétries et les rotations : retrouve la bonne transformation pour chaque bloc.'], ['pivot', 'joie', 'Astuce : une symétrie axiale retourne la pièce, comme un miroir. Une rotation la fait seulement tourner.']],
+  arc: [['victor', 'joie', 'Bonjour, moi c\'est Victor, déménageur des Arcades ! Ici, les blocs glissent sans tourner ni se retourner.'], ['victor', 'neutre', 'Compte bien les carreaux : vers la droite ou la gauche, puis vers le haut ou le bas.']],
+  horl: [['aiguille', 'neutre', 'Je suis Mme Aiguille, l\'horlogère. Dans ma Grande Horloge, tout tourne autour d\'un centre.'], ['aiguille', 'joie', 'Retiens : le sens horaire, c\'est le sens des aiguilles. L\'autre, c\'est le sens anti-horaire.']],
+  atel: [['leon', 'neutre', 'Léon Échelle, maquettiste. J\'agrandis et je réduis tout ce qui passe dans mon atelier !'], ['leon', 'joie', 'Attention au piège : les longueurs × k, mais les aires × k² et les volumes × k³.']],
+  obs: [['heloise', 'neutre', 'Dr Héloïse Foyer, astronome. Mes lentilles font des homothéties : elles agrandissent depuis un centre O.'], ['heloise', 'concentre', 'O, un point et son image sont toujours alignés. Avec un rapport positif, l\'image reste du même côté de O.']],
+  phare: [['isa', 'concentre', 'Le sommet du Phare ! Dernier étage : il faut tout donner.'], ['bazar', 'grimace', 'Vous n\'y arriverez jamais ! Ma chambre noire retourne tout !']],
+};
+const PHARE_3E = [['heloise', 'concentre', 'Dans la chambre noire du Phare, l\'image passe de l\'autre côté du centre : c\'est un rapport négatif.'], ['bazar', 'grimace', 'Vous n\'y arriverez jamais ! Tout est à l\'envers ici !']];
+
+/* ---------- état ---------- */
+let G = null, UI = {}, busy = false, bonusT = null;
+function newState(cl, L, mode, look, seed) { return { cl, L, mode, look, seed: seed ?? Math.floor(Math.random() * 65535), wi: 0, qi: 0, lives: LIVES[L], earned: 0, stars: 0, good: 0, wrong: 0, streak: 0, rep: 0, worldErr: false, review: {}, plan: GEO.planFor(cl, mode, L), total: GEO.count(cl, mode, L), done: 0 }; }
+
+/* ---------- code de reprise ---------- */
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const FIELDS = [['v', 2], ['cl', 1], ['L', 2], ['mode', 1], ['look', 1], ['wi', 3], ['lives', 2], ['earned', 10], ['stars', 3], ['good', 7], ['wrong', 8], ['rep', 4], ['seed', 16], ['done', 6]];
+function crc8(bits) { let c = 0; for (const b of bits) { const x = ((c >> 7) & 1) ^ b; c = ((c << 1) & 255) ^ (x ? 0x07 : 0); } return c; }
+function encode(s) { const bits = []; for (const [k, n] of FIELDS) { const v = Math.max(0, Math.min((1 << n) - 1, s[k] | 0)); for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); }
+  const c = crc8(bits); for (let i = 7; i >= 0; i--) bits.push((c >> i) & 1); while (bits.length % 5) bits.push(0);
+  let out = ''; for (let i = 0; i < bits.length; i += 5) { let v = 0; for (let j = 0; j < 5; j++) v = v * 2 + bits[i + j]; out += B32[v]; } return 'BT-' + out.match(/.{1,5}/g).join('-'); }
+function decode(code) { let s = String(code).toUpperCase().replace(/^BT/, '').replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V'); const bits = [];
+  for (const ch of s) { const v = B32.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
+  const tot = FIELDS.reduce((a, f) => a + f[1], 0); if (bits.length < tot + 8 || bits.length > tot + 8 + 4) return null;
+  const data = bits.slice(0, tot), c = bits.slice(tot, tot + 8).reduce((a, b) => a * 2 + b, 0); if (crc8(data) !== c) return null; if (bits.slice(tot + 8).some(b => b)) return null;
+  const o = {}; let i = 0; for (const [k, n] of FIELDS) { let v = 0; for (let j = 0; j < n; j++) v = v * 2 + data[i++]; o[k] = v; }
+  if (o.v !== 1 || o.L > 2 || o.lives < 1 || o.lives > LIVES[o.L]) return null; if (o.wi >= GEO.planFor(CLS[o.cl], o.mode ? 'long' : 'short', o.L).length) return null; return o; }
+const stateCode = () => encode({ v: 1, cl: CLS.indexOf(G.cl), L: G.L, mode: G.mode === 'long' ? 1 : 0, look: G.look === 'B' ? 1 : 0, wi: G.wi, lives: G.lives, earned: G.earned, stars: G.stars, good: G.good, wrong: G.wrong, rep: G.rep, seed: G.seed, done: G.done });
+function fromCode(o) { const s = newState(CLS[o.cl], o.L, o.mode ? 'long' : 'short', o.look ? 'B' : 'A', o.seed); Object.assign(s, { wi: o.wi, lives: o.lives, earned: o.earned, stars: o.stars, good: o.good, wrong: o.wrong, rep: Math.min(15, o.rep + 1), done: o.done }); return s; }
+
+/* ---------- accueil ---------- */
+function home() {
+  stopBonus(); AU.play('menu'); $('app').hidden = true; $('modal').hidden = true; $('scene').hidden = true; document.body.style.backgroundImage = ART.decorURL('home');
+  const H = $('home'); H.hidden = false;
+  const sav = LS.get('sauvegarde', null), sd = sav && decode(sav), rec = +LS.get(`record_${opt.cl}_${opt.L}_${opt.mode}`, '0');
+  const worlds = GEO.planFor(opt.cl, opt.mode, opt.L).map(w => GEO.WORLDS[w[0]].nom);
+  H.innerHTML = `<div class="card">
+   <div class="hero"><div>${ART.portrait(robin(), 'joie', 96)}</div><div style="flex:1"><h1>Block Transform</h1><h2>La Tour de Quadra</h2></div><div>${ART.portrait('bazar', 'joie', 96)}</div></div>
+   <p style="margin:6px 0 10px;line-height:1.45">La veille de la Nuit des Mosaïques, <b>Bazar</b>, un tourbillon de blocs farceur, a éparpillé la tour de Quadra. Chaque bloc ne retrouve sa place que par <b>la bonne transformation</b>. Remonte la tour étage par étage et rallume le Phare !</p>
+   <h3>Classe</h3><div class="row">${CLS.map(c => `<button class="btn ${c === opt.cl ? 'sel' : ''}" data-cl="${c}">${c}</button>`).join('')}</div>
+   <h3>Niveau</h3><div class="row">${LVN.map((n, i) => `<button class="btn ${i === opt.L ? 'sel' : ''}" data-lv="${i}">${n} <small>×${String(COEF[i]).replace('.', ',')} · ${LIVES[i]} ligne${LIVES[i] > 1 ? 's' : ''} de sécurité</small></button>`).join('')}</div>
+   <h3>Durée de la partie</h3><div class="row">${Object.keys(DUR).map(m => `<button class="btn ${m === opt.mode ? 'sel' : ''}" data-md="${m}">${DUR[m]} <small>· ${GEO.count(opt.cl, m, opt.L)} questions</small></button>`).join('')}</div>
+   <h3>Ton apparence</h3><div class="row looks">${['A', 'B'].map(l => `<button class="btn ${l === opt.look ? 'sel' : ''}" data-lk="${l}" aria-label="Apparence ${l}">${ART.portrait(l === 'B' ? 'robinB' : 'robinA', 'neutre', 70)}</button>`).join('')}</div>
+   <h3>📚 Notions abordées en ${opt.cl}</h3><div class="box"><ul>${GEO.NOTIONS[opt.cl].map(n => `<li>${md(n)}</li>`).join('')}</ul>Étages : ${worlds.join(' → ')}.</div>
+   <h3>Options</h3>
+   <label class="chk"><input type="checkbox" id="oCA" ${opt.calc ? 'checked' : ''}> Afficher la calculatrice pour les calculs d'aires et de volumes (sinon : bouton 🧮)</label>
+   <label class="chk"><input type="checkbox" id="oFX" ${opt.reduced ? 'checked' : ''}> Effets réduits (moins d'animations)</label>
+   <div class="row" style="margin-top:14px">
+     <button class="btn main" id="hPlay" style="font-size:20px">▶ Jouer</button>
+     ${sd ? `<button class="btn sage" id="hResume">↻ Reprendre (étage ${sd.wi + 1}, classe ${CLS[sd.cl]})</button>` : ''}
+     <button class="btn" id="hCode">🔑 J'ai un code de reprise</button>
+     <button class="btn" id="hIntro">🎬 Revoir l'intro</button>
+   </div>
+   ${rec ? `<p style="margin:10px 0 0">🏆 Record (${opt.cl}, ${LVN[opt.L]}, partie ${opt.mode === 'long' ? 'longue' : 'courte'}) : <b>${rec}</b> points</p>` : ''}
+   <div class="row" style="margin-top:14px"><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>
+   <p class="mention">Gameplay librement inspiré de <i>Tetris</i> et de <i>Block Blast</i>. Personnages, histoire et dialogues originaux. · ${VERSION}</p></div>`;
+  H.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => { opt.cl = b.dataset.cl; LS.set('classe', opt.cl); AU.sfx('click'); home(); });
+  H.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { opt.L = +b.dataset.lv; LS.set('niveau', opt.L); AU.sfx('click'); home(); });
+  H.querySelectorAll('[data-md]').forEach(b => b.onclick = () => { opt.mode = b.dataset.md; LS.set('duree', opt.mode); AU.sfx('click'); home(); });
+  H.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { opt.look = b.dataset.lk; LS.set('look', opt.look); AU.sfx('click'); home(); });
+  $('oCA').onchange = e => { opt.calc = e.target.checked; LS.set('calcAide', opt.calc ? '1' : '0'); };
+  $('oFX').onchange = e => { opt.reduced = e.target.checked; LS.set('effets', opt.reduced ? '1' : '0'); applyReduced(); };
+  $('hPlay').onclick = () => { AU.init(); const s = newState(opt.cl, opt.L, opt.mode, opt.look); if (LS.get('intro', '0') !== '1') { LS.set('intro', '1'); scene('intro').then(() => begin(s)); } else begin(s); };
+  if (sd) $('hResume').onclick = () => { AU.init(); begin(fromCode(sd)); };
+  $('hCode').onclick = () => { AU.init(); codeDialog(); };
+  $('hIntro').onclick = () => { AU.init(); scene('intro').then(home); };
+}
+function applyReduced() { document.body.classList.toggle('reduced', opt.reduced); }
+function codeDialog() {
+  const m = $('modal'); m.hidden = false;
+  m.innerHTML = `<div class="card" style="max-width:520px"><h2>🔑 Reprendre avec un code</h2><p>Recopie le code donné au début d'un étage (par exemple <span class="code" style="font-size:14px">BT-XXXXX-XXXXX-XXXXX</span>).</p>
+    <input class="num" id="cIn" style="width:100%;font-size:18px" autocomplete="off" spellcheck="false" aria-label="Code de reprise"><p id="cErr" style="color:var(--bad);min-height:1.2em"></p>
+    <div class="row"><button class="btn main" id="cGo">Reprendre</button><button class="btn" id="cNo">Annuler</button></div></div>`;
+  $('cIn').focus(); const go = () => { const o = decode($('cIn').value); if (!o) { $('cErr').textContent = 'Ce code n\'est pas valide : vérifie chaque caractère.'; return; } m.hidden = true; begin(fromCode(o)); };
+  $('cGo').onclick = go; $('cIn').onkeydown = e => { if (e.key === 'Enter') go(); }; $('cNo').onclick = () => { m.hidden = true; };
+}
+
+/* ---------- partie ---------- */
+function begin(s) { G = s; opt.cl = s.cl; opt.L = s.L; opt.mode = s.mode; opt.look = s.look; $('home').hidden = true; $('app').hidden = false; applyReduced(); pool.bravo = null; worldStart(); }
+const world = () => G.plan[G.wi][0];
+function hud() {
+  const w = GEO.WORLDS[world()]; const L = LIVES[G.L];
+  $('hud').innerHTML = `<span class="w">Étage ${G.wi + 1} · ${w.nom}</span><span class="hb">Bloc ${Math.min(G.qi + 1, G.plan[G.wi][1].length)} / ${G.plan[G.wi][1].length}</span><span class="sp"></span>
+   <span class="hb" title="Lignes de sécurité">Sécurité ${Array.from({ length: L }, (_, i) => `<span class="life ${i < G.lives ? '' : 'off'}"></span>`).join('')}</span>
+   <span class="hb" id="hBr" title="Briques d'or"><span class="brk"></span> ${G.earned}</span><span class="hb" title="Étoiles d'étage">⭐ ${G.stars}</span>
+   <button id="bMu" class="${AU.musicOn ? '' : 'off'}" aria-label="Musique">🎵</button><button id="bSo" class="${AU.allOn ? '' : 'off'}" aria-label="Tout le son">🔊</button><button id="bPa" aria-label="Pause">⏸</button>`;
+  $('bMu').onclick = () => { AU.setMusic(!AU.musicOn); hud(); }; $('bSo').onclick = () => { AU.setAll(!AU.allOn); hud(); }; $('bPa').onclick = pause;
+}
+function speak(key, emo, text) { $('pface').className = ''; void $('pface').offsetWidth; $('pface').className = emo; $('pface').innerHTML = ART.portrait(key, emo, 92); $('pname').textContent = (ART.CH[key] || {}).nom || ''; $('ptext').innerHTML = md(text); }
+function bazar(emo) { const b = $('bazar'); b.innerHTML = ART.portrait('bazar', emo, 76, false); b.classList.remove('laugh'); if (emo === 'joie' || emo === 'grimace') { void b.offsetWidth; b.classList.add('laugh'); } }
+function setDecor(step = 0) { document.body.style.backgroundImage = ART.decorURL(world(), step); }
+
+function worldStart() {
+  const w = world(); G.qi = 0; G.worldErr = false; setDecor(0); AU.play(w); AU.tempo(1); hud(); bazar('neutre');
+  const code = stateCode(); LS.set('sauvegarde', code);
+  UI = { mode: 'intro' }; renderBoard(); $('fb').innerHTML = ''; $('q').innerHTML = '';
+  const talk = (w === 'phare' && G.cl === '3e') ? PHARE_3E : WORLD_TALK[w]; let i = 0;
+  const show = () => { const [k, e, t] = talk[i]; speak(k, e, t); };
+  show();
+  $('actions').innerHTML = `<div><div class="essai">Code de reprise (étage ${G.wi + 1}) :</div><span class="code" id="cCode">${code}</span> <button class="btn" id="cCopy" style="min-height:34px;padding:4px 10px">📋 Copier</button></div><span class="sp"></span><button class="btn sage" id="wNext">Suite ▶</button>`;
+  $('cCopy').onclick = () => { try { navigator.clipboard.writeText(code); $('cCopy').textContent = '✔ Copié'; } catch (e) { } };
+  $('wNext').onclick = () => { AU.sfx('click'); i++; if (i < talk.length) { show(); if (i === talk.length - 1) $('wNext').textContent = 'C\'est parti ▶'; } else nextQuestion(); };
+  if (talk.length === 1) $('wNext').textContent = 'C\'est parti ▶';
+}
+
+function nextQuestion() {
+  const entries = G.plan[G.wi][1];
+  if (G.qi >= entries.length) return endWorld();
+  const rng = GEO.RNG((G.seed * 131 + G.wi * 1009 + G.qi * 97 + 7) >>> 0);
+  const q = GEO.make(entries[G.qi], { L: G.L, rng, cl: G.cl, world: world() });
+  G.q = q; G.tries = 0; UI = { mode: 'q', choice: {}, ghost: null, painted: new Set(), node: null, opt: null, wrongCells: null, showCorr: false };
+  if ((q.kind === 'T2' || q.kind === 'T7') && !q.paint) UI.ghost = q.S.piece.map(c => c.slice());
+  AU.tempo(1 + .05 * G.qi); hud(); bazar('neutre');
+  const w = world(); const ch = GEO.WORLDS[w].perso;
+  if (q.kind === 'T6') speak('axel', 'joie', q.claimText); else speak(ch, 'neutre', intro(q));
+  renderQuestion(); renderBoard(); startBonus();
+}
+function intro(q) {
+  const k = q.kind;
+  if (k === 'T1') return draw('i1', ['Ce bloc doit retrouver sa place. Par quelle transformation ?', 'Regarde la pièce et le trou : qu\'est-ce qui a changé ?', 'Retourné ? Tourné ? Glissé ? À toi de trouver !']);
+  if (k === 'T2' || k === 'T7') return q.paint ? 'Construis l\'image de la pièce case par case.' : draw('i2', ['On connaît la transformation : place le bloc là où elle l\'envoie.', 'À toi de poser ce bloc au bon endroit !', 'Plusieurs trous… un seul est le bon.']);
+  if (k === 'T3') return 'Suis un seul point : où arrive le sommet $M$ ?';
+  if (k === 'T4') return 'Il manque une information pour décrire la transformation.';
+  if (k === 'T5') return draw('i5', ['Mes maquettes changent de taille… et le reste aussi !', 'Un petit calcul avant de couper le bois ?', 'Calcule avant de construire !']);
+  return '';
+}
+
+/* ---------- plateau (SVG) ---------- */
+function boardSVG() {
+  const q = G && G.q, mode = UI.mode;
+  let s = `<rect x="3" y="5" width="${BW - 2}" height="${BH - 2}" rx="10" fill="#000" opacity=".12"/><rect x="0" y="0" width="${BW - 2}" height="${BH - 2}" rx="10" fill="#fbf6ea"/>`;
+  for (let i = 1; i < GEO.COLS; i++) s += `<path d="M${px(i)} ${M}v${GEO.ROWS * C}" stroke="#dccfb6" stroke-width="1"/>`;
+  for (let j = 1; j < GEO.ROWS; j++) s += `<path d="M${M} ${px(j)}h${GEO.COLS * C}" stroke="#dccfb6" stroke-width="1"/>`;
+  s += `<rect x="${M}" y="${M}" width="${GEO.COLS * C}" height="${GEO.ROWS * C}" fill="none" stroke="#d9c7a7" stroke-width="1.5"/>`;
+  if (!q || mode === 'intro') { s += introBoard(); return s; }
+  if (q.kind === 'T5') return s + atelier(q);
+  const S = q.S; const holes = [S.hole, ...S.decoys.map(d => d.cells)];
+  const clearing = UI.clearRows || [];
+  const placed = UI.placed ? GEO.setOf(UI.placed) : null;
+  holes.forEach(h => h.forEach(([x, y]) => { if (!(placed && placed.has(x + ',' + y))) s += `<rect x="${px(x)}" y="${px(y)}" width="${C}" height="${C}" fill="#e07a5f" opacity=".13"/>`; }));
+  for (const [x, y] of S.stack) s += `<g class="${clearing.includes(y) ? 'clr' : ''}">${ART.block(px(x), px(y), C, ART.stackColor(x, y))}</g>`;
+  holes.forEach(h => { if (!(UI.placed && h === S.hole)) s += outline(h, '#e07a5f', 3.5, '8 5'); });
+  if (UI.wrongCells) s += outline(UI.wrongCells, '#c0392b', 3, '3 3') + UI.wrongCells.map(([x, y]) => `<rect x="${px(x) + 3}" y="${px(y) + 3}" width="${C - 6}" height="${C - 6}" rx="3" fill="#c0392b" opacity=".22"/>`).join('');
+  // rayons (aide au niveau 1 pour les homothéties, et dans la correction)
+  if (q.f && q.f.t === 'hom' && ((G.L === 0 && q.paint) || UI.showCorr)) s += rays(q.f, S.piece);
+  // axes
+  (q.axes || []).forEach(a => { const seg = GEO.axisSeg(a); if (!seg) return; const sel = UI.choice && UI.choice.axis === a.n; const col = sel ? '#3d405b' : '#c0392b';
+    s += `<path d="M${px(seg[0][0])} ${px(seg[0][1])}L${px(seg[1][0])} ${px(seg[1][1])}" stroke="${col}" stroke-width="${sel ? 4.5 : 3}" stroke-dasharray="10 6"/>`;
+    const lp = labelPos(seg); s += lbl(lp[0], lp[1], a.n, col); s += `<path d="M${px(seg[0][0])} ${px(seg[0][1])}L${px(seg[1][0])} ${px(seg[1][1])}" stroke="transparent" stroke-width="18" data-axis="${a.n}" style="cursor:pointer"/>`; });
+  // vecteur
+  if (q.vec && q.pts) { const A = q.pts.find(p => p.n === 'A'), B = q.pts.find(p => p.n === 'B'); if (A && B) s += arrow(A.p, B.p, '#3d405b'); }
+  // pièce
+  if (!UI.hidePiece) s += S.piece.map(([x, y]) => ART.block(px(x), px(y), C, ART.ACTIVE, UI.ghost && !sameCells(UI.ghost, S.piece) ? .45 : 1)).join('');
+  // placée
+  if (UI.placed) s += UI.placed.map(([x, y]) => `<g class="${clearing.includes(y) ? 'clr' : ''}">${ART.block(px(x), px(y), C, UI.placedColor || ART.ACTIVE)}</g>`).join('');
+  // fantôme (placement)
+  if (UI.ghost && !UI.placed && !UI.hidePiece) s += UI.ghost.map(([x, y]) => ART.block(px(x), px(y), C, '#6d9dc5', .85)).join('') + outline(UI.ghost, '#3d405b', 2, '4 3');
+  // coloriage
+  if (UI.painted && UI.painted.size && !UI.placed) UI.painted.forEach(k => { const [x, y] = k.split(',').map(Number); s += `<rect x="${px(x) + 2}" y="${px(y) + 2}" width="${C - 4}" height="${C - 4}" rx="3" fill="#3d405b" opacity=".6"/>`; });
+  // correction
+  if (UI.showCorr) { s += outline(S.hole, '#2e9e5b', 4.5, '1 0'); if (q.kind === 'T3') s += ring(q.M2, '#2e9e5b'); if (q.kind === 'T4' && q.tapCentre) s += ring(q.f.c, '#2e9e5b'); if (q.kind === 'T4' && q.tapB) s += ring(q.B, '#2e9e5b'); }
+  // points
+  (q.pts || []).forEach(p => { const sel = UI.choice && (UI.choice.c === p.n || UI.choice.A === p.n || UI.choice.B === p.n); s += pt(p.p, p.n, sel); });
+  if (q.kind === 'T3') s += pt(q.M, 'M', false, '#3d405b');
+  if (UI.node) s += ring(UI.node, '#3d405b') + `<circle cx="${px(UI.node[0])}" cy="${px(UI.node[1])}" r="5" fill="#3d405b"/>` + (q.kind === 'T3' ? lbl(px(UI.node[0]) + 9, px(UI.node[1]) + 20, "M'", '#3d405b') : '');
+  if (q.kind === 'T4' && q.tapB && q.A) s += pt(q.A, 'A', false, '#3d405b');
+  s += `<g id="anim"></g><g id="flash"></g>`;
+  return s;
+}
+const sameCells = (a, b) => GEO.sameSet(a, b);
+function outline(list, col, w = 3, dash = '6 4') {
+  const set = GEO.setOf(list); let d = '';
+  for (const [c, r] of list) { if (!set.has(c + ',' + (r - 1))) d += `M${px(c)} ${px(r)}h${C}`; if (!set.has(c + ',' + (r + 1))) d += `M${px(c)} ${px(r + 1)}h${C}`; if (!set.has((c - 1) + ',' + r)) d += `M${px(c)} ${px(r)}v${C}`; if (!set.has((c + 1) + ',' + r)) d += `M${px(c + 1)} ${px(r)}v${C}`; }
+  return `<path d="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}" fill="none" stroke-linecap="round"/>`;
+}
+const lbl = (x, y, t, col) => `<text x="${x}" y="${y}" font-family="Fredoka,Trebuchet MS,sans-serif" font-size="17" font-weight="700" fill="${col}" stroke="#fffaf0" stroke-width="4" paint-order="stroke">${esc(t)}</text>`;
+function pt(p, n, sel, col = '#c0392b') { const X = px(p[0]), Y = px(p[1]); return (sel ? `<circle cx="${X}" cy="${Y}" r="11" fill="none" stroke="#3d405b" stroke-width="3"/>` : '') + `<circle cx="${X}" cy="${Y}" r="5.5" fill="${col}" stroke="#fffaf0" stroke-width="2"/>` + lbl(X + 10, Y - 10, n, col) + `<circle cx="${X}" cy="${Y}" r="14" fill="transparent" data-pt="${n}" style="cursor:pointer"/>`; }
+const ring = (p, col) => `<circle cx="${px(p[0])}" cy="${px(p[1])}" r="11" fill="none" stroke="${col}" stroke-width="3.5"/>`;
+function labelPos(seg) { const [a, b] = seg; const t = .9; let x = px(a[0] + (b[0] - a[0]) * t), y = px(a[1] + (b[1] - a[1]) * t); x = Math.min(BW - 34, Math.max(M + 4, x + 6)); y = Math.min(BH - 14, Math.max(M + 18, y - 6)); return [x, y]; }
+function arrow(A, B, col) { const x1 = px(A[0]), y1 = px(A[1]), x2 = px(B[0]), y2 = px(B[1]); const a = Math.atan2(y2 - y1, x2 - x1), h = 12; return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="3"/><path d="M${x2} ${y2}L${x2 - h * Math.cos(a - .4)} ${y2 - h * Math.sin(a - .4)}L${x2 - h * Math.cos(a + .4)} ${y2 - h * Math.sin(a + .4)}Z" fill="${col}"/>`; }
+function rays(f, piece) { let s = ''; for (const c of GEO.corners(piece)) { const q = GEO.ap(f, c); const pts = [f.c, c, q]; const t = p => (p[0] - f.c[0]) * (q[0] - f.c[0]) + (p[1] - f.c[1]) * (q[1] - f.c[1]); pts.sort((a, b) => t(a) - t(b)); const a = pts[0], b = pts[2]; s += `<path d="M${px(a[0])} ${px(a[1])}L${px(b[0])} ${px(b[1])}" stroke="#6d9dc5" stroke-width="1.5" stroke-dasharray="4 5"/>`; } return s; }
+function introBoard() { // plateau d'attente : un petit tas de blocs
+  let s = ''; for (let r = GEO.ROWS - 3; r < GEO.ROWS; r++) for (let c = 0; c < GEO.COLS; c++) if ((c * 5 + r * 3) % 7 !== 0) s += ART.block(px(c), px(r), C, ART.stackColor(c, r));
+  return s + `<text x="${BW / 2}" y="${BH / 2 - 20}" text-anchor="middle" font-family="Fredoka,Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#7a6654">Étage ${G ? G.wi + 1 : 1}</text><text x="${BW / 2}" y="${BH / 2 + 14}" text-anchor="middle" font-family="Fredoka,Trebuchet MS,sans-serif" font-size="19" fill="#7a6654">${G ? esc(GEO.WORLDS[world()].nom) : ''}</text>`;
+}
+function atelier(q) { // T5 : dessins de l'atelier
+  let s = ''; const B = (cells, dx, dy, col, sc = 1) => cells.map(([x, y]) => ART.block(px(dx + x * sc), px(dy + y * sc), C * sc, col)).join('');
+  const T = (x, y, t, sz = 16) => `<text x="${x}" y="${y}" font-family="Fredoka,Trebuchet MS,sans-serif" font-size="${sz}" font-weight="700" fill="#3d2f24" stroke="#fbf6ea" stroke-width="4" paint-order="stroke">${esc(t)}</text>`;
+  if (q.sub === 'aire' || q.sub === 'long') {
+    s += B(q.shape, 1, 2, ART.ACTIVE) + T(px(1), px(2) - 8, q.sub === 'aire' ? 'Aire : ' + String(q.A).replace('.', ',') + ' cm²' : 'Pièce de départ');
+    const k = q.k; if (Number.isInteger(k) && k * 4 <= 12) { const big = GEO.img({ t: 'hom', c: [0, 0], k }, q.shape).map(([x, y]) => [x + 1, y + 7]); if (big.every(([x, y]) => x < GEO.COLS && y < GEO.ROWS)) s += big.map(([x, y]) => `<rect x="${px(x)}" y="${px(y)}" width="${C}" height="${C}" fill="#e07a5f" opacity=".1"/>`).join('') + outline(big, '#e07a5f', 3, '8 5') + T(px(1), px(7) - 8, 'Pièce agrandie (× ' + k + ') : aire ?'); }
+    else s += T(px(1), px(9), (k > 1 ? 'Agrandissement' : 'Réduction') + ' de coefficient ' + String(k).replace('.', ','), 18);
+  }
+  if (q.sub === 'vol') { s += iso(q.cubes, 120, 210, 30) + T(70, 120, 'Modèle : ' + String(q.V).replace('.', ',') + ' cm³') + T(70, 330, 'Maquette à l\'échelle ' + String(q.k).replace('.', ',')) + `<text x="${BW / 2}" y="420" text-anchor="middle" font-size="64" font-family="Fredoka,sans-serif" font-weight="700" fill="#e07a5f" opacity=".5">?</text>`; }
+  if (q.sub === 'k') {
+    const kk = q.k; let small = q.shape, big; const w = Math.max(...small.map(c => c[0])) + 1;
+    if (kk >= 1) { big = GEO.img({ t: 'hom', c: [0, 0], k: kk }, small); } else { big = GEO.img({ t: 'hom', c: [0, 0], k: 1 / kk }, small); }
+    if (kk === 1.5) { big = []; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) big.push([x, y]); small = q.shape; }
+    s += B(small, 1, 2, kk >= 1 ? ART.ACTIVE : '#6d9dc5') + T(px(1), px(2) - 8, kk >= 1 ? 'Petite pièce' : 'Pièce réduite');
+    s += B(big, 1, 7, kk >= 1 ? '#6d9dc5' : ART.ACTIVE) + T(px(1), px(7) - 8, kk >= 1 ? 'Pièce agrandie' : 'Grande pièce (départ)');
+  }
+  return s;
+}
+function iso(cubes, ox, oy, s) { // petits cubes en perspective
+  const sorted = cubes.slice().sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]) || a[2] - b[2]); let g = '';
+  const P = (x, y, z) => [ox + (x - y) * s * .87, oy + (x + y) * s * .5 - z * s];
+  for (const [x, y, z] of sorted) { const a = P(x, y, z + 1), b = P(x + 1, y, z + 1), c = P(x + 1, y + 1, z + 1), d = P(x, y + 1, z + 1), e = P(x + 1, y, z), f = P(x + 1, y + 1, z), h = P(x, y + 1, z);
+    const poly = (pts, col) => `<path d="M${pts.map(p => p.join(' ')).join('L')}Z" fill="${col}" stroke="#5b3e2c" stroke-width="1"/>`;
+    g += poly([a, b, c, d], '#f2cc8f') + poly([d, c, f, h], '#e9b44c') + poly([c, b, e, f], '#c7832e'); }
+  return g;
+}
+function renderBoard() { $('board').setAttribute('viewBox', `0 0 ${BW} ${BH}`); $('board').innerHTML = boardSVG(); }
+
+/* ---------- interaction avec le plateau ---------- */
+function gridPos(ev) { const svg = $('board'); const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return [(p.x - M) / C, (p.y - M) / C]; }
+let painting = null;
+$('board').addEventListener('pointerdown', ev => {
+  if (!G || !G.q || UI.mode !== 'q' || busy) return; const q = G.q; const t = ev.target;
+  if (t.dataset && t.dataset.axis && q.kind === 'T1') { setChoice({ axis: t.dataset.axis, type: UI.choice.type || 'sym' }); return; }
+  if (t.dataset && t.dataset.pt && q.kind === 'T1') { tapPoint(t.dataset.pt); return; }
+  const [gx, gy] = gridPos(ev);
+  if (q.paint) { const k = Math.floor(gx) + ',' + Math.floor(gy); if (gx < 0 || gy < 0 || gx >= GEO.COLS || gy >= GEO.ROWS) return; painting = UI.painted.has(k) ? 'del' : 'add'; if (UI.tool === 'del') painting = 'del'; paintAt(gx, gy); $('board').setPointerCapture(ev.pointerId); return; }
+  if (q.kind === 'T3' || (q.kind === 'T4' && (q.tapCentre || q.tapB))) { const n = [Math.round(gx), Math.round(gy)]; if (Math.hypot(n[0] - gx, n[1] - gy) > .5 || n[0] < 0 || n[1] < 0 || n[0] > GEO.COLS || n[1] > GEO.ROWS) return; UI.node = n; AU.sfx('click'); renderBoard(); updateValid(); }
+});
+$('board').addEventListener('pointermove', ev => { if (painting && G && G.q && G.q.paint) { const [gx, gy] = gridPos(ev); paintAt(gx, gy); } });
+window.addEventListener('pointerup', () => { if (painting) { painting = null; updateValid(); } });
+function paintAt(gx, gy) { if (gx < 0 || gy < 0 || gx >= GEO.COLS || gy >= GEO.ROWS) return; const c = [Math.floor(gx), Math.floor(gy)], k = c.join(','); if (GEO.setOf(G.q.S.stack).has(k) || GEO.setOf(G.q.S.piece).has(k)) return; if (painting === 'add' && !UI.painted.has(k)) { UI.painted.add(k); AU.sfx('paint'); } else if (painting === 'del' && UI.painted.has(k)) UI.painted.delete(k); else return; renderBoard(); const cnt = $('pCnt'); if (cnt) cnt.textContent = UI.painted.size + ' case' + (UI.painted.size > 1 ? 's' : '') + ' coloriée' + (UI.painted.size > 1 ? 's' : ''); }
+function tapPoint(n) { const ty = UI.choice.type; if (ty === 'tra') { if (!UI.choice.A || UI.choice.B) setChoice({ A: n, B: null }); else setChoice({ B: n }); } else setChoice({ c: n }); }
+
+/* ---------- panneau de question ---------- */
+const TYPES_LABEL = cl => ({ sym: 'Symétrie axiale', cen: 'Symétrie centrale', rot: 'Rotation', tra: cl === '4e' ? 'Translation (glisser)' : 'Translation', hom: 'Homothétie' });
+function renderQuestion() {
+  const q = G.q; const Q = $('q'); let h = `<div class="qt">${md(q.text)}</div>`;
+  if (q.kind === 'T6') h = `<div class="qt">${md(q.text)}</div><div class="row" style="flex-direction:column;align-items:stretch">${q.opts.map(([k, l], i) => `<button class="btn ${UI.opt === k ? 'sel' : ''}" data-o="${k}" style="text-align:left">${i + 1}. ${md(l)}</button>`).join('')}</div>`;
+  if (q.kind === 'T1') {
+    const TL = TYPES_LABEL(G.cl);
+    h += `<h4>1. Choisis la transformation</h4><div class="row">${q.types.map(t => `<button class="btn ${UI.choice.type === t ? 'sel' : ''}" data-ty="${t}">${TL[t]}</button>`).join('')}</div>`;
+    const t = UI.choice.type, P = q.pts.map(p => p.n);
+    if (t === 'sym') h += `<h4>2. Choisis l'axe (ou touche-le sur la grille)</h4><div class="row">${q.axes.map(a => `<button class="btn ${UI.choice.axis === a.n ? 'sel' : ''}" data-ax="${a.n}">${a.n}</button>`).join('')}</div>`;
+    if (t === 'cen' || t === 'rot' || t === 'hom') h += `<h4>2. Choisis le centre</h4><div class="row">${P.map(n => `<button class="btn ${UI.choice.c === n ? 'sel' : ''}" data-c="${n}">${n}</button>`).join('')}</div>`;
+    if (t === 'rot') h += `<h4>3. Angle et sens</h4><div class="row"><button class="btn ${UI.choice.ang === 90 && UI.choice.s === 1 ? 'sel' : ''}" data-rot="90,1">90° sens horaire ↻</button><button class="btn ${UI.choice.ang === 90 && UI.choice.s === -1 ? 'sel' : ''}" data-rot="90,-1">90° sens anti-horaire ↺</button><button class="btn ${UI.choice.ang === 180 ? 'sel' : ''}" data-rot="180,1">180°</button></div>`;
+    if (t === 'hom') h += `<h4>3. Choisis le rapport</h4><div class="row">${q.ks.map(k => `<button class="btn ${UI.choice.k === k ? 'sel' : ''}" data-k="${k}">${kx(GEO.texK(k))}</button>`).join('')}</div>`;
+    if (t === 'tra') h += `<h4>2. ${G.cl === '4e' ? 'La pièce glisse comme le point…' : 'Vecteur : choisis l\'origine puis l\'extrémité'}</h4><div class="row" style="align-items:center"><span>de</span>${P.map(n => `<button class="btn ${UI.choice.A === n ? 'sel' : ''}" data-a="${n}">${n}</button>`).join('')}</div><div class="row" style="align-items:center;margin-top:6px"><span>vers</span>${P.map(n => `<button class="btn ${UI.choice.B === n ? 'sel' : ''}" data-b="${n}">${n}</button>`).join('')}</div>` + (G.cl === '3e' && UI.choice.A && UI.choice.B ? `<p>Vecteur choisi : ${kx('\\overrightarrow{' + UI.choice.A + UI.choice.B + '}')}</p>` : '');
+  }
+  if ((q.kind === 'T2' || q.kind === 'T7') && !q.paint) h += `<p class="essai">${md(q.hint)}</p><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div class="pad"><span></span><button class="btn" data-mv="0,-1" aria-label="Monter">▲</button><span></span><button class="btn" data-mv="-1,0" aria-label="Gauche">◀</button><button class="btn" data-mv="0,1" aria-label="Descendre">▼</button><button class="btn" data-mv="1,0" aria-label="Droite">▶</button></div>
+      <div class="row" style="flex-direction:column"><button class="btn" data-tr="l">⟲ Tourner à gauche</button><button class="btn" data-tr="r">⟳ Tourner à droite</button><button class="btn" data-tr="f">⇋ Retourner</button></div></div><p class="essai">Clavier : flèches, Z / X pour tourner, F pour retourner, Entrée pour valider.</p>`;
+  if (q.paint) h += `<p class="essai">${md(q.hint)}</p><div class="row"><button class="btn ${UI.tool !== 'del' ? 'sel' : ''}" data-tool="add">🖌 Colorier</button><button class="btn ${UI.tool === 'del' ? 'sel' : ''}" data-tool="del">⌫ Gommer</button><button class="btn" data-tool="clear">Tout effacer</button></div><p class="essai" id="pCnt">${UI.painted.size} case(s) coloriée(s)</p>`;
+  if (q.kind === 'T3' || (q.kind === 'T4' && (q.tapCentre || q.tapB))) h += `<p class="essai">Touche un point du quadrillage (une intersection de lignes).</p>`;
+  if (q.kind === 'T4' && q.sub === 'sens') h += `<div class="row">${q.opts.map(([k, l]) => `<button class="btn ${UI.opt === k ? 'sel' : ''}" data-o="${k}">${l}</button>`).join('')}</div>`;
+  if (q.num) h += `<div class="row" style="align-items:center"><input class="num" id="nIn" inputmode="decimal" autocomplete="off" aria-label="Réponse"> ${q.unit ? `<span style="font-size:18px">${q.unit}</span>` : ''}${q.kind === 'T5' ? `<button class="btn" id="bCalc" aria-label="Calculatrice">🧮</button>` : ''}</div><p class="essai">${md(q.hintNum || '')}</p><div id="calcBox"></div>`;
+  Q.innerHTML = h; $('fb').innerHTML = rappelHTML(false);
+  Q.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { UI.choice = { type: b.dataset.ty }; AU.sfx('click'); refresh(); });
+  Q.querySelectorAll('[data-ax]').forEach(b => b.onclick = () => setChoice({ axis: b.dataset.ax }));
+  Q.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setChoice({ c: b.dataset.c }));
+  Q.querySelectorAll('[data-a]').forEach(b => b.onclick = () => setChoice({ A: b.dataset.a }));
+  Q.querySelectorAll('[data-b]').forEach(b => b.onclick = () => setChoice({ B: b.dataset.b }));
+  Q.querySelectorAll('[data-rot]').forEach(b => b.onclick = () => { const [a, s] = b.dataset.rot.split(',').map(Number); setChoice({ ang: a, s }); });
+  Q.querySelectorAll('[data-k]').forEach(b => b.onclick = () => setChoice({ k: +b.dataset.k }));
+  Q.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { UI.opt = b.dataset.o; AU.sfx('click'); renderQuestion(); updateValid(); });
+  Q.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.mv.split(',').map(Number); move(dx, dy); });
+  Q.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => turn(b.dataset.tr));
+  Q.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { if (b.dataset.tool === 'clear') UI.painted = new Set(); else UI.tool = b.dataset.tool; renderQuestion(); renderBoard(); updateValid(); });
+  if ($('nIn')) { $('nIn').oninput = updateValid; $('nIn').onkeydown = e => { if (e.key === 'Enter') validate(); }; if (!TEST && window.innerWidth > 900) $('nIn').focus(); }
+  if ($('bCalc')) { $('bCalc').onclick = () => toggleCalc(); if (opt.calc) toggleCalc(true); }
+  actions();
+}
+function refresh() { renderQuestion(); renderBoard(); updateValid(); }
+function setChoice(o) { Object.assign(UI.choice, o); if (!UI.choice.type) UI.choice.type = o.axis ? 'sym' : UI.choice.type; AU.sfx('click'); refresh(); }
+function actions() {
+  $('actions').innerHTML = `<button class="btn" id="bRap">📖 Rappel</button><span class="essai">Essai ${Math.min(G.tries + 1, 3)} / 3</span><span class="sp"></span><button class="btn main" id="bVal" style="font-size:18px">Valider ✔</button>`;
+  $('bRap').onclick = () => { $('fb').innerHTML = (UI.lastMsg || '') + rappelHTML(true); };
+  $('bVal').onclick = validate; updateValid();
+}
+function rappelHTML(force) { const q = G.q; const show = force || G.L === 0 || (G.L === 1 && G.tries >= 1) || (G.L === 2 && G.tries >= 2); return show ? `<div class="rappel"><b>📖 Rappel</b>${q.kind === 'T1' ? '<br>• ' : ' — '}${md(q.rappel)}</div>` : ''; }
+function ready() {
+  const q = G.q, c = UI.choice;
+  if (q.kind === 'T1') { if (!c.type) return false; if (c.type === 'sym') return !!c.axis; if (c.type === 'cen') return !!c.c; if (c.type === 'rot') return !!(c.c && c.ang); if (c.type === 'hom') return !!(c.c && c.k); if (c.type === 'tra') return !!(c.A && c.B); }
+  if (q.kind === 'T2' || q.kind === 'T7') return q.paint ? UI.painted.size > 0 : true;
+  if (q.kind === 'T3' || (q.kind === 'T4' && (q.tapCentre || q.tapB))) return !!UI.node;
+  if (q.kind === 'T6' || (q.kind === 'T4' && q.sub === 'sens')) return !!UI.opt;
+  if (q.num) return !!($('nIn') && $('nIn').value.trim());
+  return true;
+}
+function updateValid() { const b = $('bVal'); if (b) b.disabled = !ready() || busy; }
+function move(dx, dy) { if (!UI.ghost || busy) return; const g = UI.ghost.map(([x, y]) => [x + dx, y + dy]); if (!inBoard(g)) return; UI.ghost = g; AU.sfx('click'); renderBoard(); }
+function turn(k) { if (!UI.ghost || busy) return; const xs = UI.ghost.map(c => c[0]), ys = UI.ghost.map(c => c[1]); const x0 = Math.min(...xs), y0 = Math.min(...ys); let n = GEO.norm(UI.ghost); if (k === 'r') n = GEO.rot90(n); if (k === 'l') { n = GEO.rot90(GEO.rot90(GEO.rot90(n))); } if (k === 'f') n = GEO.flipX(n); let g = GEO.shift(n, x0, y0); for (let i = 0; i < 6 && !inBoard(g); i++) g = g.map(([x, y]) => [x - (Math.max(...g.map(c => c[0])) >= GEO.COLS ? 1 : 0), y - (Math.max(...g.map(c => c[1])) >= GEO.ROWS ? 1 : 0)]); if (!inBoard(g)) return; UI.ghost = g; AU.sfx('click'); renderBoard(); }
+const inBoard = cells => cells.every(([x, y]) => x >= 0 && y >= 0 && x < GEO.COLS && y < GEO.ROWS);
+document.addEventListener('keydown', e => {
+  if (!G || !G.q || UI.mode !== 'q' || $('app').hidden || !$('modal').hidden) return;
+  if (e.target && e.target.tagName === 'INPUT') return; const q = G.q;
+  if (UI.ghost) { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); move(...m); return; } if (e.key === 'z' || e.key === 'Z') turn('l'); if (e.key === 'x' || e.key === 'X') turn('r'); if (e.key === 'f' || e.key === 'F') turn('f'); }
+  if ((q.kind === 'T6' || (q.kind === 'T4' && q.sub === 'sens')) && /^[1-4]$/.test(e.key)) { const o = q.opts[+e.key - 1]; if (o) { UI.opt = o[0]; renderQuestion(); updateValid(); } }
+  if (e.key === 'Enter' && ready() && !busy) { e.preventDefault(); validate(); }
+});
+
+/* ---------- calculatrice (facultative) ---------- */
+function toggleCalc(force) {
+  const box = $('calcBox'); if (!box) return; if (box.innerHTML && !force) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div id="calc"><input id="cExp" aria-label="Calcul" autocomplete="off"><div class="k">${['7', '8', '9', '÷', '⌫', '4', '5', '6', '×', '(', '1', '2', '3', '−', ')', '0', ',', '^', '+', '='].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div><div id="cRes" style="margin-top:6px;font-size:18px;min-height:1.3em"></div></div>`;
+  const inp = $('cExp'); const calc = () => { const v = evalExpr(inp.value); $('cRes').textContent = v === null ? 'Calcul impossible' : '= ' + String(Math.round(v * 1e6) / 1e6).replace('.', ','); };
+  box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === '⌫') inp.value = inp.value.slice(0, -1); else if (k === '=') calc(); else inp.value += k; });
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); calc(); } if (e.key === 'Escape') { inp.value = ''; $('cRes').textContent = ''; } };
+}
+function evalExpr(s) { s = s.replace(/×|\*/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); let i = 0;
+  const num = () => { const m = s.slice(i).match(/^\d*\.?\d+/); if (!m) return null; i += m[0].length; return +m[0]; };
+  const atom = () => { if (s[i] === '(') { i++; const v = add(); if (s[i] !== ')') throw 0; i++; return v; } if (s[i] === '-') { i++; return -atom(); } const n = num(); if (n === null) throw 0; return n; };
+  const pow = () => { let b = atom(); if (s[i] === '^') { i++; b = Math.pow(b, pow()); } return b; };
+  const mul = () => { let v = pow(); while (s[i] === '*' || s[i] === '/') { const o = s[i++]; const w = pow(); v = o === '*' ? v * w : v / w; } return v; };
+  const add = () => { let v = mul(); while (s[i] === '+' || s[i] === '-') { const o = s[i++]; const w = mul(); v = o === '+' ? v + w : v - w; } return v; };
+  try { const v = add(); if (i !== s.length || !isFinite(v)) return null; return v; } catch (e) { return null; } }
+
+/* ---------- bonus de rapidité ---------- */
+const TLIM = { T1: 50, T2: 60, T3: 40, T4: 40, T5: 50, T6: 45, T7: 75 };
+function startBonus() { stopBonus(); const lim = (TLIM[G.q.kind] + (G.q.paint ? 20 : 0)) * [1.3, 1.1, .9][G.L] * 1000; G.t0 = performance.now(); G.lim = lim; const bar = $('bonus').firstElementChild; const step = () => { const r = Math.max(0, 1 - (performance.now() - G.t0) / lim); bar.style.width = (r * 100) + '%'; if (r > 0) bonusT = requestAnimationFrame(step); }; bonusT = requestAnimationFrame(step); }
+function stopBonus() { if (bonusT) cancelAnimationFrame(bonusT); bonusT = null; }
+const fast = () => performance.now() - G.t0 < G.lim;
+
+/* ---------- validation ---------- */
+function check() {
+  const q = G.q;
+  if (q.kind === 'T1') { const s = GEO.buildChoice(q, UI.choice); const r = GEO.diagnose(s, q.f, q.S.piece, q.S.hole); if (!r.ok && s) { const im = GEO.img(s, q.S.piece); if (im && inBoard(im)) r.wrong = im; } return r; }
+  if (q.kind === 'T2' || q.kind === 'T7') { const cells = q.paint ? [...UI.painted].map(k => k.split(',').map(Number)) : UI.ghost; const r = GEO.checkPlace(q, cells); if (!r.ok && !r.partial && !q.paint) r.wrong = cells; return r; }
+  if (q.kind === 'T3') return GEO.checkPoint(q, UI.node);
+  if (q.kind === 'T4') return GEO.checkT4(q, q.sub === 'sens' ? UI.opt : q.num ? GEO.parseNum($('nIn').value) : UI.node);
+  if (q.kind === 'T5') return GEO.checkT5(q, GEO.parseNum($('nIn').value));
+  if (q.kind === 'T6') return UI.opt === q.ans ? { ok: true } : { ok: false, e: 'defi', msg: UI.opt === 'ok' ? 'Axel s\'est trompé : fais la transformation qu\'il annonce et regarde où arrive la pièce.' : q.ans === 'ok' ? 'Vérifie bien : la transformation d\'Axel envoie peut-être vraiment la pièce dans le trou.' : 'Ce n\'est pas cette erreur-là : compare ce qu\'annonce Axel avec la pièce et le trou.' };
+}
+async function validate() {
+  if (busy || !ready()) return; const r = check();
+  if (r.partial) { UI.lastMsg = msgHTML('pivot', 'neutre', r.msg); $('fb').innerHTML = UI.lastMsg + rappelHTML(false); return; }
+  if (r.ok) return success();
+  G.tries++; G.wrong++; G.streak = 0; G.worldErr = true; AU.sfx('error'); bazar('joie');
+  if (G.tries >= 3) return lose(r);
+  UI.wrongCells = r.wrong || null; renderBoard();
+  if ($('nIn')) $('nIn').classList.add('bad');
+  UI.lastMsg = msgHTML('pivot', 'concentre', draw('pv', R.pivot) + ' ' + r.msg);
+  $('fb').innerHTML = UI.lastMsg + rappelHTML(false);
+  speak('bazar', 'joie', draw('bz', R.bazarRate)); actions();
+  if (UI.wrongCells) { await wait(1600); UI.wrongCells = null; if (G.q && UI.mode === 'q') renderBoard(); }
+}
+const msgHTML = (k, e, t, ok) => `<div class="msg ${ok ? 'ok' : ''}"><div class="pf">${ART.portrait(k, e, 54)}</div><div>${md(t)}</div></div>`;
+
+async function success() {
+  busy = true; updateValid(); stopBonus(); const q = G.q; const isFast = fast(); const tries = G.tries;
+  G.good++; G.done++; if (tries === 0) G.streak++; else G.streak = 0;
+  let gain = [5, 3, 2][tries] + (isFast ? 2 : 0) + (G.streak >= 3 ? 1 : 0);
+  const lines = q.S && q.S.lines ? q.S.lines.length : 0; if (lines >= 2) gain += 2 * (lines - 1);
+  speak(robin(), 'joie', (tries === 0 ? draw('pr', R.premier) + ' ' : '') + draw('bravo', R.bravo)); bazar('grimace');
+  $('fb').innerHTML = msgHTML(robin(), 'joie', `✔ Bonne réponse ${tries === 0 ? 'du 1er coup' : 'au ' + (tries + 1) + 'e essai'} : +${gain} briques d'or${isFast ? ' (dont bonus de rapidité)' : ''}.`, true);
+  $('actions').innerHTML = '';
+  if (q.S) await place(q.f, q.S.piece, q.S.hole, lines ? q.S.lines : []);
+  else { AU.sfx('place'); await wait(300); }
+  await bricks(gain, lines);
+  G.earned += gain; hud();
+  if (G.streak === 3) speak(robin(), 'joie', draw('se', R.serie));
+  busy = false; await wait(TEST ? 50 : 600); G.qi++; nextQuestion();
+}
+async function lose(r) {
+  busy = true; updateValid(); stopBonus(); const q = G.q; G.lives--; G.done++; G.review[q.type || 'agr'] = 1; if (q.kind === 'T5') G.review.agr = 1;
+  AU.sfx('life'); hud(); bazar('joie'); speak('bazar', 'joie', 'Hé hé ! La pile monte !');
+  await garbage();
+  UI.showCorr = true; UI.wrongCells = null;
+  if (q.S) { await place(q.f, q.S.piece, q.S.hole, [], '#2e9e5b'); UI.hidePiece = false; renderBoard(); } else renderBoard();
+  speak('isa', G.lives ? 'neutre' : 'triste', G.lives ? 'Pas de panique : regarde bien la correction, puis on continue.' : 'Oh non… la pile déborde.');
+  $('fb').innerHTML = `<div class="corr"><b>Correction</b> — ${md(GEO.correction(q))}</div>` + `<div class="rappel"><b>📖 Rappel</b> — ${md(q.rappel)}</div>`;
+  $('q').innerHTML = `<div class="qt">${md(q.kind === 'T6' ? q.claimText : q.text)}</div>`;
+  $('actions').innerHTML = `<span class="sp"></span><button class="btn main" id="bOk">Compris ▶</button>`;
+  busy = false;
+  $('bOk').onclick = () => { AU.sfx('click'); if (G.lives <= 0) return defeat(); G.qi++; nextQuestion(); };
+  if (TEST) $('bOk').focus();
+}
+async function garbage() { // une ligne de débris monte du bas
+  if (opt.reduced) return wait(300); const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); let s = ''; for (let c = 0; c < GEO.COLS; c++) if (c !== 5) s += ART.block(px(c), px(GEO.ROWS - 1), C, '#9a8f86'); g.innerHTML = s; g.style.transition = 'transform .6s'; g.style.transform = `translateY(${C}px)`; $('board').appendChild(g); await wait(30); g.style.transform = 'translateY(0)'; await wait(900); g.remove();
+}
+
+/* ---------- animation des transformations ---------- */
+function animPoint(f, p, t) {
+  switch (f.t) {
+    case 'sym': { let pr; const [x, y] = p; if (f.dir === 'h') pr = [x, f.a]; else if (f.dir === 'v') pr = [f.a, y]; else if (f.dir === 'd1') { const u = (x + y - f.a) / 2; pr = [u, u + f.a]; } else { const u = (x - y + f.a) / 2; pr = [u, f.a - u]; } const k = 1 - 2 * t; return [pr[0] + k * (x - pr[0]), pr[1] + k * (y - pr[1])]; }
+    case 'cen': return rotP(p, f.c, Math.PI * t);
+    case 'rot': return rotP(p, f.c, (f.ang === 180 ? Math.PI : Math.PI / 2 * f.s) * t);
+    case 'tra': return [p[0] + f.v[0] * t, p[1] + f.v[1] * t];
+    case 'hom': { const s = 1 + (f.k - 1) * t; return [f.c[0] + s * (p[0] - f.c[0]), f.c[1] + s * (p[1] - f.c[1])]; }
+    case 'comp': return t < .5 ? animPoint(f.f[0], p, t * 2) : animPoint(f.f[1], GEO.ap(f.f[0], p), t * 2 - 1);
+  }
+  return p;
+}
+function rotP(p, c, a) { const dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }
+function place(f, piece, hole, lines, color) {
+  return new Promise(async res => {
+    UI.hidePiece = true; UI.ghost = null; UI.painted = new Set(); renderBoard(); AU.sfx('swoosh');
+    const dur = (opt.reduced ? 500 : f.t === 'comp' ? 2200 : 1400) * FAST; const t0 = performance.now(); const col = color || ART.ACTIVE;
+    const frame = now => { const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; const g = $('anim'); if (!g) return res();
+      let s = ''; for (const [x, y] of piece) { const P = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]].map(p => animPoint(f, p, e)); s += `<path d="M${P.map(p => px(p[0]) + ' ' + px(p[1])).join('L')}Z" fill="${col}" stroke="#fffaf0" stroke-width="1.5" opacity=".92"/>`; }
+      if (f.c && f.t !== 'tra') s += `<circle cx="${px(f.c[0])}" cy="${px(f.c[1])}" r="5" fill="#c0392b"/>`;
+      g.innerHTML = s; if (t < 1) requestAnimationFrame(frame); else done(); };
+    const done = async () => { UI.placed = hole; UI.placedColor = color; renderBoard(); AU.sfx('place');
+      if (lines.length) { await wait(250); UI.clearRows = lines; renderBoard(); AU.sfx('line'); const fl = $('flash'); if (fl) fl.innerHTML = lines.map(r => `<rect x="${M}" y="${px(r)}" width="${GEO.COLS * C}" height="${C}" fill="#fff"><animate attributeName="opacity" values=".9;0;.9;0" dur=".7s" fill="freeze"/></rect>`).join(''); banner(lines.length >= 4 ? 'TÉTRA !' : lines.length === 3 ? 'TRIPLE !' : lines.length === 2 ? 'DOUBLE !' : 'LIGNE !'); await wait(900); }
+      UI.hidePiece = false; res(); };
+    requestAnimationFrame(frame);
+  });
+}
+function banner(t, red) { if (opt.reduced && !TEST) return; const b = document.createElement('div'); b.className = 'banner' + (red ? ' red' : ''); b.textContent = t; $('fx').appendChild(b); setTimeout(() => b.remove(), 1300 * FAST); }
+function bricks(n, lines) {
+  return new Promise(res => { if (opt.reduced || TEST) { AU.sfx('brick'); return res(); } const fx = $('fx'); const els = []; const hb = $('hBr');
+    for (let i = 0; i < Math.min(n, 9); i++) { const b = document.createElement('button'); b.className = 'gold'; b.setAttribute('aria-label', 'Ramasser la brique d\'or'); b.style.left = (15 + Math.random() * 70) + '%'; b.style.top = (35 + Math.random() * 40) + '%'; fx.appendChild(b); els.push(b);
+      b.onclick = () => grab(b); }
+    let left = els.length; const grab = b => { if (b.done) return; b.done = true; AU.sfx('brick'); const r = hb ? hb.getBoundingClientRect() : null, f = fx.getBoundingClientRect(); if (r) { b.style.left = (r.left - f.left + 10) + 'px'; b.style.top = (r.top - f.top + 10) + 'px'; } b.style.opacity = 0; setTimeout(() => b.remove(), 650); if (--left === 0) setTimeout(res, 300); };
+    setTimeout(() => els.forEach((b, i) => setTimeout(() => grab(b), i * 90)), 2400);
+  });
+}
+
+/* ---------- fin d'étage, fin de partie ---------- */
+async function endWorld() {
+  if (!G.worldErr) { G.stars++; AU.sfx('star'); banner('⭐ Étage parfait !'); speak('isa', 'joie', 'Étage parfait, sans une seule erreur : une étoile pour toi !'); hud(); await wait(1500); }
+  G.wi++; if (G.wi >= G.plan.length) return victory();
+  worldStart();
+}
+function score(win) { const prec = (G.good + G.wrong) ? G.good / (G.good + G.wrong) : 0; const raw = (G.earned * 50 + G.stars * 200 + (win ? 1000 : 0) + G.lives * 200) * COEF[G.L] * (.5 + .5 * prec); return { total: Math.round(raw), prec }; }
+async function victory() { LS.del('sauvegarde'); AU.sfx('win'); await scene('fin'); endScreen(true); }
+async function defeat() { LS.del('sauvegarde'); await scene('perdu'); endScreen(false); }
+const REV = { sym: 'Symétrie axiale', cen: 'Symétrie centrale', tra: 'Translations', rot: 'Rotations', hom: 'Homothéties', agr: 'Agrandissement et réduction (k, k², k³)', comp: 'Composées de transformations', iso6: 'Défis d\'Axel' };
+function endScreen(win) {
+  $('app').hidden = true; AU.play(win ? 'fin' : 'perdu'); document.body.style.backgroundImage = ART.decorURL(win ? 'phare' : 'home', 3);
+  const sc = score(win); const rk = `record_${G.cl}_${G.L}_${G.mode}`; const old = +LS.get(rk, '0'); const isRec = sc.total > old; if (isRec) LS.set(rk, sc.total);
+  const rev = Object.keys(G.review).map(k => REV[k] || k);
+  const m = $('modal'); m.hidden = false;
+  m.innerHTML = `<div class="card"><div class="hero"><div>${ART.portrait(robin(), win ? 'joie' : 'triste', 90)}</div><div style="flex:1"><h1>${win ? 'Le Phare brille !' : 'La pile a débordé…'}</h1><h2>${win ? 'La tour de Quadra est reconstruite.' : 'Bazar a gagné cette fois. Revanche ?'}</h2></div><div>${ART.portrait('bazar', win ? 'triste' : 'joie', 90)}</div></div>
+   <div class="box"><ul>
+    <li>Briques d'or : ${G.earned} × 50 = ${G.earned * 50}</li><li>Étoiles d'étage : ${G.stars} × 200 = ${G.stars * 200}</li>${win ? '<li>Victoire : + 1 000</li>' : ''}<li>Lignes de sécurité restantes : ${G.lives} × 200 = ${G.lives * 200}</li>
+    <li>Coefficient du niveau (${LVN[G.L]}) : × ${String(COEF[G.L]).replace('.', ',')}</li><li>Précision : ${Math.round(sc.prec * 100)} % (${G.good} bonnes réponses, ${G.wrong} essais faux) → × ${String(Math.round((.5 + .5 * sc.prec) * 100) / 100).replace('.', ',')}</li></ul>
+    <p style="font-size:22px;margin:6px 0"><b>Score : ${sc.total}</b> ${isRec ? '🏆 Nouveau record !' : old ? `(record : ${old})` : ''}</p></div>
+   ${rev.length ? `<h3>📌 Notions à revoir</h3><div class="box"><ul>${rev.map(r => `<li>${r}</li>`).join('')}</ul></div>` : '<p>Aucune notion ratée : bravo !</p>'}
+   ${G.rep ? `<p class="essai">Partie reprise ${G.rep} fois avec un code.</p>` : ''}
+   <div class="row" style="margin-top:14px"><button class="btn main" id="eAgain">↻ Rejouer</button><button class="btn" id="eHome">Accueil du jeu</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>
+   <p class="mention">Gameplay librement inspiré de <i>Tetris</i> et de <i>Block Blast</i>. Personnages, histoire et dialogues originaux.</p></div>`;
+  $('eAgain').onclick = () => { m.hidden = true; begin(newState(G.cl, G.L, G.mode, G.look)); }; $('eHome').onclick = () => { m.hidden = true; G = null; home(); };
+}
+function pause() {
+  stopBonus(); const m = $('modal'); m.hidden = false; const code = stateCodeAtWorld();
+  m.innerHTML = `<div class="card" style="max-width:560px"><h2>⏸ Pause</h2><p>Code de reprise (début de l'étage ${G.wi + 1}) :</p><p><span class="code">${code}</span></p>
+   <label class="chk"><input type="checkbox" id="pFX" ${opt.reduced ? 'checked' : ''}> Effets réduits</label><label class="chk"><input type="checkbox" id="pCA" ${opt.calc ? 'checked' : ''}> Calculatrice ouverte pour les calculs</label>
+   <div class="row" style="margin-top:12px"><button class="btn main" id="pGo">▶ Reprendre</button><button class="btn" id="pQuit">← Quitter la partie</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div></div>`;
+  $('pFX').onchange = e => { opt.reduced = e.target.checked; LS.set('effets', opt.reduced ? '1' : '0'); applyReduced(); };
+  $('pCA').onchange = e => { opt.calc = e.target.checked; LS.set('calcAide', opt.calc ? '1' : '0'); };
+  $('pGo').onclick = () => { m.hidden = true; if (UI.mode === 'q' && G.q && !busy) { G.t0 = performance.now(); startBonus(); } };
+  $('pQuit').onclick = () => { m.hidden = true; G = null; home(); };
+}
+const stateCodeAtWorld = () => LS.get('sauvegarde', stateCode());
+
+/* ---------- scènes ---------- */
+const SC_LINES = {
+  intro: [['isa', 'neutre', 'Demain soir, c\'est la Nuit des Mosaïques : le Phare de Quadra doit briller tout en haut de la tour.'], ['bazar', 'joie', 'Hé hé ! Un peu de désordre, ça n\'a jamais fait de mal à personne !'], ['ROBIN', 'surprise', 'Oh non ! Il a éparpillé les blocs : la tour est pleine de trous !'], ['isa', 'concentre', 'Chaque bloc ne retrouve sa place que par la bonne transformation : symétrie, rotation, translation… et même agrandissement.'], ['pivot', 'joie', 'Je tourne, je tourne… et je te glisserai des conseils en chemin !'], ['ROBIN', 'joie', 'On remonte la tour, étage par étage. À nous de jouer !']],
+  fin: [['isa', 'joie', 'Le dernier bloc est en place : la tour de Quadra est complète !'], ['bazar', 'triste', 'Bon… c\'est vrai que c\'est joli, une tour bien rangée.'], ['axel', 'joie', 'Bien joué, Robin. Tu m\'as impressionné. Revanche l\'an prochain ?'], ['bazar', 'joie', 'Et si je faisais un feu d\'artifice de blocs ? Pour une fois, du désordre utile !'], ['ROBIN', 'joie', 'Que la Nuit des Mosaïques commence !']],
+  perdu: [['bazar', 'joie', 'Trop de blocs ! La pile déborde, hé hé !'], ['isa', 'triste', 'Ce n\'est pas grave : on reprendra demain, bloc par bloc.'], ['ROBIN', 'concentre', 'La prochaine fois, je regarderai bien le centre, le sens et le rapport !']],
+};
+function sceneSVG(name) {
+  let s = ART.decor(name === 'perdu' ? 'atel' : name === 'fin' ? 'phare' : 'home', name === 'fin' ? 3 : 0).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const fly = (i) => `--fx:${(i % 2 ? 1 : -1) * (150 + (i * 37) % 300)}px;--fy:${-200 - (i * 53) % 300}px;--fr:${(i % 3 - 1) * 260}deg`;
+  if (name === 'intro') {
+    let t = ''; let k = 0; for (let r = 0; r < 13; r++) { const wd = 6 - Math.floor(r / 4); const x0 = 380 + (6 - wd) * 13; for (let c = 0; c < wd; c++) { if ((r * 7 + c * 3) % 11 === 0) continue; const gone = (r * 5 + c * 7) % 4 === 0; t += `<g class="${gone ? 'fly' : ''}" style="${gone ? fly(k) + ';--d:' + (6 + k * .04) + 's' : ''};transform-box:fill-box;transform-origin:center">${ART.block(x0 + c * 26, 500 - r * 26, 26, ART.WOOD[(k * 3) % 7])}</g>`; k++; } }
+    s += t + `<rect x="462" y="158" width="16" height="32" fill="#8f6b4b"/><path d="M470 160l-30 -30h60z" fill="#e9b44c"/><circle cx="470" cy="140" r="9" fill="#fff6b8"/>`;
+    s += `<g class="swirl" style="transform-box:fill-box;transform-origin:center"><g transform="translate(640,90) scale(1.3)">${ART.bust('bazar', 'joie')}</g></g>`;
+    s += `<g transform="translate(130,330) scale(1.6)">${ART.bust(robin(), 'surprise')}</g><g transform="translate(700,330) scale(1.6)">${ART.bust('isa', 'neutre')}</g>`;
+  }
+  if (name === 'fin') {
+    let t = ''; let k = 0; for (let r = 0; r < 13; r++) { const wd = 6 - Math.floor(r / 4); const x0 = 380 + (6 - wd) * 13; for (let c = 0; c < wd; c++) { if ((r * 7 + c * 3) % 11 === 0) continue; t += `<g class="back" style="${fly(k)};--d:${k * .03}s;transform-box:fill-box;transform-origin:center">${ART.block(x0 + c * 26, 500 - r * 26, 26, ART.WOOD[(k * 3) % 7])}</g>`; k++; } }
+    s += t + `<rect x="462" y="158" width="16" height="32" fill="#8f6b4b"/><path d="M470 160l-30 -30h60z" fill="#e9b44c"/><g class="glow"><circle cx="470" cy="140" r="16" fill="#fff6b8"/><path d="M470 140L140 40V110ZM470 140L800 40V110Z" fill="#fff6b8" opacity=".35"/></g>`;
+    const cols = ['#e07a5f', '#e9b44c', '#81b29a', '#6d9dc5', '#c97b9b']; for (let i = 0; i < 8; i++) { const x = 120 + (i * 113) % 720, y = 70 + (i * 47) % 160; s += `<g class="fw" style="--d:${4 + i * .45}s">${Array.from({ length: 10 }, (_, j) => { const a = j * Math.PI / 5; return `<rect x="${x + Math.cos(a) * 40 - 4}" y="${y + Math.sin(a) * 40 - 4}" width="8" height="8" fill="${cols[(i + j) % 5]}"/>`; }).join('')}</g>`; }
+    s += `<g transform="translate(110,330) scale(1.6)">${ART.bust(robin(), 'joie')}</g><g transform="translate(600,330) scale(1.6)">${ART.bust('axel', 'joie')}</g><g transform="translate(620,90) scale(1.1)">${ART.bust('bazar', 'joie')}</g>`;
+  }
+  if (name === 'perdu') {
+    let t = ''; for (let r = 0; r < 18; r++) for (let c = 0; c < 14; c++) if ((c * 3 + r * 7) % 5) t += ART.block(300 + c * 26, 520 - r * 26, 26, ART.WOOD[(c + r) % 7]);
+    s += `<g class="rise">${t}</g><g transform="translate(700,80) scale(1.3)">${ART.bust('bazar', 'joie')}</g><g transform="translate(90,330) scale(1.6)">${ART.bust('isa', 'triste')}</g>`;
+  }
+  return s;
+}
+function scene(name) {
+  return new Promise(res => {
+    const box = $('scene'); box.hidden = false; $('scsvg').innerHTML = sceneSVG(name); applyReduced(); AU.play(name === 'intro' ? 'intro' : name);
+    const L = SC_LINES[name]; let i = -1, timer = null, done = false;
+    const end = () => { if (done) return; done = true; clearTimeout(timer); box.hidden = true; res(); };
+    const next = () => { clearTimeout(timer); i++; if (i >= L.length) return end(); const [k0, e, t] = L[i]; const k = k0 === 'ROBIN' ? robin() : k0; $('scface').innerHTML = ART.portrait(k, e, 80); $('sctext').innerHTML = `<b>${esc((ART.CH[k] || {}).nom || '')}</b><br>${esc(t)}`; const ms = Math.min(6000, Math.max(4000, t.length * 55)); timer = setTimeout(next, ms * FAST); };
+    $('scNext').onclick = () => { AU.sfx('click'); next(); }; $('scSkip').onclick = () => { AU.sfx('click'); end(); };
+    next();
+  });
+}
+
+/* ---------- démarrage ---------- */
+function boot() {
+  applyReduced(); const h = location.hash;
+  if (h === '#intro' || h === '#fin' || h === '#perdu') { $('home').hidden = true; G = null; scene(h.slice(1)).then(() => { location.hash = ''; home(); }); return; }
+  home();
+}
+if (TEST) window.BT = {
+  start(cl = '3e', L = 0, mode = 'short', look = 'A') { LS.set('intro', '1'); begin(newState(cl, L, mode, look, 1234)); },
+  state: () => ({ wi: G && G.wi, qi: G && G.qi, kind: G && G.q && G.q.kind, lives: G && G.lives, earned: G && G.earned, mode: UI.mode, busy, over: !$('modal').hidden && !G?.q ? 'modal' : null }),
+  answer(good) {
+    const q = G.q; if (!q) return;
+    if (q.kind === 'T1') { if (good) { const f = q.f, lab = p => (q.pts.find(x => x.p[0] === p[0] && x.p[1] === p[1]) || {}).n; if (f.t === 'sym') UI.choice = { type: 'sym', axis: q.axes.find(a => a.dir === f.dir && a.a === f.a).n }; else if (f.t === 'cen') UI.choice = { type: 'cen', c: lab(f.c) }; else if (f.t === 'rot') UI.choice = { type: 'rot', c: lab(f.c), ang: f.ang, s: f.s }; else if (f.t === 'hom') UI.choice = { type: 'hom', c: lab(f.c), k: f.k }; else { for (const A of q.pts) for (const B of q.pts) if (B.p[0] - A.p[0] === f.v[0] && B.p[1] - A.p[1] === f.v[1]) UI.choice = { type: 'tra', A: A.n, B: B.n }; } } else UI.choice = { type: 'tra', A: q.pts[0].n, B: q.pts[0].n }; }
+    if (q.kind === 'T2' || q.kind === 'T7') { if (q.paint) UI.painted = new Set((good ? q.S.hole : q.S.piece.map(([x, y]) => [x, y - 1]).filter(([x, y]) => y >= 0)).map(c => c.join(','))); else UI.ghost = good ? q.S.hole : q.S.piece.map(([x, y]) => [x, y]); if (!good && q.paint && !UI.painted.size) UI.painted = new Set(['0,0']); }
+    if (q.kind === 'T3') UI.node = good ? q.M2 : (q.M2[0] === 0 && q.M2[1] === 0 ? [1, 1] : [0, 0]);
+    if (q.kind === 'T4') { if (q.sub === 'sens') UI.opt = good ? q.ans : q.opts.find(o => o[0] !== q.ans)[0]; else if (q.num) $('nIn').value = good ? String(q.f.k) : '99'; else UI.node = good ? (q.tapCentre ? q.f.c : q.B) : [0, 0]; }
+    if (q.kind === 'T5') $('nIn').value = good ? String(q.ans).replace('.', ',') : '99999';
+    if (q.kind === 'T6') UI.opt = good ? q.ans : q.opts.find(o => o[0] !== q.ans)[0];
+    validate();
+  },
+  ok: () => $('bOk') && $('bOk').click(), encode, decode, stateCode: () => G && stateCode(), set fast(v) { FAST = v; },
+};
+boot();
+
+</script>
+</body>
+</html>
