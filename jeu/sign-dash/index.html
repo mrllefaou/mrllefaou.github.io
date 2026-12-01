@@ -429,6 +429,8 @@ function lnk(c, s) { // s=1 : ln x − c ; s=−1 : c − ln x
 function wrap(F, many) { return F.sum && many ? `\\left(${F.tex}\\right)` : F.tex; }
 function prodTex(fs) {
   if (!fs.length) return "1";
+  const rk = F => (F.k === "const" ? 0 : F.k === "lin" && F.b === 0 ? 1 : 2);
+  fs = fs.map((F, i) => [F, i]).sort((a, b) => rk(a[0]) - rk(b[0]) || a[1] - b[1]).map(a => a[0]);
   const many = fs.length > 1;
   let s = "";
   fs.forEach((F, i) => {
