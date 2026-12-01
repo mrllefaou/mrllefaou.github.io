@@ -126,6 +126,8 @@ details.rap summary{cursor:pointer;font-weight:600}
 .carnet{background:#fffaf0;border:2px dashed var(--navy);border-radius:10px;padding:8px 12px;margin:8px 0;font-family:var(--font)}
 .code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:18px;font-weight:700;letter-spacing:1px;background:var(--navy);color:var(--gold);padding:4px 10px;border-radius:8px;user-select:all;display:inline-block}
 .small{font-size:14px;color:#5a5048}
+.pinote{margin-top:8px;font-size:14.5px;background:#fff6dc;border:2px solid var(--gold);border-radius:10px;padding:6px 10px}
+#aPi{min-width:48px;font-size:20px}
 .cont-lbl{font-size:14px}
 /* portraits animés */
 .pt.emo-joie .pt-in{animation:sauts .5s ease-in-out 3}
@@ -765,6 +767,7 @@ function capTraps(c){
  if(c.piK!=null)T.push([c.piK,"Tu as oublié de multiplier par $\\pi$ (ou alors écris « "+fmt(c.piK,2)+"π »)."]);
  return T;
 }
+const deN=n=>n.startsWith("le ")?"du "+n.slice(3):"de "+n;
 const notionOf=k=>k==="cone"||k==="pyr"?"volPointe":k==="boule"||k==="demi"?"volBoule":"volDroit";
 // --- construction du casse-tête (3 récipients, 2 couleurs) ---
 function poolFor(lv){return lv===0?["pave","cube","cyl","cone","pyr","boule","demi"]:CK;}
@@ -819,9 +822,9 @@ function pourQuestion(P,i,j){
  const base={epr:"V",kind:"num",pour:{i,j,t},rappel:"vol"};
  const piOK=lv===0;
  const capQ=(ex)=>({...base,gen:"vCap",notion:notionOf(d.kind),unit:"cm³",calc:piOK?0:1,
-  prompt:intro+`Calcule la <b>capacité</b> de ${nomD}${piOK?(d.piK!=null?" (tu peux répondre avec π, par exemple 36π)":""):(d.piK!=null||!Number.isInteger(d.cap)?", arrondie au dixième":"")}.`,
+  prompt:intro+`Calcule la <b>capacité</b> ${deN(nomD)}${piOK?(d.piK!=null?" (tu peux répondre avec π : écris par exemple <b>36pi</b> ou <b>36π</b>)":""):(d.piK!=null||!Number.isInteger(d.cap)?", arrondie au dixième":"")}.`,
   num:{ans:d.cap,mode:piOK?"pi":(d.piK!=null||!Number.isInteger(d.cap)?"round":"exact"),dec:1,traps:capTraps(d)},
-  corr:`Capacité de ${nomD} : $${capCalc(d)}$ cm³.`});
+  corr:`Capacité ${deN(nomD)} : $${capCalc(d)}$ cm³.`});
  switch(t){
   case"conv":return {...base,gen:"vConv",notion:"conv",unit:"cm³",calc:0,rappel:"conv",
    prompt:intro+`Dimitri mesure lui-même ${nomD}. Toi, convertis en cm³ le volume de liquide versé : ${volLabel(L)}.`,
@@ -832,7 +835,7 @@ function pourQuestion(P,i,j){
    num:{ans,mode:"round",dec:1,traps:[[d.cap,"Ça, c'est la capacité totale : il faut enlever ce qu'il contient déjà ("+fmt(inside)+" cm³)."],[inside,"Ça, c'est ce qu'il contient déjà."]].concat(capTraps(d).map(([v,m])=>[v-inside,m]))},
    corr:`Capacité : $${capCalc(d)}$ cm³.<br>Place restante : $${tn(d.cap,1)}-${tn(inside)}\\approx${tn(ans,1)}$ cm³.`};}
   case"capL":{const ans=d.cap/1000;return {...base,gen:"vCapL",notion:"conv",unit:"L",calc:1,rappel:"conv",
-   prompt:intro+`Calcule la capacité de ${nomD} <b>en litres</b>, arrondie au centième.`,
+   prompt:intro+`Calcule la capacité ${deN(nomD)} <b>en litres</b>, arrondie au centième.`,
    num:{ans,mode:"round",dec:2,traps:[[d.cap,"Ça, c'est en cm³. Convertis : $1\\text{ L}=1\\,000\\text{ cm}^3$."],[d.cap/100,"$1\\text{ L}=1\\,000\\text{ cm}^3$ : on divise par 1 000."],[d.cap/10,"$1\\text{ L}=1\\,000\\text{ cm}^3$ : on divise par 1 000."]].concat(capTraps(d).map(([v,m])=>[v/1000,m]))},
    corr:`Capacité : $${capCalc(d)}$ cm³, soit environ $${tn(ans,2)}$ L (on divise par 1 000).`};}
   case"aire":{const ans=4*PI*d.dims.r**2;return {...base,gen:"vAire",notion:"aire",unit:"cm²",calc:1,
@@ -862,7 +865,7 @@ function vSingle(lv){
  }
  const piOK=lv===0;
  return {gen:"vCap",epr:"V",notion:notionOf(k),kind:"num",unit:"cm³",calc:piOK?0:1,cont:d,
-  prompt:`Le trophée du Grand Prix contient un réservoir en forme de ${CNOM[k].replace(/^(le|la) /,"")} ($${dimTex(d)}$, en cm).<br>Calcule son <b>volume</b>${piOK?(d.piK!=null?" (tu peux répondre avec π)":""):(d.piK!=null||!Number.isInteger(d.cap)?", arrondi au dixième":"")}.`,
+  prompt:`Le trophée du Grand Prix contient un réservoir en forme de ${CNOM[k].replace(/^(le|la) /,"")} ($${dimTex(d)}$, en cm).<br>Calcule son <b>volume</b>${piOK?(d.piK!=null?" (tu peux répondre avec π : écris par exemple <b>36pi</b>)":""):(d.piK!=null||!Number.isInteger(d.cap)?", arrondi au dixième":"")}.`,
   num:{ans:d.cap,mode:piOK?"pi":(d.piK!=null||!Number.isInteger(d.cap)?"round":"exact"),dec:1,traps:capTraps(d)},rappel:"vol",
   corr:`$V=${capCalc(d)}$ cm³.`};
 }
@@ -1726,7 +1729,7 @@ return {init,resume,play,stop,focus,ambiance,sfx,setMusic,setSound,speed,get mus
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 1 · 01/12/2026";
+const VERSION="Version 2 · 01/12/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
@@ -1939,7 +1942,10 @@ function ask(q,o){
 }
 function triesUI(){const e=$("tries");if(!e||!cur)return;e.textContent="●".repeat(3-cur.tries)+"○".repeat(cur.tries);e.title=`${3-cur.tries} essai(s) restant(s)`;}
 function answerUI(q){
- if(q.kind==="num")return `<div class="ans"><input id="aIn" autocomplete="off" inputmode="decimal" aria-label="Réponse"><span class="u">${q.unit||""}</span><button class="b pri" id="aOk">Valider</button></div>`;
+ if(q.kind==="num"){const piQ=q.num.mode==="pi",piB=piQ||q.epr==="V"||/π/.test(q.prompt+q.corr);
+  return `<div class="ans"><input id="aIn" autocomplete="off" inputmode="decimal" aria-label="Réponse"><span class="u">${q.unit||""}</span>${piB?`<button class="b sec" id="aPi" title="Insérer le nombre π">π</button>`:""}<button class="b pri" id="aOk">Valider</button></div>`
+  +(piQ?`<div class="pinote">✍️ <b>Pour écrire le nombre π</b>, tape <b>pi</b> au clavier ou touche le bouton <b>π</b>. Par exemple, pour 36 × π, écris <b>36pi</b> ou <b>36π</b>. Une valeur arrondie à l'unité est aussi acceptée.</div>`
+   :piB?`<div class="pinote">✍️ On demande une <b>valeur arrondie</b> : calcule avec la touche <b>π</b> de la calculatrice, puis écris le résultat avec une virgule. (Dans la case, tu peux aussi écrire <b>pi</b> ou π pour vérifier ta valeur exacte.)</div>`:"");}
  if(q.kind==="coord")return `<div class="ans"><span>Latitude :</span><input id="aLa" class="sm" autocomplete="off" inputmode="decimal" aria-label="Latitude">°<span class="tg" id="tgNS"><button data-v="N">N</button><button data-v="S">S</button></span></div>
   <div class="ans"><span>Longitude :</span><input id="aLo" class="sm" autocomplete="off" inputmode="decimal" aria-label="Longitude">°<span class="tg" id="tgEO"><button data-v="E">E</button><button data-v="O">O</button></span><button class="b pri" id="aOk">Valider</button></div><div class="small">0° : ni N ni S (équateur) ; ni E ni O (Greenwich).</div>`;
  if(q.kind==="pin")return `<div class="ans"><button class="b pri" id="aOk" disabled>📍 Valider l'épingle</button><span class="small" id="pinTxt">Touche le globe pour planter l'épingle. Fais-le tourner en le faisant glisser (ou avec les flèches).</span></div>`;
@@ -1947,7 +1953,7 @@ function answerUI(q){
  return "";
 }
 function bindAnswer(q){
- if(q.kind==="num"){const i=$("aIn");$("aOk").onclick=()=>submit(i.value);i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit(i.value);}};if(window.innerWidth>980)setTimeout(()=>i.focus({preventScroll:true}),50);}
+ if(q.kind==="num"){const i=$("aIn");$("aOk").onclick=()=>submit(i.value);if($("aPi"))$("aPi").onclick=()=>{const a=i.selectionStart??i.value.length,b=i.selectionEnd??a;i.value=i.value.slice(0,a)+"π"+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1);};i.addEventListener("input",()=>{const p=i.selectionStart;const v=i.value.replace(/pi/gi,"π");if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();submit(i.value);}};if(window.innerWidth>980)setTimeout(()=>i.focus({preventScroll:true}),50);}
  if(q.kind==="coord"){
   ["NS","EO"].forEach(k=>$("tg"+k).querySelectorAll("button").forEach(b=>b.onclick=()=>{cur.sel[k.toLowerCase()]=b.dataset.v;$("tg"+k).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));}));
   const go=()=>submit({la:$("aLa").value,lo:$("aLo").value,ns:cur.sel.ns,eo:cur.sel.eo});
@@ -2211,7 +2217,7 @@ async function phaseV(n){
  for(let p=0;p<nP;p++){
   const P=QS.puzzle(S.lv);waterSetup(P);
   await say("dimitri","joie",p===0?line("dimitriIntro"):"Encore un lot de liquides à trier !");
-  pan.innerHTML=dlg("dimitri","neutre","Touche le récipient à vider, puis celui où verser. On ne verse que <b>sur la même couleur</b> ou dans un <b>récipient vide</b>. Les dimensions sont en cm.");
+  pan.innerHTML=dlg("dimitri","neutre","Touche le récipient à vider, puis celui où verser. On ne verse que <b>sur la même couleur</b> ou dans un <b>récipient vide</b>. Les dimensions sont en cm."+(S.lv===0?"<br>Pour le nombre π, tape <b>pi</b> (ou le bouton π) : par exemple <b>36pi</b>.":""));
   let overs=0;
   while(!QS.solved(P)){
    const [i,j]=await pickMove();chk();
