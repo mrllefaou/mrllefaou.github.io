@@ -62,7 +62,7 @@
       display: flex; flex-direction: column; gap: clamp(2.5rem, 6vh, 3.5rem);
     }
 
-    .hero { position: relative; display: flex; flex-direction: column; gap: .9rem; }
+    .accueil-hero { position: relative; display: flex; flex-direction: column; gap: .9rem; }
     .tampon {
       align-self: flex-start;
       padding: .3rem .9rem;
@@ -96,8 +96,10 @@
     @keyframes monteTitre { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
     @keyframes tracer { to { stroke-dashoffset: 0; } }
 
+    .titre-zone { position: relative; align-self: flex-start; }
     .annotation {
-      position: absolute; right: 0; top: 3.2rem;
+      position: absolute; left: calc(100% + 1.6rem); top: 50%; margin-top: -.6em;
+      white-space: nowrap;
       font: 700 1.9rem/1.1 var(--manuscrit);
       color: var(--encre-rouge);
       transform: rotate(5deg);
@@ -147,8 +149,11 @@
 
     footer { position: relative; z-index: 1; text-align: center; padding: 1.5rem 1rem 2rem; color: var(--muted-cahier); font-size: .85rem; }
 
+    @media (max-width: 900px) {
+      .annotation { position: static; display: block; margin: 1rem 0 0; font-size: 1.6rem; }
+      .annotation br { display: none; }
+    }
     @media (max-width: 760px) {
-      .annotation { position: static; align-self: flex-start; font-size: 1.6rem; margin-top: .4rem; }
       .sommaire a { flex-wrap: wrap; row-gap: .1rem; }
       .sommaire .desc { order: 5; flex-basis: 100%; padding-left: 2.5rem; }
       .sommaire .points { display: none; }
@@ -174,13 +179,15 @@
   <div class="symboles" id="symboles" aria-hidden="true"></div>
 
   <main>
-    <section class="hero">
+    <section class="accueil-hero">
       <span class="tampon"><span id="salut">Bonjour</span> et bienvenue !</span>
-      <h1>
-        <span class="ligne1">Le site de</span>
-        <span class="nom">M.&nbsp;Le&nbsp;Faou<svg aria-hidden="true" viewBox="0 0 500 24" preserveAspectRatio="none"><path d="M4 14 C 120 4, 260 22, 496 8" /></svg></span>
-      </h1>
-      <span class="annotation" aria-hidden="true">← de quoi t'aider à réviser</span>
+      <div class="titre-zone">
+        <h1>
+          <span class="ligne1">Le site de</span>
+          <span class="nom">M.&nbsp;Le&nbsp;Faou<svg aria-hidden="true" viewBox="0 0 500 24" preserveAspectRatio="none"><path d="M4 14 C 120 4, 260 22, 496 8" /></svg></span>
+        </h1>
+        <span class="annotation" aria-hidden="true">← de quoi t'aider <br>à réviser</span>
+      </div>
       <p class="sous-titre">Ici, tu trouves <span class="tape" id="tape"></span><span class="curseur" aria-hidden="true"></span></p>
     </section>
 
