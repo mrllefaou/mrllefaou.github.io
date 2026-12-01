@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Function Kitchen — La Toque d'Or des Fonctions</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+@font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{--bg:#f6efe9;--ink:#3d3355;--mut:#7a6f8f;--card:#fffdfa;--coral:#f28b82;--mint:#5cc2a8;--gold:#f6c560;--img:#2e86de;--ant:#f08a24;--red:#e5534b;--font:"Fredoka","Trebuchet MS",Verdana,sans-serif;--sh:0 6px 20px #6a4f8a26}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{min-height:100vh;background:linear-gradient(160deg,#ffe9dc,#eef0ff 60%,#e3f6ef) fixed}
+button{font-family:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:15px}
+.top a{color:#b4463c;text-decoration:none;font-weight:600}.top a:hover{text-decoration:underline}
+.top .t{margin-left:auto;opacity:.7;font-size:13px}
+.btn{border:0;border-radius:14px;padding:9px 16px;font-size:16px;font-weight:600;cursor:pointer;background:#fff;box-shadow:0 2px 0 #0000001a,var(--sh);transition:transform .08s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--coral);color:#fff}.btn.mint{background:var(--mint);color:#fff}.btn.ghost{background:#ffffffaa;box-shadow:none;border:2px solid #3d335522}
+a.btn{color:var(--ink)}
+.btn.sel{outline:3px solid var(--ink);outline-offset:1px}
+/* ---------- jeu ---------- */
+#app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:14px;max-width:1500px;margin:0 auto 18px;padding:0 12px;align-items:start}
+@media (max-width:1000px){#app{grid-template-columns:1fr}}
+#left{min-width:0}
+#hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-radius:16px 16px 0 0;padding:6px 10px;font-size:15px;box-shadow:var(--sh)}
+#hud .hb{display:inline-flex;align-items:center;gap:4px;background:#3d33550d;border-radius:10px;padding:3px 9px;white-space:nowrap;font-weight:600}
+#hud .sp{flex:1}
+#hud button{background:#3d33550f;border:0;border-radius:10px;padding:4px 9px;font-size:15px;cursor:pointer;min-height:32px}
+#hud button.off{opacity:.35}
+#toques span{font-size:19px}#toques span.off{opacity:.2;filter:grayscale(1)}
+#rail{display:flex;gap:8px;padding:8px;background:#3d33550a;min-height:104px;overflow-x:auto;position:relative}
+#rail:before{content:'';position:absolute;left:8px;right:8px;top:4px;height:5px;border-radius:3px;background:#b9adc9}
+.tk{flex:0 0 200px;position:relative;margin-top:6px;background:#fffdf7;border-radius:12px;box-shadow:0 3px 10px #6a4f8a2e;cursor:pointer;overflow:hidden;border:3px solid transparent;transition:transform .15s}
+.tk.act{border-color:var(--ink);transform:translateY(2px)}
+.tk.new{animation:tkin .5s}
+@keyframes tkin{from{transform:translateY(-40px);opacity:0}}
+.tk .h{display:flex;align-items:center;gap:6px;padding:3px 7px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px}
+.tk .h img{width:30px;height:30px;border-radius:8px;background:#fff6;margin:-2px 0}
+.tk .h span{margin-left:auto;font-weight:500;letter-spacing:0}
+.tk .q{text-align:center;font-size:17px;padding:4px 4px 2px;min-height:30px}
+.tk .bar{height:7px;margin:0 8px 7px;border-radius:4px;background:#e4dde8;overflow:hidden}
+.tk .bar i{display:block;height:100%;border-radius:4px}
+.tk.late{animation:shake .4s infinite}
+@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.T-img .h{background:var(--img)}.T-ant .h{background:var(--ant)}.T-chef .h{background:#8e5bd1}.T-rec .h{background:#c2307a}.T-defi .h{background:#2f3b52}
+#stage{position:relative;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:var(--sh);background:#e9e2f2}
+#cv{display:block;width:100%;aspect-ratio:16/9}
+.pl{position:absolute;transform:translate(-50%,-50%);background:#fffdf7ee;border-radius:12px;padding:1px 9px 3px;text-align:center;box-shadow:0 4px 14px #6a4f8a33;white-space:nowrap;pointer-events:none;font-size:14px;transition:outline .2s}
+.pl.mini .katex{display:none}.pl.mini{padding:1px 6px}
+.pl b{display:block;font-size:10px;letter-spacing:1px;color:#c0443a}
+.pl.hot{outline:3px solid var(--ink)}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#fffdf7;border-radius:6px;padding:0 6px;font-size:13px;box-shadow:0 1px 3px #0004;pointer-events:none}
+.coin{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff3b8,#f6c560 55%,#c9902a);box-shadow:0 2px 6px #0004;cursor:pointer;font-weight:700;color:#7a5413;animation:pop .4s}
+@keyframes pop{from{transform:scale(0) translateY(20px)}}
+.coin.go{transition:all .6s;opacity:0;transform:translate(0,-60px)}
+#fireBtn{position:absolute;transform:translate(-50%,-120%);font-size:18px;animation:pop .3s}
+#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:#fffdf7f2;border-radius:20px;padding:14px 26px;text-align:center;box-shadow:var(--sh);font-size:15px}
+#banner b{display:block;font-size:30px}
+#dim{position:absolute;inset:0;background:#1c1530;opacity:0;transition:opacity 1.5s;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* dialogue : boutons au-dessus du texte */
+#dlg{position:absolute;left:10px;right:10px;bottom:10px;background:#fffdf7f4;border-radius:16px;box-shadow:var(--sh);padding:8px 12px 10px 112px;min-height:96px}
+#dlg img{position:absolute;left:6px;bottom:4px;width:100px;height:100px}
+#dlg img.joie{animation:hop .6s 2}#dlg img.triste{transform:translateY(4px)}#dlg img.crie,#dlg img.fache{animation:shake .3s 3}
+@keyframes hop{50%{transform:translateY(-8px)}}
+#dlg .row{display:flex;align-items:center;gap:8px}
+#dlg .n{font-weight:700;color:#c0443a}
+#dlg .row .sp{flex:1}
+#dlg .row button{border:0;border-radius:10px;padding:4px 10px;font-size:14px;cursor:pointer;background:#3d335514}
+#dlg .tx{font-size:17px;line-height:1.35;margin-top:3px}
+@media (max-width:600px){#dlg{padding-left:76px}#dlg img{width:66px;height:66px}#dlg .tx{font-size:15px}}
+/* panneau */
+#panel{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;min-height:300px}
+@media (min-width:1001px){#panel{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}}
+#panel .head{display:flex;align-items:center;gap:10px}
+#panel .head img{width:54px;height:54px;border-radius:12px;background:#3d33550d}
+.chip{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;letter-spacing:.5px}
+.station{margin:10px 0 6px;background:#3d33550a;border-radius:12px;padding:6px 10px;font-size:18px;text-align:center}
+.station small{display:block;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:1px}
+.ask{font-size:16px;line-height:1.4;margin:6px 0}
+.big{font-size:24px;text-align:center;margin:4px 0 8px}
+#ans{width:100%;font:inherit;font-size:22px;padding:8px 10px;border-radius:12px;border:2px solid #3d335533;background:#fff;color:var(--ink)}
+#ans:focus{outline:none;border-color:var(--ink)}
+#prev{min-height:26px;text-align:center;color:var(--mut);margin:4px 0}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0}
+.pad button{border:0;border-radius:9px;padding:8px 0;font-size:17px;background:#3d335512;cursor:pointer}
+.pad button.w{background:#3d335522}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acts .btn{font-size:15px;padding:8px 12px}
+#fb{margin-top:8px;min-height:24px;font-size:15px;line-height:1.35}
+#fb .m{display:flex;gap:8px;align-items:flex-start;background:#3d33550a;border-radius:12px;padding:6px 8px;margin-top:4px}
+#fb .m img{width:40px;height:40px;flex:none}
+#fb .ok{color:#2c8a5c;font-weight:700}#fb .ko{color:#c0443a;font-weight:700}#fb .pq{color:#b07a10;font-weight:700}
+.qcm{display:grid;gap:6px;margin-top:6px}.qcm button{text-align:left;font-size:15px}
+.note{font-size:13px;color:var(--mut)}
+#calc{margin-top:8px;background:#3d33550a;border-radius:12px;padding:8px}
+#calc input{width:100%;font:inherit;font-size:18px;padding:5px 8px;border-radius:9px;border:2px solid #3d335533}
+#calc .res{text-align:right;font-size:18px;min-height:24px;margin:3px 0}
+#calc .pad{grid-template-columns:repeat(6,1fr)}
+/* écrans */
+.screen{position:fixed;inset:0;background:#2a2140aa;display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:20px 10px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 20px 60px #0005;max-width:860px;width:100%;padding:20px 22px;margin:auto}
+.card h1{margin:0;font-size:40px;line-height:1}.card h2{margin:4px 0 12px;font-weight:500;color:var(--mut)}
+.card h3{margin:14px 0 6px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.looks{display:flex;gap:10px}.looks button{padding:4px;border-radius:14px}.looks img{width:84px;height:84px;display:block}
+.box{background:#3d33550a;border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.45}
+.box ul{margin:4px 0;padding-left:18px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;cursor:pointer}
+.chk input{width:20px;height:20px}
+.mention{font-size:12.5px;color:var(--mut);margin-top:12px}
+.steps{background:#3d33550a;border-radius:12px;padding:8px 12px;overflow-x:auto}
+.steps div{margin:5px 0}
+.scorel{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:16px}
+.code{font-family:monospace;font-size:20px;letter-spacing:1px;background:#fff;border-radius:10px;padding:4px 10px;display:inline-block;border:2px dashed #3d335544}
+.hero{display:flex;gap:16px;align-items:center}.hero img{width:110px;height:110px}
+@media (max-width:600px){.card h1{font-size:30px}.hero img{width:70px;height:70px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="t">Function Kitchen</span></div>
+<div id="app">
+ <div id="left">
+  <div id="hud">
+   <span class="hb" id="svcName">Service</span><span class="hb" id="toques"></span><span class="hb">🪙 <b id="coins">0</b></span><span class="hb" id="prog"></span>
+   <span class="sp"></span><button id="bCalc" title="Calculatrice">🧮</button><button id="bMus" title="Musique">🎵</button><button id="bSnd" title="Tout le son">🔊</button><button id="bPause" title="Pause">⏸</button>
+  </div>
+  <div id="rail" aria-label="Commandes en attente"></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="ov"></div><canvas id="fx"></canvas><div id="dim"></div>
+   <div id="banner" hidden></div>
+   <div id="dlg" hidden><img alt=""><div class="row"><span class="n"></span><span class="sp"></span><button id="dNext">Suite ▶</button><button id="dSkip">Passer ⏭</button></div><div class="tx"></div></div>
+  </div>
+ </div>
+ <div id="panel"></div>
+</div>
+<div class="screen" id="home" hidden></div>
+<div class="screen" id="modal" hidden><div class="card" id="mcard"></div></div>
+<script>// ===== Function Kitchen — moteur mathématique =====
+// Rationnels, valeurs exactes, analyseur maison (sans eval), vérification des réponses.
+const FM = (function(){
+'use strict';
+// ---------- hasard reproductible ----------
+function RNG(seed){ let s=seed>>>0||1; const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  r.int=(a,b)=>a+Math.floor(r()*(b-a+1)); r.pick=a=>a[Math.floor(r()*a.length)]; r.sign=()=>r()<.5?-1:1;
+  r.nz=(a,b)=>{let v;do v=r.int(a,b);while(v===0);return v;}; r.shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}; return r; }
+
+// ---------- rationnels ----------
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+function Q(n,d){ if(d===undefined)d=1; if(d<0){n=-n;d=-d;} const g=gcd(n,d); return {n:n/g,d:d/g,q:true}; }
+const qv=x=>x.n/x.d, isInt=x=>x.d===1;
+const qadd=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d), qsub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d), qmul=(a,b)=>Q(a.n*b.n,a.d*b.d), qdiv=(a,b)=>Q(a.n*b.d,a.d*b.n), qneg=a=>Q(-a.n,a.d), qeq=(a,b)=>a.n===b.n&&a.d===b.d;
+const qpow=(a,k)=>Q(Math.pow(a.n,k),Math.pow(a.d,k));
+const isDecFriendly=d=>{while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+// écriture TeX d'un rationnel ; dec=true → écriture décimale si possible
+function tq(x,dec){ if(dec&&x.d!==1&&isDecFriendly(x.d)) return decTex(qv(x)); if(x.d===1) return String(x.n); return (x.n<0?'-':'')+'\\frac{'+Math.abs(x.n)+'}{'+x.d+'}'; }
+function decTex(v){ let s=(+v.toFixed(6)).toString(); return s.replace('.','{,}'); }
+const tp=(x,dec)=>(x.n<0?'\\left('+tq(x,dec)+'\\right)':tq(x,dec)); // entre parenthèses si négatif
+function iq(x){ return x.d===1?String(x.n):x.n+'/'+x.d; } // saisie élève
+// coefficient devant x : 1→'', -1→'-'
+function coefT(a,v){ v=v||'x'; if(a.d===1&&a.n===1)return v; if(a.d===1&&a.n===-1)return '-'+v; return tq(a)+v; }
+// a·v + b (b terme constant), forme « ax+b »
+function linT(a,b,v){ let s=a.n===0?'':coefT(a,v); if(b.n!==0){ if(!s) s=tq(b); else s+= (b.n<0?' - ':' + ')+tq(Q(Math.abs(b.n),b.d)); } return s||'0'; }
+const plusT=b=>b.n===0?'':(b.n<0?' - ':' + ')+tq(Q(Math.abs(b.n),b.d));
+
+// ---------- racines ----------
+function sqf(n){ // n = a²·b, b sans facteur carré
+  let a=1,b=n; for(let k=2;k*k<=b;k++){ while(b%(k*k)===0){b/=k*k;a*=k;} } return [a,b]; }
+// valeur exacte p + r·√c (p, r rationnels, c entier sans facteur carré)
+function R(p,r,c){ if(c===1||r.n===0) return {p:qadd(p,c===1?r:Q(0)),r:Q(0),c:1}; return {p,r,c}; }
+const rv=x=>qv(x.p)+qv(x.r)*Math.sqrt(x.c);
+function rt(x){ // TeX
+  if(x.c===1) return tq(qadd(x.p,x.r));
+  const rad=(r)=>{ const a=Math.abs(r.n),d=r.d; let core=(a===1?'':a)+'\\sqrt{'+x.c+'}'; return d===1?core:'\\frac{'+core+'}{'+d+'}'; };
+  if(x.c===1||x.r.n===0) return tq(x.p);
+  const s=(x.r.n<0?'-':'')+rad(x.r);
+  if(x.p.n===0) return s; return tq(x.p)+(x.r.n<0?' - ':' + ')+rad(Q(Math.abs(x.r.n),x.r.d));
+}
+function ri(x){ // saisie
+  if(x.c===1) return iq(qadd(x.p,x.r));
+  if(x.c===1||x.r.n===0) return iq(x.p);
+  const a=Math.abs(x.r.n),d=x.r.d; let core=(a===1?'':a)+'√'+x.c; if(d!==1) core='('+core+')/'+d;
+  if(x.p.n===0) return (x.r.n<0?'-':'')+core; return iq(x.p)+(x.r.n<0?'-':'+')+core;
+}
+// √(m) pour m rationnel ≥ 0 → valeur exacte
+function sqrtQ(m){ // m = n/d → √(n·d)/d
+  const [a,b]=sqf(m.n*m.d); return {p:Q(0),r:Q(a,m.d),c:b}; }
+
+// ---------- objet « valeur » utilisé pour les réponses ----------
+const VQ=x=>({v:qv(x),tex:tq(x),inp:iq(x)});
+const VR=x=>({v:rv(x),tex:rt(x),inp:ri(x)});
+const VX=(v,tex,inp)=>({v,tex,inp});
+
+// ---------- analyseur de réponses (sans eval) ----------
+function normalize(s){
+  return s.replace(/[−–—]/g,'-').replace(/[×·∙]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3')
+    .replace(/racine|rac|sqrt/gi,'√').replace(/\bexp\b/gi,'E').replace(/\s+/g,'').replace(/^[a-zA-Z]=/,'');
+}
+function parse(src){
+  let s=normalize(src); if(!s) return {ok:false};
+  // virgule décimale : 1,5 → 1.5 (le ; sépare les réponses, géré plus haut)
+  s=s.replace(/(\d),(\d)/g,'$1.$2');
+  let i=0, dec=false;
+  const peek=()=>s[i];
+  const startsAtom=()=>{const c=s[i];return c!==undefined&&(/[0-9.(√eE]/.test(c)||s.startsWith('ln',i)||s.startsWith('π',i));};
+  function expr(){ let v=term(); while(peek()==='+'||peek()==='-'){const o=s[i++];const w=term();v=o==='+'?v+w:v-w;} return v; }
+  function term(){ let v=unary(); for(;;){ const c=peek(); if(c==='*'){i++;v*=unary();} else if(c==='/'){i++;v/=unary();} else if(startsAtom()){v*=power();} else break; } return v; }
+  function unary(){ if(peek()==='-'){i++;return -unary();} if(peek()==='+'){i++;return unary();} return power(); }
+  function power(){ let b=atom(); if(peek()==='^'){i++; const e=unary(); b=Math.pow(b,e);} return b; }
+  function atom(){
+    const c=peek(); if(c===undefined) throw 0;
+    if(c==='('){i++;const v=expr();if(peek()!==')')throw 0;i++;return v;}
+    if(c==='√'){i++; const v=(peek()==='(')?atom():power(); if(v<0) return NaN; return Math.sqrt(v);}
+    if(s.startsWith('ln',i)){i+=2; const v=(peek()==='(')?atom():power(); return v>0?Math.log(v):NaN;}
+    if(c==='E'){i++; const v=atom(); return Math.exp(v);}
+    if(c==='e'){i++; return Math.E;}
+    if(c==='π'){i++; return Math.PI;}
+    const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if(!m) throw 0; if(m[0].includes('.')) dec=true; i+=m[0].length; return parseFloat(m[0]);
+  }
+  try{ const v=expr(); if(i!==s.length||!isFinite(v)) return {ok:false}; return {ok:true,v,dec}; }catch(e){ return {ok:false}; }
+}
+function splitAns(s){ return s.split(/;|\bet\b|\bou\b/).map(t=>t.trim()).filter(t=>t.length); }
+const close=(a,b,t)=>Math.abs(a-b)<=(t||1e-7)*Math.max(1,Math.abs(b));
+function sameSet(vals,exp,tol){ if(vals.length!==exp.length) return false; const used=exp.map(()=>false);
+  for(const v of vals){ const j=exp.findIndex((e,k)=>!used[k]&&close(v,e,tol)); if(j<0) return false; used[j]=true; } return true; }
+
+// q.ans : {none:true} ou {set:[{v,tex,inp}]} ; q.approx : arrondi au centième demandé ; q.qcm : options
+// renvoie {r:'ok'|'presque'|'faux'|'syntaxe', msg, cat}
+function check(q,input,btn){
+  if(q.qcm){ const k=+input; return k===q.correct?{r:'ok'}:{r:'faux',msg:q.qcmMsg&&q.qcmMsg[k]||null}; }
+  const exp=q.ans.none?null:q.ans.set.map(a=>a.v);
+  if(btn==='none'){ if(!exp) return {r:'ok'}; return {r:'faux',msg:q.type==='img'?'Ce plat existe bien : le calcul est possible pour cet ingrédient.':'Il y a au moins un ingrédient qui convient : cherche-le !',cat:'none'}; }
+  const parts=splitAns(input); if(!parts.length) return {r:'syntaxe',msg:'Écris ta réponse dans la case.'};
+  const P=parts.map(parse); if(P.some(p=>!p.ok)) return {r:'syntaxe',msg:'Je n\'arrive pas à lire ta réponse. Exemples d\'écriture : -7/3 ; 2√5 ; ln(3) ; e^2.'};
+  const vals=P.map(p=>p.v), dec=P.some(p=>p.dec);
+  if(!exp){ return {r:'faux',msg:q.noneMsg||(q.type==='img'?'Regarde bien si ce calcul est possible…':'Regarde bien si une solution existe…'),cat:'dom'}; }
+  if(q.approx){ const A=[...vals].sort((a,b)=>a-b),B=[...exp].sort((a,b)=>a-b);
+    const within=t=>A.length===B.length&&A.every((v,k)=>Math.abs(v-B[k])<=t);
+    if(within(0.0051)) return {r:'ok'};
+    if(within(0.06)) return {r:'presque',msg:'Presque ! Arrondis bien au centième (deux chiffres après la virgule).'};
+  } else {
+    if(sameSet(vals,exp)) return {r:'ok'};
+    if(dec&&sameSet(vals,exp,0.006)) return {r:'presque',msg:'Presque ! C\'est une valeur approchée : on veut la valeur exacte (fraction, √, ln, e…).'};
+  }
+  // pièges reconnus
+  for(const t of q.traps||[]){ if(t.vals&&sameSet(vals,t.vals,q.approx?0.006:1e-7)) return {r:'faux',msg:t.msg,cat:t.cat}; }
+  // diagnostics génériques
+  if(exp.length>1&&vals.length<exp.length&&vals.every(v=>exp.some(e=>close(v,e)))) return {r:'faux',msg:'C\'est juste, mais il manque '+(q.type==='img'?'quelque chose':'un antécédent')+' : il y en a '+exp.length+'.',cat:'oubli'};
+  if(vals.length>exp.length&&exp.every(e=>vals.some(v=>close(v,e)))) return {r:'faux',msg:'Tu as donné une valeur en trop.',cat:'trop'};
+  if(sameSet(vals.map(v=>-v),exp)) return {r:'faux',msg:'Attention au signe !',cat:'signe'};
+  return {r:'faux',msg:null};
+}
+return {RNG,Q,qv,isInt,qadd,qsub,qmul,qdiv,qneg,qeq,qpow,tq,tp,iq,coefT,linT,plusT,decTex,isDecFriendly,sqf,R,rv,rt,ri,sqrtQ,VQ,VR,VX,parse,splitAns,check,close,sameSet};
+})();
+if(typeof module!=='undefined') module.exports=FM;
+
+// ===== Function Kitchen — générateurs de commandes =====
+const FG = (function(M){
+'use strict';
+const {Q,qv,qadd,qsub,qmul,qdiv,qneg,qeq,qpow,tq,tp,iq,coefT,linT,plusT,sqf,R,rv,rt,ri,sqrtQ,VQ,VR,VX} = M;
+const Z=Q(0), ONE=Q(1);
+// ---------- ingrédients (valeurs de x) ----------
+const XQ=(q,dec)=>({k:'q',q,dec:!!dec,v:qv(q),tex:tq(q,dec),ptex:tp(q,dec),inp:iq(q)});
+const lnT=m=>m.d===1?'\\ln '+m.n:'\\ln\\left('+tq(m)+'\\right)';
+const XL=m=>({k:'ln',m,v:Math.log(qv(m)),tex:lnT(m),ptex:lnT(m),inp:'ln('+iq(m)+')'});
+const eT=n=>n.n===0?'1':(n.d===1&&n.n===1?'e':'e^{'+tq(n)+'}');
+const XE=n=>({k:'e',n,v:Math.exp(qv(n)),tex:eT(n),ptex:eT(n),inp:n.n===0?'1':'e^('+iq(n)+')'});
+const asX=a=>a.q?XQ(a):a;
+const ansQ=(q,dec)=>({v:qv(q),tex:tq(q,dec),inp:iq(q)});
+const SET=(...a)=>({set:a}), NONE={none:true};
+const V=(x)=>x.q?ansQ(x):x;   // rationnel → valeur
+
+// ---------- rappels du cours ----------
+const RAP={
+ img:'L\'<b>image</b> de $a$ par $f$, c\'est le plat qui sort : on remplace $x$ par $a$ dans la formule et on calcule $f(a)$.',
+ ant:'Un <b>antécédent</b> de $k$, c\'est un ingrédient $x$ tel que $f(x)=k$ : on résout l\'équation $f(x)=k$.',
+ aff:'Fonction affine $f(x)=ax+b$ : image $f(x_0)=a\\times x_0+b$ ; antécédent de $k$ : $ax+b=k \\iff x=\\dfrac{k-b}{a}$.',
+ lin:'Fonction linéaire $f(x)=ax$ : image $f(x_0)=a\\times x_0$ ; antécédent de $k$ : $x=\\dfrac{k}{a}$.',
+ cst:'Fonction constante $f(x)=c$ : tous les ingrédients donnent le même plat $c$.',
+ form:'Priorités : parenthèses, puissances, puis $\\times$ et $\\div$, puis $+$ et $-$. Attention : $(-3)^2=9$ mais $-3^2=-9$.',
+ carre:'$x^2=k$ : si $k>0$, deux antécédents $\\sqrt k$ et $-\\sqrt k$ ; si $k=0$, un seul : $0$ ; si $k<0$, aucun.',
+ cube:'$x^3=k$ a toujours un seul antécédent, du même signe que $k$ (ex. $x^3=-8 \\iff x=-2$).',
+ racine:'$\\sqrt{x}$ n\'existe que pour $x\\ge 0$. $\\sqrt{x}=k$ : si $k\\ge 0$, $x=k^2$ ; si $k<0$, aucun antécédent.',
+ inv:'$\\dfrac1x$ n\'existe pas pour $x=0$. $\\dfrac1x=k$ : si $k\\neq 0$, $x=\\dfrac1k$ ; $k=0$ n\'a aucun antécédent.',
+ can:'Forme canonique $a(x-\\alpha)^2+\\beta=k \\iff (x-\\alpha)^2=\\dfrac{k-\\beta}{a}$ puis on prend $\\pm\\sqrt{\\;}$ si c\'est positif.',
+ fact:'Forme factorisée $a(x-x_1)(x-x_2)=0 \\iff x=x_1$ ou $x=x_2$ (produit nul).',
+ delta:'$f(x)=k$ : on écrit $ax^2+bx+c=0$, puis $\\Delta=b^2-4ac$. $\\Delta>0$ : $x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ ; $\\Delta=0$ : $x=\\dfrac{-b}{2a}$ ; $\\Delta<0$ : aucun.',
+ dev:'Forme développée : on remplace $x$ partout, on calcule d\'abord les puissances puis les produits.',
+ expo:'$e^x>0$ pour tout $x$. $e^{\\ln m}=m$. $e^x=m \\iff x=\\ln m$ si $m>0$ ; aucun antécédent si $m\\le 0$.',
+ log:'$\\ln x$ n\'existe que pour $x>0$. $\\ln(e^n)=n$, $\\ln 1=0$. $\\ln x=m \\iff x=e^m$ (toujours une solution).',
+};
+
+// ---------- utilitaires ----------
+const negQ=x=>x.n<0;
+function pickQ(r,L,opt){ // ingrédient rationnel selon le niveau
+  opt=opt||{};
+  if(L===0){ let v; do v=r.int(opt.min??-5,opt.max??5); while(v===0&&!opt.zero); return XQ(Q(v)); }
+  if(L===1){ const u=r(); if(u<.45){let v;do v=r.int(-9,9);while(v===0);return XQ(Q(v));}
+    if(u<.75) return XQ(Q(r.pick([1,3,5,-1,-3,-5,7,-7]),2),true); return XQ(Q(r.pick([1,-1,2,-2,3,-3]),r.pick([3,4,5])),false); }
+  const d=r.pick([2,3,4,5]); let n; do n=r.int(-9,9); while(n===0||n%d===0); return XQ(Q(n,d));
+}
+function mk(o){ o.traps=(o.traps||[]).filter(t=>t.vals?t.vals.every(isFinite):true);
+  // retire les pièges identiques à la bonne réponse
+  if(o.ans&&o.ans.set){ const e=o.ans.set.map(a=>a.v); o.traps=o.traps.filter(t=>!(t.vals&&M.sameSet(t.vals,e,1e-7))); }
+  return o; }
+const T=(vals,cat,msg)=>({vals:Array.isArray(vals)?vals:[vals],cat,msg});
+const confI=(v)=>T(v,'conf','Tu as cherché un antécédent : ici on veut l\'image, le plat qui sort quand on met l\'ingrédient dans le poste.');
+const confA=(v)=>T(v,'conf','Tu as calculé l\'image de ce nombre : ici on cherche l\'ingrédient $x$ tel que le plat soit égal à ce nombre.');
+
+// =====================================================================
+// 3e : affine / linéaire / constante / formules
+// =====================================================================
+function famAff(r,L,t,lin){
+  let a,b=Z,decA=false;
+  if(L===0){ a=Q(r.pick(lin?[2,3,5,4]:[2,3,5,4,2,3])*(t>=2&&r()<.4?-1:1)); if(!lin) b=Q(r.nz(-9,9)); }
+  else if(L===1){ if(r()<.3){a=Q(r.pick([1,3,-1,-3,5]),2);decA=true;} else a=Q(r.pick([2,3,4,5,6,-2,-3,-4,-5,-6])); if(!lin) b=Q(r.nz(-12,12)); }
+  else { a=r()<.5?Q(r.pick([7,8,9,-7,-8,-9])):Q(r.pick([2,3,-2,-3,4,-4,5]),r.pick([3,5,7])); if(!lin) b=r()<.3?Q(r.pick([1,-1,3,-3]),r.pick([2,4])):Q(r.nz(-15,15)); }
+  const aT=decA?tq(a,true):tq(a);
+  const rhs=(a.n===1&&a.d===1?'x':a.n===-1&&a.d===1?'-x':aT+'x')+plusT(b);
+  const F={fam:lin?'lin':'aff',rap:lin?'lin':'aff',rhs,a,b,canAnt:true,single:true,
+    val:x=>a.n/a.d*x+b.n/b.d,
+    imgAt(xo){ if(xo.k!=='q') return null; const x=xo.q, ax=qmul(a,x), y=qadd(ax,b), dec=xo.dec||decA;
+      const st=[`${this.nm}(${xo.tex}) = ${aT}\\times ${xo.ptex}${plusT(b)}`]; if(b.n!==0) st.push(`${this.nm}(${xo.tex}) = ${tq(ax,dec)}${plusT(b)}`); st.push(`${this.nm}(${xo.tex}) = ${tq(y,dec)}`);
+      const traps=[confI(qv(qdiv(qsub(x,b),a)))];
+      if(negQ(x)) traps.push(T(qv(qadd(qmul(a,qneg(x)),b)),'signe','Règle des signes : un nombre négatif multiplié par un positif donne un négatif (et inversement).'));
+      if(b.n!==0) traps.push(T(qv(qsub(ax,b)),'signe','Attention au signe du nombre $'+tq(b)+'$ dans la formule.'));
+      return {ans:SET({v:qv(y),tex:tq(y,dec),inp:iq(y)}),steps:st,traps,y};
+    },
+    antAt(k){ const kb=qsub(k,b), x=qdiv(kb,a), st=[`${rhs} = ${tq(k)}`];
+      if(b.n!==0) st.push(`${coefT(a)} = ${tq(k)} ${b.n<0?'+':'-'} ${tq(Q(Math.abs(b.n),b.d))} = ${tq(kb)}`);
+      if(!(a.n===1&&a.d===1)) st.push(`x = \\dfrac{${tq(kb)}}{${tq(a)}}`); st.push(`x = ${tq(x)}`);
+      const traps=[confA(qv(qadd(qmul(a,k),b)))];
+      if(b.n!==0) traps.push(T(qv(qdiv(qadd(k,b),a)),'signe','Quand on fait passer $'+tq(b)+'$ de l\'autre côté du signe =, on fait l\'opération inverse (son signe change).'));
+      traps.push(T(qv(qmul(kb,a)),'div','Pour isoler $x$, on divise par le coefficient $'+tq(a)+'$ (on ne multiplie pas).'));
+      if(kb.n!==0) traps.push(T(qv(qdiv(a,kb)),'div','On divise $'+tq(kb)+'$ par $'+tq(a)+'$, et pas l\'inverse.'));
+      return {ans:SET(ansQ(x)),steps:st,traps,sol:XQ(x)};
+    },
+    antK(r,L){ if(L===0){ const x0=Q(r.int(-6,6)); return qadd(qmul(a,x0),b); } return Q(r.int(-20,20)); },
+  };
+  return F;
+}
+function famCst(r){ const c=Q(r.nz(-9,9)); return {fam:'cst',rap:'cst',rhs:tq(c),c,canAnt:true,single:false,val:()=>qv(c),
+  imgAt(xo){ return {ans:SET(ansQ(c)),steps:[`${this.nm}(${xo.tex}) = ${tq(c)}`],traps:[T(xo.v,'conf','La formule ne contient pas $x$ : le plat est toujours $'+tq(c)+'$, quel que soit l\'ingrédient.')],y:c}; },
+  antAt(k){ return {ans:NONE,steps:[`${this.nm}(x) = ${tq(c)}\\ \\text{pour tout } x`,`${tq(c)} \\neq ${tq(k)}`],noneMsg:'Ce poste donne toujours le plat '+tq(c)+' : aucun ingrédient ne peut donner '+tq(k)+'.',traps:[]}; },
+  antK(r){ let k; do k=Q(r.int(-12,12)); while(qeq(k,c)); return k; } }; }
+// formules quelconques (images seulement)
+function famForm(r,L){
+  const tp1=r.int(0,3); let F;
+  const sq=x=>qmul(x,x);
+  if(tp1===0){ const b=Q(r.nz(-5,5)),c=Q(r.nz(-9,9)); F={fn:x=>x*x+qv(b)*x+qv(c),rhs:'x^2'+(b.n===1?' + x':b.n===-1?' - x':plusT(b).replace(/(\d+)$/,'$1x'))+plusT(c),
+      f:x=>qadd(qadd(sq(x),qmul(b,x)),c), sub:xo=>`${xo.ptex}^2 ${b.n<0?'-':'+'} ${Math.abs(b.n)===1?'':Math.abs(b.n)+'\\times '}${xo.ptex}${plusT(c)}`,
+      tr:x=>[T(qv(qadd(qadd(qneg(sq(x)),qmul(b,x)),c)),'carre','Attention : $(-3)^2=9$ mais $-3^2=-9$. Ici on élève l\'ingrédient entier au carré.'),T(qv(qadd(qadd(qmul(Q(2),x),qmul(b,x)),c)),'prio','$x^2$ veut dire $x\\times x$, pas $2\\times x$.')]}; }
+  else if(tp1===1){ const a=Q(r.pick([2,3,-2])),b=Q(r.nz(-5,5)); F={fn:x=>Math.pow(qv(a)*x+qv(b),2),rhs:'('+linT(a,b)+')^2',f:x=>sq(qadd(qmul(a,x),b)),sub:xo=>`(${tq(a)}\\times ${xo.ptex}${plusT(b)})^2`,
+      tr:x=>[T(qv(qadd(qmul(a,sq(x)),qmul(b,b))),'prio','On calcule d\'abord ce qu\'il y a dans la parenthèse, puis on élève le résultat au carré.'),T(qv(qadd(qmul(a,qmul(x,Q(2))),b)),'prio','Élever au carré, c\'est multiplier le nombre par lui-même.')]}; }
+  else if(tp1===2){ const a=Q(r.pick([2,3,4,5,-2,-3])),b=Q(r.nz(-6,6)),c=Q(r.nz(-9,9)); F={fn:x=>qv(a)*(x+qv(b))+qv(c),rhs:tq(a)+'(x'+plusT(b)+')'+plusT(c),f:x=>qadd(qmul(a,qadd(x,b)),c),sub:xo=>`${tq(a)}\\times(${xo.ptex}${plusT(b)})${plusT(c)}`,
+      tr:x=>[T(qv(qadd(qadd(qmul(a,x),b),c)),'prio','Le facteur $'+tq(a)+'$ multiplie toute la parenthèse : on calcule d\'abord la parenthèse.')]}; }
+  else { const c=Q(r.nz(-9,9)); F={fn:x=>-x*x+qv(c),rhs:'-x^2'+plusT(c),f:x=>qadd(qneg(sq(x)),c),sub:xo=>`-${xo.ptex}^2${plusT(c)}`,
+      tr:x=>[T(qv(qadd(sq(x),c)),'carre','$-x^2=-(x^2)$ : on élève d\'abord au carré, puis on prend l\'opposé.')]}; }
+  return Object.assign(F,{fam:'form',rap:'form',canAnt:false,val:x=>F.fn(x),
+    imgAt(xo){ if(xo.k!=='q') return null; const y=F.f(xo.q); return {ans:SET(ansQ(y,xo.dec)),steps:[`${this.nm}(${xo.tex}) = ${F.sub(xo)}`,`${this.nm}(${xo.tex}) = ${tq(y,xo.dec)}`],traps:[confI(NaN),...F.tr(xo.q)],y}; }});
+}
+
+// =====================================================================
+// 2de : carré, cube, racine, inverse  (forme a·g(x−c)+d)
+// =====================================================================
+function shift(c){ return c.n===0?'x':'x'+plusT(qneg(c)); }
+function famCarre(r,L,t){
+  let a=ONE,c=Z,d=Z; if(L===1){ const u=r.int(0,2); if(u===1)a=Q(r.pick([2,3,-1,-2])); else if(u===2)d=Q(r.nz(-9,9)); }
+  if(L===2){ if(r()<.5){c=Q(r.nz(-4,4));d=Q(r.nz(-9,9));} else {a=Q(r.pick([2,3,-2,4]));d=Q(r.nz(-9,9));} }
+  const core=c.n===0?'x^2':'('+shift(c)+')^2', rhs=(a.n===1?'':a.n===-1?'-':tq(a))+core+plusT(d);
+  const f=x=>qadd(qmul(a,qpow(qsub(x,c),2)),d);
+  return {fam:'carre',rap:'carre',rhs,a,c,d,canAnt:true,single:false,val:x=>qv(a)*Math.pow(x-qv(c),2)+qv(d),
+    imgAt(xo){ if(xo.k!=='q')return null; const x=xo.q,u=qsub(x,c),y=f(x),dec=xo.dec;
+      const st=[`${this.nm}(${xo.tex}) = ${(a.n===1?'':a.n===-1?'-':tq(a)+'\\times ')}${c.n===0?xo.ptex:'('+xo.ptex+plusT(qneg(c))+')'}^2${plusT(d)}`];
+      if(c.n!==0||a.n!==1||d.n!==0) st.push(`${this.nm}(${xo.tex}) = ${(a.n===1?'':a.n===-1?'-':tq(a)+'\\times ')}${tq(qpow(u,2),dec)}${plusT(d)}`);
+      st.push(`${this.nm}(${xo.tex}) = ${tq(y,dec)}`);
+      const traps=[confI(NaN)]; if(negQ(u)) traps.push(T(qv(qadd(qmul(a,qneg(qpow(u,2))),d)),'carre','Le carré d\'un nombre négatif est positif : $(-3)^2=(-3)\\times(-3)=9$.'));
+      traps.push(T(qv(qadd(qmul(a,qmul(Q(2),u)),d)),'carre','$x^2=x\\times x$ : ce n\'est pas $2\\times x$.'));
+      return {ans:SET(ansQ(y,dec)),steps:st,traps,y}; },
+    antK(r,L){ let m; const u=r();
+      if(L===0) m=u<.2?Q(-r.pick([1,4,9,16,25])):u<.27?Z:Q(r.pick([1,4,9,16,25,36,49,64,81,100]));
+      else if(L===1) m=u<.18?Q(-r.int(1,20)):u<.55?Q(r.pick([2,3,5,6,7,8,10,12,18,20,27,50])):Q(r.pick([4,9,16,25,36,49,64,81,100,121]));
+      else m=u<.15?Q(-r.int(1,30)):Q(r.pick([2,3,5,7,8,12,18,20,24,28,32,45,48]));
+      this._m=m; return qadd(qmul(a,m),d); },
+    antAt(k){ const m=qdiv(qsub(k,d),a), core=c.n===0?'x^2':'('+shift(c)+')^2', st=[`${rhs} = ${tq(k)}`];
+      if(a.n!==1||d.n!==0) st.push(`${core} = ${tq(m)}`);
+      if(m.n<0) return {ans:NONE,steps:[...st,`\\text{un carré est toujours positif ou nul : aucune solution}`],noneMsg:'Un carré est toujours positif ou nul : il ne peut pas être égal à '+tq(m)+'.',traps:[]};
+      if(m.n===0){ return {ans:SET(ansQ(c)),steps:[...st,`x = ${tq(c)}`],traps:[confA(NaN)],sol:XQ(c)}; }
+      const s=sqrtQ(m), p=R(c,s.r,s.c), n=R(c,qneg(s.r),s.c);
+      st.push(`${shift(c)} = ${rt(s)} \\ \\text{ ou } \\ ${shift(c)} = -${rt(s).replace(/^-/,'')}`); if(c.n!==0) st.push(`x = ${rt(p)} \\ \\text{ ou } \\ x = ${rt(n)}`);
+      const traps=[T([rv(p)],'oubli','Il y a deux antécédents : pense aussi au nombre négatif ($(-3)^2=9$ aussi) !'),confA(this.val(qv(k))),T([qv(m)/2+qv(c),-qv(m)/2+qv(c)],'rac','$x^2=k$ ne veut pas dire $x=k\\div 2$ : on prend la racine carrée.')];
+      if(c.n!==0) traps.push(T([rv(R(qneg(c),s.r,s.c)),rv(R(qneg(c),qneg(s.r),s.c))],'signe','$(x-\\alpha)^2$ : on ajoute $\\alpha$ à la fin, attention au signe.'));
+      return {ans:SET(VR(n),VR(p)),steps:st,traps}; } };
+}
+function famCube(r,L){
+  let a=ONE,c=Z,d=Z; if(L===1){ if(r()<.5) d=Q(r.nz(-9,9)); else a=Q(r.pick([2,-1])); } if(L===2){ c=Q(r.nz(-3,3)); d=Q(r.nz(-9,9)); }
+  const core=c.n===0?'x^3':'('+shift(c)+')^3', rhs=(a.n===1?'':a.n===-1?'-':tq(a))+core+plusT(d);
+  return {fam:'cube',rap:'cube',rhs,canAnt:true,single:true,val:x=>qv(a)*Math.pow(x-qv(c),3)+qv(d),
+    imgAt(xo){ if(xo.k!=='q')return null; const u=qsub(xo.q,c), y=qadd(qmul(a,qpow(u,3)),d), dec=xo.dec;
+      const st=[`${this.nm}(${xo.tex}) = ${(a.n===1?'':a.n===-1?'-':tq(a)+'\\times ')}${c.n===0?xo.ptex:'('+xo.ptex+plusT(qneg(c))+')'}^3${plusT(d)}`, `${this.nm}(${xo.tex}) = ${tq(y,dec)}`];
+      return {ans:SET(ansQ(y,dec)),steps:st,traps:[confI(NaN),T(qv(qadd(qmul(a,qmul(Q(3),u)),d)),'carre','$x^3=x\\times x\\times x$ : ce n\'est pas $3\\times x$.'),T(qv(qadd(qmul(a,qpow(u,2)),d)),'carre','C\'est un cube (puissance 3), pas un carré.')],y}; },
+    antK(r,L){ const base=L===0?Q(r.nz(-5,5)):L===1?(r()<.6?Q(r.nz(-6,6)):Q(r.pick([1,-1,2,-2]),r.pick([3,2]))):Q(r.nz(-6,6)); this._u=base; return qadd(qmul(a,qpow(base,3)),d); },
+    antAt(k){ const m=qdiv(qsub(k,d),a); const cr=v=>Math.sign(v)*Math.round(Math.pow(Math.abs(v),1/3)*1e6)/1e6;
+      // racine cubique exacte de m (m = cube d'un rationnel par construction)
+      const n=Math.round(Math.sign(m.n)*Math.cbrt(Math.abs(m.n))), dd=Math.round(Math.cbrt(m.d)); const u=Q(n,dd); if(!qeq(qpow(u,3),m)) return null;
+      const x=qadd(u,c), st=[`${rhs} = ${tq(k)}`]; if(a.n!==1||d.n!==0) st.push(`${c.n===0?'x^3':'('+shift(c)+')^3'} = ${tq(m)}`);
+      st.push(`${shift(c)} = ${tq(u)} \\quad \\text{car } ${tp(u)}^3 = ${tq(m)}`); if(c.n!==0) st.push(`x = ${tq(x)}`);
+      return {ans:SET(ansQ(x)),steps:st,traps:[confA(this.val(qv(k))),T(qv(qadd(qneg(u),c)),'signe','Le cube d\'un nombre négatif est négatif : $(-2)^3=-8$.'),T(qv(qadd(qdiv(m,Q(3)),c)),'carre','$x^3=k$ ne veut pas dire $x=k\\div 3$.'),T([qv(qadd(u,c)),qv(qadd(qneg(u),c))],'trop','Un cube n\'a qu\'un seul antécédent (contrairement au carré).')],sol:XQ(x)}; } };
+}
+function famRacine(r,L){
+  let a=ONE,c=Z,d=Z; if(L===1){ const u=r.int(0,2); if(u===1)d=Q(r.nz(-9,9)); if(u===2)a=Q(r.pick([2,3,-1])); } if(L===2){ c=Q(r.nz(-5,5)); d=Q(r.nz(-6,6)); if(r()<.4)a=Q(r.pick([2,3])); }
+  const core='\\sqrt{'+shift(c)+'}', rhs=(a.n===1?'':a.n===-1?'-':tq(a))+core+plusT(d);
+  return {fam:'racine',rap:'racine',rhs,canAnt:true,single:true,val:x=>x-qv(c)<0?NaN:qv(a)*Math.sqrt(x-qv(c))+qv(d),
+    pickX(r,L){ const u=r();
+      if(L===0) return XQ(Q(r.pick([0,1,4,9,16,25,36,49,64,81,100,121,144])));
+      if(L===1) return u<.2?XQ(Q(-r.pick([4,9,16,1]))):u<.5?XQ(Q(r.pick([8,12,18,20,27,50,75,32,2,3,5]))):u<.7?XQ(Q(r.pick([1,4,9,16,25]),r.pick([4,9,25]))):XQ(Q(r.pick([4,9,16,25,36,49,64,81,100])));
+      return u<.15?XQ(qadd(c,Q(-r.int(1,9)))):XQ(qadd(c,Q(r.pick([1,4,9,16,25,8,12,18,20])))); },
+    imgAt(xo){ if(xo.k!=='q')return null; const u=qsub(xo.q,c);
+      const st0=`${this.nm}(${xo.tex}) = ${(a.n===1?'':a.n===-1?'-':tq(a)+'\\times ')}\\sqrt{${c.n===0?xo.tex:xo.ptex+plusT(qneg(c))}}${plusT(d)}`;
+      if(u.n<0) return {ans:NONE,steps:[st0,`${tq(u)} < 0 : \\text{la racine carrée n'existe pas}`],noneMsg:'On ne peut pas calculer la racine carrée d\'un nombre négatif : ce plat est impossible !',traps:[]};
+      const s=sqrtQ(u), y=R(qadd(qmul(a,s.p),d),qmul(a,s.r),s.c);
+      return {ans:SET(VR(y)),steps:[st0,`${this.nm}(${xo.tex}) = ${rt(y)}`],traps:[confI(NaN),T(qv(qadd(qmul(a,qdiv(u,Q(2))),d)),'rac','$\\sqrt{x}$ n\'est pas la moitié de $x$ : c\'est le nombre positif dont le carré vaut $x$.'),T(qv(qadd(qmul(a,qpow(u,2)),d)),'rac','Tu as élevé au carré : ici on prend la racine carrée.')],y:s.c===1?qadd(qmul(a,s.r),d):null}; },
+    antK(r,L){ const u=r(); let m; if(L===0) m=u<.2?Q(-r.int(1,6)):Q(r.int(0,12)); else if(L===1) m=u<.2?Q(-r.int(1,9)):u<.5?Q(r.pick([1,2,3,5]),r.pick([2,3])):Q(r.int(0,15)); else m=u<.2?Q(-r.int(1,9)):Q(r.int(0,9));
+      return qadd(qmul(a,m),d); },
+    antAt(k){ const m=qdiv(qsub(k,d),a), st=[`${rhs} = ${tq(k)}`]; if(a.n!==1||d.n!==0) st.push(`${core} = ${tq(m)}`);
+      if(m.n<0) return {ans:NONE,steps:[...st,`\\text{une racine carrée est toujours positive ou nulle : aucune solution}`],noneMsg:'Une racine carrée est toujours positive ou nulle : elle ne peut pas valoir '+tq(m)+'.',traps:[]};
+      const x=qadd(qpow(m,2),c); st.push(`${shift(c)} = ${tp(m)}^2 = ${tq(qpow(m,2))}`); if(c.n!==0) st.push(`x = ${tq(x)}`);
+      const sm=sqrtQ(m); return {ans:SET(ansQ(x)),steps:st,traps:[confA(this.val(qv(k))),T(rv(R(qadd(sm.p,c),sm.r,sm.c)),'rac','Si $\\sqrt{x}=m$, alors $x=m^2$ : on élève au carré (on ne reprend pas la racine).'),T(qv(qadd(qmul(Q(2),m),c)),'rac','Si $\\sqrt{x}=m$, alors $x=m\\times m$, pas $2\\times m$.')],sol:XQ(x)}; } };
+}
+function famInv(r,L){
+  let a=ONE,c=Z,d=Z; if(L===1){ const u=r.int(0,2); if(u===1)a=Q(r.pick([2,3,5,-2,-4])); if(u===2)d=Q(r.nz(-5,5)); } if(L===2){ c=Q(r.nz(-4,4)); a=Q(r.pick([1,2,3,-1,-2])); if(r()<.5)d=Q(r.nz(-4,4)); }
+  const rhs=(c.n===0?'\\dfrac{'+tq(a)+'}{x}':'\\dfrac{'+tq(a)+'}{'+shift(c)+'}')+plusT(d);
+  return {fam:'inv',rap:'inv',rhs,canAnt:true,single:true,val:x=>x===qv(c)?NaN:qv(a)/(x-qv(c))+qv(d),
+    pickX(r,L){ const u=r(); if(L===0) return XQ(Q(r.nz(-10,10)));
+      if(L===1) return u<.15?XQ(c):u<.45?XQ(Q(r.pick([1,-1,3,-3]),r.pick([2,4,5])),true):u<.7?XQ(Q(r.pick([1,2,-1,-2,3]),r.pick([3,5,7]))):XQ(Q(r.nz(-10,10)));
+      return u<.15?XQ(c):XQ(qadd(c,r()<.5?Q(r.nz(-6,6)):Q(r.pick([1,-1,2,-3]),r.pick([3,4,5])))); },
+    imgAt(xo){ if(xo.k!=='q')return null; const u=qsub(xo.q,c);
+      const st0=`${this.nm}(${xo.tex}) = \\dfrac{${tq(a)}}{${c.n===0?xo.tex:xo.ptex+plusT(qneg(c))}}${plusT(d)}`;
+      if(u.n===0) return {ans:NONE,steps:[st0,`\\text{division par } 0 \\text{ impossible}`],noneMsg:'On ne peut pas diviser par 0 : ce plat est impossible !',traps:[]};
+      const y=qadd(qdiv(a,u),d); return {ans:SET(ansQ(y,xo.dec)),steps:[st0,`${this.nm}(${xo.tex}) = ${tq(y,xo.dec)}`],traps:[confI(NaN),T(qv(qadd(qmul(a,qneg(u)),d)),'inv','L\'inverse de $x$ est $\\dfrac{1}{x}$, pas son opposé $-x$.'),T(qv(qadd(qmul(a,u),d)),'inv','On divise par l\'ingrédient : $\\dfrac{1}{x}$, pas $x$.')],y}; },
+    antK(r,L){ const u=r(); if(u<.17) return d; if(L===0) return Q(r.pick([1,2,3,4,5,-1,-2,-4,10]),r.pick([1,1,2,4])); return qadd(d,Q(r.pick([1,2,3,-1,-3,5]),r.pick([1,2,3,4]))); },
+    antAt(k){ const m=qsub(k,d), st=[`${rhs} = ${tq(k)}`]; if(d.n!==0) st.push(`${c.n===0?'\\dfrac{'+tq(a)+'}{x}':'\\dfrac{'+tq(a)+'}{'+shift(c)+'}'} = ${tq(m)}`);
+      if(m.n===0) return {ans:NONE,steps:[...st,`\\text{un quotient } \\tfrac{${tq(a)}}{\\dots} \\text{ n'est jamais nul}`],noneMsg:'Un quotient dont le numérateur n\'est pas nul ne vaut jamais 0 : aucun ingrédient ne donne ce plat.',traps:[]};
+      const x=qadd(qdiv(a,m),c); st.push(`${shift(c)} = \\dfrac{${tq(a)}}{${tq(m)}}`); st.push(`x = ${tq(x)}`);
+      return {ans:SET(ansQ(x)),steps:st,traps:[confA(this.val(qv(k))),T(qv(qadd(qdiv(m,a),c)),'div','Si $\\dfrac{a}{x}=m$, alors $x=\\dfrac{a}{m}$ (et pas $\\dfrac{m}{a}$).'),T(qv(qadd(qneg(qdiv(a,m)),c)),'inv','L\'inverse n\'est pas l\'opposé : attention au signe.')],sol:XQ(x)}; } };
+}
+
+// =====================================================================
+// 1re : second degré (formes développée, canonique, factorisée)
+// =====================================================================
+function fam2(r,L,form){
+  let a,al,be,x1,x2;
+  if(form==='fact'){ a=Q(L===0?r.pick([1,1,2,-1]):r.pick([1,2,3,-1,-2])); x1=Q(r.int(-6,6)); do x2=Q(r.int(-7,7)); while(qeq(x1,x2)); if(L===2&&r()<.5) x2=Q(r.pick([1,-1,5,-5,7]),r.pick([2,3])); al=qdiv(qadd(x1,x2),Q(2)); be=qmul(qneg(a),qpow(qdiv(qsub(x2,x1),Q(2)),2)); }
+  else { a=Q(L===0?r.pick([1,1,2,-1]):r.pick([1,2,3,-1,-2,-3])); al=Q(r.nz(-5,5)); be=Q(r.nz(-9,9)); }
+  const b=qmul(Q(-2),qmul(a,al)), c=qadd(qmul(a,qpow(al,2)),be);
+  const aT=a.n===1&&a.d===1?'':a.n===-1&&a.d===1?'-':tq(a);
+  const dev=aT+'x^2'+(b.n===0?'':(b.n<0?' - ':' + ')+(Math.abs(b.n)===1&&b.d===1?'':tq(Q(Math.abs(b.n),b.d)))+'x')+plusT(c);
+  const can=aT+'('+shift(al)+')^2'+plusT(be);
+  const fct=form!=='fact'?[]:[x1,x2].sort((u,v)=>(u.n===0?-1:0)-(v.n===0?-1:0)).map(z=>z.n===0?'x':'('+shift(z)+')'); const fact=form==='fact'?aT+fct.join(''):null;
+  const rhs=form==='dev'?dev:form==='can'?can:fact;
+  const f=x=>qadd(qmul(a,qpow(qsub(x,al),2)),be);
+  const F={fam:form,rap:form==='dev'?'delta':form,rhs,a,b,c,al,be,x1,x2,canAnt:true,single:false,val:x=>qv(a)*Math.pow(x-qv(al),2)+qv(be),
+    imgAt(xo){ if(xo.k!=='q')return null; const x=xo.q, y=f(x), dec=xo.dec, P=xo.ptex; let s1,tr=[confI(NaN)];
+      if(form==='dev'){ s1=`${a.n===1&&a.d===1?'':tq(a)+'\\times '}${P}^2 ${b.n<0?'-':'+'} ${tq(Q(Math.abs(b.n),b.d))}\\times ${P}${plusT(c)}`; if(b.n===0) s1=`${a.n===1?'':tq(a)+'\\times '}${P}^2${plusT(c)}`;
+        if(negQ(x)) tr.push(T(qv(qadd(qadd(qmul(a,qneg(qpow(x,2))),qmul(b,x)),c)),'carre','Le carré d\'un nombre négatif est positif : $(-3)^2=9$.'));
+        tr.push(T(qv(qadd(qadd(qpow(qmul(a,x),2),qmul(b,x)),c)),'prio','$ax^2=a\\times x^2$ : le carré ne porte que sur $x$, pas sur $a\\times x$.')); }
+      else if(form==='can'){ s1=`${a.n===1&&a.d===1?'':tq(a)+'\\times '}(${P}${plusT(qneg(al))})^2${plusT(be)}`; tr.push(T(qv(qadd(qmul(a,qpow(qadd(x,al),2)),be)),'signe','$(x-\\alpha)^2$ : attention au signe dans la parenthèse.'),T(qv(qadd(qpow(qmul(a,qsub(x,al)),2),be)),'prio','Le carré porte seulement sur la parenthèse, pas sur le coefficient $a$.')); }
+      else { s1=`${a.n===1&&a.d===1?'':tq(a)+'\\times '}(${P}${plusT(qneg(x1))})(${P}${plusT(qneg(x2))})`; tr.push(T(qv(qmul(a,qmul(qadd(x,x1),qadd(x,x2)))),'signe','Dans $(x-x_1)$, on soustrait $x_1$ : attention au signe.')); }
+      return {ans:SET(ansQ(y,dec)),steps:[`${this.nm}(${xo.tex}) = ${s1}`,`${this.nm}(${xo.tex}) = ${tq(y,dec)}`],traps:tr,y}; },
+    antK(r,L){ // choisit k selon la forme
+      if(form==='fact') return Z;
+      if(form==='can'){ const u=r(); let m; if(L===0) m=u<.2?Q(-r.int(1,9)):u<.3?Z:Q(r.pick([1,4,9,16,25])); else if(L===1) m=u<.2?Q(-r.int(1,9)):u<.3?Z:Q(r.pick([1,4,9,16,25,36])); else m=u<.15?Q(-r.int(1,9)):Q(r.pick([2,3,5,7,8,12,18])); return qadd(qmul(a,m),be); }
+      return 'delta'; },
+    antAt(k){
+      if(form==='fact'&&k.n===0){ return {ans:SET(ansQ(x1),ansQ(x2)),steps:[`${fact} = 0`,`${shift(x1)} = 0 \\ \\text{ ou } \\ ${shift(x2)} = 0 \\quad \\text{(produit nul)}`,`x = ${tq(x1)} \\ \\text{ ou } \\ x = ${tq(x2)}`],traps:[T([qv(qneg(x1)),qv(qneg(x2))],'signe','$x - 3 = 0$ donne $x = 3$ : attention au signe !'),confA(NaN)]}; }
+      if(form==='can'||form==='fact'){ const m=qdiv(qsub(k,be),a), st=[`${can} = ${tq(k)}`,`(${shift(al)})^2 = ${tq(m)}`];
+        if(m.n<0) return {ans:NONE,steps:[...st,`\\text{un carré est positif ou nul : aucune solution}`],noneMsg:'Après calcul, un carré devrait valoir '+tq(m)+' : c\'est impossible, un carré est toujours positif ou nul.',traps:[]};
+        if(m.n===0) return {ans:SET(ansQ(al)),steps:[...st,`x = ${tq(al)}`],traps:[T(qv(qneg(al)),'signe','$(x-\\alpha)^2=0$ donne $x=\\alpha$ : attention au signe.')],sol:XQ(al)};
+        const s=sqrtQ(m), p=R(al,s.r,s.c), n=R(al,qneg(s.r),s.c);
+        st.push(`${shift(al)} = ${rt(s)} \\ \\text{ ou } \\ ${shift(al)} = -${rt(s).replace(/^-/,'')}`,`x = ${rt(n)} \\ \\text{ ou } \\ x = ${rt(p)}`);
+        return {ans:SET(VR(n),VR(p)),steps:st,traps:[T([rv(R(qneg(al),s.r,s.c)),rv(R(qneg(al),qneg(s.r),s.c))],'signe','$x-\\alpha=\\pm\\sqrt{m}$ donne $x=\\alpha\\pm\\sqrt{m}$ : attention au signe de $\\alpha$.'),T([rv(p)],'oubli','Il y a deux antécédents : $+\\sqrt{m}$ et $-\\sqrt{m}$.'),confA(this.val(qv(k)))]};
+      }
+      // développée : méthode du discriminant ; k fourni
+      const C=qsub(c,k), D=qsub(qmul(b,b),qmul(Q(4),qmul(a,C)));
+      const st=[`${dev} = ${tq(k)}`,`${aT}x^2${b.n===0?'':(b.n<0?' - ':' + ')+(Math.abs(b.n)===1?'':Math.abs(b.n))+'x'}${plusT(C)} = 0`,`\\Delta = ${tp(b)}^2 - 4\\times ${tp(a)}\\times ${tp(C)} = ${tq(D)}`];
+      if(D.n<0) return {ans:NONE,steps:[...st,`\\Delta < 0 : \\text{aucune solution}`],noneMsg:'Calcule $\\Delta$ : il est négatif, donc l\'équation n\'a pas de solution.',traps:[],calc:true};
+      const two=qmul(Q(2),a);
+      if(D.n===0){ const x0=qdiv(qneg(b),two); return {ans:SET(ansQ(x0)),steps:[...st,`\\Delta = 0 : x = \\dfrac{-b}{2a} = ${tq(x0)}`],traps:[T(qv(qneg(x0)),'signe','$x=\\dfrac{-b}{2a}$ : attention au signe de $-b$.')],sol:XQ(x0),calc:true}; }
+      const s=sqrtQ(D), r1=R(qdiv(qneg(b),two),qdiv(qneg(s.r),two),s.c), r2=R(qdiv(qneg(b),two),qdiv(s.r,two),s.c);
+      st.push(`x_1 = \\dfrac{${tq(qneg(b))} - \\sqrt{${tq(D)}}}{${tq(two)}} = ${rt(r1)} \\qquad x_2 = \\dfrac{${tq(qneg(b))} + \\sqrt{${tq(D)}}}{${tq(two)}} = ${rt(r2)}`);
+      const traps=[T([-rv(r1),-rv(r2)],'signe','$x=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ : attention au signe de $-b$.'),T([rv(r2)],'oubli','$\\Delta>0$ : il y a deux solutions.'),T([rv(r1)],'oubli','$\\Delta>0$ : il y a deux solutions.')];
+      const D0=qsub(qmul(b,b),qmul(Q(4),qmul(a,c))); if(D0.n>0&&k.n!==0){ const s0=sqrtQ(D0); traps.push(T([rv(R(qdiv(qneg(b),two),qdiv(qneg(s0.r),two),s0.c)),rv(R(qdiv(qneg(b),two),qdiv(s0.r,two),s0.c))],'trans','Tu as résolu $f(x)=0$ : il faut d\'abord écrire $f(x)-'+tq(k)+'=0$ (tout passer du même côté).')); }
+      return {ans:SET(VR(r1),VR(r2)),steps:st,traps,calc:true}; },
+  };
+  return F;
+}
+// pour la forme développée : k choisi pour que f(x)=k ait des solutions « propres »
+function deltaK(F,r,L){
+  const a=F.a,b=F.b,c=F.c, u=r();
+  // racines voulues : g(x)=a(x-r1)(x-r2) ; C=a·r1·r2 et -a(r1+r2)=b imposé → r1+r2=-b/a
+  const S=qdiv(qneg(b),a);
+  if(u<.18&&L>0){ // Δ<0 : k du « mauvais côté » du sommet
+    const be=qsub(c,qdiv(qmul(b,b),qmul(Q(4),a))); return qsub(be,qmul(Q(Math.sign(a.n)),Q(r.int(1,9)))); }
+  if(L===2&&u<.6){ const q=r.pick([2,3,5,6,7]); // racines S/2 ± √q' (q' = q·d²) : produit = S²/4 − q
+    const P=qsub(qdiv(qmul(S,S),Q(4)),Q(q)); return qsub(c,qmul(a,P)); }
+  // racines entières ou rationnelles : r1 + r2 = S
+  for(let i=0;i<40;i++){ const r1=Q(r.int(-6,6)), r2=qsub(S,r1); if(L===0&&r2.d!==1) continue; if(qeq(r1,r2)&&r()<.7) continue; const P=qmul(r1,r2); return qsub(c,qmul(a,P)); }
+  return c;
+}
+
+// =====================================================================
+// Terminale : exponentielle et logarithme
+// =====================================================================
+function famExp(r,L){
+  let a=ONE,b=Z,c=ONE,d=Z;
+  if(L===0){ const u=r.int(0,2); if(u===1)d=Q(r.nz(-5,5)); if(u===2)c=Q(r.pick([2,3,5])); }
+  else if(L===1){ const u=r.int(0,2); if(u===0)a=Q(r.pick([2,3,-1])); if(u===1){a=Q(r.pick([1,2]));b=Q(r.nz(-3,3));} if(u===2){c=Q(r.pick([2,3,-2]));d=Q(r.nz(-6,6));} }
+  else { a=Q(r.pick([2,-1,3,-2])); if(r()<.5){c=Q(r.pick([2,3]));d=Q(r.nz(-6,6));} else b=Q(r.nz(-2,2)); }
+  const ex=(a.n===1&&a.d===1?'x':a.n===-1?'-x':tq(a)+'x')+plusT(b);
+  const rhs=(c.n===1?'':c.n===-1?'-':tq(c))+'e^{'+ex+'}'+plusT(d);
+  return {fam:'expo',rap:'expo',rhs,a,b,c,d,canAnt:true,single:true,val:x=>qv(c)*Math.exp(qv(a)*x+qv(b))+qv(d),
+    pickX(r,L){ if(b.n===0&&r()<.75) return XL(Q(r.pick([2,3,4,5,10]))); if(b.n!==0&&r()<.5) return XQ(qdiv(qneg(b),a)); return XQ(Q(r.int(-2,3))); },
+    imgAt(xo){ let inner, st0=`${this.nm}(${xo.tex}) = ${c.n===1?'':tq(c)+'\\,'}e^{${a.n===1?'':a.n===-1?'-':tq(a)}${xo.k==='q'&&!negQ(xo.q)?xo.tex:'\\left('+xo.tex+'\\right)'}${plusT(b)}}${plusT(d)}`, y;
+      if(xo.k==='ln'&&b.n===0){ if(a.d!==1) return null; const p=qpow(xo.m,Math.abs(a.n)), pm=a.n<0?qdiv(ONE,p):p; y=qadd(qmul(c,pm),d);
+        const st=[st0,`e^{${a.n===1?'':tq(a)}\\ln ${xo.m.d===1?xo.m.n:'('+tq(xo.m)+')'}} = ${tq(pm)} \\quad (e^{\\ln m} = m)`,`${this.nm}(${xo.tex}) = ${tq(y)}`];
+        return {ans:SET(ansQ(y)),steps:st,traps:[confI(NaN),T(qv(qadd(qmul(c,qmul(a,xo.m)),d)),'expln','$e^{\\ln m}=m$ : l\'exponentielle et le logarithme « s\'annulent ».'),T(qv(qadd(qmul(c,Q(Math.round(1000*Math.log(qv(xo.m))),1000)),d)),'expln','Ne calcule pas $\\ln m$ à part : utilise $e^{\\ln m}=m$.')],y}; }
+      if(xo.k==='q'){ const e=qadd(qmul(a,xo.q),b); const ev=e.n===0?ONE:null;
+        if(ev){ y=qadd(c,d); return {ans:SET(ansQ(y)),steps:[st0,`e^{0} = 1`,`${this.nm}(${xo.tex}) = ${tq(y)}`],traps:[confI(NaN),T(qv(d),'expln','$e^0=1$ (et non $0$).')],y}; }
+        const ce=(c.n===1?'':c.n===-1?'-':tq(c))+'e^{'+tq(e)+'}', val=qv(c)*Math.exp(qv(e))+qv(d), inp=(c.n===1?'':iq(c)+'*')+'e^('+iq(e)+')'+(d.n===0?'':(d.n<0?'':'+')+iq(d));
+        return {ans:SET(VX(val,ce+plusT(d),inp)),steps:[st0,`${this.nm}(${xo.tex}) = ${ce}${plusT(d)}`],traps:[confI(NaN),T(qv(qadd(qmul(c,e),d)),'expln','Il faut garder l\'exponentielle : $e^{'+tq(e)+'}$ est déjà une valeur exacte.')]}; }
+      return null; },
+    antK(r,L){ const u=r(); if(u<.18) return qadd(qmul(c,Q(-r.int(0,4))),d); return qadd(qmul(c,Q(r.pick([1,2,3,4,5,6,7,10]))),d); },
+    antAt(k){ const m=qdiv(qsub(k,d),c), st=[`${rhs} = ${tq(k)}`]; if(c.n!==1||d.n!==0) st.push(`e^{${ex}} = ${tq(m)}`);
+      if(m.n<=0) return {ans:NONE,steps:[...st,`e^{\\dots} > 0 \\text{ toujours : aucune solution}`],noneMsg:'Une exponentielle est toujours strictement positive : elle ne peut pas valoir '+tq(m)+'.',traps:[]};
+      const L1=m.n===m.d?'0':lnT(m); st.push(`${ex} = ${L1}`);
+      let tex,inp,v=(Math.log(qv(m))-qv(b))/qv(a);
+      const num=(m.n===m.d?'':lnT(m))+(b.n===0?'':(m.n===m.d?tq(qneg(b)):plusT(qneg(b)))), numI=(m.n===m.d?'0':'ln('+iq(m)+')')+(b.n===0?'':(b.n>0?'-':'+')+iq(Q(Math.abs(b.n),b.d)));
+      if(a.n===1&&a.d===1){ tex=num||'0'; inp=numI; } else if(a.n===-1&&a.d===1){ tex='-\\left('+(num||'0')+'\\right)'; inp='-('+numI+')'; } else { tex='\\dfrac{'+(num||'0')+'}{'+tq(a)+'}'; inp='('+numI+')/('+iq(a)+')'; }
+      if(m.n===m.d&&b.n===0){ tex='0'; inp='0'; }
+      st.push(`x = ${tex}`);
+      const sol=(a.n===1&&b.n===0)?XL(m):null;
+      return {ans:SET(VX(v,tex,inp)),steps:st,traps:[confA(this.val(qv(k))),T((Math.exp(qv(m))-qv(b))/qv(a),'expln','Si $e^{x}=m$, alors $x=\\ln m$ (et non $e^m$).'),T((Math.log(qv(m))+qv(b))/qv(a),'signe','Attention au signe en isolant $x$.')],sol}; } };
+}
+function famLog(r,L){
+  let a=ONE,b=Z,c=ONE,d=Z;
+  if(L===0){ const u=r.int(0,2); if(u===1)d=Q(r.nz(-5,5)); if(u===2)c=Q(r.pick([2,3])); }
+  else if(L===1){ const u=r.int(0,2); if(u===0){a=Q(r.pick([2,3]));b=Q(r.nz(-4,4));} if(u===1){c=Q(r.pick([2,3,-1]));d=Q(r.nz(-5,5));} if(u===2)a=Q(r.pick([2,4])); }
+  else { a=Q(r.pick([2,3,-1])); b=Q(r.nz(-4,4)); if(r()<.5){c=Q(r.pick([2,3]));d=Q(r.nz(-5,5));} }
+  const ins=(a.n===1?'x':a.n===-1?'-x':tq(a)+'x')+plusT(b);
+  const rhs=(c.n===1?'':c.n===-1?'-':tq(c))+'\\ln'+(a.n===1&&b.n===0?' x':'('+ins+')')+plusT(d);
+  return {fam:'log',rap:'log',rhs,a,b,c,d,canAnt:true,single:true,val:x=>{const u=qv(a)*x+qv(b);return u>0?qv(c)*Math.log(u)+qv(d):NaN;},
+    pickX(r,L){ const u=r(); if(a.n===1&&b.n===0){ if(L>0&&u<.15) return XQ(Q(-r.int(1,5))); if(u<.25) return XQ(ONE); return XE(Q(r.pick([1,2,3,-1,-2,4]))); }
+      if(u<.2) return XQ(qdiv(qsub(Q(-r.int(0,4)),b),a)); // hors domaine
+      if(u<.45) return XQ(qdiv(qsub(ONE,b),a)); return XQ(qdiv(qsub(Q(r.pick([2,3,5,4])),b),a)); },
+    imgAt(xo){ let st0, y;
+      if(xo.k==='e'&&a.n===1&&b.n===0){ y=qadd(qmul(c,xo.n),d); st0=`${this.nm}(${xo.tex}) = ${c.n===1?'':tq(c)+'\\,'}\\ln\\left(${xo.tex}\\right)${plusT(d)}`;
+        return {ans:SET(ansQ(y)),steps:[st0,`\\ln\\left(${xo.tex}\\right) = ${tq(xo.n)} \\quad (\\ln(e^n)=n)`,`${this.nm}(${xo.tex}) = ${tq(y)}`],traps:[confI(NaN),T(qv(qadd(qmul(c,Q(Math.round(Math.exp(qv(xo.n))*1000),1000)),d)),'expln','$\\ln(e^n)=n$ : le logarithme « annule » l\'exponentielle.')],y}; }
+      if(xo.k!=='q') return null; const u=qadd(qmul(a,xo.q),b);
+      st0=`${this.nm}(${xo.tex}) = ${c.n===1?'':tq(c)+'\\,'}\\ln(${a.n===1&&b.n===0?xo.tex:(a.n===1?'':tq(a)+'\\times ')+xo.ptex+plusT(b)})${plusT(d)}`;
+      if(u.n<=0) return {ans:NONE,steps:[st0,`\\ln(${tq(u)}) \\text{ n'existe pas (il faut un nombre strictement positif)}`],noneMsg:'Le logarithme n\'existe que pour un nombre strictement positif : ce plat est impossible !',traps:[]};
+      if(u.n===u.d){ y=d; return {ans:SET(ansQ(y)),steps:[st0,`\\ln 1 = 0`,`${this.nm}(${xo.tex}) = ${tq(y)}`],traps:[confI(NaN),T(qv(qadd(c,d)),'expln','$\\ln 1 = 0$ (c\'est $\\ln e$ qui vaut 1).')],y}; }
+      const tex=(c.n===1?'':c.n===-1?'-':tq(c))+lnT(u)+plusT(d), inp=(c.n===1?'':iq(c)+'*')+'ln('+iq(u)+')'+(d.n===0?'':(d.n<0?'':'+')+iq(d));
+      return {ans:SET(VX(qv(c)*Math.log(qv(u))+qv(d),tex,inp)),steps:[st0,`${this.nm}(${xo.tex}) = ${tex}`],traps:[confI(NaN),T(qv(c)*Math.exp(qv(u))+qv(d),'expln','Ici c\'est un logarithme, pas une exponentielle.')]}; },
+    antK(r,L){ return qadd(qmul(c,Q(r.pick([0,1,2,3,-1,-2,4]))),d); },
+    antAt(k){ const m=qdiv(qsub(k,d),c), st=[`${rhs} = ${tq(k)}`]; if(c.n!==1||d.n!==0) st.push(`\\ln${a.n===1&&b.n===0?' x':'('+ins+')'} = ${tq(m)}`);
+      const em=m.n===0?'1':(m.d===1&&m.n===1?'e':'e^{'+tq(m)+'}'), emI=m.n===0?'1':'e^('+iq(m)+')';
+      st.push(`${ins} = ${em}`);
+      let tex,inp; if(a.n===1&&b.n===0){tex=em;inp=emI;} else { const num=m.n===0?tq(qsub(ONE,b)):em+plusT(qneg(b)), numI=m.n===0?iq(qsub(ONE,b)):emI+(b.n>0?'-':'+')+iq(Q(Math.abs(b.n),b.d)); if(a.n===1){tex=num;inp=numI;} else {tex='\\dfrac{'+num+'}{'+tq(a)+'}';inp='('+numI+')/('+iq(a)+')';} }
+      if(!(a.n===1&&b.n===0)) st.push(`x = ${tex}`);
+      const v=(Math.exp(qv(m))-qv(b))/qv(a);
+      return {ans:SET(VX(v,tex,inp)),steps:st,traps:[confA(this.val(qv(k))),T((Math.log(Math.abs(qv(m))||1)-qv(b))/qv(a),'expln','Si $\\ln x=m$, alors $x=e^m$ (et non $\\ln m$).'),T(Math.exp(qv(m))*qv(a)+qv(b),'div','Pour isoler $x$, on enlève $b$ puis on divise par $a$.')],sol:(a.n===1&&b.n===0)?XE(m):null}; } };
+}
+// images « Chef·fe étoilé·e » : x·e^x, ln(x)/x, x·ln x
+function famSpe(r){ const t=r.int(0,2);
+  const F={fam:'spe',rap:t===0?'expo':'log',canAnt:false,single:false};
+  if(t===0){ F.rhs='x\\,e^{x}'; F.val=x=>x*Math.exp(x); F.pickX=r=>XL(Q(r.pick([2,3,5])));
+    F.imgAt=function(xo){ if(xo.k!=='ln')return null; const m=xo.m; return {ans:SET(VX(qv(m)*Math.log(qv(m)),tq(m)+'\\ln '+m.n,m.n+'*ln('+m.n+')')),steps:[`${this.nm}(${xo.tex}) = ${xo.tex}\\times e^{${xo.tex}} = ${xo.tex}\\times ${tq(m)} = ${tq(m)}\\ln ${m.n}`],traps:[confI(NaN),T(qv(m),'expln','N\'oublie pas le facteur $x$ devant $e^x$.')]}; }; }
+  else if(t===1){ F.rhs='\\dfrac{\\ln x}{x}'; F.val=x=>Math.log(x)/x; F.pickX=r=>XE(Q(r.pick([1,2,3])));
+    F.imgAt=function(xo){ if(xo.k!=='e')return null; const n=xo.n; return {ans:SET(VX(qv(n)/Math.exp(qv(n)),'\\dfrac{'+tq(n)+'}{'+eT(n)+'}',n.n+'/e^('+n.n+')')),steps:[`${this.nm}(${xo.tex}) = \\dfrac{\\ln(${xo.tex})}{${xo.tex}} = \\dfrac{${tq(n)}}{${eT(n)}}`],traps:[confI(NaN),T(qv(n),'prio','N\'oublie pas de diviser par $x$.')]}; }; }
+  else { F.rhs='x\\ln x'; F.val=x=>x*Math.log(x); F.pickX=r=>XE(Q(r.pick([1,2,3,-1])));
+    F.imgAt=function(xo){ if(xo.k!=='e')return null; const n=xo.n; return {ans:SET(VX(qv(n)*Math.exp(qv(n)),(n.n===1?'':tq(n))+eT(n),n.n+'*e^('+n.n+')')),steps:[`${this.nm}(${xo.tex}) = ${xo.tex}\\times\\ln(${xo.tex}) = ${(n.n===1?'':tq(n))+eT(n)}`],traps:[confI(NaN),T(qv(n),'prio','N\'oublie pas le facteur $x$.')]}; }; }
+  return F;
+}
+
+// =====================================================================
+// fabrication des questions
+// =====================================================================
+const BASE={ '3e':[45,60], '2de':[55,70], '1re':[60,100], 'Tle':[65,85] }; // secondes : image, antécédent (×1,4 / ×1,1 / ×0,85 selon niveau)
+const LVF=[1.4,1.1,0.85];
+function imgQ(F,r,L,cl,xo){
+  for(let i=0;i<30;i++){ const x=xo||(F.pickX?F.pickX(r,L):pickQ(r,L)); const R0=F.imgAt(x); if(!R0) continue;
+    return mk({type:'img',F,x,ans:R0.ans,steps:R0.steps,traps:R0.traps,noneMsg:R0.noneMsg,rap:F.rap,y:R0.y,time:BASE[cl][0]*LVF[L]}); }
+  return null;
+}
+function antQ(F,r,L,cl,kk){
+  for(let i=0;i<40;i++){ let k=kk!==undefined?kk:F.antK(r,L); if(k==='delta') k=deltaK(F,r,L); const R0=F.antAt(k); if(!R0) continue;
+    return mk({type:'ant',F,k,ans:R0.ans,steps:R0.steps,traps:R0.traps,noneMsg:R0.noneMsg,rap:F.rap,sol:R0.sol,calc:!!R0.calc,time:BASE[cl][1]*LVF[L]*(R0.calc?1.3:1)}); }
+  return null;
+}
+// question approchée (Terminale, calculatrice)
+function approxQ(F,r,L){
+  if(F.fam==='expo'){ if(r()<.5){ const x=Q(r.pick([3,7,13,-9,15,21]),10); const v=F.val(qv(x)); if(!isFinite(v)||Math.abs(v)<0.5||Math.abs(v)>500) return null;
+      return mk({type:'img',F,x:XQ(x,true),approx:true,calc:true,ans:SET(VX(v,M.decTex(Math.round(v*100)/100),String(Math.round(v*100)/100))),steps:[`${F.nm}(x) = ${F.rhs}`,`${F.nm}(${M.decTex(qv(x))}) \\approx ${M.decTex(Math.round(v*100)/100)} \\quad \\text{(à la calculatrice, arrondi au centième)}`],traps:[],rap:'expo',time:90}); }
+    const m=Q(r.pick([2,3,5,6,7,11,13])); const q=antQ(F,r,L,'Tle',qadd(qmul(F.c,m),F.d)); if(!q||q.ans.none) return null; q.approx=true; q.calc=true; const v=q.ans.set[0].v;
+    q.ans=SET(VX(v,M.decTex(Math.round(v*100)/100),String(Math.round(v*100)/100))); q.steps.push(`x \\approx ${M.decTex(Math.round(v*100)/100)}`); q.time=95; return q; }
+  if(F.fam==='log'){ const q=antQ(F,r,L,'Tle',qadd(qmul(F.c,Q(r.pick([1,2,3]),2)),F.d)); if(!q) return null; q.approx=true; q.calc=true; const v=q.ans.set[0].v;
+    q.ans=SET(VX(v,M.decTex(Math.round(v*100)/100),String(Math.round(v*100)/100))); q.steps.push(`x \\approx ${M.decTex(Math.round(v*100)/100)}`); q.time=95; return q; }
+  return null;
+}
+// recette perdue (Chef·fe étoilé·e) : retrouver les coefficients
+function recetteQ(cl,r){
+  if(cl==='3e'){ let a,b; do{a=Q(r.nz(-6,6));b=Q(r.nz(-9,9));}while(Math.abs(a.n)===1);
+    const x1=Q(r.int(-4,1)), x2=qadd(x1,Q(r.int(2,5))), y1=qadd(qmul(a,x1),b), y2=qadd(qmul(a,x2),b);
+    return {type:'recette',cl,given:`f(${tq(x1)}) = ${tq(y1)} \\quad\\text{et}\\quad f(${tq(x2)}) = ${tq(y2)}`,form:'f(x) = ax + b',
+      parts:[mk({ask:'a',ans:SET(ansQ(a)),steps:[`a = \\dfrac{f(${tq(x2)}) - f(${tq(x1)})}{${tq(x2)} - ${tp(x1)}} = \\dfrac{${tq(qsub(y2,y1))}}{${tq(qsub(x2,x1))}} = ${tq(a)}`],traps:[T(qv(qdiv(qsub(x2,x1),qsub(y2,y1))),'div','$a=\\dfrac{\\text{écart des images}}{\\text{écart des antécédents}}$ (pas l\'inverse).')],rap:'aff'}),
+             mk({ask:'b',ans:SET(ansQ(b)),steps:[`b = f(${tq(x1)}) - a\\times ${tp(x1)} = ${tq(y1)} - ${tp(qmul(a,x1))} = ${tq(b)}`],traps:[T(qv(qadd(y1,qmul(a,x1))),'signe','$b=f(x_1)-a\\times x_1$ : attention au signe.')],rap:'aff'})]}; }
+  if(cl==='2de'){ if(r()<.5){ const a=Q(r.pick([2,3,-2,5,-3])), x0=Q(r.pick([2,3,-2,4])), y0=qmul(a,qpow(x0,2));
+      return {type:'recette',cl,given:`f(${tq(x0)}) = ${tq(y0)}`,form:'f(x) = ax^2',parts:[mk({ask:'a',ans:SET(ansQ(a)),steps:[`a\\times ${tp(x0)}^2 = ${tq(y0)} \\iff a = \\dfrac{${tq(y0)}}{${tq(qpow(x0,2))}} = ${tq(a)}`],traps:[T(qv(qdiv(y0,qmul(Q(2),x0))),'carre','$'+tp(x0)+'^2 = '+tq(qpow(x0,2))+'$ (et non $2\\times'+tp(x0)+'$).')],rap:'carre'})]}; }
+    const kk=Q(r.pick([2,3,4,6,-6,-4,12])), x0=Q(r.pick([2,3,-2,4,-3])), y0=qdiv(kk,x0);
+    return {type:'recette',cl,given:`f(${tq(x0)}) = ${tq(y0)}`,form:'f(x) = \\dfrac{k}{x}',parts:[mk({ask:'k',ans:SET(ansQ(kk)),steps:[`\\dfrac{k}{${tq(x0)}} = ${tq(y0)} \\iff k = ${tq(y0)}\\times ${tp(x0)} = ${tq(kk)}`],traps:[T(qv(qdiv(y0,x0)),'div','On multiplie par l\'ingrédient pour retrouver $k$.')],rap:'inv'})]}; }
+  if(cl==='1re'){ const a=Q(r.pick([2,3,-1,-2,1])), al=Q(r.nz(-4,4)), be=Q(r.nz(-6,6)), x0=qadd(al,Q(r.pick([1,2,-1,-2]))), y0=qadd(qmul(a,qpow(qsub(x0,al),2)),be);
+    return {type:'recette',cl,given:`\\text{sommet } S(${tq(al)}\\,;\\,${tq(be)}) \\quad\\text{et}\\quad f(${tq(x0)}) = ${tq(y0)}`,form:`f(x) = a(${shift(al)})^2${plusT(be)}`,
+      parts:[mk({ask:'a',ans:SET(ansQ(a)),steps:[`a(${tq(x0)}${plusT(qneg(al))})^2${plusT(be)} = ${tq(y0)}`,`a\\times ${tq(qpow(qsub(x0,al),2))} = ${tq(qsub(y0,be))} \\iff a = ${tq(a)}`],traps:[T(qv(qdiv(qsub(y0,be),qsub(x0,al))),'carre','N\'oublie pas d\'élever $(x_0-\\alpha)$ au carré.'),T(qv(qdiv(qadd(y0,be),qpow(qsub(x0,al),2))),'signe','On retire $\\beta$ : attention au signe.')],rap:'can'})]}; }
+  // Tle
+  if(r()<.5){ const a=Q(r.pick([2,3,5])), k=Q(r.pick([2,3,-1,-2])), y=qmul(a,k.n>0?qpow(Q(2),k.n):Q(1,Math.pow(2,-k.n)));
+    return {type:'recette',cl,given:`f(0) = ${tq(a)} \\quad\\text{et}\\quad f(\\ln 2) = ${tq(y)}`,form:'f(x) = a\\,e^{kx}',
+      parts:[mk({ask:'a',ans:SET(ansQ(a)),steps:[`f(0) = a\\,e^{0} = a = ${tq(a)}`],traps:[],rap:'expo'}),mk({ask:'k',ans:SET(ansQ(k)),steps:[`${tq(a)}\\,e^{k\\ln 2} = ${tq(a)}\\times 2^{k} = ${tq(y)} \\iff 2^k = ${tq(qdiv(y,a))} \\iff k = ${tq(k)}`],traps:[T(qv(qdiv(y,a)),'expln','$e^{k\\ln 2}=2^k$ : on cherche la puissance $k$.')],rap:'expo'})]}; }
+  const a=Q(r.pick([2,3,-2,4])), b=Q(r.nz(-5,5));
+  return {type:'recette',cl,given:`f(1) = ${tq(b)} \\quad\\text{et}\\quad f(e) = ${tq(qadd(a,b))}`,form:'f(x) = a\\ln x + b',
+    parts:[mk({ask:'b',ans:SET(ansQ(b)),steps:[`f(1) = a\\ln 1 + b = b = ${tq(b)}`],traps:[],rap:'log'}),mk({ask:'a',ans:SET(ansQ(a)),steps:[`f(e) = a\\ln e + b = a ${plusT(b)} = ${tq(qadd(a,b))} \\iff a = ${tq(a)}`],traps:[T(qv(qadd(qadd(a,b),b)),'signe','On retire $b$ : attention au signe.')],rap:'log'})]};
+}
+// défi de Nils : vrai / faux avec la nature de l'erreur
+const CAT_LAB={conf:null,signe:'Il s\'est trompé de signe',oubli:'Il a oublié un antécédent',trop:'Il a donné un antécédent en trop',carre:'Il a mal calculé une puissance',prio:'Il n\'a pas respecté les priorités opératoires',div:'Il a mal isolé x (multiplier / diviser)',inv:'Il a confondu inverse et opposé',rac:'Il a confondu carré et racine carrée',dom:'Il a calculé une valeur qui n\'existe pas',trans:'Il a résolu f(x) = 0 au lieu de f(x) = k',expln:'Il a confondu exponentielle et logarithme'};
+const CATS={'3e':['conf','signe','prio','div','carre'],'2de':['conf','signe','oubli','trop','carre','rac','inv','dom'],'1re':['conf','signe','oubli','carre','prio','trans','dom'],'Tle':['conf','signe','expln','dom','div','prio']};
+function defiQ(q,r,cl){
+  const lab=c=>c==='conf'?(q.type==='img'?'Il a cherché un antécédent au lieu de l\'image':'Il a calculé l\'image au lieu de l\'antécédent'):CAT_LAB[c];
+  const usable=(q.traps||[]).filter(t=>t.vals&&t.vals.every(isFinite)&&lab(t.cat)&&t.vals.every(v=>!/,/.test(fmtNum(v))));
+  let claimTex, correctLab;
+  if(q.ans.none){ if(r()<.35) { claimTex=q.type==='img'?'\\text{ce plat est impossible}':'\\text{aucun antécédent}'; correctLab='Nils a raison'; }
+    else { claimTex=q.type==='img'?'\\text{le plat vaut } 0':'x = 0'; correctLab=lab('dom'); } }
+  else if(!usable.length||r()<.25){ claimTex=q.ans.set.map(a=>a.tex).join(' \\ ;\\ '); correctLab='Nils a raison'; }
+  else { const t=r.pick(usable); claimTex=t.vals.map(v=>fmtNum(v)).join(' \\ ;\\ '); correctLab=lab(t.cat); }
+  const pool=['Nils a raison',...(CATS[cl]||Object.keys(CAT_LAB)).map(lab)].filter((x,i,a)=>x&&a.indexOf(x)===i&&x!==correctLab);
+  const opts=r.shuffle([correctLab,...r.shuffle(pool).slice(0,3)]);
+  return {type:'defi',base:q,claimTex,qcm:true,options:opts,correct:opts.indexOf(correctLab),steps:q.steps,rap:q.rap,time:90};
+}
+function fmtNum(v){ // écriture TeX lisible d'un nombre (fraction si possible)
+  for(const d of [1,2,3,4,5,6,8,9,10,12]){ const n=Math.round(v*d); if(Math.abs(n/d-v)<1e-9) return tq(Q(n,d)); }
+  for(const c of [2,3,5,6,7]){ const k=v/Math.sqrt(c); for(const d of [1,2,3]){ const n=Math.round(k*d); if(n&&Math.abs(n/d-k)<1e-9) return (n<0?'-':'')+(Math.abs(n)===1?'':Math.abs(n))+'\\sqrt{'+c+'}'+(d>1?'/'+d:''); } }
+  return M.decTex(Math.round(v*1000)/1000);
+}
+
+// =====================================================================
+// plan des services
+// =====================================================================
+const FAMS={ lin:(r,L,t)=>famAff(r,L,t,true), aff:(r,L,t)=>famAff(r,L,t,false), cst:famCst, form:famForm,
+  carre:famCarre, cube:famCube, racine:famRacine, inv:famInv, dev:(r,L)=>fam2(r,L,'dev'), can:(r,L)=>fam2(r,L,'can'), fact:(r,L)=>fam2(r,L,'fact'),
+  expo:famExp, log:famLog, spe:famSpe };
+// stations par service (4 postes : four, poêle, mixeur, frigo) ; commandes : i = image, a = antécédent, x = approchée, C = plat du chef
+const PLAN={
+ '3e':{long:[{st:['lin','aff','lin','aff'],cmd:['i0','i1','a2','C']},{st:['aff','aff','lin','aff'],cmd:['i0','a1','a3','C']},{st:['aff','form','aff','lin'],cmd:['i1','i0','a2','C']},{st:['aff','cst','lin','form'],cmd:['i3','a1','a0','C']},{st:['aff','form','lin','cst'],cmd:['i1','a0','i3','C']}],
+       short:[{st:['lin','aff','lin','aff'],cmd:['i0','i1','a3','C']},{st:['aff','form','aff','cst'],cmd:['i1','a0','a3','C']},{st:['aff','form','lin','aff'],cmd:['i1','a3','i2','C']}]},
+ '2de':{long:[{st:['carre','cube','carre','cube'],cmd:['i0','i1','a2','C']},{st:['carre','cube','carre','cube'],cmd:['i2','a0','a1','C']},{st:['racine','racine','carre','racine'],cmd:['i0','a1','i3','C']},{st:['inv','inv','racine','cube'],cmd:['i0','a1','a2','C']},{st:['carre','racine','inv','cube'],cmd:['a0','i1','a2','C']}],
+       short:[{st:['carre','cube','carre','cube'],cmd:['i0','a2','a1','C']},{st:['racine','inv','racine','inv'],cmd:['i0','i1','a3','C']},{st:['carre','racine','inv','cube'],cmd:['a0','i2','a1','C']}]},
+ '1re':{long:[{st:['dev','can','fact','dev'],cmd:['i0','i1','i2','C']},{st:['fact','can','fact','dev'],cmd:['a0','i3','a1','C']},{st:['can','can','dev','fact'],cmd:['a0','i2','a1','C']},{st:['dev','dev','can','fact'],cmd:['a0','a3','i2','C']},{st:['dev','can','fact','dev'],cmd:['a1','a3','i2','C']}],
+       short:[{st:['dev','can','fact','dev'],cmd:['i0','a2','i1','C']},{st:['can','dev','can','fact'],cmd:['a0','a1','i3','C']},{st:['dev','can','fact','dev'],cmd:['a3','a1','i2','C']}]},
+ 'Tle':{long:[{st:['expo','log','expo','log'],cmd:['i0','i1','i2','C']},{st:['expo','log','expo','log'],cmd:['a0','a1','i3','C']},{st:['expo','log','log','expo'],cmd:['i1','i2','a3','C']},{st:['expo','log','expo','log'],cmd:['a0','x2','a1','C']},{st:['expo','log','spe','expo'],cmd:['i2','a0','x3','C']}],
+       short:[{st:['expo','log','expo','log'],cmd:['i0','a1','i3','C']},{st:['expo','log','expo','log'],cmd:['a0','i1','a3','C']},{st:['expo','log','spe','expo'],cmd:['i2','x0','a1','C']}]}
+};
+const NOMS=['f','g','h','k'];
+// niveau effectif d'une station : en Commis, pas de « spe » ni de formule (remplacées)
+function makeStation(cl,fam,r,L,t,i){
+  if(L===0&&fam==='form') fam='aff'; if(L===0&&fam==='spe') fam='expo'; if(L===0&&fam==='cst'&&t<3) fam='aff';
+  const F=FAMS[fam](r,L,t); F.nm=NOMS[i]; F.idx=i; return F;
+}
+// génère un service : {stations, commandes[]}
+function service(cl,L,mode,idx,seed){
+  const r=M.RNG(seed), P=PLAN[cl][mode][idx], t=mode==='long'?idx:[0,2,4][idx];
+  const stations=P.st.map((f,i)=>makeStation(cl,f,r,L,t,i));
+  const cmds=[];
+  for(const c of P.cmd){
+    if(c==='C'){ cmds.push(chefQ(cl,stations,r,L,idx,mode)); continue; }
+    const s=stations[+c[1]];
+    let q=null;
+    if(c[0]==='i') q=imgQ(s,r,L,cl);
+    else if(c[0]==='a') q=s.canAnt?antQ(s,r,L,cl):imgQ(s,r,L,cl);
+    else if(c[0]==='x'){ for(let k=0;k<8&&!q&&L>0;k++) q=approxQ(s,r,L); q=q||antQ(s,r,L,cl)||imgQ(s,r,L,cl); }
+    if(!q) q=imgQ(stations[0],r,L,cl);
+    q.st=s.idx; cmds.push(q);
+  }
+  // défi de Nils : services 2 et 4 (longue), service 2 (courte)
+  const defi=(mode==='long'&&(idx===1||idx===3))||(mode==='short'&&idx===1);
+  if(defi){ const src=cmds.filter(q=>q.type==='ant'||q.type==='img'); const base=src[src.length-1]; const s2=stations[base.st];
+    const q2=(base.type==='ant'&&s2.canAnt?antQ(s2,r,L,cl):imgQ(s2,r,L,cl))||base; q2.st=s2.idx; const d=defiQ(q2,r,cl); d.st=s2.idx; cmds.splice(3,0,d); }
+  return {stations,cmds};
+}
+// plat du chef : antécédent à un poste puis image à un autre (ou recette perdue)
+function chefQ(cl,S,r,L,idx,mode){
+  const last=(mode==='long'&&(idx===2||idx===4))||(mode==='short'&&idx===2);
+  if(L===2&&last){ const q=recetteQ(cl,r); q.time=150; return q; }
+  for(let tr=0;tr<80;tr++){
+    const A=r.pick(S), B=r.pick(S.filter(s=>s!==A));
+    let s1;
+    if(A.canAnt&&A.single&&r()<.75){ s1=antQ(A,r,L,cl); if(!s1||s1.ans.none||!s1.sol) continue; }
+    else { s1=imgQ(A,r,L,cl); if(!s1||s1.ans.none||!s1.y) continue; s1.sol=XQ(s1.y); }
+    const x2=s1.sol; if(x2.k==='q'&&(Math.abs(qv(x2.q))>(cl==='1re'?7:12)||x2.q.d>6)) continue;
+    const R2=B.imgAt(x2); if(!R2||R2.ans.none) continue;
+    if(R2.ans.set.some(a=>!isFinite(a.v)||Math.abs(a.v)>400)) continue;
+    s1.st=A.idx;
+    const s2=mk({type:'img',F:B,x:x2,ans:R2.ans,steps:R2.steps,traps:R2.traps,rap:B.rap,time:0,st:B.idx,chained:true});
+    return {type:'chef',parts:[s1,s2],time:(s1.time+BASE[cl][0]*LVF[L])*1.1};
+  }
+  const q=imgQ(S[0],r,L,cl); q.st=0; return q;
+}
+const NOTIONS={
+ '3e':['Fonctions linéaires $f(x)=ax$ : images et antécédents','Fonctions affines $f(x)=ax+b$ : images et antécédents','Fonction constante (aucun antécédent)','Images avec des formules : priorités, carré d\'un négatif','Chef·fe étoilé·e : retrouver $f$ à partir de deux images'],
+ '2de':['Fonction carré : $x^2=k$ (deux antécédents, un seul ou aucun)','Fonction cube : un seul antécédent','Fonction racine carrée : $x\\ge 0$, valeurs exactes avec $\\sqrt{\\;}$','Fonction inverse : pas d\'image en 0, aucun antécédent pour 0','Fonctions transformées : $ax^2+b$, $\\sqrt{x}+b$, $\\dfrac{k}{x}$…'],
+ '1re':['Second degré : formes développée, canonique et factorisée','Images avec les trois formes','Antécédents avec la forme canonique ou factorisée (produit nul)','Antécédents avec le discriminant $\\Delta$ (calculatrice)','Chef·fe étoilé·e : retrouver $a$ à partir du sommet'],
+ 'Tle':['Exponentielle : $e^{\\ln m}=m$, $e^x>0$','Logarithme : $\\ln(e^n)=n$, $\\ln x$ défini pour $x>0$','Antécédents : $e^x=m\\iff x=\\ln m$, $\\ln x=m\\iff x=e^m$','Valeurs approchées à la calculatrice','Chef·fe étoilé·e : $x\\,e^x$, $\\dfrac{\\ln x}{x}$ et recette perdue']
+};
+return {service,PLAN,NOTIONS,RAP,defiQ,recetteQ,imgQ,antQ,FAMS,makeStation,XQ,XL,XE,fmtNum,CAT_LAB};
+})(typeof FM!=='undefined'?FM:require('./math.js'));
+if(typeof module!=='undefined') module.exports=FG;
+
+// Mini moteur 3D canvas (algorithme du peintre), sans bibliothèque.
+(function(){
+const E = {};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const nrm=a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+E.nrm=nrm;
+function h2r(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+function r2s(c){return 'rgb('+c.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join(',')+')';}
+E.h2r=h2r; E.r2s=r2s;
+E.mul=(h,k)=>r2s(h2r(h).map(v=>v*k));
+E.mix=(h,h2,t)=>{const a=h2r(h),b=h2r(h2);return r2s(a.map((v,i)=>v+(b[i]-v)*t));};
+E.mixh=(h,h2,t)=>{const a=h2r(h),b=h2r(h2);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+
+// ---------- scène ----------
+E.Scene = function(style){ this.items=[]; this.style=style; };
+const SP = E.Scene.prototype;
+SP.face=function(pts,n,col,o){ this.items.push({t:'f',pts,n,col,o:o||{},g:this.grp}); };
+SP.shadow=function(x,z,rx,rz,a){const pts=[];for(let i=0;i<16;i++){const t=i/16*2*Math.PI;pts.push([x+rx*Math.cos(t),.003,z+rz*Math.sin(t)]);}this.face(pts,[0,1,0],'rgba(70,40,90,'+(a||.16)+')',{layer:1.5,raw:true});};
+SP.decal=function(p,n,fn,o){ this.items.push({t:'d',p,n,fn,o:o||{},g:this.grp}); };
+
+// boîte subdivisée
+SP.box=function(x0,y0,z0,x1,y1,z1,col,o){
+  o=o||{}; const s=o.sub||0.7, C=k=>o[k]||col;
+  const div=(a,b)=>{const n=Math.max(1,Math.ceil((b-a)/s)),r=[];for(let i=0;i<=n;i++)r.push(a+(b-a)*i/n);return r;};
+  const X=div(x0,x1),Y=div(y0,y1),Z=div(z0,z1);
+  const L=o.layer||0, base={layer:L,edge:o.edge,grad:o.grad,gy:[y0,y1],bias:o.bias||0};
+  for(let i=0;i<X.length-1;i++)for(let k=0;k<Z.length-1;k++){
+    if(!o.noTop) this.face([[X[i],y1,Z[k]],[X[i+1],y1,Z[k]],[X[i+1],y1,Z[k+1]],[X[i],y1,Z[k+1]]],[0,1,0],C('top'),base);
+  }
+  for(let i=0;i<X.length-1;i++)for(let j=0;j<Y.length-1;j++){
+    this.face([[X[i],Y[j],z1],[X[i+1],Y[j],z1],[X[i+1],Y[j+1],z1],[X[i],Y[j+1],z1]],[0,0,1],C('front'),base);
+    this.face([[X[i],Y[j],z0],[X[i+1],Y[j],z0],[X[i+1],Y[j+1],z0],[X[i],Y[j+1],z0]],[0,0,-1],C('back'),base);
+  }
+  for(let k=0;k<Z.length-1;k++)for(let j=0;j<Y.length-1;j++){
+    this.face([[x1,Y[j],Z[k]],[x1,Y[j],Z[k+1]],[x1,Y[j+1],Z[k+1]],[x1,Y[j+1],Z[k]]],[1,0,0],C('right'),base);
+    this.face([[x0,Y[j],Z[k]],[x0,Y[j],Z[k+1]],[x0,Y[j+1],Z[k+1]],[x0,Y[j+1],Z[k]]],[-1,0,0],C('left'),base);
+  }
+};
+// voxelisation d'une forme (prédicat) : faces exposées seulement
+SP.vox=function(x0,y0,z0,x1,y1,z1,step,pred,colf,o){
+  const set=new Map(),key=(i,j,k)=>i+','+j+','+k;
+  const ni=Math.round((x1-x0)/step),nj=Math.round((y1-y0)/step),nk=Math.round((z1-z0)/step);
+  for(let i=0;i<ni;i++)for(let j=0;j<nj;j++)for(let k=0;k<nk;k++){
+    const p=[x0+(i+.5)*step,y0+(j+.5)*step,z0+(k+.5)*step];
+    if(pred(p)) set.set(key(i,j,k),colf?colf(p):null);
+  }
+  const base={layer:(o&&o.layer)||0,edge:true};
+  for(const [kk,c] of set){
+    const [i,j,k]=kk.split(',').map(Number); const col=c||o.col;
+    const a=[x0+i*step,y0+j*step,z0+k*step], b=[a[0]+step,a[1]+step,a[2]+step];
+    if(!set.has(key(i,j+1,k))) this.face([[a[0],b[1],a[2]],[b[0],b[1],a[2]],[b[0],b[1],b[2]],[a[0],b[1],b[2]]],[0,1,0],col,base);
+    if(!set.has(key(i,j-1,k))) this.face([[a[0],a[1],a[2]],[b[0],a[1],a[2]],[b[0],a[1],b[2]],[a[0],a[1],b[2]]],[0,-1,0],col,base);
+    if(!set.has(key(i,j,k+1))) this.face([[a[0],a[1],b[2]],[b[0],a[1],b[2]],[b[0],b[1],b[2]],[a[0],b[1],b[2]]],[0,0,1],col,base);
+    if(!set.has(key(i,j,k-1))) this.face([[a[0],a[1],a[2]],[b[0],a[1],a[2]],[b[0],b[1],a[2]],[a[0],b[1],a[2]]],[0,0,-1],col,base);
+    if(!set.has(key(i+1,j,k))) this.face([[b[0],a[1],a[2]],[b[0],a[1],b[2]],[b[0],b[1],b[2]],[b[0],b[1],a[2]]],[1,0,0],col,base);
+    if(!set.has(key(i-1,j,k))) this.face([[a[0],a[1],a[2]],[a[0],a[1],b[2]],[a[0],b[1],b[2]],[a[0],b[1],a[2]]],[-1,0,0],col,base);
+  }
+};
+// cylindre vertical
+SP.cyl=function(cx,y0,cz,r,h,col,o){
+  o=o||{}; const st=this.style;
+  if(st.round==='vox'){ const s=o.step||Math.max(0.06,Math.min(0.12,r/2.5)); return this.vox(cx-r,y0,cz-r,cx+r,y0+Math.max(s,Math.round(h/s)*s),cz+r,s,p=>Math.hypot(p[0]-cx,p[2]-cz)<=r,null,{col,layer:o.layer}); }
+  const n=o.n||(st.round==='poly'?8:24), L={layer:o.layer||0,grad:o.grad};
+  for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI;
+    const p1=[cx+r*Math.cos(a),y0,cz+r*Math.sin(a)],p2=[cx+r*Math.cos(b),y0,cz+r*Math.sin(b)];
+    this.face([p1,p2,[p2[0],y0+h,p2[2]],[p1[0],y0+h,p1[2]]],[Math.cos((a+b)/2),0,Math.sin((a+b)/2)],o.side||col,L);}
+  const top=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI;top.push([cx+r*Math.cos(a),y0+h,cz+r*Math.sin(a)]);}
+  this.face(top,[0,1,0],o.top||col,L);
+};
+SP.cone=function(cx,y0,cz,r,h,col,o){
+  o=o||{}; const st=this.style;
+  if(st.round==='vox'){ const s=o.step||0.06; return this.vox(cx-r,y0,cz-r,cx+r,y0+h,cz+r,s,p=>Math.hypot(p[0]-cx,p[2]-cz)<=r*(1-(p[1]-y0)/h),null,{col,layer:o.layer}); }
+  const n=st.round==='poly'?6:18;
+  for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI;
+    const p1=[cx+r*Math.cos(a),y0,cz+r*Math.sin(a)],p2=[cx+r*Math.cos(b),y0,cz+r*Math.sin(b)];
+    const m=(a+b)/2; this.face([p1,p2,[cx,y0+h,cz]],nrm([Math.cos(m)*h,r,Math.sin(m)*h]),col,{layer:o.layer||0});}
+};
+SP.sph=function(cx,cy,cz,r,col,o){
+  o=o||{}; const st=this.style;
+  if(st.round==='vox'){ const s=o.step||Math.max(0.05,Math.min(0.1,r/3)); return this.vox(cx-r,cy-r,cz-r,cx+r,cy+r,cz+r,s,p=>Math.hypot(p[0]-cx,p[1]-cy,p[2]-cz)<=r,null,{col,layer:o.layer}); }
+  if(st.round==='imp'){ this.items.push({t:'s',c:[cx,cy,cz],r,col,o,g:this.grp}); return; }
+  const la=o.la||5, lo=o.lo||8;
+  for(let i=0;i<la;i++)for(let j=0;j<lo;j++){
+    const t0=Math.PI*i/la,t1=Math.PI*(i+1)/la,p0=2*Math.PI*j/lo,p1=2*Math.PI*(j+1)/lo;
+    const P=(t,p)=>[cx+r*Math.sin(t)*Math.cos(p),cy+r*Math.cos(t),cz+r*Math.sin(t)*Math.sin(p)];
+    const pts=[P(t0,p0),P(t0,p1),P(t1,p1),P(t1,p0)];
+    const tm=(t0+t1)/2,pm=(p0+p1)/2; this.face(pts,[Math.sin(tm)*Math.cos(pm),Math.cos(tm),Math.sin(tm)*Math.sin(pm)],col,{layer:o.layer||0});
+  }
+};
+
+// ---------- caméra / rendu ----------
+E.camera=function(c){
+  const d=[Math.sin(c.yaw)*Math.cos(c.pitch),Math.sin(c.pitch),Math.cos(c.yaw)*Math.cos(c.pitch)];
+  const f=[-d[0],-d[1],-d[2]], r=nrm(cross(f,[0,1,0])), u=cross(r,f);
+  const cam=Object.assign({},c,{d,r,u});
+  cam.pos=c.persp? add(c.target,[d[0]*c.dist,d[1]*c.dist,d[2]*c.dist]) : null;
+  cam.proj=p=>{const v=sub(p,c.target),x=dot(v,r),y=dot(v,u),z=dot(v,d);
+    if(c.persp){const dep=c.dist-z,k=c.f/dep;return [c.cx+x*k,c.cy-y*k,z,k];}
+    return [c.cx+x*c.scale,c.cy-y*c.scale,z,c.scale];};
+  cam.toCam=p=>c.persp? nrm(sub(cam.pos,p)) : d;
+  return cam;
+};
+let HASH=0; const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return ((h>>>0)%1000)/1000;};
+
+E.render=function(ctx,S,cam,opts){
+  opts=opts||{}; const st=S.style, list=[];
+  for(const it of S.items){
+    if(opts.grp!==undefined&&(it.g||'back')!==opts.grp) continue;
+    if(it.t==='f'){
+      const c=it.pts.reduce((a,p)=>[a[0]+p[0],a[1]+p[1],a[2]+p[2]],[0,0,0]).map(v=>v/it.pts.length);
+      if(dot(it.n,cam.toCam(c))<=1e-4) continue;
+      const P=cam.proj(c); list.push({it,z:P[2]+(it.o.bias||0),L:it.o.layer||0,c});
+    } else if(it.t==='s'){ const P=cam.proj(it.c); list.push({it,z:P[2]+it.r*0.2,L:it.o.layer||0}); }
+    else { if(dot(it.n,cam.toCam(it.p))<=0.15) continue; const P=cam.proj(it.p); list.push({it,z:P[2]+0.02,L:it.o.layer||0}); }
+  }
+  list.sort((a,b)=>a.L-b.L||a.z-b.z);
+  for(const e of list){
+    const it=e.it;
+    if(it.t==='f'){
+      const pts=it.pts.map(cam.proj);
+      ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath();
+      const fill=it.o.raw? it.col : st.shade(it.col,it.n,it,e.c,pts,ctx);
+      ctx.fillStyle=fill; ctx.fill();
+      if(it.o.raw){} else if(st.edges&&it.o.edge!==false&&(st.edgesAll||it.o.edge)){ ctx.strokeStyle=st.edgeCol?st.edgeCol(it.col,it.n):'rgba(0,0,0,.25)'; ctx.lineWidth=st.edgeW||0.8; ctx.stroke(); }
+      else { ctx.strokeStyle=fill; ctx.lineWidth=0.6; ctx.stroke(); } // bouche les jointures
+    } else if(it.t==='s'){
+      const P=cam.proj(it.c), R=it.r*P[3];
+      const L=st.light, lx=-dot(L,cam.r)*0.45, ly=dot(L,cam.u)*0.45;
+      const g=ctx.createRadialGradient(P[0]+lx*R,P[1]-ly*R,R*0.05,P[0],P[1],R);
+      g.addColorStop(0,E.mix(it.col,'#ffffff',.35)); g.addColorStop(.55,E.mix(it.col,'#ffffff',.05)); g.addColorStop(1,E.mix(it.col,st.shadowTint||'#3a2a4a',.32));
+      ctx.beginPath(); ctx.arc(P[0],P[1],R,0,7); ctx.fillStyle=g; ctx.fill();
+    } else {
+      const P=cam.proj(it.p); it.fn(ctx,P[0],P[1],P[3],cam);
+    }
+  }
+};
+(typeof window!=="undefined"?window:globalThis).E3=E;
+})();
+
+// ===== Function Kitchen — scène 3D (style isométrique pastel) =====
+const ART=(function(){
+'use strict';
+const E=E3, N=E.nrm;
+const axisK=(n,K)=>{ if(n[1]>0.7) return K.top; if(n[1]<-0.7) return K.bot;
+  const fx=Math.max(0,n[0]),fz=Math.max(0,n[2]),bx=Math.max(0,-n[0]),bz=Math.max(0,-n[2]); return (fx*K.right+fz*K.front+bx*K.left+bz*K.back)/(fx+fz+bx+bz||1); };
+function style(pal){ return { round:'imp', light:N([-0.5,1,0.7]), persp:false, shadowTint:'#5b4a7a', pal,
+  K:{top:1.06,front:0.9,right:0.76,left:0.84,back:0.7,bot:0.6},
+  shade(col,n,it,c,pts,ctx){ const k=axisK(n,this.K);
+    if(n[1]>0.7) return E.mul(E.mixh(col,'#ffffff',.18),k);
+    let ymin=1e9,ymax=-1e9; for(const p of pts){ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);}
+    const gy=it.o.gy; if(!gy||ymax-ymin<2) return E.mul(col,k);
+    const wy=it.pts.map(p=>p[1]), H=(gy[1]-gy[0])||1, fT=(gy[1]-Math.max(...wy))/H, fB=(gy[1]-Math.min(...wy))/H;
+    const lo=E.mixh(col,'#ffffff',.14), hi=E.mixh(col,'#6a4f8a',.2);
+    const g=ctx.createLinearGradient(0,ymin,0,ymax); g.addColorStop(0,E.mul(E.mixh(lo,hi,fT),k)); g.addColorStop(1,E.mul(E.mixh(lo,hi,fB),k)); return g; } }; }
+// ---------- palettes par service (tons du style 3a) ----------
+const BASEPAL={floor1:'#fbeee6',floor2:'#f1d6ce',wall:'#f7e3d3',wallStrip:'#8fc9b9',counter:'#7fb7c9',top:'#fbf7f2',apron:'#f28b82',skin:'#f3c3a1',skin2:'#a86a4a',hair:'#5b3a4a',hairB:'#c98a4b',jacket:'#ffffff',cheffe:'#5a5280',gold:'#f6c560',fridge:'#e9eef6',island:'#e9a3a3',wood:'#d1a07a',metal:'#c7cbe0',ink:'#3d3355',plat:'#c9b6e4',plat2:'#e6b8a2',bg1:'#ffd9c7',bg2:'#c9d7ff'};
+const SVC={
+ cantine:{nom:'La Cantine',lieu:'cantine du collège Jean-Moulin',pal:{bg1:'#bfeee0',bg2:'#fff1e6',floor1:'#fffaf3',floor2:'#c4eadf',wall:'#fff1e8',wallStrip:'#ff8f7a',counter:'#5cc2a8',island:'#ff8f7a',plat:'#8fd6c4',plat2:'#f6b8a8'},layout:'one',sky:'jour'},
+ bistrot:{nom:'Le Bistrot',lieu:'bistrot « Chez Ninon », place du marché',pal:{bg1:'#fbe6cf',bg2:'#d3e5cd',floor1:'#fbf3e6',floor2:'#ead6bb',wall:'#f5e5d0',wallStrip:'#a9c9a4',counter:'#93bf8d',island:'#d98e6f',plat:'#c9b08f',plat2:'#a8c3a0',cheffe:'#3f4a3c',apron:'#d98e6f'},layout:'cutaway',sky:'jour'},
+ brasserie:{nom:'La Brasserie',lieu:'brasserie du Port, coup de feu du soir',pal:{bg1:'#3d3b72',bg2:'#f4a27f',floor1:'#f8e9df',floor2:'#dcc6dc',wall:'#f0dbd2',wallStrip:'#f2a07b',counter:'#6f6db0',island:'#e58f8f',plat:'#8c80bb',plat2:'#5e568f',fridge:'#e7e5f5',cheffe:'#3b3566'},layout:'islands',sky:'soir'},
+ restaurant:{nom:'Le Grand Restaurant',lieu:'restaurant « L\'Asymptote », plancher tournant',pal:{},layout:'one',sky:'aube',turn:true},
+ finale:{nom:'La Grande Finale',lieu:'bateau-restaurant, finale de la Toque d\'Or',pal:{bg1:'#1f2457',bg2:'#5a5fa6',floor1:'#f6efe6',floor2:'#d8cfe8',wall:'#efe3d8',wallStrip:'#f6c560',counter:'#4f6fa8',island:'#e58f8f',plat:'#6b4b3a',plat2:'#4a3328',fridge:'#e8e8f4',cheffe:'#3b3566'},layout:'boat',sky:'nuit'}
+};
+const ORDER={long:['cantine','bistrot','brasserie','restaurant','finale'],short:['cantine','brasserie','finale']};
+
+// ---------- visages ----------
+function faceDecal(st,emo,o){ o=o||{};
+  return (ctx,x,y,k)=>{ const s=k/100*(o.hk||1), ink=st.pal.ink; ctx.save(); ctx.lineCap='round';
+    ctx.fillStyle='rgba(240,110,110,.35)'; for(const dx of [-14*s,14*s]){ctx.beginPath();ctx.ellipse(x+dx,y+6*s,4*s,2.4*s,0,0,7);ctx.fill();}
+    const ex=[-9*s,9*s], ey=-1*s;
+    for(const dx of ex){ const X=x+dx,Y=y+ey;
+      if(emo==='joie'){ ctx.strokeStyle=ink;ctx.lineWidth=2.2*s;ctx.beginPath();ctx.moveTo(X-4*s,Y+1.5*s);ctx.quadraticCurveTo(X,Y-4*s,X+4*s,Y+1.5*s);ctx.stroke(); }
+      else if(emo==='triste'){ ctx.fillStyle=ink;ctx.beginPath();ctx.arc(X,Y+1*s,2.2*s,0,7);ctx.fill(); ctx.strokeStyle=ink;ctx.lineWidth=1.6*s;ctx.beginPath();ctx.moveTo(X-4*s,Y-5*s+(dx<0?-2*s:2*s)*-1);ctx.lineTo(X+4*s,Y-5*s+(dx<0?2*s:-2*s)*-1);ctx.stroke(); }
+      else { ctx.fillStyle=ink;ctx.beginPath();ctx.arc(X,Y,(emo==='surpris'?2.8:2.4)*s,0,7);ctx.fill(); ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X-.8*s,Y-.9*s,.8*s,0,7);ctx.fill();
+        if(emo==='fache'||emo==='crie'){ ctx.strokeStyle=ink;ctx.lineWidth=1.8*s;ctx.beginPath();ctx.moveTo(X-4*s,Y-6*s+(dx<0?-1.5*s:1.5*s));ctx.lineTo(X+4*s,Y-6*s+(dx<0?1.5*s:-1.5*s));ctx.stroke(); }
+        if(emo==='surpris'){ ctx.strokeStyle=ink;ctx.lineWidth=1.4*s;ctx.beginPath();ctx.arc(X,Y-5*s,4*s,Math.PI*1.15,Math.PI*1.85);ctx.stroke(); } }
+    }
+    if(o.glasses){ ctx.strokeStyle=ink;ctx.lineWidth=1.5*s; for(const dx of ex){ctx.beginPath();ctx.arc(x+dx,y+ey,6*s,0,7);ctx.stroke();} ctx.beginPath();ctx.moveTo(x-3*s,y+ey);ctx.lineTo(x+3*s,y+ey);ctx.stroke(); }
+    const my=y+9*s;
+    if(emo==='joie'){ ctx.fillStyle='#7a2a2a';ctx.beginPath();ctx.moveTo(x-5*s,my-1*s);ctx.quadraticCurveTo(x,my+7*s,x+5*s,my-1*s);ctx.closePath();ctx.fill(); }
+    else if(emo==='crie'||emo==='surpris'){ ctx.fillStyle='#7a2a2a';ctx.beginPath();ctx.ellipse(x,my+1.5*s,(emo==='surpris'?2.8:3.6)*s,3.8*s,0,0,7);ctx.fill(); }
+    else if(emo==='triste'||emo==='fache'){ ctx.strokeStyle=ink;ctx.lineWidth=1.8*s;ctx.beginPath();ctx.moveTo(x-4*s,my+2.5*s);ctx.quadraticCurveTo(x,my-1.5*s,x+4*s,my+2.5*s);ctx.stroke();
+      if(emo==='triste'){ ctx.fillStyle='#8fd0ff';ctx.beginPath();ctx.ellipse(x+11*s,y+5*s,1.6*s,2.6*s,0,0,7);ctx.fill(); } }
+    else { ctx.strokeStyle=ink;ctx.lineWidth=1.8*s;ctx.beginPath();ctx.moveTo(x-4*s,my);ctx.quadraticCurveTo(x,my+3*s,x+4*s,my);ctx.stroke(); }
+    ctx.restore(); };
+}
+// ---------- personnages (figurines) ----------
+const PEOPLE={
+ charlieA:{skin:'#f3c3a1',hair:'#5b3a4a',style:'curly',top:'#ffffff',apron:'apron',hat:'calot',plate:true},
+ charlieB:{skin:'#e9b48e',hair:'#c98a4b',style:'tied',top:'#ffffff',apron:'apron',hat:'calot',glasses:true,plate:true},
+ domaine:{skin:'#a86a4a',hair:'#a7a7a7',style:'bun',top:'cheffe',hat:'toque',glasses:true,cast:true,spoon:true,tall:true},
+ nils:{skin:'#f0c9a8',hair:'#e0b24a',style:'short',top:'#2f3b52',apron:'#e0584f',hat:'bandana',tall:true},
+ henriette:{skin:'#d9a07c',hair:'#ece6e0',style:'bun',top:'#7a4a8c',hat:'beret',glasses:true,scarf:'#f6c560',tall:true},
+ imane:{skin:'#c88a64',hair:'#2e2230',style:'tied',top:'#3f7f8f',apron:'#f6c560'},
+ anton:{skin:'#f1cfb4',hair:'#7a4b2c',style:'short',top:'#6d8b5a',apron:'#b98a5a',glasses:true},
+ // clients
+ gaston:{skin:'#efcfb6',hair:'#e6e6e6',style:'short',top:'#8a6a4a',hat:'casquette',glasses:true},
+ soraya:{skin:'#d9a27c',hair:'#6b3fa0',style:'voile',top:'#e98aa5'},
+ clara:{skin:'#f3c3a1',hair:'#a44b2f',style:'tied',top:'#5cc2a8'},
+ bilal:{skin:'#8a5636',hair:'#1f1a1a',style:'short',top:'#f2a07b'},
+ fatou:{skin:'#6b4030',hair:'#1f1a1a',style:'curly',top:'#f6c560'},
+ kenzo:{skin:'#f0d2b0',hair:'#1d1d2b',style:'short',top:'#7fb7c9'},
+ mila:{skin:'#f6d7c3',hair:'#e0b24a',style:'tied',top:'#c9b6e4'},
+ okoye:{skin:'#5c3a2a',hair:'#2a2020',style:'bun',top:'#3fa07f',glasses:true},
+ pl:{skin:'#f3c3a1',hair:'#6b4b2b',style:'short',top:'#4f6fa8',glasses:true},
+};
+const CLIENTS=[['gaston','Gaston'],['soraya','Soraya'],['clara','Clara'],['bilal','Bilal'],['fatou','Fatou'],['kenzo','Kenzo'],['mila','Mila'],['okoye','Mme Okoye'],['pl','Pierre-Louis']];
+function person(S,x,z,emo,P,o){
+  o=o||{}; const pal=S.style.pal, L={layer:3,sub:2}, B={layer:3,sub:2,bias:.06}, y0=o.y||0, tl=P.tall?1.06:1;
+  const top=P.top==='cheffe'?pal.cheffe:P.top, Y=v=>y0+v*tl;
+  S.box(x-.17,y0,z-.07,x-.03,y0+.07,z+.13,'#2a2a2a',L); S.box(x+.03,y0,z-.07,x+.17,y0+.07,z+.13,'#2a2a2a',L);
+  const lift=o.walk?Math.abs(Math.sin(o.walk))*0.06:0;
+  S.box(x-.16,y0+.07,z-.06,x-.03,Y(.55),z+.06,'#3a3f4a',L); S.box(x+.03,y0+.07+lift,z-.06,x+.16,Y(.55),z+.06,'#3a3f4a',L);
+  S.box(x-.24,Y(.55),z-.13,x+.24,Y(1.06),z+.13,top,L);
+  if(P.apron) S.box(x-.2,Y(.42),z+.13,x+.2,Y(.96),z+.16,P.apron==='apron'?pal.apron:P.apron,B);
+  if(P.scarf) S.box(x-.2,Y(.95),z+.1,x+.2,Y(1.07),z+.18,P.scarf,B);
+  else if(P.top!=='cheffe') S.box(x-.1,Y(.98),z+.13,x+.1,Y(1.06),z+.17,'#e23d3d',B);
+  if(P.top==='cheffe') S.decal([x,Y(.9),z+.15],[0,0,1],(c,X,Yy,k)=>{c.fillStyle=pal.gold;for(const dy of [-.16,-.04,.08])for(const dx of [-.08,.08]){c.beginPath();c.arc(X+dx*k,Yy+dy*k,.022*k,0,7);c.fill();}},{layer:3});
+  // bras
+  if(P.cast){ S.box(x-.04,Y(.82),z+.14,x+.34,Y(.97),z+.3,'#fbfbfb',B); S.face([[x-.22,Y(1.12),z+.31],[x-.14,Y(1.14),z+.31],[x+.36,Y(.86),z+.31],[x+.28,Y(.82),z+.31]],[0,0,1],'#3a7bd5',{layer:3,bias:.12}); S.sph(x+.36,Y(.9),z+.22,.06,P.skin,{layer:3}); }
+  else S.box(x+.24,Y(.62),z-.06,x+.34,Y(1.03),z+.06,top,L);
+  if(P.spoon){ S.box(x-.37,Y(.82),z-.05,x-.26,Y(1.22),z+.05,top,L); S.sph(x-.315,Y(1.25),z,.065,P.skin,{layer:3}); S.cyl(x-.315,Y(1.25),z+.02,.025,.42,pal.wood,{layer:3,n:6}); S.sph(x-.315,Y(1.7),z+.02,.065,pal.wood,{layer:3}); }
+  else if(P.plate&&o.carry!==false){ S.box(x-.46,Y(.9),z-.06,x-.24,Y(1.02),z+.06,top,L); S.box(x-.5,Y(1.0),z-.05,x-.4,Y(1.24),z+.05,top,L); S.cyl(x-.46,Y(1.24),z,.2,.03,'#fafafa',{layer:3}); if(o.dish) S.sph(x-.46,Y(1.34),z,.11,o.dish,{layer:3}); }
+  else { S.box(x-.34,Y(.62),z-.06,x-.24,Y(1.03),z+.06,top,L); S.sph(x-.29,Y(.58),z,.06,P.skin,{layer:3}); }
+  // tête
+  const hy=Y(1.32); S.box(x-.06,Y(1.04),z-.05,x+.06,Y(1.12),z+.05,P.skin,L);
+  const hs=P.style;
+  if(hs==='voile'){ S.sph(x,hy+.02,z-.03,.29,P.hair,{layer:3}); S.box(x-.26,Y(1.0),z-.15,x+.26,Y(1.12),z+.1,P.hair,L); }
+  else { S.sph(x,hy+.06,z-.06,.255,P.hair,{layer:3});
+    if(hs==='curly') for(const [dx,dy] of [[-.22,-.02],[.22,-.02],[-.17,.14],[.17,.14]]) S.sph(x+dx,hy+dy,z-.04,.1,P.hair,{layer:3});
+    if(hs==='tied'){ S.sph(x,hy+.1,z-.3,.12,P.hair,{layer:3}); S.sph(x,hy-.04,z-.36,.09,P.hair,{layer:3}); }
+    if(hs==='bun') S.sph(x+.06,hy+.2,z-.27,.11,P.hair,{layer:3}); }
+  S.sph(x,hy,z+.01,.235,P.skin,{layer:3});
+  if(P.hat==='calot') S.box(x-.2,hy+.18,z-.14,x+.2,hy+.28,z+.08,'#ffffff',L);
+  if(P.hat==='toque'){ S.cyl(x,hy+.18,z-.02,.21,.12,'#ffffff',{layer:3}); S.sph(x,hy+.44,z-.02,.23,'#ffffff',{layer:3}); S.sph(x-.13,hy+.38,z-.02,.15,'#ffffff',{layer:3}); S.sph(x+.13,hy+.38,z-.02,.15,'#ffffff',{layer:3}); }
+  if(P.hat==='toqueOr'){ S.cyl(x,hy+.18,z-.02,.21,.12,'#f6c560',{layer:3}); S.sph(x,hy+.44,z-.02,.23,'#ffd86b',{layer:3}); S.sph(x-.13,hy+.38,z-.02,.15,'#ffd86b',{layer:3}); S.sph(x+.13,hy+.38,z-.02,.15,'#ffd86b',{layer:3}); }
+  if(P.hat==='bandana') S.box(x-.24,hy+.1,z-.2,x+.24,hy+.2,z+.12,'#e0584f',L);
+  if(P.hat==='beret') S.cyl(x+.03,hy+.17,z-.04,.25,.07,'#2f2a40',{layer:3});
+  if(P.hat==='casquette'){ S.cyl(x,hy+.15,z-.03,.23,.1,'#4f6fa8',{layer:3}); S.box(x-.14,hy+.15,z+.1,x+.14,hy+.18,z+.32,'#4f6fa8',L); }
+  S.decal([x,hy,z+.25],[0,0,1],faceDecal(S.style,emo,{glasses:P.glasses}),{layer:3});
+  if(!o.noShadow) S.shadow(x+.05,z+.02,.38,.24);
+}
+function minuto(S,x,y,z,emo){
+  S.box(x-.1,y,z-.02,x-.07,y+.12,z+.02,'#333333',{layer:3}); S.box(x+.07,y,z-.02,x+.1,y+.12,z+.02,'#333333',{layer:3});
+  S.sph(x,y+.3,z,.2,'#e53935',{layer:3}); S.cone(x,y+.48,z,.07,.09,'#43a047',{layer:3});
+  S.decal([x,y+.3,z+.2],[0,0,1],(c,X,Y,k)=>{c.fillStyle='#fff6dc';c.beginPath();c.ellipse(X,Y,.12*k,.1*k,0,0,7);c.fill();
+    c.fillStyle='#222'; if(emo==='joie'){c.strokeStyle='#222';c.lineWidth=.014*k;for(const d of [-.04,.04]){c.beginPath();c.arc(X+d*k,Y,.02*k,Math.PI,0);c.stroke();}}
+    else {c.beginPath();c.arc(X-.04*k,Y-.01*k,.017*k,0,7);c.arc(X+.04*k,Y-.01*k,.017*k,0,7);c.fill();}
+    c.strokeStyle='#222';c.lineWidth=.012*k;c.beginPath(); if(emo==='triste'||emo==='fache') c.arc(X,Y+.05*k,.03*k,3.4,6.0); else c.arc(X,Y+.02*k,.03*k,.2,2.9); c.stroke();},{layer:3});
+}
+// ---------- cuisine ----------
+function kitchen(S,svc){
+  const st=S.style,p=st.pal,A={},lay=svc.layout; S.grp='back';
+  const gap=k=>lay==='islands'&&k===-1;
+  if(lay==='islands'){ S.box(-6.3,-1.2,-4.3,6.3,0,-1,p.plat,{layer:0,sub:2,noTop:true}); S.box(-6.1,-1.9,-4.1,6.1,-1.2,-1.2,p.plat2,{layer:0,sub:2});
+    S.box(-6.3,-1.2,0,6.3,0,4.3,p.plat,{layer:0.2,sub:2,noTop:true}); S.box(-6.1,-1.9,.2,6.1,-1.2,4.1,p.plat2,{layer:0.2,sub:2});
+    for(const bx of [-4.6,-.3,3.0]) for(let i=0;i<4;i++) S.box(bx+i*.34,-.08,-1.02,bx+.28+i*.34,0,.02,p.wood,{layer:1,sub:2}); }
+  else if(lay==='boat'){ S.box(-6.3,-1.0,-4.3,6.3,0,4.3,p.plat,{layer:0,sub:2,noTop:true}); S.box(-5.9,-1.6,-3.9,5.9,-1.0,3.9,p.plat2,{layer:0,sub:2});
+    S.box(-6.3,-.12,4.3,6.3,.12,4.42,p.wood,{layer:1,sub:2}); }
+  else { S.box(-6.3,-1.2,-4.3,6.3,0,4.3,p.plat,{layer:0,sub:2,noTop:true}); S.box(-6.1,-1.9,-4.1,6.1,-1.2,4.1,p.plat2,{layer:0,sub:2}); }
+  for(let i=-6;i<6;i++)for(let k=-4;k<4;k++){ if(gap(k)) continue; const c=((i+k)&1)?p.floor2:p.floor1; S.face([[i,.001,k],[i+1,.001,k],[i+1,.001,k+1],[i,.001,k+1]],[0,1,0],c,{layer:1,edge:false}); }
+  const H=2.6;
+  S.box(-6.3,0,-4.3,6.3,H,-4,p.wall,{layer:2,sub:.8}); S.box(-6.3,0,-4,-6,H,4.3,p.wall,{layer:2,sub:.8});
+  S.face([[-6,1.15,-3.995],[6.3,1.15,-3.995],[6.3,1.35,-3.995],[-6,1.35,-3.995]],[0,0,1],p.wallStrip,{layer:2});
+  S.face([[-5.995,1.15,-4],[-5.995,1.15,4.3],[-5.995,1.35,4.3],[-5.995,1.35,-4]],[1,0,0],p.wallStrip,{layer:2});
+  if(lay==='cutaway'){ for(const az of [-2.2,.6,3.0]){ const pts=[];for(let i=0;i<=10;i++){const t=Math.PI*i/10;pts.push([-5.993,1.95+.55*Math.sin(t),az+.55*Math.cos(t)]);}
+      S.face([[-5.993,1.45,az+.55],[-5.993,1.45,az-.55],...pts.slice().reverse()],[1,0,0],'#cfe6f2',{layer:2}); }
+    const rug=[];for(let i=0;i<24;i++){const t=i/24*2*Math.PI;rug.push([-3.6+1.3*Math.cos(t),.004,2.4+.9*Math.sin(t)]);} S.face(rug,[0,1,0],'#e9b9a4',{layer:1.2});
+    for(const [px,pz] of [[-5.5,3.6],[5.4,3.4]]){ S.cyl(px,0,pz,.22,.4,'#d98e6f',{layer:3}); S.sph(px,.68,pz,.34,'#8fc9a0',{layer:3}); S.sph(px+.15,.95,pz-.05,.22,'#7dbb90',{layer:3}); S.shadow(px,pz,.35,.25); } }
+  if(lay==='boat'||lay==='islands'){ for(let i=0;i<9;i++){ const x=-5.5+i*1.4; S.sph(x,2.75,-4.0,.09,i%2?'#f6c560':'#f28b82',{layer:2}); } for(let i=0;i<6;i++) S.sph(-6.0,2.75,-3.2+i*1.3,.09,i%2?'#f6c560':'#8fc9b9',{layer:2}); }
+  const L={layer:3};
+  S.box(-4.6,2.0,-4,-.6,2.07,-3.72,p.wood,L);
+  S.cyl(-4.1,2.07,-3.86,.16,.22,p.metal,L); S.cyl(-3.4,2.07,-3.86,.2,.16,'#e2604a',L); S.cyl(-2.6,2.07,-3.86,.13,.3,p.gold,L); S.cyl(-1.4,2.07,-3.86,.18,.2,'#6fb07f',L);
+  S.box(-5.6,0,-4,1.9,.94,-3.1,p.counter,{layer:3,sub:.5,noTop:true}); S.box(-5.65,.94,-4,1.95,1.0,-3.05,p.top,{layer:3,sub:.5});
+  S.box(-5.25,.42,-3.1,-3.55,.9,-3.06,'#2c2c2c',L);
+  S.face([[-5.1,.5,-3.055],[-3.7,.5,-3.055],[-3.7,.84,-3.055],[-5.1,.84,-3.055]],[0,0,1],'#ffa040',L);
+  S.box(-5.0,.86,-3.06,-3.8,.89,-2.98,p.metal,L);
+  S.box(-3.2,1.0,-3.95,-1.6,1.03,-3.15,'#262626',L); S.cyl(-2.4,1.03,-3.55,.34,.08,'#333333',L); S.box(-2.08,1.07,-3.6,-1.5,1.1,-3.5,'#6d4c3d',L);
+  for(const [dx,dz,c] of [[-.12,-.05,'#f0b23a'],[.1,.06,'#e85d3a'],[0,-.15,'#8bc34a']]) S.sph(-2.4+dx,1.15,-3.55+dz,.08,c,L);
+  S.box(-.9,1.0,-3.72,-.5,1.14,-3.38,'#3a3a3a',L); S.cyl(-.7,1.14,-3.55,.15,.24,'#f08aa0',L); S.cyl(-.7,1.38,-3.55,.15,.22,'#cfe8f5',L); S.cyl(-.7,1.6,-3.55,.16,.05,'#3a3a3a',L);
+  S.box(.3,1.0,-3.8,1.6,1.05,-3.3,p.wood,L); S.sph(.6,1.15,-3.55,.11,'#e53935',L); S.sph(.95,1.13,-3.55,.09,'#ffd23f',L); S.sph(1.3,1.15,-3.55,.12,'#6abf4b',L);
+  S.box(2.5,0,-4,4.0,2.5,-3.15,p.fridge,{layer:3,sub:.45});
+  S.face([[2.5,1.62,-3.145],[4.0,1.62,-3.145],[4.0,1.66,-3.145],[2.5,1.66,-3.145]],[0,0,1],E.mixh(p.fridge,'#000000',.25),L);
+  S.box(2.65,1.75,-3.15,2.71,2.25,-3.08,p.metal,L); S.box(2.65,.6,-3.15,2.71,1.45,-3.08,p.metal,L);
+  S.shadow(3.25,-3.0,.95,.35,.12);
+  // îlot (passe) — groupe « devant »
+  S.grp='front';
+  S.box(-2.2,0,.2,2.2,.92,1.2,p.island,{layer:3,sub:.5,noTop:true}); S.box(-2.25,.92,.15,2.25,1.0,1.25,p.top,{layer:3,sub:.5});
+  A.crates=[]; for(const [cx,c] of [[-1.75,'#e53935'],[-1.05,'#6abf4b'],[-.35,'#ffb300']]){ S.box(cx-.26,1.0,.45,cx+.26,1.2,.95,p.wood,{layer:3,sub:.3}); S.sph(cx-.1,1.24,.7,.11,c,L); S.sph(cx+.11,1.24,.66,.1,c,L); A.crates.push([cx,1.12,.97]); }
+  S.shadow(0,.7,2.5,.75,.13);
+  S.grp='back';
+  A.st=[[-5.35,1.3,-3.3],[-2.3,2.55,-3.95],[-.4,1.75,-3.95],[3.25,1.85,-3.1]];  // plaques
+  A.stand=[[-4.4,-2.3],[-2.4,-2.3],[-.7,-2.3],[3.25,-2.3]];    // où se tient Charlie
+  A.fireAt=[-2.4,1.25,-3.55]; A.pass=[.6,1.0,.7]; A.passStand=[.6,-.5]; A.domaine=[-4.9,1.4]; A.minuto=[1.7,1.0,.7];
+  return A;
+}
+// ---------- vue du jeu ----------
+function View(canvas){
+  this.cv=canvas; this.ctx=canvas.getContext('2d'); this.yawOff=0; this.zoom=1; this.roll=0; this.reduced=false;
+  this.back=document.createElement('canvas'); this.front=document.createElement('canvas');
+}
+View.prototype.setService=function(key){ this.key=key; this.svc=SVC[key]; this.pal=Object.assign({},BASEPAL,this.svc.pal); this.st=style(this.pal); this.yawOff=0; this.dirty=true; };
+View.prototype.resize=function(){ const r=this.cv.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1); const W=Math.max(320,Math.round(r.width)), H=Math.round(W*9/16);
+  if(W===this.W&&H===this.H&&d===this.d) return; this.W=W;this.H=H;this.d=d; for(const c of [this.cv,this.back,this.front]){c.width=W*d;c.height=H*d;} this.dirty=true; };
+View.prototype.cam=function(){ const k=this.W/960; return E.camera({target:[0.2,0.6,-0.9],yaw:Math.PI/4+this.yawOff,pitch:0.6155,scale:70*k*this.zoom,cx:this.W/2+10*k,cy:this.H/2+92*k}); };
+View.prototype.proj=function(p){ const P=(this._cam||this.cam()).proj(p); return [P[0],P[1]]; };
+View.prototype.bg=function(ctx){ const W=this.W,H=this.H,p=this.pal,sky=this.svc.sky; const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,p.bg1); g.addColorStop(1,p.bg2); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  if(sky==='soir'||sky==='nuit'){ ctx.fillStyle='#fff'; for(let i=0;i<70;i++){const x=(i*137.5)%W,y=(i*71.3)%(H*0.5);ctx.globalAlpha=.25+.6*((i*37)%10)/10;ctx.beginPath();ctx.arc(x,y,((i*13)%3)/2+.6,0,7);ctx.fill();} ctx.globalAlpha=1; ctx.fillStyle='#fff3d6'; ctx.beginPath(); ctx.arc(W*.87,H*.2,W*.028,0,7); ctx.fill(); }
+  else { ctx.fillStyle='#ffffff55'; ctx.beginPath(); ctx.arc(W*.85,H*.3,W*.07,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(W*.14,H*.82,W*.11,0,7); ctx.fill(); }
+};
+View.prototype.water=function(ctx,t){ const W=this.W,H=this.H; ctx.save(); for(let b=0;b<6;b++){ const y=H*.62+b*H*.07; ctx.fillStyle=b%2?'#3b4a8f':'#46559e'; ctx.globalAlpha=.85; ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,y);
+  for(let x=0;x<=W;x+=W/24){ ctx.lineTo(x,y+Math.sin(x/W*12+t*1.3+b)*H*.008); } ctx.lineTo(W,H); ctx.fill(); } ctx.restore(); };
+View.prototype.rebuild=function(){ const cam=this._cam=this.cam(), d=this.d;
+  const S=new E.Scene(this.st); this.A=kitchen(S,this.svc); this.scene=S;
+  const bx=this.back.getContext('2d'); bx.setTransform(d,0,0,d,0,0); bx.clearRect(0,0,this.W,this.H);
+  if(this.svc.layout!=='boat') this.bg(bx); E.render(bx,S,cam,{grp:'back'});
+  const fx=this.front.getContext('2d'); fx.setTransform(d,0,0,d,0,0); fx.clearRect(0,0,this.W,this.H); E.render(fx,S,cam,{grp:'front'});
+  this.dirty=false; };
+// état : {chars:[{key,x,z,emo,walk,carry,dish,hat}], minuto:emo, dishes:[{x,z,col}], fire:0..1, t}
+View.prototype.draw=function(state){
+  if(this.dirty) this.rebuild();
+  const ctx=this.ctx, d=this.d, cam=this._cam, W=this.W, H=this.H, t=state.t||0;
+  ctx.setTransform(d,0,0,d,0,0);
+  if(this.svc.layout==='boat'){ this.bg(ctx); this.water(ctx,t); const a=this.reduced?0:Math.sin(t*.9)*0.012; ctx.translate(W/2,H/2); ctx.rotate(a); ctx.translate(-W/2,-H/2+(this.reduced?0:Math.sin(t*1.3)*H*.006)); }
+  ctx.drawImage(this.back,0,0,W,H);
+  const S=new E.Scene(this.st);
+  const chars=(state.chars||[]).slice().sort((a,b)=>(a.x+a.z)-(b.x+b.z));
+  for(const c of chars) person(S,c.x,c.z,c.emo||'neutre',Object.assign({},PEOPLE[c.key],c.hat?{hat:c.hat}:{}),{walk:c.walk,carry:c.carry,dish:c.dish});
+  E.render(ctx,S,cam);
+  ctx.drawImage(this.front,0,0,W,H);
+  const F=new E.Scene(this.st);
+  minuto(F,this.A.minuto[0],this.A.minuto[1],this.A.minuto[2],state.minuto||'neutre');
+  for(const di of state.dishes||[]){ F.cyl(di.x,1.0,di.z,.28,.04,'#fafafa',{layer:3}); F.sph(di.x,1.12,di.z,.14,di.col||'#8d5a3b',{layer:3}); }
+  E.render(ctx,F,cam);
+  // flammes de la poêle (petites en permanence, grandes pendant le « coup de feu »)
+  const fp=cam.proj(this.A.fireAt), k=cam.scale/68; const big=state.fire||0;
+  for(let i=0;i<(big?14:5);i++){ const ph=t*6+i*1.7, h=(big?38:12)*k*(0.6+0.4*Math.sin(ph)), x=fp[0]+(i-(big?7:2))*(big?5:6)*k, y=fp[1]+6*k;
+    const g=ctx.createLinearGradient(x,y,x,y-h); g.addColorStop(0,'rgba(255,120,40,.95)'); g.addColorStop(1,'rgba(255,220,90,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x-5*k,y); ctx.quadraticCurveTo(x,y-h*1.2,x+5*k,y); ctx.fill(); }
+  if(!this.reduced){ ctx.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<3;i++){ const ph=(t*.5+i/3)%1; ctx.beginPath(); ctx.arc(fp[0]+Math.sin(ph*6+i)*6*k,fp[1]-20*k-ph*50*k,(4+ph*6)*k,0,7); ctx.fill(); } }
+  ctx.setTransform(1,0,0,1,0,0);
+};
+// ---------- portraits ----------
+const PCACHE={};
+function portrait(key,emo,w,h){ const id=key+'|'+emo+'|'+w+'x'+h; if(PCACHE[id]) return PCACHE[id];
+  const c=document.createElement('canvas'), d=2; c.width=w*d; c.height=h*d; const ctx=c.getContext('2d'); ctx.scale(d,d);
+  const S=new E.Scene(style(Object.assign({},BASEPAL)));
+  if(key==='minuto'){ minuto(S,0,0,0,emo); E.render(ctx,S,E.camera({target:[0,.3,0],yaw:.25,pitch:.12,scale:w*1.7,cx:w/2,cy:h*.55})); }
+  else { const P=PEOPLE[key]; person(S,0,0,emo,P,{noShadow:true,carry:false}); const tall=P.tall?1.06:1, hat=(P.hat==='toque'||P.hat==='toqueOr')?.12:0;
+    E.render(ctx,S,E.camera({target:[0.03,1.32*tall+hat,0],yaw:0.28,pitch:0.12,scale:w*(hat?0.95:1.12),cx:w/2,cy:h*0.52})); }
+  const url=c.toDataURL(); PCACHE[id]=url; return url; }
+return {View,SVC,ORDER,PEOPLE,CLIENTS,portrait,person,kitchen,style,BASEPAL};
+})();
+
+// ===== Function Kitchen — musique générative et bruitages (Web Audio) =====
+const AU=(function(){
+'use strict';
+let ctx=null, master, mBus, sBus, comp, musicOn=true, allOn=true, cur=null, timer=null, nextT=0, step=0, intensity=0, focus=false;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function init(){ if(ctx) return; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; ctx=new AC();
+  master=ctx.createGain(); master.gain.value=allOn?0.9:0; const lim=ctx.createDynamicsCompressor(); lim.threshold.value=-6; lim.ratio.value=20; lim.attack.value=.003; lim.release.value=.1;
+  master.connect(lim); lim.connect(ctx.destination);
+  comp=ctx.createDynamicsCompressor(); comp.threshold.value=-26; comp.ratio.value=8; comp.connect(master);
+  mBus=ctx.createGain(); mBus.gain.value=musicOn?0.55:0; mBus.connect(master); sBus=ctx.createGain(); sBus.gain.value=0.32; sBus.connect(comp);
+  const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate), d=nb.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; NOISE=nb; }
+let NOISE=null;
+function resume(){ init(); if(ctx&&ctx.state==='suspended') ctx.resume(); }
+// --------- instruments ---------
+function env(g,t,a,dcy,s,r,peak){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(Math.max(peak*s,0.0001),t+a+dcy); g.gain.setTargetAtTime(0.0001,t+a+dcy+r*0.2,r); }
+function tone(bus,f,t,dur,type,vol,o){ o=o||{}; const osc=ctx.createOscillator(), g=ctx.createGain(); osc.type=type; osc.frequency.setValueAtTime(f,t); if(o.glide) osc.frequency.exponentialRampToValueAtTime(o.glide,t+dur);
+  let node=osc; if(o.lp){ const fl=ctx.createBiquadFilter(); fl.type='lowpass'; fl.frequency.value=o.lp; fl.Q.value=o.q||1; osc.connect(fl); node=fl; }
+  if(o.vib){ const l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=5.5; lg.gain.value=f*0.008; l.connect(lg); lg.connect(osc.frequency); l.start(t); l.stop(t+dur+.5); }
+  node.connect(g); g.connect(bus); env(g,t,o.a||.008,o.d||dur*.5,o.s||.5,o.r||.08,vol); osc.start(t); osc.stop(t+dur+(o.r||.08)*5); }
+function noise(bus,t,dur,vol,hp,lp){ const s=ctx.createBufferSource(); s.buffer=NOISE; const g=ctx.createGain(); let n=s;
+  if(hp){const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);n=f;} if(lp){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;n.connect(f);n=f;}
+  n.connect(g); g.connect(bus); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); s.start(t,Math.random()*.5); s.stop(t+dur+.05); }
+const kick=(t,v)=>tone(mBus,120,t,.18,'sine',v||.7,{glide:40,d:.12,s:.01,r:.05});
+const snare=(t,v)=>{noise(mBus,t,.14,v||.25,1500);tone(mBus,190,t,.06,'triangle',(v||.25)*.6,{d:.05,s:.01});};
+const hat=(t,v)=>noise(mBus,t,.04,v||.08,7000);
+const brush=(t,v)=>noise(mBus,t,.12,v||.06,2500,8000);
+// --------- styles ---------
+const STY={
+ swing:{bpm:132,swing:.62,root:62,scale:[0,2,4,5,7,9,11],prog:[[0,5,1,4],[0,0,3,4],[0,3,1,4],[5,1,4,0],[0,4,5,3]],lead:'acc'},
+ funk:{bpm:104,swing:.54,root:57,scale:[0,2,3,5,7,9,10],prog:[[0,0,3,3],[0,6,3,4],[0,3,6,4],[5,3,0,4]],lead:'brass'},
+ finale:{bpm:124,swing:.5,root:60,scale:[0,2,3,5,7,8,10],prog:[[0,5,2,6],[0,3,4,4],[5,6,0,0],[0,5,3,4]],lead:'str'},
+ intro:{bpm:118,swing:.6,root:65,scale:[0,2,4,5,7,9,11],prog:[[0,3,4,0],[0,5,1,4]],lead:'acc',soft:true},
+ fin:{bpm:140,swing:.5,root:67,scale:[0,2,4,5,7,9,11],prog:[[0,3,4,0],[0,5,3,4],[3,4,0,0]],lead:'brass'},
+ perdu:{bpm:72,swing:.5,root:57,scale:[0,2,3,5,7,8,10],prog:[[0,5,3,4],[0,3,4,0]],lead:'str',soft:true},
+};
+let S=null, prog=null, mel=null, sec=0;
+const chordNotes=(deg)=>{ const sc=S.scale, n=[]; for(const k of [0,2,4,6]) n.push(S.root+sc[(deg+k)%7]+12*Math.floor((deg+k)/7)); return n; };
+function newSection(){ prog=S.prog[Math.floor(Math.random()*S.prog.length)];
+  // mélodie : 4 mesures × 8 croches, contour tiré au hasard
+  mel=[]; let p=Math.floor(Math.random()*5)+2; const shape=Math.floor(Math.random()*3);
+  const rh=[[1,0,1,0,1,1,0,1],[1,0,0,1,1,0,1,0],[1,1,0,1,0,0,1,0],[1,0,1,1,0,1,0,0],[1,0,0,0,1,0,1,1]];
+  for(let b=0;b<4;b++){ const r=rh[Math.floor(Math.random()*rh.length)]; for(let s=0;s<8;s++){ if(r[s]&&!(b===3&&s>4)){ p+=(shape===0?1:shape===1?-1:(b<2?1:-1))*(Math.random()<.6?1:-1)*(Math.random()<.7?1:2); p=Math.max(0,Math.min(11,p)); mel.push(p);} else mel.push(null);} } sec++; }
+function sched(t,i){
+  const sp=60/S.bpm/2, bar=Math.floor(i/8)%4, s8=i%8; if(i%32===0) newSection();
+  const ch=chordNotes(prog[bar]); const soft=S.soft?.6:1, lead=focus?.45:1;
+  const tt=t+(s8%2===1?(S.swing-.5)*sp*2:0);
+  if(S===STY.swing||S===STY.intro){ // pompe manouche
+    if(s8%2===0){ tone(mBus,mtof(ch[0]-24),t,sp*1.6,'triangle',.22*soft,{lp:600,d:.15,s:.3}); }
+    if(s8===2||s8===6){ for(const n of ch.slice(0,3)) tone(mBus,mtof(n),t,sp*.7,'sawtooth',.035*soft,{lp:2200,d:.06,s:.2}); brush(t,.05*soft); }
+    if(s8%2===1) brush(tt,.025*soft);
+    if(intensity>0&&s8===0) kick(t,.25);
+  } else if(S===STY.funk){
+    if([0,3,6].includes(s8)) tone(mBus,mtof(ch[0]-24+(s8===6?7:0)),tt,sp*.8,'square',.12,{lp:500,d:.08,s:.3});
+    if(s8===0||(s8===5&&intensity>0)) kick(t,.55); if(s8===4) snare(t,.22); hat(tt,s8%2?.04:.07);
+    if(s8===2||s8===7){ for(const n of ch) tone(mBus,mtof(n),tt,sp*.6,'triangle',.04,{d:.1,s:.2}); }
+  } else { // finale / fin / perdu
+    if(s8===0){ for(const n of ch) tone(mBus,mtof(n),t,sp*8,'sawtooth',.022*soft,{lp:1400,a:.2,d:1,s:.7,r:.4}); tone(mBus,mtof(ch[0]-24),t,sp*4,'triangle',.2*soft,{d:.4,s:.5}); }
+    if(S!==STY.perdu){ if(s8===0||s8===3||(s8===6&&intensity>1)) kick(t,.6); if(s8===4) snare(t,.28); if(intensity>0) hat(t,.05); if(S===STY.finale&&s8===0&&bar%2===0) tone(mBus,70,t,.5,'sine',.5,{glide:45,d:.3,s:.1}); }
+  }
+  const m=mel&&mel[(bar*8+s8)];
+  if(m!==null&&m!==undefined&&!(S.soft&&s8%2)){ const note=S.root+12+S.scale[m%7]+12*Math.floor(m/7);
+    const L=S.lead; if(L==='acc') tone(mBus,mtof(note),tt,sp*1.4,'sawtooth',.05*lead*soft,{lp:2600,vib:true,d:.2,s:.6});
+    else if(L==='brass') tone(mBus,mtof(note),tt,sp*1.2,'sawtooth',.055*lead,{lp:1800,q:2,a:.03,d:.15,s:.6});
+    else tone(mBus,mtof(note),tt,sp*1.8,'triangle',.07*lead*soft,{vib:true,a:.05,d:.3,s:.7}); }
+}
+function tick(){ if(!ctx||!S) return; while(nextT<ctx.currentTime+.12){ sched(nextT,step); nextT+=60/S.bpm/2; step++; } }
+function play(name){ if(!ctx) return; if(cur===name) return; cur=name; S=STY[name]; step=0; sec=0; mel=null; nextT=ctx.currentTime+.08; if(!timer) timer=setInterval(tick,30); }
+function stop(){ cur=null; S=null; }
+// --------- bruitages ---------
+const SFX={
+ ding:()=>{const t=ctx.currentTime;tone(sBus,1568,t,.6,'sine',.5,{d:.5,s:.2,r:.4});tone(sBus,2349,t,.4,'sine',.2,{d:.3,s:.1});},
+ ticket:()=>{const t=ctx.currentTime;tone(sBus,880,t,.12,'square',.12,{lp:3000});tone(sBus,1320,t+.08,.15,'square',.1,{lp:3000});},
+ coin:()=>{const t=ctx.currentTime;tone(sBus,1318,t,.08,'square',.12,{lp:4000});tone(sBus,1976,t+.07,.18,'square',.12,{lp:4000});},
+ ok:()=>{const t=ctx.currentTime;[0,4,7,12].forEach((k,i)=>tone(sBus,mtof(72+k),t+i*.06,.2,'triangle',.25));},
+ bad:()=>{const t=ctx.currentTime;tone(sBus,220,t,.25,'sawtooth',.18,{lp:900,glide:150});noise(sBus,t,.2,.12,300,2000);},
+ presque:()=>{const t=ctx.currentTime;tone(sBus,660,t,.15,'triangle',.2);tone(sBus,622,t+.12,.2,'triangle',.18);},
+ sizzle:()=>{const t=ctx.currentTime;noise(sBus,t,.8,.18,3000);},
+ fire:()=>{const t=ctx.currentTime;noise(sBus,t,1.2,.3,200,1500);},
+ whoosh:()=>{const t=ctx.currentTime;noise(sBus,t,.4,.2,800,6000);},
+ lost:()=>{const t=ctx.currentTime;[67,63,58].forEach((m,i)=>tone(sBus,mtof(m),t+i*.18,.3,'triangle',.25));},
+ door:()=>{const t=ctx.currentTime;noise(sBus,t,.25,.3,100,600);tone(sBus,90,t,.2,'sine',.4,{glide:50});},
+ applause:()=>{const t=ctx.currentTime;for(let i=0;i<40;i++) noise(sBus,t+Math.random()*2,.06,.12,1500,6000);},
+ firework:()=>{const t=ctx.currentTime;noise(sBus,t,.9,.35,100,3000);tone(sBus,300,t,.5,'sine',.15,{glide:900});},
+ click:()=>{const t=ctx.currentTime;tone(sBus,1200,t,.04,'square',.06);},
+};
+function sfx(n){ if(!ctx||!allOn) return; try{ SFX[n]&&SFX[n](); }catch(e){} }
+function setMusic(on){ musicOn=on; if(mBus) mBus.gain.setTargetAtTime(on?0.55:0,ctx.currentTime,.1); }
+function setAll(on){ allOn=on; if(master) master.gain.setTargetAtTime(on?0.9:0,ctx.currentTime,.1); }
+return {resume,play,stop,sfx,setMusic,setAll,setIntensity:v=>{intensity=v;},setFocus:v=>{focus=v;},get music(){return musicOn;},get all(){return allOn;}};
+})();
+
+// ===== Function Kitchen — déroulé du jeu =====
+(function(){
+'use strict';
+const VERSION='Version 1 · 01/12/2026';
+const $=id=>document.getElementById(id);
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('functionKitchen_'+k);return v===null?d:v;}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem('functionKitchen_'+k,v);}catch(e){}},del:k=>{try{localStorage.removeItem('functionKitchen_'+k);}catch(e){}}};
+const TEST=location.hash==='#test';
+const kx=(t,d)=>{ try{ return katex.renderToString(t,{throwOnError:false,displayMode:!!d}); }catch(e){ return t; } };
+const md=s=>String(s).replace(/\$([^$]+)\$/g,(m,t)=>kx(t));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const CLS=['3e','2de','1re','Tle'], CLN={'3e':'3e','2de':'2de','1re':'1re','Tle':'Terminale'};
+const LVN=['Commis','Chef·fe de partie','Chef·fe étoilé·e'], COEF=[1,1.5,2.5], TOQ=[3,2,1];
+const POSTE=[['four','le four','au four'],['poêle','la poêle','à la poêle'],['mixeur','le mixeur','au mixeur'],['frigo','le frigo','au frigo']];
+const DUR={short:'Courte (3 services, ≈ 12 min)',long:'Longue (5 services, ≈ 25 min)'};
+// ---------- état ----------
+let G=null, view=null, plaques=[], last=0, fw=[], frozenBy=0;
+const opt={cl:LS.get('classe','3e'),L:+LS.get('niveau','0'),mode:LS.get('duree','short'),look:LS.get('look','A'),noChrono:LS.get('chrono','1')==='0',calc:LS.get('calcAide','0')==='1',reduced:LS.get('effets','0')==='1'};
+if(!CLS.includes(opt.cl)) opt.cl='3e'; if(!(opt.L>=0&&opt.L<=2)) opt.L=0; if(!DUR[opt.mode]) opt.mode='short';
+try{ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&LS.get('effets',null)===null) opt.reduced=true; }catch(e){}
+const charKey=()=>opt.look==='B'?'charlieB':'charlieA';
+const pool={}; function draw(name,arr){ if(!pool[name]||!pool[name].length) pool[name]=arr.slice().sort(()=>Math.random()-.5); return pool[name].pop(); }
+// ---------- répliques (tirées sans remise) ----------
+const R={
+ bravo:['Parfait, envoyé !','Ça, c\'est du travail propre !','Service ! Le client se régale.','Impeccable, chef·fe !','Oui ! Exactement ce qu\'il fallait.','Bien vu, rien à redire.','Tu tiens le rythme, bravo !','Le plat est parti, au suivant !','Superbe dressage… et calcul juste !','Voilà comment on fait !'],
+ premier:['Du premier coup, magnifique !','Sans hésiter : du grand art.','Premier essai, plat servi !'],
+ serie:['Quelle série ! La salle applaudit.','Rien ne t\'arrête ce soir !','La cuisine tourne comme une horloge !'],
+ erreur:['Pas tout à fait… on recommence ce plat.','Raté, mais ça arrive : regarde le conseil.','Hmm, ce n\'est pas ça. Reprends calmement.','Le plat n\'est pas bon, on le refait !'],
+ parti:['Le client est parti fâché…','Trop tard : la table s\'est levée.','Oups, la commande est perdue.'],
+ timeout:['Le client a trop attendu !','Le chrono est tombé à zéro…'],
+ arrivee:['Commande !','Nouveau ticket !','Ça bouge en salle !','Encore un ticket !'],
+};
+// ---------- code de reprise ----------
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const FIELDS=[['v',2],['cl',2],['L',2],['mode',1],['look',1],['nc',1],['svc',3],['toq',2],['coins',10],['golds',3],['good',7],['wrong',8],['rep',4],['seed',16]];
+function crc8(bits){ let c=0; for(const b of bits){ const x=((c>>7)&1)^b; c=((c<<1)&255)^(x?0x07:0); } return c; }
+function encode(s){ const bits=[]; for(const [k,n] of FIELDS){ const v=Math.max(0,Math.min((1<<n)-1,s[k]|0)); for(let i=n-1;i>=0;i--) bits.push((v>>i)&1); }
+  const c=crc8(bits); for(let i=7;i>=0;i--) bits.push((c>>i)&1); while(bits.length%5) bits.push(0);
+  let out=''; for(let i=0;i<bits.length;i+=5){ let v=0; for(let j=0;j<5;j++) v=v*2+bits[i+j]; out+=B32[v]; } return 'FK-'+out.slice(0,5)+'-'+out.slice(5,10)+'-'+out.slice(10); }
+function decode(code){ let s=String(code).toUpperCase().replace(/^FK/,'').replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V'); const bits=[];
+  for(const ch of s){ const v=B32.indexOf(ch); if(v<0) return null; for(let i=4;i>=0;i--) bits.push((v>>i)&1); }
+  const tot=FIELDS.reduce((a,f)=>a+f[1],0); if(bits.length<tot+8||bits.length>tot+8+4) return null;
+  const data=bits.slice(0,tot), c=bits.slice(tot,tot+8).reduce((a,b)=>a*2+b,0); if(crc8(data)!==c) return null; if(bits.slice(tot+8).some(b=>b)) return null;
+  const o={}; let i=0; for(const [k,n] of FIELDS){ let v=0; for(let j=0;j<n;j++) v=v*2+data[i++]; o[k]=v; } if(o.v!==1||o.cl>3||o.L>2) return null; return o; }
+// ---------- écran d'accueil ----------
+function home(){
+  stopGame(); AU.play('intro'); const H=$('home'); H.hidden=false; $('modal').hidden=true;
+  const sav=LS.get('sauvegarde',null), sd=sav&&decode(sav), rec=+LS.get(`record_${opt.cl}_${opt.L}_${opt.mode}`,'0');
+  const svcs=ART.ORDER[opt.mode];
+  H.innerHTML=`<div class="card">
+   <div class="hero"><img src="${ART.portrait('domaine','joie',110,110)}" alt=""><div><h1>Function Kitchen</h1><h2>La Toque d'Or des Fonctions</h2></div><img src="${ART.portrait(charKey(),'joie',110,110)}" alt=""></div>
+   <p style="margin:4px 0 10px">Cheffe Domaine s'est cassé le poignet juste avant le grand concours : c'est toi qui cuisines ! Chaque poste de la cuisine est une <b>fonction</b> : on y met un <b>ingrédient</b> (l'antécédent) et il en sort un <b>plat</b> (l'image).</p>
+   <h3>Classe</h3><div class="opts">${CLS.map(c=>`<button class="btn ${c===opt.cl?'sel':''}" data-cl="${c}">${CLN[c]}</button>`).join('')}</div>
+   <h3>Niveau</h3><div class="opts">${LVN.map((n,i)=>`<button class="btn ${i===opt.L?'sel':''}" data-lv="${i}">${n} <small>×${COEF[i]} · ${'👨‍🍳'.repeat(TOQ[i])}</small></button>`).join('')}</div>
+   <h3>Durée de la partie</h3><div class="opts">${Object.keys(DUR).map(m=>`<button class="btn ${m===opt.mode?'sel':''}" data-md="${m}">${DUR[m]}</button>`).join('')}</div>
+   <h3>Ton apparence</h3><div class="looks">${['A','B'].map(l=>`<button class="btn ${l===opt.look?'sel':''}" data-lk="${l}" aria-label="Apparence ${l}"><img src="${ART.portrait(l==='B'?'charlieB':'charlieA','neutre',84,84)}" alt=""></button>`).join('')}</div>
+   <h3>📚 Notions abordées en ${CLN[opt.cl]}</h3><div class="box"><ul>${FG.NOTIONS[opt.cl].map(n=>`<li>${md(n)}</li>`).join('')}</ul>
+     Services : ${svcs.map(k=>ART.SVC[k].nom).join(' → ')}.</div>
+   <h3>Options</h3>
+   <label class="chk"><input type="checkbox" id="oNC" ${opt.noChrono?'checked':''}> Service sans chrono (les clients ne partent pas quand le temps est écoulé)</label>
+   <label class="chk"><input type="checkbox" id="oCA" ${opt.calc?'checked':''}> Ouvrir la calculatrice à chaque commande (sinon : bouton 🧮)</label>
+   <label class="chk"><input type="checkbox" id="oFX" ${opt.reduced?'checked':''}> Effets réduits (pas de tangage, de rotation ni de flash)</label>
+   <div class="opts" style="margin-top:14px">
+     <button class="btn main" id="hPlay" style="font-size:20px">▶ Jouer</button>
+     ${sd?`<button class="btn mint" id="hResume">↻ Reprendre (service ${sd.svc+1})</button>`:''}
+     <button class="btn" id="hCode">🔑 J'ai un code de reprise</button>
+     <button class="btn ghost" id="hIntro">🎬 Revoir l'intro</button>
+     <a class="btn ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a>
+   </div>
+   <p class="note">Record (${CLN[opt.cl]}, ${LVN[opt.L]}, partie ${opt.mode==='long'?'longue':'courte'}) : <b>${rec||'—'}</b></p>
+   <p class="mention">Gameplay librement inspiré d'<i>Overcooked</i> (Ghost Town Games / Team17). Personnages, histoire et dialogues originaux. · ${VERSION}</p></div>`;
+  H.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{opt.cl=b.dataset.cl;LS.set('classe',opt.cl);home();});
+  H.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{opt.L=+b.dataset.lv;LS.set('niveau',opt.L);home();});
+  H.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{opt.mode=b.dataset.md;LS.set('duree',opt.mode);home();});
+  H.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{opt.look=b.dataset.lk;LS.set('look',opt.look);home();});
+  $('oNC').onchange=e=>{opt.noChrono=e.target.checked;LS.set('chrono',opt.noChrono?'0':'1');};
+  $('oCA').onchange=e=>{opt.calc=e.target.checked;LS.set('calcAide',opt.calc?'1':'0');};
+  $('oFX').onchange=e=>{opt.reduced=e.target.checked;LS.set('effets',opt.reduced?'1':'0');};
+  $('hPlay').onclick=()=>{AU.resume();newGame();};
+  if(sd) $('hResume').onclick=()=>{AU.resume();resume(sd);};
+  $('hCode').onclick=()=>{ const c=prompt('Recopie ton code de reprise (FK-…) :'); if(!c) return; const d=decode(c); if(!d){ alert('Ce code n\'est pas valable. Vérifie chaque caractère.'); return; } AU.resume(); resume(d); };
+  $('hIntro').onclick=()=>{AU.resume();H.hidden=true;scIntro().then(home);};
+}
+// ---------- partie ----------
+function stopGame(){ if(G) G.dead=true; G=null; $('rail').innerHTML=''; $('panel').innerHTML=panelIdle(); $('dlg').hidden=true; $('banner').hidden=true; clearOv(); }
+function panelIdle(){ return `<p class="note">Les commandes apparaîtront ici.</p>`; }
+function baseState(o){ return {cl:o.cl,L:o.L,mode:o.mode,look:o.look,noChrono:o.noChrono,svc:0,toq:TOQ[o.L],coins:0,golds:0,good:0,wrong:0,rep:0,seed:Math.floor(Math.random()*65535)}; }
+function newGame(){ const s=baseState(opt); begin(s, LS.get('intro','0')!=='1'); }
+function resume(d){ const s={cl:CLS[d.cl],L:d.L,mode:d.mode?'long':'short',look:d.look?'B':'A',noChrono:!!d.nc,svc:d.svc,toq:d.toq,coins:d.coins,golds:d.golds,good:d.good,wrong:d.wrong,rep:d.rep+1,seed:d.seed};
+  Object.assign(opt,{cl:s.cl,L:s.L,mode:s.mode,look:s.look,noChrono:s.noChrono}); begin(s,false); }
+async function begin(s,intro){
+  $('home').hidden=true; G=Object.assign(s,{tickets:[],active:null,series:0,miss:{},svcErr:0,svcCoins:0,ch:{x:3.6,z:-1.5,tx:3.6,tz:-1.5,emo:'neutre',walk:0},dom:{emo:'neutre'},dishes:[],fire:0,minuto:'neutre',dead:false,busy:false});
+  const me=G; updHud();
+  if(intro){ await scIntro(); LS.set('intro','1'); if(me.dead) return; }
+  runService(me);
+}
+const svcKey=()=>ART.ORDER[G.mode][G.svc];
+const nSvc=()=>ART.ORDER[G.mode].length;
+function checkpoint(){ const c=encode({v:1,cl:CLS.indexOf(G.cl),L:G.L,mode:G.mode==='long'?1:0,look:G.look==='B'?1:0,nc:G.noChrono?1:0,svc:G.svc,toq:G.toq,coins:G.coins,golds:G.golds,good:G.good,wrong:G.wrong,rep:G.rep,seed:G.seed}); G.code=c; LS.set('sauvegarde',c); return c; }
+async function runService(me){
+  if(me.dead) return; const key=svcKey(), S=ART.SVC[key];
+  G.svcData=FG.service(G.cl,G.L,G.mode,G.svc,G.seed*7+G.svc*101+13); G.queue=G.svcData.cmds.slice(); G.tickets=[]; G.active=null; G.svcErr=0; G.svcCoins=0; G.served=0; G.fire=0;
+  view.setService(key); view.reduced=opt.reduced; view.yawOff=0; makePlaques(); checkpoint(); updHud();
+  const pair=key==='finale'?'finale':(key==='brasserie'||key==='restaurant')?'funk':'swing'; AU.play(pair); AU.setIntensity(0);
+  G.ch.x=3.6;G.ch.z=-1.5;G.ch.tx=3.6;G.ch.tz=-1.5; G.ch.emo='neutre';
+  await banner(`<span>Service ${G.svc+1} / ${nSvc()}</span><b>${S.nom}</b><span>${S.lieu}</span>`,2200); if(me.dead) return;
+  await say(briefing(key)); if(me.dead) return;
+  G.nextArr=0; G.rush=true; $('panel').innerHTML=`<p class="note">Clique sur un ticket pour le préparer. Les tickets en attente s'écoulent plus lentement que celui que tu prépares.</p>`;
+}
+function briefing(key){ const L=[], st=G.svcData.stations, nm=i=>`$${st[i].nm}(x)=${st[i].rhs}$`;
+  const first=G.svc===0;
+  if(key==='cantine'){ L.push(['domaine','crie','Bienvenue à la cantine ! Pas de chichis : on sert vite et juste.']); if(first){ L.push(['imane','joie','Moi, je t\'apporte les tickets IMAGE : on te donne l\'ingrédient, tu trouves le plat qui sort.']); L.push(['anton','neutre','Et moi les tickets ANTÉCÉDENT : on te donne le plat, tu retrouves le ou les ingrédients.']); } }
+  if(key==='bistrot') L.push(['domaine','joie','Le bistrot de Ninon nous prête sa cuisine. Les habitués sont gentils… mais pressés !']);
+  if(key==='brasserie') L.push(['domaine','crie','Brasserie du Port : la cuisine est coupée en deux et la poêle a tendance à flamber. Garde ton calme !']);
+  if(key==='restaurant') L.push(['domaine','neutre','Le Grand Restaurant ! Le plancher tourne pendant le service : les plaques suivent leur poste.']);
+  if(key==='finale'){ L.push(['henriette','neutre','Bienvenue à bord pour la grande finale de la Toque d\'Or des Fonctions.']); L.push(['nils','joie','Que le ou la meilleur·e gagne ! Je ne te ferai pas de cadeau.']); }
+  L.push(['minuto','neutre',`Carte du jour : four ${nm(0)}, poêle ${nm(1)}, mixeur ${nm(2)}, frigo ${nm(3)}.`]);
+  if(G.svcData.cmds.some(q=>q.type==='defi')&&key!=='finale') L.push(['nils','neutre','Psst… Je passerai te montrer un de mes calculs. Sauras-tu dire si j\'ai raison ?']);
+  L.push(['domaine','neutre',`Code de reprise de ce service : ${G.code}. Allez, chaud devant !`]);
+  return L;
+}
+// ---------- tickets ----------
+const NAMES={'img':'IMAGE','ant':'ANTÉCÉDENT','chef':'PLAT DU CHEF','recette':'RECETTE PERDUE','defi':'DÉFI DE NILS'};
+const TCLS={'img':'T-img','ant':'T-ant','chef':'T-chef','recette':'T-rec','defi':'T-defi'};
+function spawn(){ const q=G.queue.shift(); if(!q) return; const cl=q.type==='defi'?['nils','Nils']:draw('clients',ART.CLIENTS);
+  const tot=(q.time||60)*(G.svc>=3?1.1:1); const t={id:Math.random().toString(36).slice(2),q,client:{key:cl[0],name:cl[1]},tot,left:tot,errs:0,part:0,born:performance.now()/1000};
+  G.tickets.push(t); AU.sfx('ticket'); renderRail(true); if(!G.active) select(t.id); AU.setIntensity(G.tickets.length>=2?(G.tickets.length>=3?2:1):0); }
+function tkLabel(q){ const st=G.svcData.stations; if(q.type==='img') return `$${st[q.st].nm}(${q.x.tex})$`; if(q.type==='ant') return `$${st[q.st].nm}(x)=${FM.tq(q.k)}$`;
+  if(q.type==='chef') return 'en 2 étapes'; if(q.type==='recette') return `$${q.form}$`; return 'vrai ou faux ?'; }
+function renderRail(isNew){ const R0=$('rail'); R0.innerHTML='';
+  for(const t of G.tickets){ const d=document.createElement('div'), q=t.q, fr=t.left/t.tot, emo=fr<.25?'fache':fr<.5?'neutre':'joie';
+    d.className='tk '+TCLS[q.type]+(t.id===G.active?' act':'')+(isNew&&t===G.tickets[G.tickets.length-1]?' new':'')+(fr<.2&&!G.noChrono?' late':''); d.dataset.id=t.id;
+    d.innerHTML=`<div class="h"><img src="${ART.portrait(t.client.key,emo,30,30)}" alt="">${NAMES[q.type]}<span>${esc(t.client.name)}</span></div><div class="q">${md(tkLabel(q))}</div><div class="bar"><i></i></div>`;
+    d.onclick=()=>{AU.sfx('click');select(t.id);}; R0.appendChild(d); }
+  updBars(); }
+function updBars(){ for(const el of $('rail').children){ const t=G.tickets.find(x=>x.id===el.dataset.id); if(!t) continue; const fr=Math.max(0,t.left/t.tot), i=el.querySelector('.bar i');
+  i.style.width=(fr*100)+'%'; i.style.background=G.noChrono?'#b9adc9':fr>.5?'#43a047':fr>.25?'#f5a623':'#e53935'; el.classList.toggle('late',fr<.2&&!G.noChrono); } }
+function select(id){ G.active=id; renderRail(false); renderPanel(); const t=cur(); if(t){ const p=part(t); if(p&&p.st!==undefined){ moveTo(view.A.stand[p.st]); hotPlaque(p.st); } } }
+const cur=()=>G&&G.tickets.find(t=>t.id===G.active);
+function part(t){ const q=t.q; if(q.type==='chef'||q.type==='recette') return q.parts[t.part]; return q; }
+// ---------- panneau de question ----------
+function renderPanel(fbHtml){
+  const t=cur(), P=$('panel'); if(!t){ P.innerHTML=`<p class="note">${G.queue.length?'Le prochain ticket arrive…':'Plus de commande en attente.'}</p>`; return; }
+  const q=t.q, p=part(t), st=G.svcData.stations, F=p.st!==undefined?st[p.st]:null;
+  let h=`<div class="head"><img src="${ART.portrait(t.client.key,'neutre',54,54)}" alt=""><div><span class="chip" style="background:${({img:'#2e86de',ant:'#f08a24',chef:'#8e5bd1',recette:'#c2307a',defi:'#2f3b52'})[q.type]}">${NAMES[q.type]}</span><div style="font-weight:700">${esc(t.client.name)}</div></div></div>`;
+  if(q.type==='defi'){ const b=q.base, Fb=st[b.st];
+    h+=`<div class="station"><small>${POSTE[b.st][0].toUpperCase()}</small>${kx(Fb.nm+'(x) = '+Fb.rhs)}</div>`;
+    h+=`<div class="ask"><img src="${ART.portrait('nils','joie',40,40)}" style="vertical-align:middle;width:40px" alt=""> Nils : « ${b.type==='img'?`L'image de ${kx(b.x.tex)}, c'est ${kx(q.claimTex)}`:`Les antécédents de ${kx(FM.tq(b.k))}, c'est ${kx(q.claimTex)}`} »</div><div class="ask">Nils a-t-il raison ? Sinon, quelle est son erreur ?</div>`;
+    h+=`<div class="qcm">${q.options.map((o,i)=>`<button class="btn" data-o="${i}">${i+1}. ${esc(o)}</button>`).join('')}</div>`;
+  } else {
+    if(q.type==='chef') h+=`<p class="note">Plat du chef — étape ${t.part+1} / 2 : ${t.part===0?'on prépare l\'ingrédient de base…':'… puis on le passe dans un autre poste.'}</p>`;
+    if(q.type==='recette'){ h+=`<div class="station"><small>RECETTE PERDUE</small>${kx(q.form)}</div><div class="ask">Cheffe Domaine a perdu sa fiche ! On sait que ${kx(q.given)}.</div><div class="big">${kx(p.ask+' = \\;?')}</div>`; }
+    else { h+=`<div class="station"><small>${POSTE[p.st][0].toUpperCase()}</small>${kx(F.nm+'(x) = '+F.rhs)}</div>`;
+      if(p.type==='img') h+=`<div class="ask">${p.chained?'Mets cet ingrédient':'Quel plat sort'} ${p.chained?POSTE[p.st][2]+' : quel plat en sort ?':'quand on met l\'ingrédient '+kx(p.x.tex)+' '+POSTE[p.st][2]+' ?'}</div><div class="big">${kx(F.nm+'('+p.x.tex+') = \\;?')}</div>`;
+      else h+=`<div class="ask">Quel(s) ingrédient(s) faut-il mettre ${POSTE[p.st][2]} pour obtenir le plat ${kx(FM.tq(p.k))} ?</div><div class="big">${kx(F.nm+'(x) = '+FM.tq(p.k))}</div>`; }
+    const exact=G.cl!=='3e'||G.L>0;
+    h+=`<input id="ans" autocomplete="off" spellcheck="false" placeholder="${p.type==='ant'?'ex. -3 ; 3':'ta réponse'}" aria-label="Ta réponse"><div id="prev"></div>`;
+    h+=`<div class="pad">${['7','8','9','/','(',')','4','5','6','*','√','^','1','2','3','-','ln','e','0',',','+',';','⌫','C'].map(k=>`<button data-k="${k}" class="${'⌫C'.includes(k)?'w':''}">${k==='*'?'×':k}</button>`).join('')}</div>`;
+    h+=`<div class="acts"><button class="btn main" id="bOk">✔ Valider</button>${p.type==='ant'?`<button class="btn" id="bNone">∅ Aucun antécédent</button>`:''}${p.type==='img'&&(G.cl!=='3e')?`<button class="btn" id="bNone">🚫 Pas d'image</button>`:''}<button class="btn ghost" id="bRap">📖 Rappel</button></div>`;
+    h+=`<p class="note">${p.approx?'Donne une valeur <b>arrondie au centième</b> (calculatrice). ':''}${p.type==='ant'?'S\'il y a plusieurs ingrédients, sépare-les par « ; ». ':''}${exact&&!p.approx?'Valeur exacte attendue : ex. -7/3 ; 2√5 ; ln(3) ; e^2.':''}</p>`;
+  }
+  h+=`<div id="fb">${fbHtml||''}</div><div id="calcBox"></div>`;
+  P.innerHTML=h; renderCalc((opt.calc||p.calc||p.approx)&&q.type!=='defi');
+  if(G.cl==='3e'&&G.L===0&&q.type!=='defi'&&!fbHtml) $('fb').innerHTML=msgBox('domaine',md(FG.RAP[p.rap]||FG.RAP[p.type==='ant'?'ant':'img']));
+  if(q.type==='defi'){ P.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(String(b.dataset.o))); return; }
+  const A=$('ans'); if(matchMedia('(pointer:coarse)').matches) A.setAttribute('inputmode','none'); else setTimeout(()=>A.focus(),30);
+  A.oninput=()=>{ $('prev').innerHTML=A.value?kx(toTex(A.value)):''; };
+  A.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); answer(A.value); } };
+  P.querySelectorAll('.pad [data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k==='⌫') A.value=A.value.slice(0,-1); else if(k==='C') A.value=''; else A.value+=(k==='ln'?'ln(':k==='√'?'√(':k==='e'?'e^(':k); A.oninput(); if(!matchMedia('(pointer:coarse)').matches) A.focus(); });
+  $('bOk').onclick=()=>answer(A.value); if($('bNone')) $('bNone').onclick=()=>answer('', 'none');
+  $('bRap').onclick=()=>{ $('fb').innerHTML=msgBox('domaine',md(FG.RAP[p.rap]||'')+'<br>'+md(FG.RAP[p.type==='ant'?'ant':'img'])); };
+}
+function msgBox(who,html,emo){ return `<div class="m"><img src="${ART.portrait(who,emo||'neutre',40,40)}" alt=""><div>${html}</div></div>`; }
+function toTex(s){ s=s.replace(/\s+/g,'').replace(/\*/g,'\\times ').replace(/−/g,'-');
+  const grp=(str,i)=>{ let d=0; for(let j=i;j<str.length;j++){ if(str[j]==='(') d++; if(str[j]===')'){ d--; if(d===0) return j; } } return -1; };
+  for(let g=0;g<20;g++){ let i=s.indexOf('√('); if(i<0) break; const j=grp(s,i+1); if(j<0){ s=s.slice(0,i)+'\\sqrt{'+s.slice(i+2)+'}'; break; } s=s.slice(0,i)+'\\sqrt{'+s.slice(i+2,j)+'}'+s.slice(j+1); }
+  for(let g=0;g<20;g++){ let i=s.indexOf('^('); if(i<0) break; const j=grp(s,i+1); if(j<0){ s=s.slice(0,i)+'^{'+s.slice(i+2)+'}'; break; } s=s.slice(0,i)+'^{'+s.slice(i+2,j)+'}'+s.slice(j+1); }
+  return s.replace(/√(\d+)/g,'\\sqrt{$1}').replace(/\bln/g,'\\ln ').replace(/(^|[^\d{])(\d+)\/(\d+)/g,'$1\\frac{$2}{$3}').replace(/;/g,'\\ ;\\ ').replace(/,/g,'{,}').replace(/\^(\d)/g,'^{$1}'); }
+// ---------- calculatrice ----------
+let calcAns=0;
+function renderCalc(show){ const B=$('calcBox'); if(!B) return; if(!show){ B.innerHTML=''; return; }
+  B.innerHTML=`<div id="calc"><input id="cIn" placeholder="calcul (ex. ln(7), e^(1.3), (3+√5)/2)" aria-label="Calculatrice"><div class="res" id="cRes"></div>
+   <div class="pad">${['7','8','9','/','(',')','4','5','6','*','√','^','1','2','3','-','ln','e^','0','.','+','e','⌫','='].map(k=>`<button data-c="${k}" class="${'⌫='.includes(k)?'w':''}">${k==='*'?'×':k}</button>`).join('')}</div>
+   <p class="note">Entrée = calculer · Échap = effacer · R = √ · L = ln · E = e^ · Maj+E = e · A = résultat précédent. Le résultat n'est pas recopié dans la réponse.</p></div>`;
+  const I=$('cIn'); const run=()=>{ const p=FM.parse(I.value.replace(/Ans/g,'('+calcAns+')').replace(/e\^/g,'E(').replace(/E\(\(/g,'E((')); if(p.ok){ calcAns=+p.v.toPrecision(10); $('cRes').textContent='≈ '+String(+p.v.toPrecision(8)).replace('.',','); } else $('cRes').textContent='?'; };
+  const fix=()=>{ let o=(I.value.match(/\(/g)||[]).length-(I.value.match(/\)/g)||[]).length; return I.value+')'.repeat(Math.max(0,o)); };
+  const go=()=>{ I.value=fix(); run(); };
+  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const k=b.dataset.c; if(k==='⌫') I.value=I.value.slice(0,-1); else if(k==='=') go(); else I.value+=(k==='ln'?'ln(':k==='√'?'√(':k==='e^'?'e^(':k); });
+  I.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();go();} else if(e.key==='Escape'){I.value='';$('cRes').textContent='';}
+    else if(/^[rR]$/.test(e.key)){e.preventDefault();I.value+='√(';} else if(/^[lL]$/.test(e.key)){e.preventDefault();I.value+='ln(';}
+    else if(e.key==='E'){e.preventDefault();I.value+='e';} else if(e.key==='e'){e.preventDefault();I.value+='e^(';} else if(/^[aA]$/.test(e.key)){e.preventDefault();I.value+='Ans';} };
+}
+// ---------- réponse ----------
+async function answer(input,btn){
+  const t=cur(); if(!t||G.busy) return; const q=t.q, p=part(t);
+  let res; if(q.type==='defi') res=FM.check(q,input); else res=FM.check(p,input,btn);
+  if(res.r==='syntaxe'){ $('fb').innerHTML=`<span class="pq">${esc(res.msg)}</span>`; return; }
+  if(res.r==='presque'){ AU.sfx('presque'); $('fb').innerHTML=`<span class="pq">${md(res.msg)}</span> (pas d'essai perdu)`; return; }
+  if(res.r==='ok'){
+    if((q.type==='chef'||q.type==='recette')&&t.part<q.parts.length-1){ t.part++; AU.sfx('ok'); G.ch.emo='joie'; renderPanel(`<span class="ok">✔ Étape réussie ! Passons à la suite.</span>`); const np=part(t); if(np.st!==undefined){ moveTo(view.A.stand[np.st]); hotPlaque(np.st);} return; }
+    return success(t);
+  }
+  // faux
+  t.errs++; G.wrong++; G.svcErr++; G.series=0; AU.sfx('bad'); G.ch.emo='triste'; G.minuto='triste';
+  const maxE=q.type==='defi'?2:3;
+  if(t.errs>=maxE) return fail(t,'erreurs');
+  let fb=`<span class="ko">✘ ${esc(draw('erreur',R.erreur))}</span> Essai ${t.errs+1} / ${maxE}.`;
+  if(q.type==='defi') fb+=msgBox('minuto','Relis le calcul de Nils et refais-le toi-même.','triste');
+  else { fb+=msgBox('minuto',md(res.msg||'Vérifie ton calcul étape par étape.'),'triste'); if(t.errs>=2||G.L===0) fb+=msgBox('domaine',md(FG.RAP[p.rap]||FG.RAP[p.type==='ant'?'ant':'img']),'neutre'); }
+  renderPanel(fb); const A=$('ans'); if(A){ A.value=input||''; A.oninput&&A.oninput(); }
+  setTimeout(()=>{ if(G) { G.ch.emo='neutre'; G.minuto='neutre'; } },1500);
+}
+async function success(t){
+  G.busy=true; const q=t.q, me=G; const el=performance.now()/1000-t.born;
+  let c=(q.type==='defi'?[4,2,1]:[5,3,2])[Math.min(2,t.errs)];
+  const fast=el<t.tot/2; if(fast) c+=2; if(t.errs===0){ G.series++; if(G.series>=3) c+=1; } else G.series=0;
+  G.good++; G.served++; AU.sfx('ok'); G.ch.emo='joie'; G.minuto='joie';
+  let msg=t.errs===0&&G.series>=3?draw('serie',R.serie):t.errs===0?draw('premier',R.premier):draw('bravo',R.bravo);
+  $('panel').innerHTML=`<p class="ok" style="font-size:20px">✔ ${esc(msg)}</p><p>+${c} 🪙 de pourboire${fast?' (rapide !)':''}</p>`;
+  G.tickets=G.tickets.filter(x=>x!==t); G.active=null; renderRail(false);
+  const lp=q.type==='defi'?q.base:(q.parts?q.parts[q.parts.length-1]:q);
+  if(lp.st!==undefined&&!TEST){ await walk(view.A.stand[lp.st]); AU.sfx('sizzle'); await wait(500); }
+  if(me.dead) return; G.ch.dish=['#8d5a3b','#e0584f','#6abf4b','#f6c560','#c9b6e4'][G.served%5];
+  if(!TEST) await walk(view.A.passStand); if(me.dead) return;
+  G.ch.dish=null; const dish={x:-.4+Math.random()*1.4,z:.65,col:['#8d5a3b','#e0584f','#6abf4b','#f6c560'][G.served%4]}; G.dishes.push(dish); AU.sfx('ding');
+  setTimeout(()=>{ if(G) G.dishes=G.dishes.filter(d=>d!==dish); },3500);
+  dropCoins(c,dish); G.ch.emo='neutre'; G.minuto='neutre';
+  if(svcKey()==='brasserie'&&G.served===2) startFire();
+  if(svcKey()==='restaurant'&&!opt.reduced) turnFloor();
+  if(svcKey()==='finale') AU.sfx('applause');
+  G.busy=false; afterTicket();
+}
+async function fail(t,why){
+  G.busy=true; const q=t.q, p=part(t); G.toq--; G.series=0; G.svcErr++; AU.sfx('door'); AU.sfx('lost');
+  const rk=(q.type==='defi'?q.base.rap:p.rap); G.miss[rk]=(G.miss[rk]||0)+1;
+  G.tickets=G.tickets.filter(x=>x!==t); G.active=null; renderRail(false); updHud(); G.ch.emo='triste'; G.dom.emo='triste';
+  const steps=(q.type==='defi'?q.steps:p.steps)||[]; const ans=q.type==='defi'?`La bonne réponse : <b>${esc(q.options[q.correct])}</b>.`:(p.ans.none?(p.type==='img'?'Ce plat est <b>impossible</b> : pas d\'image.':'<b>Aucun antécédent.</b>'):`Réponse : ${kx(p.ans.set.map(a=>a.tex).join(' \\ ;\\ '))}`);
+  await modal(`<h2 style="color:#c0443a;margin-top:0">${why==='temps'?esc(draw('timeout',R.timeout)):esc(draw('parti',R.parti))} (−1 👨‍🍳)</h2>
+   <div style="display:flex;gap:12px;align-items:center"><img src="${ART.portrait(t.client.key,'fache',70,70)}" alt=""><div>${esc(t.client.name)} quitte le restaurant. Voici la correction détaillée de Cheffe Domaine :</div></div>
+   <div class="steps">${steps.map(s=>`<div>${kx(s,true)}</div>`).join('')}</div><p>${ans}</p>${msgBox('domaine',md(FG.RAP[rk]||''))}`,'Compris');
+  G.busy=false; G.ch.emo='neutre'; G.dom.emo='neutre';
+  if(G.toq<=0){ return gameOver(false); }
+  afterTicket();
+}
+function afterTicket(){ if(!G||G.dead) return; if(!G.queue.length&&!G.tickets.length) return endService(); if(G.tickets.length&&!G.active) select(G.tickets[0].id); else renderPanel(); }
+async function endService(){
+  const me=G; G.rush=false; const gold=G.svcErr===0; if(gold) G.golds++; AU.setIntensity(0);
+  await wait(900); if(me.dead) return;
+  const lastS=G.svc>=nSvc()-1;
+  await modal(`<h2 style="margin-top:0">Fin du service : ${ART.SVC[svcKey()].nom}</h2>
+    <div class="scorel"><span>Pourboires gagnés pendant ce service</span><b>${G.svcCoins} 🪙</b><span>Toque dorée (service sans aucune erreur)</span><b>${gold?'🏅 Oui !':'—'}</b><span>Toques restantes</span><b>${'👨‍🍳'.repeat(G.toq)}</b></div>
+    ${lastS?'':`<p>Prochain service : <b>${ART.SVC[ART.ORDER[G.mode][G.svc+1]].nom}</b></p>`}`,lastS?'Voir le résultat ▶':'Service suivant ▶');
+  if(me.dead) return;
+  if(lastS) return gameOver(true);
+  G.svc++; runService(me);
+}
+// ---------- pièces, feu, plancher ----------
+function dropCoins(n,dish){ const ov=$('ov'), P=view.proj([dish.x,1.2,dish.z]); for(let i=0;i<Math.min(n,8);i++){ const b=document.createElement('button'); b.className='coin'; b.textContent='f'; b.setAttribute('aria-label','Ramasser le pourboire');
+   b.style.left=(P[0]+(i-n/2)*16)+'px'; b.style.top=(P[1]-10-(i%2)*10)+'px'; ov.appendChild(b);
+   const take=()=>{ if(b.dataset.t) return; b.dataset.t=1; b.classList.add('go'); AU.sfx('coin'); setTimeout(()=>b.remove(),600); }; b.onclick=take; setTimeout(take,2400+i*80); }
+  G.coins+=n; G.svcCoins+=n; updHud(); }
+function startFire(){ G.fire=1; AU.sfx('fire'); const P=view.proj(view.A.fireAt), b=document.createElement('button'); b.className='btn main'; b.id='fireBtn'; b.textContent='🧯 Éteindre !'; b.style.left=P[0]+'px'; b.style.top=P[1]+'px'; $('ov').appendChild(b);
+  b.onclick=()=>{ G.fire=0; b.remove(); AU.sfx('sizzle'); G.coins++; G.svcCoins++; updHud(); toast('Bien joué, +1 🪙 !'); }; setTimeout(()=>{ if(G) G.fire=0; b.remove(); },9000); }
+function turnFloor(){ const from=view.yawOff, to=(Math.random()<.5?-1:1)*(0.2+Math.random()*0.2)*(from>0?-1:1); const t0=performance.now(); AU.sfx('whoosh');
+  const step=()=>{ const k=Math.min(1,(performance.now()-t0)/1600), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; view.yawOff=from+(to-from)*e; view.dirty=true; if(k<1) setTimeout(step,70); }; step(); }
+function toast(s){ const f=$('fb'); if(f) f.innerHTML=`<span class="ok">${esc(s)}</span>`; }
+// ---------- plaques ----------
+function clearOv(){ $('ov').innerHTML=''; plaques=[]; }
+function makePlaques(){ clearOv(); const st=G.svcData.stations;
+  plaques=st.map((F,i)=>{ const d=document.createElement('div'); d.className='pl'; d.innerHTML=`<b>${POSTE[i][0].toUpperCase()}</b>${kx(F.nm+'(x) = '+F.rhs)}`; $('ov').appendChild(d); return d; });
+  const tags=[]; }
+function placePlaques(){ if(!view.A) return; const small=view.W<640, sc=Math.max(.62,Math.min(1,view.W/900)); plaques.forEach((d,i)=>{ const P=view.proj(view.A.st[i]); d.style.left=P[0]+'px'; d.style.top=P[1]+'px'; const hot=d.classList.contains('hot'); d.style.transform=`translate(-50%,-50%) scale(${hot?Math.max(sc,.8):sc})`; d.classList.toggle('mini',small&&!hot); d.style.zIndex=hot?2:1; }); }
+function hotPlaque(i){ plaques.forEach((d,k)=>d.classList.toggle('hot',k===i)); }
+// ---------- déplacements ----------
+function moveTo(p){ if(!G) return; G.ch.tx=p[0]; G.ch.tz=p[1]; }
+function walk(p){ moveTo(p); return new Promise(res=>{ const chk=()=>{ if(!G||G.dead) return res(); if(Math.hypot(G.ch.x-G.ch.tx,G.ch.z-G.ch.tz)<.05) return res(); setTimeout(chk,60); }; chk(); }); }
+const wait=ms=>new Promise(r=>setTimeout(r,TEST?Math.min(ms,30):ms));
+// ---------- dialogues (boutons au-dessus du texte) ----------
+const WHO={domaine:'Cheffe Domaine',minuto:'Minuto',nils:'Nils Nappage',henriette:'Henriette Saveur',imane:'Imane',anton:'Anton',charlieA:'Charlie',charlieB:'Charlie'};
+function say(lines){ frozenBy++; return new Promise(res=>{ const D=$('dlg'); let i=0, tm=null, done=false;
+  const fin=()=>{ if(done) return; done=true; clearTimeout(tm); D.hidden=true; frozenBy=Math.max(0,frozenBy-1); res(); };
+  const show=()=>{ if(i>=lines.length) return fin(); let [who,emo,text]=lines[i]; if(who==='charlie') who=charKey(); const img=D.querySelector('img'); img.src=ART.portrait(who,emo,100,100); img.className=emo;
+    D.querySelector('.n').textContent=WHO[who]||who; D.querySelector('.tx').innerHTML=md(text); D.hidden=false; if(who==='domaine'&&G) G.dom.emo=emo;
+    clearTimeout(tm); tm=setTimeout(()=>{i++;show();},TEST?20:Math.min(6000,Math.max(4000,text.length*55))); };
+  $('dNext').onclick=()=>{ AU.sfx('click'); i++; show(); }; $('dSkip').onclick=()=>{ AU.sfx('click'); fin(); };
+  if(TEST) lines=lines.slice(0,1); show(); }); }
+function banner(html,ms){ frozenBy++; const B=$('banner'); B.innerHTML=html; B.hidden=false; return new Promise(r=>setTimeout(()=>{B.hidden=true;frozenBy=Math.max(0,frozenBy-1);r();},TEST?20:ms)); }
+function modal(html,btn,extra){ frozenBy++; return new Promise(res=>{ const M=$('modal'); $('mcard').innerHTML=html+`<div class="opts" style="margin-top:14px"><button class="btn main" id="mOk">${btn}</button>${extra||''}</div>`; M.hidden=false;
+  $('mOk').onclick=()=>{ AU.sfx('click'); M.hidden=true; frozenBy=Math.max(0,frozenBy-1); res('ok'); }; if(TEST&&!/Rejouer/.test(btn)) setTimeout(()=>$('mOk')&&$('mOk').click(),10); }); }
+// ---------- pause ----------
+function pause(){ if(!G||$('modal').hidden===false) return; frozenBy++; const M=$('modal');
+  $('mcard').innerHTML=`<h2 style="margin-top:0">⏸ Pause</h2><p>Code de reprise (début de ce service) : <span class="code">${G.code}</span></p>
+   <label class="chk"><input type="checkbox" id="pNC" ${G.noChrono?'checked':''}> Service sans chrono</label><label class="chk"><input type="checkbox" id="pCA" ${opt.calc?'checked':''}> Calculatrice à chaque commande</label><label class="chk"><input type="checkbox" id="pFX" ${opt.reduced?'checked':''}> Effets réduits</label>
+   <div class="opts" style="margin-top:12px"><button class="btn main" id="pGo">▶ Reprendre</button><button class="btn" id="pQuit">← Quitter la partie</button><a class="btn ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a></div>`;
+  M.hidden=false; const close=()=>{ M.hidden=true; frozenBy=Math.max(0,frozenBy-1); };
+  $('pNC').onchange=e=>{G.noChrono=e.target.checked;opt.noChrono=G.noChrono;LS.set('chrono',G.noChrono?'0':'1');updBars();};
+  $('pCA').onchange=e=>{opt.calc=e.target.checked;LS.set('calcAide',opt.calc?'1':'0');}; $('pFX').onchange=e=>{opt.reduced=e.target.checked;view.reduced=opt.reduced;LS.set('effets',opt.reduced?'1':'0');};
+  $('pGo').onclick=()=>{close();renderPanel();}; $('pQuit').onclick=()=>{close();home();}; }
+// ---------- fin de partie ----------
+async function gameOver(win){
+  const me=G; G.rush=false; G.tickets=[]; renderRail(false); $('panel').innerHTML=panelIdle(); clearOv(); LS.del('sauvegarde');
+  if(win) await scVictoire(); else await scDefaite(); if(me!==G) return;
+  const prec=G.good/Math.max(1,G.good+G.wrong), base=G.coins*50+G.golds*200+(win?1000:0)+G.toq*200, sc=Math.round(base*COEF[G.L]*(0.5+0.5*prec));
+  const rk=`record_${G.cl}_${G.L}_${G.mode}`, old=+LS.get(rk,'0'), rec=sc>old; if(rec) LS.set(rk,String(sc));
+  const miss=Object.keys(G.miss); AU.play(win?'fin':'perdu');
+  const r=await modal(`<div class="hero"><img src="${ART.portrait(win?charKey():'domaine',win?'joie':'triste',100,100)}" alt=""><div><h1 style="font-size:30px">${win?'Toque d\'Or remportée !':'Service interrompu…'}</h1><h2>${CLN[G.cl]} · ${LVN[G.L]} · partie ${G.mode==='long'?'longue':'courte'}</h2></div></div>
+   <div class="scorel"><span>Pourboires (${G.coins} × 50)</span><b>${G.coins*50}</b><span>Toques dorées (${G.golds} × 200)</span><b>${G.golds*200}</b><span>Victoire</span><b>${win?1000:0}</b><span>Toques restantes (${G.toq} × 200)</span><b>${G.toq*200}</b>
+   <span>× coefficient du niveau</span><b>× ${COEF[G.L]}</b><span>× précision (${G.good} bonnes réponses, ${G.wrong} essais faux)</span><b>× ${(0.5+0.5*prec).toFixed(2)}</b><span style="font-size:20px"><b>Score</b></span><b style="font-size:24px">${sc}</b></div>
+   <p>${rec?'🏆 Nouveau record !':'Record : '+old}${G.rep?` · Reprises : ${G.rep}`:''}</p>
+   ${miss.length?`<h3>Notions à revoir</h3><div class="box">${miss.map(k=>`<p style="margin:4px 0">${md(FG.RAP[k]||'')}</p>`).join('')}</div>`:'<p>Aucun client parti fâché : bravo !</p>'}
+   <p class="mention">Gameplay librement inspiré d'<i>Overcooked</i> (Ghost Town Games / Team17). Personnages, histoire et dialogues originaux.</p>`,'↻ Rejouer',`<button class="btn" id="mHome">Accueil</button><a class="btn ghost" href="../jeu.html" style="text-decoration:none">← Retour aux jeux</a>`);
+  if(r==='ok') newGame();
+}
+document.addEventListener('click',e=>{ if(e.target&&e.target.id==='mHome'){ $('modal').hidden=true; frozenBy=0; home(); } });
+// ---------- scènes ----------
+async function scIntro(){
+  const keep=G; if(!G) G={tickets:[],ch:{x:6,z:-1.2,tx:6,tz:-1.2,emo:'neutre',walk:0},dom:{emo:'neutre'},dishes:[],fire:0,minuto:'neutre',scene:true,svc:0};
+  const prevKey=view.key; view.setService('cantine'); view.reduced=opt.reduced; clearOv(); AU.play('intro');
+  G.ch.x=6.2; G.ch.z=-1.2; moveTo([1.6,-1.6]);
+  await say([['domaine','crie','Ah ! Te voilà enfin. Tu es Charlie ? Parfait : j\'ai besoin de bras… enfin, d\'un bras.'],
+   ['domaine','triste','Je me suis cassé le poignet à trois semaines de la Toque d\'Or des Fonctions, le plus grand concours de cuisine du pays.'],
+   ['domaine','joie','Alors voilà le marché : toi, tu cuisines. Moi, je crie. Ça te va ?'],
+   ['minuto','joie','Ding ! Je suis Minuto. Ici, chaque poste est une fonction : on met un ingrédient $x$, il sort un plat $f(x)$.'],
+   ['domaine','neutre','Les clients demandent soit le plat qui sort (une image), soit l\'ingrédient qu\'il faut mettre (un antécédent).'],
+   ['domaine','crie','Cantine, bistrot, brasserie, grand restaurant… puis la finale ! Chaud devant !']]);
+  if(!keep) G=null; else { G=keep; }
+}
+async function scVictoire(){ view.setService('finale'); clearOv(); AU.play('fin'); G.ch.tx=0.2; G.ch.tz=-.6; G.fire=0;
+  fw=[]; G.fwOn=true; AU.sfx('applause'); G.extra=[{key:'henriette',x:-1.2,z:-1.2,emo:'joie'},{key:'nils',x:2.2,z:-1.4,emo:'joie'}];
+  await say([['henriette','joie','Mesdames et messieurs, la Toque d\'Or des Fonctions est attribuée à… Charlie !'],['nils','joie','Bien joué ! Tes images et tes antécédents étaient parfaits. Revanche l\'an prochain ?']]);
+  G.ch.hat='toqueOr'; AU.sfx('firework');
+  await say([['domaine','joie','Toi, tu cuisines… et maintenant, c\'est toi qui as le droit de crier ! Bravo, chef·fe !'],['charlie','joie','Service !']]);
+  G.fwOn=false; G.extra=[]; }
+async function scDefaite(){ $('dim').style.opacity='.55'; AU.play('perdu'); G.ch.emo='triste';
+  await say([['domaine','triste','Le dernier client est parti… On ferme la cuisine pour ce soir.'],['minuto','triste','Ding… On a quand même appris plein de recettes.'],['domaine','neutre','Demain, on remet le tablier. Une fonction, ça se dompte !']]);
+  $('dim').style.opacity='0'; }
+// ---------- boucle ----------
+function updHud(){ if(!G) return; $('svcName').textContent=G.svcData?`${G.svc+1}/${nSvc()} · ${ART.SVC[svcKey()].nom}`:'Function Kitchen';
+  $('toques').innerHTML=Array.from({length:TOQ[G.L]},(_,i)=>`<span class="${i<G.toq?'':'off'}">👨‍🍳</span>`).join(''); $('coins').textContent=G.coins;
+  const tot=G.svcData?G.svcData.cmds.length:0, done=tot-(G.queue?G.queue.length:0)-(G.tickets?G.tickets.length:0); $('prog').textContent=tot?`🍽️ ${done}/${tot}`:''; }
+function loop(ts){ requestAnimationFrame(loop); const now=ts/1000, dt=Math.min(.1,now-(last||now)); last=now;
+  if(G&&G.ch){ const c=G.ch, dx=c.tx-c.x, dz=c.tz-c.z, d=Math.hypot(dx,dz), sp=TEST?50:3.2; if(d>.02){ const m=Math.min(d,sp*dt); c.x+=dx/d*m; c.z+=dz/d*m; c.walk+=dt*12; } else c.walk=0; }
+  const frozen=frozenBy>0||!$('modal').hidden||!$('home').hidden;
+  if(G&&G.rush&&!frozen&&!G.busy){
+    G.nextArr-=dt; const M=G.L===0?2:3;
+    if(G.queue.length&&G.tickets.length<M&&(G.nextArr<=0||G.tickets.length===0)){ spawn(); G.nextArr=(G.L===0?22:16); updHud(); }
+    for(const t of G.tickets){ t.left-=dt*(t.id===G.active?1:1/3); }
+    if(!G.noChrono){ const late=G.tickets.find(t=>t.left<=0); if(late){ G.active=late.id; fail(late,'temps'); } }
+    if(Math.floor(now*4)!==Math.floor((now-dt)*4)) { updBars(); }
+  }
+  if(view&&(!G||!G.dead)) { if(Math.floor(now*30)!==Math.floor((now-dt)*30)||view.dirty){
+    const st={t:now,chars:[],dishes:G?G.dishes:[],fire:G?G.fire:0,minuto:G?G.minuto:'neutre'};
+    if(G&&G.ch){ st.chars.push({key:charKey(),x:G.ch.x,z:G.ch.z,emo:G.ch.emo,walk:G.ch.walk,dish:G.ch.dish,hat:G.ch.hat}); st.chars.push({key:'domaine',x:view.A?view.A.domaine[0]:-5,z:view.A?view.A.domaine[1]:-.6,emo:G.dom?G.dom.emo:'neutre'}); for(const e of G.extra||[]) st.chars.push(e); }
+    else st.chars.push({key:'domaine',x:-5.1,z:-.6,emo:'neutre'});
+    view.draw(st); placePlaques(); fireworks(now,dt); } }
+}
+function fireworks(now,dt){ const c=$('fx'), x=c.getContext('2d'); const W=c.clientWidth,H=c.clientHeight; if(c.width!==W) {c.width=W;c.height=H;}
+  x.clearRect(0,0,W,H); if(!(G&&G.fwOn)&&!fw.length) return;
+  if(G&&G.fwOn&&Math.random()<dt*2.2&&!opt.reduced){ const cx=W*(.2+.6*Math.random()), cy=H*(.15+.25*Math.random()), col=['#f6c560','#f28b82','#8fc9b9','#c9b6e4','#fff'][Math.floor(Math.random()*5)]; for(let i=0;i<40;i++){ const a=Math.random()*7,s=40+Math.random()*90; fw.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1.4,col}); } AU.sfx('firework'); }
+  fw=fw.filter(p=>(p.l-=dt)>0); for(const p of fw){ p.vy+=40*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; x.globalAlpha=Math.min(1,p.l); x.fillStyle=p.col; x.beginPath(); x.arc(p.x,p.y,2.2,0,7); x.fill(); } x.globalAlpha=1; }
+// ---------- démarrage ----------
+function boot(){
+  view=new ART.View($('cv')); view.setService('cantine'); view.resize(); window.addEventListener('resize',()=>{ view.resize(); });
+  $('bMus').onclick=()=>{ AU.resume(); AU.setMusic(!AU.music); $('bMus').classList.toggle('off',!AU.music); LS.set('son',(AU.music?'1':'0')+(AU.all?'1':'0')); };
+  $('bSnd').onclick=()=>{ AU.resume(); AU.setAll(!AU.all); $('bSnd').classList.toggle('off',!AU.all); LS.set('son',(AU.music?'1':'0')+(AU.all?'1':'0')); };
+  const so=LS.get('son','11'); if(so[0]==='0'){AU.setMusic(false);$('bMus').classList.add('off');} if(so[1]==='0'){AU.setAll(false);$('bSnd').classList.add('off');}
+  $('bPause').onclick=pause; $('bCalc').onclick=()=>{ const B=$('calcBox'); if(B) renderCalc(!B.innerHTML); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&G&&G.rush&&$('modal').hidden&&document.activeElement.id!=='cIn') pause();
+    const t=cur(); if(t&&t.q.type==='defi'&&/^[1-4]$/.test(e.key)&&$('modal').hidden) answer(String(+e.key-1)); });
+  document.addEventListener('pointerdown',()=>AU.resume(),{once:true});
+  requestAnimationFrame(loop);
+  const h=location.hash;
+  if(h==='#intro'){ scIntro().then(home); }
+  else if(h==='#fin'||h==='#perdu'){ G={cl:'3e',L:0,mode:'short',svc:0,toq:3,coins:20,golds:1,good:10,wrong:2,rep:0,miss:{},tickets:[],ch:{x:0,z:-.6,tx:0,tz:-.6,emo:'joie',walk:0},dom:{emo:'joie'},dishes:[],minuto:'joie'}; gameOver(h==='#fin'); }
+  else home();
+}
+// crochets de test
+window.FKT={ start:(cl,L,mode,o)=>{ Object.assign(opt,{cl,L,mode},o||{}); AU.resume&&0; begin(baseState(opt),false); }, state:()=>G,
+  good:()=>{ const t=cur(); if(!t) return false; const q=t.q; if(q.type==='defi'){ answer(String(q.correct)); return true; } const p=part(t); if(p.ans.none) answer('','none'); else answer(p.ans.set.map(a=>a.inp).join(';')); return true; },
+  bad:()=>{ const t=cur(); if(!t) return false; const q=t.q; if(q.type==='defi') answer(String((q.correct+1)%q.options.length)); else answer('123456'); return true; },
+  encode,decode,home };
+boot();
+})();
+</script>
+</body>
+</html>
