@@ -81,6 +81,14 @@ body.calm #bgL .bld.rise{animation:none}
 @keyframes glt{0%{transform:translateX(0)}25%{transform:translateX(-12px)}50%{transform:translateX(9px)}75%{transform:translateX(-4px)}}
 body.calm #scr.shake,body.calm #flash.on,body.calm #glitchL.on{animation:none}
 body.calm #scr.mirror #cubeL{animation:none}
+#legend{position:absolute;left:8px;top:8px;background:#0b0a1ecc;border:1px solid #ffffff30;border-radius:10px;padding:3px 10px;font-size:clamp(10px,1.3vw,14px);pointer-events:none;z-index:3}
+#legend .p{color:var(--plus);font-weight:700}#legend .m{color:var(--minus);font-weight:700}#legend .c{color:var(--cyan);font-weight:700}
+#wipe{position:absolute;inset:-2px;z-index:6;pointer-events:none;background:repeating-linear-gradient(115deg,#3ff0ff 0 46px,#ff3fa4 46px 92px,#ffd23f 92px 138px,#1a1040 138px 184px);transform:translateX(-115%)}
+#wipe.in{transition:transform .6s ease-in;transform:translateX(0)}
+#wipe.out{transition:transform .6s ease-out;transform:translateX(115%)}
+body.calm #wipe{transform:none;opacity:0;background:#0e0c22}
+body.calm #wipe.in{transition:opacity .25s;opacity:1}
+body.calm #wipe.out{transition:opacity .25s;opacity:0}
 /* cinématiques */
 #cine{display:none}
 #cine.on{display:block}
@@ -275,6 +283,8 @@ table.ts td.hlc{background:#ffd23f30}
    <div class="lay" id="flash"></div>
    <div id="mirrorTag">Division par un négatif : le sens change !</div>
    <div id="titre"></div>
+   <div id="legend" hidden><span class="p">+ au-dessus</span> · <span class="m">− en dessous</span> · <span class="c">◯ 0 = portail</span> · <b>‖ = trou</b></div>
+   <div id="wipe"></div>
    <div id="cdlg"><div class="who" id="cWho"></div><div class="tx"><div class="bt"><button id="cNext">Suite ▶</button><button class="sk" id="cSkip">Passer ⏭</button></div><div><span class="nm" id="cName"></span> <span id="cText"></span></div></div></div>
   </div>
  </div>
@@ -1118,7 +1128,7 @@ function q3(kind, lv) {
   const I = ineq3(kind, lv);
   const Q = { cls3: true, tex: I.tex, I, intro: "Résous l'inéquation, puis représente ses solutions.", notion: kind === "neg" ? "diviser par un négatif" : kind === "double" ? "ax + b < cx + d" : kind === "dev" ? "développer, fractions" : "inéquation ax + b < c" };
   const L = lv === 0 ? I.lines : (kind === "dev" ? I.lines : [I.fin]);
-  Q.steps = [{ t: "line3", lines: L.map(l => Object.assign({}, l)) }, droiteStep(I.fin.sym, I.fin.v)];
+  Q.steps = [{ t: "line3", lines: L.map(l => Object.assign({}, l)) }];
   Q.sol = { sym: I.fin.sym, v: I.fin.v };
   return Q;
 }
@@ -1171,22 +1181,17 @@ G.t3pb = lv => {
 };
 
 /* ---------- plans par classe (6 pistes × 4) ---------- */
-const PLAN = {
-  "3e": [["t3test", "t3pos", "t3pos", "t3rep"], ["t3neg", "t3neg", "t3test", "t3neg"], ["t3double", "t3double", "t3lire", "t3double"],
-         ["t3lire", "t3rep", "t3double", "t3neg"], ["t3pb", "t3double", "t3pb", "t3neg"], ["t3double", "t3neg", "t3pb", "t3double"]],
-  "2de": [["lin", "lin", "lin", "prod"], ["prod", "prod", "prod", "prod"], ["quot", "quot", "quot", "quot"],
-          ["reduce", "reduce", "prod", "reduce"], ["prod", "quot", "reduce", "quot"], ["quot", "reduce", "prod", "quot"]],
-  "1re": [["fact", "fact", "fact", "fact"], ["delta", "delta", "delta", "delta"], ["delta0", "delta", "delta0", "delta"],
-          ["deg3", "deg3", "deg3", "deg3"], ["quot1", "reduce1", "quot1", "deg3"], ["fact", "delta", "deg3", "quot1"]],
-  "stmg": [["lin", "lin", "lin", "prod"], ["prod", "prod", "prod", "prod"], ["quot", "quot", "quot", "quot"],
-           ["inv", "inv", "reduce", "inv"], ["quot", "inv", "prod", "quot"], ["inv", "quot", "reduce", "prod"]],
-  "sti": [["exp1", "exp1", "exp1", "exp1"], ["exp2", "exp2", "exp2", "exp2"], ["ln", "ln", "ln", "ln"],
-          ["expIneq", "expIneq", "exp2", "ln"], ["exp1", "ln", "expIneq", "exp2"], ["exp2", "ln", "expIneq", "exp1"]]
+const PLAN = {   // 6 pistes × 2 inéquations de types différents
+  "3e": [["t3test", "t3pos"], ["t3neg", "t3pos"], ["t3double", "t3neg"], ["t3double", "t3test"], ["t3pb", "t3double"], ["t3neg", "t3double"]],
+  "2de": [["lin", "prod"], ["prod", "reduce"], ["quot", "prod"], ["reduce", "quot"], ["quot", "reduce"], ["prod", "quot"]],
+  "1re": [["fact", "delta"], ["delta", "delta0"], ["delta0", "fact"], ["deg3", "delta"], ["quot1", "reduce1"], ["deg3", "quot1"]],
+  "stmg": [["lin", "prod"], ["prod", "quot"], ["quot", "inv"], ["inv", "reduce"], ["quot", "prod"], ["inv", "reduce"]],
+  "sti": [["exp1", "exp2"], ["exp2", "ln"], ["ln", "exp1"], ["expIneq", "ln"], ["exp1", "expIneq"], ["exp2", "ln"]]
 };
 const DERIV = { "1re": "der1", "stmg": "derStmg", "sti": "derSti" };
 const CLASSES = { "3e": "3e", "2de": "2de", "1re": "1re", "stmg": "Tle STMG", "sti": "Tle STI2D / Maths compl." };
 const NOTIONS = {
-  "3e": ["Tester si un nombre est solution", "Inéquations ax + b < c", "Diviser par un négatif : le sens change", "Inéquations ax + b < cx + d", "Représenter les solutions sur une droite graduée", "Problèmes : mettre en inéquation"],
+  "3e": ["Tester si un nombre est solution", "Inéquations ax + b < c", "Diviser par un négatif : le sens change", "Inéquations ax + b < cx + d", "Problèmes : mettre en inéquation"],
   "2de": ["Signe de ax + b", "Tableau de signes d'un produit", "Quotient, valeur interdite ‖ (fonctions homographiques)", "Se ramener à « … ⋚ 0 » factorisé", "Ensemble des solutions : intervalles, réunion ∪"],
   "1re": ["Trinôme factorisé a(x − x₁)(x − x₂)", "Discriminant Δ et racines", "Signe du trinôme (Δ > 0, Δ = 0, Δ < 0)", "Degré 3 factorisé", "Quotients avec un trinôme"],
   "stmg": ["Signe de ax + b", "Tableau de signes d'un produit, d'un quotient", "Fonctions homographiques, valeur interdite", "Fonction inverse : a − k/x", "Intervalles, réunion ∪"],
@@ -1195,7 +1200,7 @@ const NOTIONS = {
 const DERIV_NOTION = { "1re": "Dérivée de polynômes : signe de f′, tableau de variations", "stmg": "Dérivée (quotient, coût moyen) : signe de f′, variations", "sti": "Dérivée avec exp et ln : signe de f′, variations" };
 function plan(cls, long, deriv) {
   const P = PLAN[cls].map(a => a.slice());
-  if (deriv && DERIV[cls]) P[4] = [DERIV[cls], DERIV[cls], DERIV[cls], DERIV[cls]];
+  if (deriv && DERIV[cls]) P[4] = [DERIV[cls], DERIV[cls]];
   return long ? P.map((g, i) => ({ piste: i, gens: g })) : [0, 2, 5].map(i => ({ piste: i, gens: P[i] }));
 }
 function gen(key, lv) { const Q = G[key](lv); Q.gen = key; Q.lv = lv; return Q; }
@@ -1558,7 +1563,7 @@ return { AX, H, COL, STY, KCOL, KCOLN, KPAT, mix, ctx, kubiSVG, kubiGroup, portr
 const AUD = (function () {
 "use strict";
 let ac = null, master, musBus, musFilt, sfxBus, comp, lim, noiseBuf;
-let musicOn = true, sfxOn = true, style = null, intensity = 1, focused = false, timer = null;
+let musicOn = true, sfxOn = true, style = null, intensity = 1, focused = false, wantFocus = false, timer = null;
 let nextT = 0, step = 0, sec = null, secIdx = 0, lastProg = -1, lastDrum = -1, dropBar = -1;
 const r = Math.random, pick = a => a[Math.floor(r() * a.length)];
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -1638,12 +1643,13 @@ function schedule16(t) {
   const S = STY[style]; if (!S) return;
   const bar = Math.floor(step / 16) % 4, s16 = step % 16;
   if (step % 64 === 0) newSection();
+  if (s16 === 0) focused = wantFocus;          // changement d'arrangement au début de la mesure
   const spb = 60 / S.bpm / 4;
   const chordDeg = sec.prog[bar], vol = musicOn ? 1 : 0;
   if (!vol) return;
   const isDrop = sec.drop && bar === 3 && s16 >= 8;
   if (isDrop) { if (s16 === 8) noise(musBus, t, spb * 8, .12, 400); return; }
-  const D = sec.drum, lvl = intensity;
+  const D = sec.drum, lvl = focused ? Math.min(intensity, 1) : intensity;
   if (S.half) { if (D.k[s16] === "x") kick(t, 1); if (D.s[s16] !== ".") snare(t, D.s[s16] === "x" ? 1 : .5); if (lvl >= 1 && D.h[s16] !== ".") hat(t, D.h[s16] === "x" ? 1 : .5); }
   else {
     if (D.k[s16] === "x" && (lvl >= 1 || s16 % 8 === 0)) kick(t, 1);
@@ -1677,10 +1683,7 @@ function play(st) {
 }
 function stop() { style = null; }
 function setIntensity(v) { intensity = Math.max(0, Math.min(3, v)); }
-function focus(on) {
-  focused = on; if (!ac) return;
-  const t = ac.currentTime; musFilt.frequency.cancelScheduledValues(t); musFilt.frequency.setTargetAtTime(on ? 1100 : 18000, t, .25);
-}
+function focus(on) { wantFocus = on; }   // pendant les questions : arrangement allégé (sans arpège ni mélodie), sans filtre
 function sfx(name) {
   if (!ac || !sfxOn) return; const t = ac.currentTime + .01, B = sfxBus;
   switch (name) {
@@ -1705,7 +1708,7 @@ return { init, play, stop, setIntensity, focus, sfx, get musicOn() { return musi
 /* =====================================================================
    Sign Dash — déroulé du jeu
    ===================================================================== */
-const VERSION = "Version 1 · 01/12/2026";
+const VERSION = "Version 2 · 01/12/2026";
 const $ = id => document.getElementById(id);
 const M = SDM;
 let SPEEDF = 1;                                       // < 1 en mode test
@@ -1759,7 +1762,7 @@ function draw(k) { const p = POOLS[k]; used[k] = used[k] || []; if (used[k].leng
 function curStyle() {
   if (!G || !G.plan[G.pi]) return "B";
   const P = PISTES[G.plan[G.pi].piste];
-  if (P.style === "G") return FIN_STY[Math.min(G.qi, 3)] || "A";
+  if (P.style === "G") return FIN_STY[((G.qi || 0) * 2 + (C && !C.defi ? C.si : 0)) % 4];
   return P.style;
 }
 const paintS = () => curStyle();
@@ -1811,6 +1814,7 @@ function setTrack(spec, built) {
   const trk = $("trk"); trk.innerHTML = T.svg; trk.className = built ? "" : "wire"; trk.style.clipPath = "";
   $("bands").innerHTML = ""; $("labels").innerHTML = "";
   if (spec.lo) addLabel(T.L.X0, spec.loTex || "0", true);
+  SC.labVals = null; legend();
   SC.cubeX = 120; SC.cam = 0; SC.notes = []; $("notesG").innerHTML = ""; $("partG").innerHTML = "";
   frame();
 }
@@ -1819,7 +1823,22 @@ function addLabel(x, tex, lo) {
   const d = document.createElement("div"); d.className = "vl" + (lo ? " lo" : "");
   d.style.left = (x / SC.L.w * 100) + "%"; d.style.top = ((ART.AX - 74) / 540 * 100) + "%"; d.innerHTML = K(tex); $("labels").appendChild(d);
 }
-function showLabels(vals) { vals.forEach((V, k) => addLabel(SC.L.bx[k], V.tex)); }
+function showLabels(vals) { SC.labVals = vals; vals.forEach((V, k) => addLabel(SC.L.bx[k], V.tex)); }
+const nQ = () => (G && G.items ? G.items.filter(i => i.t === "q").length : 2);
+function legend() {
+  const on = SC.spec && SC.spec.kind === "sign";
+  $("legend").hidden = !on;
+}
+/* transition « volet » entre deux décors */
+async function wipe(swap) {
+  const w = $("wipe");
+  w.className = "in"; AUD.sfx("portal");
+  await wait(prefs.calm ? 250 : 620);
+  swap();
+  w.className = "out";
+  await wait(prefs.calm ? 250 : 620);
+  w.className = "";
+}
 function signAt(x) {
   const s = SC.spec, L = SC.L;
   if (!s || !SC.built || s.kind !== "sign") return "+";
@@ -1917,6 +1936,7 @@ function glitch() {
   AUD.sfx("glitch"); if (prefs.calm) return;
   const g = $("glitchL"); let h = ""; for (let i = 0; i < 6; i++) h += `<i style="top:${Math.random() * 90}%;background:${["#ff2b4a", "#3ff0ff", "#ffd23f"][i % 3]};opacity:.5"></i>`;
   g.innerHTML = h; g.classList.remove("on"); void g.offsetWidth; g.classList.add("on");
+  clearTimeout(glitch.t); glitch.t = setTimeout(() => { g.classList.remove("on"); g.innerHTML = ""; }, 1100);
 }
 async function mirrorFx() {
   AUD.sfx("mirror"); $("mirrorTag").classList.add("on");
@@ -1944,18 +1964,24 @@ async function startPiste(resumed) {
   C = null; G.tr = true;
   buildItems(); G.qi = 0; G.pisteErr = 0;
   const P = PISTES[G.plan[G.pi].piste];
-  AUD.play(P.style === "G" ? "G" : P.style); AUD.setIntensity(1);
-  setBg(curStyle(), 0, false); $("bgL").dataset.r = "0";
-  setTrack({ n: 0, kind: "neutral", seed: 1 }, false);
-  hud();
+  const g0 = G;
+  AUD.play(P.style === "G" ? "G" : P.style); AUD.setIntensity(1); AUD.focus(false);
+  clearPanel();
+  await wipe(() => {
+    setBg(curStyle(), 0, false); $("bgL").dataset.r = "0";
+    setTrack({ n: 0, kind: "neutral", seed: 1 }, false);
+    hud();
+  });
   G.cp = encode();
   saveCheckpoint();
-  clearPanel();
-  $("qintro").innerHTML = `<b>Checkpoint !</b> Code de reprise de la piste ${G.pi + 1} : <span class="code">${G.cp}</span> <button class="btn sec" id="cpy" style="min-height:30px;padding:2px 10px">📋 Copier</button>`;
+  $("qintro").innerHTML = `<b>Checkpoint !</b> Code de reprise de la piste ${G.pi + 1} : <span class="code">${G.cp}</span> <button class="btn sec" id="cpy" style="min-height:30px;padding:2px 10px">📋 Copier</button><p class="small">La piste démarre après la présentation (bouton « Suite ▶ » ou « Passer ⏭ » sur la scène).</p>`;
   $("cpy").onclick = () => copyCode();
-  await banner(`Piste ${G.pi + 1} · ${P.name}`, `Style : ${P.style === "G" ? "tous les styles" : ART.STY[P.style].name}`, 2000);
-  const g0 = G;
-  for (const [who, emo, t] of introLines(G.plan[G.pi].piste)) { if (G !== g0) return; say(who, t, emo); await wait(Math.min(6000, 2600 + t.length * 35)); }
+  say("mixa", `Bienvenue dans le quartier ${P.name} !`, "joie");
+  await banner(`Piste ${G.pi + 1} · ${P.name}`, P.style === "G" ? "Le repaire de Flatline : tous les styles" : `Quartier « ${ART.STY[P.style].name} »`, 2000);
+  if (G !== g0) return;
+  cineSkip = false;
+  for (const [who, emo, t] of introLines(G.plan[G.pi].piste)) { if (G !== g0) return; await cline(who, emo, t, paintS()); }
+  $("cdlg").classList.remove("on");
   if (G !== g0) return;
   G.tr = false;
   nextItem();
@@ -1964,7 +1990,8 @@ function introLines(p) {
   const c3 = G.cls === "3e";
   const D = {
     0: [["mixa", "joie", "Bienvenue sur la piste Origine ! Ici tout est en papier… et tout a été aplati par Flatline."],
-        ["bemol", "neutre", c3 ? "Ta réponse construit la piste : la partie lumineuse, ce sont les solutions. Le reste est hérissé de pics !" : "Au-dessus de l'axe : expression positive. En dessous : négative. C'est ton tableau de signes qui construit la piste !"],
+        ["bemol", "neutre", c3 ? "Ta réponse construit la piste : la partie lumineuse, ce sont les solutions. Le reste est hérissé de pics !" : "Important : la piste, c'est ta dernière ligne du tableau de signes ! Un + : la piste passe au-dessus de l'axe. Un − : en dessous."],
+        ...(c3 ? [] : [["bemol", "neutre", "Un 0 dans le tableau devient un portail sur l'axe, une double barre ‖ devient un trou. La légende reste affichée en haut de la scène."]]),
         ["flatline", "neutre", "Des hauts, des bas… Pourquoi pas tout à zéro ?"]],
     1: [["mixa", "neutre", c3 ? "Boulevard des Bornes : ici, on divise souvent par des nombres négatifs. Attention au portail miroir !" : "Boulevard des Bornes : regarde bien où chaque facteur s'annule."],
         ["nova", "joie", "Salut Kubi ! Je te prépare un petit défi sur cette piste. Garde l'œil ouvert !"]],
@@ -1992,10 +2019,10 @@ function genQ(gen) {
 }
 
 /* ---------- question ---------- */
-function clearPanel() { ["qnum", "qtag", "qintro", "qtex", "qstep", "qbody", "tries"].forEach(id => $(id).innerHTML = ""); fb(""); $("rap").hidden = true; $("bVal").disabled = true; }
+function clearPanel() { $("acts").style.visibility = "hidden"; ["qnum", "qtag", "qintro", "qtex", "qstep", "qbody", "tries"].forEach(id => $(id).innerHTML = ""); fb(""); $("rap").hidden = true; $("bVal").disabled = true; }
 function startQuestion(gen) {
   const P = PISTES[G.plan[G.pi].piste];
-  if (P.style === "G" && G.qi > 0) { glitch(); setBg(curStyle(), G.qi / 4, false); }
+
   const Q = genQ(gen);
   C = { Q, gen, si: 0, tries: 0, t0: Date.now(), earned: 0, err: false, defi: false, ts: null };
   const nq = G.items.filter(i => i.t === "q").length, k = G.items.slice(0, G.ii + 1).filter(i => i.t === "q").length;
@@ -2028,10 +2055,14 @@ function startDefi() {
 }
 function curStep() { return C.defi ? { t: "defi" } : C.Q.steps[C.si]; }
 function renderStep() {
+  if (G && PISTES[G.plan[G.pi].piste].style === "G" && !C.defi && (G.qi > 0 || C.si > 0)) {
+    glitch(); setBg(curStyle(), G.qi / nQ(), false);
+    const keep = SC.labVals; setTrack(Object.assign({}, SC.spec), SC.built); if (SC.built && keep) showLabels(keep);
+  }
   const st = curStep(); C.tries = 0; C.t0 = Date.now(); C.ui = {};
   const nSteps = C.defi ? 1 : C.Q.steps.length;
   $("qstep").textContent = `${nSteps > 1 ? `Étape ${C.si + 1}/${nSteps} · ` : ""}${STEP_NAME[st.t]}`;
-  fb(""); triesUI(); $("bVal").disabled = false;
+  fb(""); triesUI(); $("bVal").disabled = false; $("acts").style.visibility = "";
   const body = $("qbody"); body.innerHTML = "";
   ({ table: uiTable, set: uiSet, line3: uiLine3, droite: uiDroite, roots: uiRoots, qcm: uiQcm, num: uiNum, var: uiVar, defi: uiDefi })[st.t](body, st);
   // rappel et calculatrice
@@ -2118,7 +2149,8 @@ function readTable() {
 }
 /* ---------- interface : ensemble ---------- */
 function uiSet(body) {
-  body.innerHTML = `<p class="hint2">Lis la dernière ligne du tableau. Exemple d'écriture : ]−∞ ; 2] ∪ [3 ; +∞[</p>
+  const Q = C.Q, withT = Q.rows && Q.rows.length && Q.steps.some(t => t.t === "table");
+  body.innerHTML = (withT ? `<p class="hint2" style="text-align:left">Ton tableau de signes de l'étape 1 (c'est aussi la piste : + au-dessus, − en dessous) :</p>${tableHTML(Q, { vals: Q.crit.map(c => c.V) })}` : "") + `<p class="hint2">Lis la dernière ligne du tableau. Exemple d'écriture : ]−∞ ; 2] ∪ [3 ; +∞[</p>
   <div class="inrow"><span>${K("S=")}</span><input class="txin" id="setIn" autocomplete="off" spellcheck="false" placeholder="]−∞ ; … ] ∪ …"></div>
   <div class="pal">${["]", "[", "−∞", "+∞", ";", "∪", "{ }", "ℝ", "∅", "⌫"].map(c => `<button data-p="${c}">${c}</button>`).join("")}</div><div id="preview"></div>`;
   const inp = $("setIn");
@@ -2265,7 +2297,11 @@ async function onOk() {
 async function afterStep(st, ok) {
   const Q = C.Q;
   // effets sur la piste
-  if (st.t === "table") { SC.spec.final = Q.final; setTrack(Object.assign({}, SC.spec), true); showLabels(Q.crit.map(c => c.V)); sweepBuild(); await wait(1100); }
+  if (st.t === "table") {
+    SC.spec.final = Q.final; setTrack(Object.assign({}, SC.spec), true); showLabels(Q.crit.map(c => c.V)); sweepBuild();
+    if (!G.seenBuild) { G.seenBuild = true; await banner("Ta piste = ton tableau de signes", "+ au-dessus de l'axe · − en dessous · 0 = portail · ‖ = trou", 3200); }
+    else await wait(1100);
+  }
   if (st.t === "roots" && Q.crit.length) { showLabels(Q.crit.map(c => c.V)); }
   if (st.t === "line3" && Q.cls3) {
     const sol = Q.sol; setTrack({ n: 1, kind: "3e", sol3: { side: M.OPS[sol.sym].pos ? "R" : "L" }, seed: G.ii + 5 }, true); showLabels([sol.v]); sweepBuild();
@@ -2375,26 +2411,29 @@ async function finishItem() {
   hud();
   G.ii++; if (!C.defi) G.qi++;
   hud();
-  restoreCity(Math.min(1, G.qi / 4));
+  restoreCity(Math.min(1, G.qi / nQ()));
   await wait(300);
   if (G !== g0) return;
   nextItem();
 }
 async function endPiste() {
-  C = null; const g0 = G;
+  C = null; G.tr = true; const g0 = G;
   const P = PISTES[G.plan[G.pi].piste];
   setBg(P.style === "G" ? "A" : P.style, 1, false, +($("bgL").dataset.r || 0)); $("bgL").dataset.r = "18";
-  setTrack({ n: 0, kind: "neutral", seed: 9 }, true);
+  setTrack({ n: 0, kind: "neutral", seed: 9 }, true); legend();
   clearPanel();
+  $("qintro").innerHTML = "<b>Piste terminée !</b> La suite arrive juste après le message sur la scène.";
   await banner(`Quartier ${P.name} redressé !`, "", 1800);
+  cineSkip = false;
   if (G.pisteErr === 0) {
     G.discs[G.plan[G.pi].piste] = 1; AUD.sfx("disc");
     if (unlocked < ART.KPAT.length) { unlocked++; LS.set("icones", String(unlocked)); toast(`Nouvelle icône débloquée : ${ART.KPAT[unlocked - 1]}`); }
-    say("mixa", "Disque d'or 💿 : aucune erreur sur cette piste ! Une nouvelle icône de cube est débloquée.", "joie");
-    await wait(3200);
-  } else { say("mixa", `Quartier ${P.name} redressé ! On file à la piste suivante.`, "joie"); await wait(2600); }
-  hud();
+    hud();
+    await cline("mixa", "joie", "Disque d'or : aucune erreur sur cette piste ! Une nouvelle icône de cube est débloquée.", paintS());
+  } else await cline("mixa", "joie", `Quartier ${P.name} redressé ! Direction le quartier suivant.`, paintS());
+  $("cdlg").classList.remove("on");
   if (G !== g0) return;
+  SC.emo = "joie"; await run({ speed: 520 });
   G.pi++;
   if (G.pi >= G.plan.length) return victory();
   startPiste();
@@ -2568,7 +2607,7 @@ function home() {
    <h2>1. Ta classe</h2><div class="chips" id="hCls">${CLS_KEYS.map(k => `<button class="chip ${k === prefs.cls ? "on" : ""}" data-c="${k}">${M.CLASSES[k]}</button>`).join("")}</div>
    <div id="hDer" style="margin-top:6px"></div>
    <h2>📚 Notions abordées</h2><div id="notions"></div>
-   <h2>2. Durée</h2><div class="chips" id="hDur"><button class="chip ${prefs.long ? "on" : ""}" data-l="1">Partie longue · 6 pistes (≈ 50 à 70 min)</button><button class="chip ${prefs.long ? "" : "on"}" data-l="0">Partie courte · 3 pistes (≈ 25 min)</button></div>
+   <h2>2. Durée</h2><div class="chips" id="hDur"><button class="chip ${prefs.long ? "on" : ""}" data-l="1">Partie longue · 6 pistes (≈ 30 min)</button><button class="chip ${prefs.long ? "" : "on"}" data-l="0">Partie courte · 3 pistes (≈ 15 min)</button></div>
    <h2>3. Niveau</h2><div class="lvls" id="hLv">${LEVELS.map((L, i) => `<button class="lv ${i === prefs.lv ? "on" : ""}" data-v="${i}"><b>${L.ico} ${L.name}</b><small>${L.sub} · ${L.lives} cube${L.lives > 1 ? "s" : ""} de réserve · score ×${String(L.coef).replace(".", ",")}</small><small>${["Coefficients simples, valeurs à ranger, rappel du cours visible.", "Tu calcules les valeurs, fractions simples.", "Fractions, racines, réarranger avant de factoriser."][i]}</small></button>`).join("")}</div>
    <h2>4. Ton cube</h2><div class="look" id="hCol">${ART.KCOL.map((c, i) => `<button class="sw ${i === prefs.look.c ? "on" : ""}" style="background:${c}" data-k="${i}" title="${ART.KCOLN[i]}"></button>`).join("")}</div>
    <div class="look" id="hPat" style="margin-top:6px">${ART.KPAT.map((p, i) => `<button class="pat ${i === prefs.look.p ? "on" : ""}" data-p="${i}" ${i >= unlocked ? "disabled title='Gagne un disque d’or pour la débloquer'" : ""}>${i >= unlocked ? "🔒 " : ""}${p}</button>`).join("")}</div>
@@ -2652,7 +2691,7 @@ function endScreen() {
   o.hidden = false;
   $("eAgain").onclick = () => { location.hash = ""; home(); };
 }
-async function victory() { G.won = true; clearPanel(); await cine("fin"); endScreen(); }
+async function victory() { G.won = true; clearPanel(); await wipe(() => { setBg("B", 1); $("legend").hidden = true; }); await cine("fin"); endScreen(); }
 async function defeat() { clearPanel(); await cine("perdu"); endScreen(); }
 
 /* =====================================================================
@@ -2696,10 +2735,17 @@ async function cine(kind) {
     SC.emo = "surpris"; frame();
     await cline("bemol", "surpris", "Les pistes sont effacées ! Il ne reste que l'axe… et des pistes en fil de fer.");
     AUD.play("intro"); AUD.setIntensity(1);
-    await cline("mixa", "concentre", "Kubi, reconstruis chaque piste : retrouve les signes. Au-dessus quand c'est positif, en dessous quand c'est négatif !");
+    fl.remove(); $("bgL").classList.remove("gray");
+    for (const [st, t] of [["C", "Signopolis a six quartiers, chacun avec son style : papier découpé…"], ["D", "… verre lumineux…"], ["A", "… néon… et Flatline les a tous aplatis !"]]) {
+      if (cineSkip) break; setBg(st, 0); setTrack({ n: 2, kind: "sign", final: ["+", "0", "-", "0", "+"], seed: 4 }, false); SC.cubeX = 300; frame();
+      await cline("mixa", "triste", t, st);
+    }
+    setBg("C", 0);
+    await cline("mixa", "concentre", "Kubi, reconstruis les pistes quartier par quartier, en commençant par Origine, le quartier en papier. Ta piste, c'est ton tableau de signes : au-dessus quand c'est positif, en dessous quand c'est négatif !", "C");
     await cline("nova", "joie", "Moi, c'est Nova. Je vais tester tes pistes avec quelques défis. Que le meilleur cube gagne !");
     $("cdlg").classList.remove("on");
     if (!cineSkip) await banner("SIGN DASH", "Le Festival de l'Axe", 2200);
+    $("bgL").classList.remove("gray");
   } else if (kind === "fin") {
     AUD.play("fin"); AUD.setIntensity(3); AUD.focus(false);
     setTrack({ n: 3, kind: "sign", final: ["+", "0", "-", "‖", "+", "0", "-"], seed: 8 }, true); SC.cubeX = 300; SC.emo = "joie"; frame();
