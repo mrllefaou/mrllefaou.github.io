@@ -206,12 +206,162 @@ body.acc-grand .plan{max-width:620px}
 <div id="toast"></div>
 <script>
 /* ======================================================================
+   Bridge Builder — géométrie des 10 chantiers (partagée par le moteur et les dessins)
+   Chaque « candidat » est une poutre qui peut être la poutre à calculer,
+   avec les configurations géométriques RÉELLES qui la contiennent :
+   R = triangle rectangle (angle droit en R), T = Thalès emboîté, P = papillon,
+   C = enchaînement (triangle rectangle en B + traverse DE // BC).
+   Les figures du plan sont tracées à partir de ces coordonnées.
+   ====================================================================== */
+var CHANTIERS=(function(){
+"use strict";
+const C=[];
+function inter(p1,p2,p3,p4){const d=(p1[0]-p2[0])*(p3[1]-p4[1])-(p1[1]-p2[1])*(p3[0]-p4[0]);const a=p1[0]*p2[1]-p1[1]*p2[0],b=p3[0]*p4[1]-p3[1]*p4[0];return [(a*(p3[0]-p4[0])-(p1[0]-p2[0])*b)/d,(a*(p3[1]-p4[1])-(p1[1]-p2[1])*b)/d];}
+function def(o){
+ // poutres : "a-b:type" ; croisements : X:[nom,a,b,c,d]
+ o.beams=o.B.map(s=>{const [ab,t]=s.split(":");const [a,b]=ab.split("-");return [a,b,t||"b"];});
+ for(const x of o.X||[])o.N[x[0]]=inter(o.N[x[1]],o.N[x[2]],o.N[x[3]],o.N[x[4]]);
+ o.cross=(o.X||[]).map(x=>x[0]);
+ o.bi=(a,b)=>o.beams.findIndex(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));
+ o.cands=o.K.map(k=>{const [a,b]=k.b.split("-");const i=o.bi(a,b);if(i<0)throw new Error("poutre inconnue "+k.b+" chantier "+o.id);return {i,a,b,cfg:k.c};});
+ for(const k of o.cands)for(const g of k.cfg)for(const r in g)if(r!=="t"&&!o.N[g[r]])throw new Error("nœud inconnu "+g[r]+" chantier "+o.id);
+ delete o.K;C.push(o);return o;
+}
+const R=(r,p,q)=>({t:"R",R:r,P:p,Q:q}),T=(a,b,c,m,n)=>({t:"T",A:a,B:b,C:c,M:m,N:n}),P=(a,b,c,m,n)=>({t:"P",A:a,B:b,C:c,M:m,N:n}),CH=(a,b,c,d,e)=>({t:"C",A:a,B:b,C:c,D:d,E:e});
+/* 0 — Passerelle du lavoir : ferme à poinçon et faux-poinçons */
+def({id:0,nom:"La passerelle du lavoir",zone:0,client:"maire",veh:"velo",mat:"#b9874f",meteo:"soleil",
+ N:{B0:[200,236],M0:[260,236],Bc:[320,236],M1:[380,236],B4:[440,236],N0:[260,191],Ap:[320,146],N1:[380,191]},
+ X:[["XL","N0","Bc","M0","Ap"],["XR","N1","Bc","M1","Ap"]],
+ B:["B0-M0:d","M0-Bc:d","Bc-M1:d","M1-B4:d","B0-N0","N0-Ap","Ap-N1","N1-B4","Ap-Bc","N0-M0","N1-M1","N0-Bc","N1-Bc","M0-Ap","M1-Ap"],
+ K:[{b:"N1-M1",c:[R("M1","N1","B4"),T("B4","Bc","Ap","M1","N1"),P("XR","Bc","Ap","N1","M1")]},
+  {b:"N0-M0",c:[R("M0","N0","B0"),T("B0","Bc","Ap","M0","N0"),P("XL","Bc","Ap","N0","M0")]},
+  {b:"Ap-Bc",c:[R("Bc","Ap","B4"),R("Bc","Ap","B0"),T("B4","Bc","Ap","M1","N1"),P("XR","Bc","Ap","N1","M1")]},
+  {b:"N1-Bc",c:[R("M1","N1","Bc")]},{b:"N0-Bc",c:[R("M0","N0","Bc")]},
+  {b:"N1-B4",c:[R("M1","N1","B4"),T("B4","Bc","Ap","M1","N1")]},{b:"N0-B0",c:[R("M0","N0","B0"),T("B0","Bc","Ap","M0","N0")]}],
+ path:[[-70,236],[710,236]],stop:320});
+/* 1 — Rampe et toboggan de l'école */
+def({id:1,nom:"La rampe et le toboggan de l'école",zone:0,client:"maitre",veh:"chariot",mat:"#d4553c",mat2:"#3f6fd6",meteo:"vent",
+ N:{r0:[110,290],g0:[200,290],r1:[200,242],g1:[290,290],P0:[290,194],P1:[360,194],g2:[360,290],s1:[424,242],g3:[424,290],S:[488,290]},
+ X:[["XA","r1","g1","g0","P0"],["XB","s1","g2","g3","P1"]],
+ B:["r0-r1:d","r1-P0:d","P0-P1:d","P1-s1:d","s1-S:d","r0-g0:s","g0-g1:s","g1-g2:s","g2-g3:s","g3-S:s","r1-g0","P0-g1","P1-g2","s1-g3","r1-g1","g0-P0","s1-g2","g3-P1","P0-g2"],
+ K:[{b:"r1-g0",c:[R("g0","r1","r0"),T("r0","g1","P0","g0","r1"),P("XA","g1","P0","r1","g0")]},
+  {b:"P0-g1",c:[R("g1","P0","r0"),T("r0","g1","P0","g0","r1"),P("XA","g1","P0","r1","g0")]},
+  {b:"s1-g3",c:[R("g3","s1","S"),T("S","g2","P1","g3","s1"),P("XB","g2","P1","s1","g3")]},
+  {b:"P1-g2",c:[R("g2","P1","S"),T("S","g2","P1","g3","s1"),P("XB","g2","P1","s1","g3")]},
+  {b:"r1-g1",c:[R("g0","r1","g1")]},{b:"s1-g2",c:[R("g3","s1","g2")]}],
+ path:[[-70,290],[110,290],[200,242],[290,194],[360,194],[424,242],[488,290],[710,290]],stop:325});
+/* 2 — Pont en treillis triangulé */
+(function(){const N={};for(let i=0;i<7;i++)N["B"+i]=[140+60*i,220];N.T1=[200,175];N.T2=[260,130];N.T3=[320,85];N.T4=[380,130];N.T5=[440,175];
+ const B=[];for(let i=0;i<6;i++)B.push(`B${i}-B${i+1}:d`);B.push("B0-T1","T1-T2","T2-T3","T3-T4","T4-T5","T5-B6");for(let i=1;i<6;i++)B.push(`T${i}-B${i}`);B.push("T1-B2","T2-B3","T4-B3","T5-B4","T2-B1","T4-B5","T3-B4","T3-B2");
+ def({id:2,nom:"Le pont en treillis",zone:1,client:"fermiere",veh:"tracteur",mat:"#6f8f86",meteo:"pluie",N,
+  X:[["XR2","T5","B4","B5","T4"],["XL2","T1","B2","B1","T2"],["XR3","T4","B3","B4","T3"],["XL3","T2","B3","B2","T3"]],B,
+  K:[{b:"T5-B5",c:[R("B5","T5","B6"),T("B6","B3","T3","B5","T5"),P("XR2","B4","T4","T5","B5")]},
+   {b:"T4-B4",c:[R("B4","T4","B6"),T("B6","B3","T3","B4","T4"),P("XR2","B4","T4","T5","B5"),P("XR3","B3","T3","T4","B4")]},
+   {b:"T3-B3",c:[R("B3","T3","B6"),R("B3","T3","B0"),T("B6","B3","T3","B4","T4"),P("XR3","B3","T3","T4","B4")]},
+   {b:"T5-B4",c:[R("B5","T5","B4")]},{b:"T1-B2",c:[R("B1","T1","B2")]},
+   {b:"T1-B1",c:[R("B1","T1","B0"),T("B0","B3","T3","B1","T1"),P("XL2","B2","T2","T1","B1")]},
+   {b:"T2-B2",c:[R("B2","T2","B0"),T("B0","B3","T3","B2","T2"),P("XL2","B2","T2","T1","B1"),P("XL3","B3","T3","T2","B2")]}],
+  path:[[-70,220],[710,220]],stop:320});})();
+/* 3 — Grue du quai et passerelle de chargement */
+def({id:3,nom:"La grue du quai",zone:1,client:"eclusiere",veh:"camion",mat:"#6f8f86",mat2:"#f0b429",meteo:"crue",
+ N:{m0:[120,226],m1:[120,130],m2:[120,40],jm:[180,130],j1:[240,130],tm:[180,85],k1:[60,130],kj:[90,130],kt:[90,85],g0:[232,226],g1:[292,226],g2:[352,226],g3:[412,226],t1:[292,181],t2:[352,181]},
+ X:[["Xc","jm","m2","m1","tm"],["Xk","kj","m2","m1","kt"]],
+ B:["g0-g1:d","g1-g2:d","g2-g3:d","g0-t1","t1-t2","t2-g3","t1-g1","t2-g2","t1-g2","t2-g1","m0-m1:p2","m1-m2:p2","m1-jm:j","jm-j1:j","m1-kj:j","kj-k1:j","m2-tm:c","tm-j1:c","m2-kt:c","kt-k1:c","jm-tm","jm-m2","m1-tm","kj-kt","kj-m2","m1-kt"],
+ K:[{b:"jm-tm",c:[R("jm","tm","j1"),T("j1","m1","m2","jm","tm"),P("Xc","m2","m1","jm","tm")]},
+  {b:"kj-kt",c:[R("kj","kt","k1"),T("k1","m1","m2","kj","kt"),P("Xk","m2","m1","kj","kt")]},
+  {b:"m1-m2",c:[R("m1","m2","j1"),T("j1","m1","m2","jm","tm"),P("Xc","m2","m1","jm","tm")]},
+  {b:"tm-j1",c:[R("jm","tm","j1"),T("j1","m1","m2","jm","tm")]},
+  {b:"t1-g2",c:[R("g1","t1","g2")]},{b:"t2-g1",c:[R("g2","t2","g1")]},{b:"t1-g1",c:[R("g1","t1","g0")]},{b:"t2-g2",c:[R("g2","t2","g3")]}],
+ path:[[-70,226],[232,226],[412,226],[580,226]],stop:330,end:560});
+/* 4 — Pont à haubans (haubans en harpe, parallèles) */
+def({id:4,nom:"Le pont à haubans",zone:2,client:"guide",veh:"bus",mat:"#b5452f",meteo:"chaleur",
+ N:{D120:[120,200],D160:[160,200],D200:[200,200],D240:[240,200],D280:[280,200],O:[320,200],D360:[360,200],D400:[400,200],D440:[440,200],D480:[480,200],D520:[520,200],P0:[320,40],a1:[320,80],a2:[320,140],a3:[320,170],b:[320,290],P1:[320,360],q:[440,320],q2:[200,320]},
+ X:[["XP","O","q","b","D440"],["XQ","O","q2","b","D200"]],
+ B:["D120-D160:d","D160-D200:d","D200-D240:d","D240-D280:d","D280-O:d","O-D360:d","D360-D400:d","D400-D440:d","D440-D480:d","D480-D520:d","P0-a1:p","a1-a2:p","a2-a3:p","a3-O:p","O-b:p","b-P1:p","D440-q:p2","D200-q2:p2","a1-D160:c","a2-D240:c","a3-D280:c","a3-D360:c","a2-D400:c","a1-D480:c","O-q","b-D440","O-q2","b-D200"],
+ K:[{b:"a1-D480",c:[R("O","a1","D480"),T("O","D480","a1","D400","a2")]},
+  {b:"a2-D400",c:[R("O","a2","D400"),T("O","D480","a1","D400","a2"),T("O","D400","a2","D360","a3")]},
+  {b:"a3-D360",c:[R("O","a3","D360"),T("O","D400","a2","D360","a3")]},
+  {b:"a1-D160",c:[R("O","a1","D160"),T("O","D160","a1","D240","a2")]},
+  {b:"a2-D240",c:[R("O","a2","D240"),T("O","D160","a1","D240","a2"),T("O","D240","a2","D280","a3")]},
+  {b:"a3-D280",c:[R("O","a3","D280"),T("O","D240","a2","D280","a3")]},
+  {b:"O-b",c:[R("O","b","D440"),P("XP","q","D440","O","b")]},
+  {b:"D440-q",c:[P("XP","q","D440","O","b")]},{b:"D200-q2",c:[P("XQ","q2","D200","O","b")]},
+  {b:"b-D440",c:[R("O","b","D440")]},{b:"b-D200",c:[R("O","b","D200")]}],
+ path:[[-90,200],[730,200]],stop:320});
+/* 5 — Viaduc à croisillons (piles de hauteurs différentes) */
+def({id:5,nom:"Le viaduc à croisillons",zone:2,client:"cheminot",veh:"train",mat:"#8d939a",meteo:"sable",
+ N:{d0:[60,160],d1:[160,160],d2:[320,160],d3:[480,160],d4:[580,160],f1:[160,280],g:[320,220],m2:[320,280],f2:[320,340],f3:[480,280],h:[240,220],h2:[400,220]},
+ X:[["A1","d1","f2","f1","d2"],["A2","d3","f2","f3","d2"]],
+ B:["d0-d1:d","d1-d2:d","d2-d3:d","d3-d4:d","d1-f1:p2","d2-g:p2","g-m2:p2","m2-f2:p2","d3-f3:p2","f1-m2","m2-f3","f1-h","h-d2","f3-h2","h2-d2","d1-f2","d3-f2","g-h","g-h2"],
+ K:[{b:"d1-f1",c:[R("d1","f1","d2"),P("A1","f2","d2","d1","f1")]},
+  {b:"d3-f3",c:[R("d3","f3","d2"),P("A2","f2","d2","d3","f3")]},
+  {b:"g-h",c:[R("g","h","d2"),T("d2","m2","f1","g","h")]},{b:"g-h2",c:[R("g","h2","d2"),T("d2","m2","f3","g","h2")]},
+  {b:"h-d2",c:[R("g","h","d2"),T("d2","m2","f1","g","h")]},{b:"h2-d2",c:[R("g","h2","d2"),T("d2","m2","f3","g","h2")]},
+  {b:"f1-m2",c:[R("m2","f1","d2"),T("d2","m2","f1","g","h")]},{b:"m2-f3",c:[R("m2","f3","d2"),T("d2","m2","f3","g","h2")]}],
+ path:[[-200,160],[840,160]],stop:330});
+/* 6 — Charpente du refuge */
+def({id:6,nom:"La charpente du refuge",zone:3,client:"gardienne",veh:"quatre",mat:"#a0703f",meteo:"brouillard",refuge:1,
+ N:{f0:[200,300],f1:[265,300],f2:[330,300],u:[265,334],e0:[380,200],w0:[440,200],m:[500,200],w:[560,200],e1:[620,200],r0:[440,155],q:[500,155],r1:[560,155],ap:[500,110]},
+ X:[["Xr","ap","w","m","r1"],["Xl","ap","w0","m","r0"]],
+ B:["f0-f1:d","f1-f2:d","f0-u","u-f2","f1-u","e0-w0","w0-m","m-w","w-e1","e0-r0","r0-ap","ap-r1","r1-e1","ap-q","q-m","r0-q","q-r1","m-r0","m-r1","r1-w","r0-w0","ap-w","ap-w0"],
+ K:[{b:"q-r1",c:[R("q","r1","ap"),R("q","r1","m"),T("ap","m","e1","q","r1")]},
+  {b:"r0-q",c:[R("q","r0","ap"),R("q","r0","m"),T("ap","m","e0","q","r0")]},
+  {b:"r1-w",c:[R("w","r1","e1"),T("e1","m","ap","w","r1"),P("Xr","ap","m","w","r1")]},
+  {b:"r0-w0",c:[R("w0","r0","e0"),T("e0","m","ap","w0","r0"),P("Xl","ap","m","w0","r0")]},
+  {b:"ap-q",c:[R("q","ap","r1"),T("ap","m","e1","q","r1"),CH("ap","m","e1","q","r1")]},
+  {b:"m-r1",c:[R("q","m","r1")]},{b:"m-r0",c:[R("q","m","r0")]},
+  {b:"ap-r1",c:[R("q","ap","r1"),T("ap","m","e1","q","r1")]},{b:"q-m",c:[R("q","m","r1")]},
+  {b:"r1-e1",c:[R("w","r1","e1"),T("e1","m","ap","w","r1")]}],
+ path:[[-70,300],[200,300],[330,300],[430,300]],stop:265,end:420});
+/* 7 — Pylône du téléphérique (effilé, mât central) */
+def({id:7,nom:"Le pylône du téléphérique",zone:3,client:"gardienne",veh:"cabine",mat:"#9aa3ad",meteo:"neige",cable:1,
+ N:{L0:[270,300],C0:[330,300],R0:[390,300],L1:[300,180],C1:[330,180],R1:[360,180],L2:[315,120],C2:[330,120],R2:[345,120],X0:[330,220],X1:[330,140],e:[330,260],f:[360,260],f2:[300,260],T:[330,104],c0:[296,104],c1:[364,104]},
+ B:["L0-L1:p2","L1-L2:p2","R0-R1:p2","R1-R2:p2","L0-C0","C0-R0","L1-R1","L2-R2","C0-e","e-X0","X0-C1","C1-X1","X1-C2","C2-T","R0-f","f-X0","L0-f2","f2-X0","X0-R1","X0-L1","L1-X1","X1-R2","R1-X1","X1-L2","e-f","e-f2","c0-c1","L2-c0","R2-c1"],
+ K:[{b:"e-f",c:[R("e","f","X0"),T("X0","C0","R0","e","f")]},{b:"e-f2",c:[R("e","f2","X0"),T("X0","C0","L0","e","f2")]},
+  {b:"e-X0",c:[R("e","X0","f"),T("X0","C0","R0","e","f"),CH("X0","C0","R0","e","f")]},
+  {b:"f-X0",c:[R("e","f","X0"),T("X0","C0","R0","e","f")]},{b:"f2-X0",c:[R("e","f2","X0"),T("X0","C0","L0","e","f2")]},
+  {b:"X0-R1",c:[R("C1","R1","X0")]},{b:"R1-X1",c:[R("C1","R1","X1")]},{b:"X0-C1",c:[R("C1","X0","R1")]},
+  {b:"L1-R1",c:[P("X0","L0","R0","R1","L1")]},{b:"L2-R2",c:[P("X1","L1","R1","R2","L2")]}],
+ path:[[-60,176],[700,24]],stop:250});
+/* 8 — L'échangeur (rampe droite, piles verticales) */
+def({id:8,nom:"L'échangeur de la ville",zone:4,client:"capitaine",veh:"pompiers",mat:"#7b8794",meteo:"nuit",
+ N:{d0:[40,330],k1:[130,330],p1:[160,330],d1:[160,290],k2:[220,330],p2:[280,330],d2:[280,250],p3:[400,330],d3:[400,210],k3:[490,330],p4:[520,330],d4:[520,170],d5:[640,170],k4:[640,330]},
+ X:[["Xc","p3","d2","p2","d3"]],
+ B:["d0-d1:d","d1-d2:d","d2-d3:d","d3-d4:d","d4-d5:d","d0-k1:s","k1-p1:s","p1-k2:s","k2-p2:s","p2-p3:s","p3-k3:s","k3-p4:s","p4-k4:s","p1-d1:p2","p2-d2:p2","p3-d3:p2","p4-d4:p2","d1-k1","d2-k2","d3-k3","d4-k4","p2-d3","p3-d2"],
+ K:[{b:"p1-d1",c:[R("p1","d1","k1"),T("d0","p2","d2","p1","d1"),T("d0","p4","d4","p1","d1")]},
+  {b:"p2-d2",c:[R("p2","d2","k2"),T("d0","p4","d4","p2","d2"),P("Xc","p3","d3","d2","p2")]},
+  {b:"p3-d3",c:[R("p3","d3","k3"),T("d0","p4","d4","p3","d3"),P("Xc","p3","d3","d2","p2")]},
+  {b:"p4-d4",c:[R("p4","d4","k4"),T("d0","p4","d4","p2","d2")]},
+  {b:"d1-k1",c:[R("p1","d1","k1")]},{b:"d2-k2",c:[R("p2","d2","k2")]},{b:"d3-k3",c:[R("p3","d3","k3")]},{b:"d4-k4",c:[R("p4","d4","k4")]}],
+ path:[[-80,330],[40,330],[520,170],[720,170]],stop:330});
+/* 9 — Le Grand Pont des Lumières (deux demi-fermes qui se rejoignent) */
+(function(){const N={};for(let i=0;i<9;i++)N["B"+i]=[60+65*i,230];const H=[0,48.75,97.5,146.25,195,146.25,97.5,48.75,0];for(let i=1;i<8;i++)N["T"+i]=[60+65*i,230-H[i]];
+ const B=[];for(let i=0;i<8;i++)B.push(`B${i}-B${i+1}:d`);B.push("B0-T1");for(let i=1;i<7;i++)B.push(`T${i}-T${i+1}`);B.push("T7-B8");for(let i=1;i<8;i++)B.push(`T${i}-B${i}`);
+ B.push("T1-B2","T2-B3","T3-B4","T5-B4","T6-B5","T7-B6","T2-B1","T4-B3","T4-B5","T6-B7");
+ def({id:9,nom:"Le Grand Pont des Lumières",zone:4,client:"maire",veh:"char",mat:"#d9a441",mat2:"#3f6fd6",meteo:"orage",grand:1,N,
+  X:[["XL1","T1","B2","B1","T2"],["XL3","T3","B4","B3","T4"],["XR3","T5","B4","B5","T4"],["XR1","T7","B6","B7","T6"]],B,
+  K:[{b:"T3-B3",c:[R("B3","T3","B0"),T("B0","B4","T4","B3","T3"),P("XL3","B4","T4","T3","B3")]},
+   {b:"T5-B5",c:[R("B5","T5","B8"),T("B8","B4","T4","B5","T5"),P("XR3","B4","T4","T5","B5")]},
+   {b:"T4-B4",c:[R("B4","T4","B0"),R("B4","T4","B8"),T("B0","B4","T4","B3","T3"),P("XL3","B4","T4","T3","B3")]},
+   {b:"T1-B2",c:[R("B1","T1","B2")]},{b:"T7-B6",c:[R("B7","T7","B6")]},
+   {b:"T1-B1",c:[R("B1","T1","B0"),T("B0","B4","T4","B1","T1"),P("XL1","B2","T2","T1","B1")]},
+   {b:"T7-B7",c:[R("B7","T7","B8"),T("B8","B4","T4","B7","T7"),P("XR1","B6","T6","T7","B7")]},
+   {b:"T2-B2",c:[R("B2","T2","B0"),T("B0","B4","T4","B2","T2"),P("XL1","B2","T2","T1","B1")]},
+   {b:"T6-B6",c:[R("B6","T6","B8"),T("B8","B4","T4","B6","T6"),P("XR1","B6","T6","T7","B7")]}],
+  path:[[-120,230],[760,230]],stop:320});})();
+return C;
+})();
+if(typeof module!=="undefined")module.exports=CHANTIERS;
+
+/* ======================================================================
    Bridge Builder — moteur : questions de Pythagore et de Thalès
+   Les figures sont les formes RÉELLES des ouvrages (CHANTIERS) :
+   le plan reproduit la poutre à couper et les poutres qui l'entourent.
    Classe : "4e" | "3e" ; niveau : 0 Apprenti·e, 1 Compagnon·ne, 2 Maître d'œuvre
-   Notions : pyth, recPyth, thalesT, thalesP, recThales
    ====================================================================== */
 var GEO=(function(){
 "use strict";
+const CHS=(typeof CHANTIERS!=="undefined")?CHANTIERS:require("./chantiers.js");
 /* ---------- hasard ---------- */
 function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 const R=Math.random;
@@ -222,6 +372,7 @@ const cl6=x=>Math.round(x*1e6)/1e6;
 const rnd=(x,d)=>Math.round(x*Math.pow(10,d)+1e-9)/Math.pow(10,d);
 const isInt=x=>Math.abs(x-Math.round(x))<1e-9;
 const isSq=n=>isInt(n)&&isInt(Math.sqrt(n));
+const roundTo=(x,u)=>cl6(Math.max(u,Math.round(x/u)*u));
 function decCount(x){let d=0;while(d<6&&Math.abs(x*Math.pow(10,d)-Math.round(x*Math.pow(10,d)))>1e-7)d++;return d;}
 /* ---------- écriture ---------- */
 function fmt(x,dec){
@@ -233,14 +384,14 @@ function fmt(x,dec){
 const tn=(x,dec)=>fmt(x,dec).replace(",","{,}").replace(/ /g,"\\,");
 function M(t,disp){try{if(typeof katex!=="undefined")return katex.renderToString(t,{throwOnError:false,displayMode:!!disp});}catch(e){}return "<code>"+t+"</code>";}
 function T(s){return String(s).replace(/\$\$([^$]+)\$\$/g,(m,t)=>M(t,true)).replace(/\$([^$]+)\$/g,(m,t)=>M(t));}
+const PAR="\\mathbin{/\\!\\!/}"; // « // » : droites parallèles
 const LETTERS="ABCDEFGHJKLMNPRSTUVWXYZ".split("");
 function letters(n){return shuffle(LETTERS).slice(0,n);}
-const seg=(a,b)=>a+b;
-const UNIT={m:"m",cm:"cm"};
+const L=(x,u)=>`${tn(x)}\\text{ ${u==="cm"?"cm":"m"}}`;
 /* ---------- lecture d'une réponse ---------- */
 function parseAns(str){
  if(str==null)return null;
- let s=String(str).trim().toLowerCase().replace(/[\s\u00a0\u202f]/g,"").replace(/[−–]/g,"-").replace(/,/g,".").replace(/÷/g,"/").replace(/×/g,"*");
+ let s=String(str).trim().toLowerCase().replace(/[\s  ]/g,"").replace(/[−–]/g,"-").replace(/,/g,".").replace(/÷/g,"/").replace(/×/g,"*");
  s=s.replace(/racine(carrée|carree)?(de)?/g,"√").replace(/sqrt/g,"√").replace(/m$/,"");
  if(s==="")return null;
  let m=s.match(/^(\d+(?:\.\d+)?)?\*?√\(?(\d+(?:\.\d+)?)\)?$/);
@@ -258,7 +409,7 @@ const DIAG={
  nosq:"Tu as ajouté ou soustrait les longueurs directement : ce sont leurs <b>carrés</b> qu'il faut utiliser.",
  unit:"Attention aux <b>unités</b> : convertis d'abord toutes les longueurs dans la même unité.",
  unitOut:"Ta réponse n'est pas dans l'unité demandée : relis la fin de la consigne.",
- pairT:"Tes rapports ne sont pas bien associés : écris chaque quotient « longueur du petit triangle sur longueur du grand triangle », avec des côtés qui <b>se correspondent</b>.",
+ pairT:"Tes quotients ne sont pas bien associés : écris chaque quotient « longueur du petit triangle sur longueur du grand triangle », avec des côtés qui <b>se correspondent</b>.",
  pairP:"Dans la figure en X, associe bien les côtés qui se correspondent : chaque côté du petit triangle avec le côté du grand triangle situé sur la <b>même droite</b> (ou qui lui est parallèle).",
  inv:"Ton quotient est à l'envers : on divise la longueur du <b>petit</b> triangle par celle du <b>grand</b>.",
  add:"Les longueurs sont <b>proportionnelles</b> : on multiplie par un même nombre, on n'ajoute pas une même longueur.",
@@ -269,7 +420,6 @@ const DIAG={
  long:"La poutre coupée est <b>trop longue</b> : elle se tord et le pont flanche ! Relis les données et la figure, puis vérifie ton calcul.",
 };
 /* ---------- vérification d'un nombre ---------- */
-// spec : {ans, mode:"val"|"round"|"exact", dec, traps:[{v,msg}], ratio:bool}
 function checkNum(sp,raw){
  const p=parseAns(raw);
  if(!p)return {res:"invalide",msg:"Écris un nombre (la virgule est acceptée)"+(sp.mode==="exact"?", ou une racine carrée comme √45":"")+"."};
@@ -288,7 +438,7 @@ function checkNum(sp,raw){
   if(Math.abs(v-tg)<=u*1.01)return {res:"ko",msg:DIAG.round,v,ratio:v/a};
  }else{
   if(close(v,a,sp.ratio?1e-6:1e-7))return {res:"ok",v};
-  if(sp.ratio&&!isFinite(sp.ans)===false&&Math.abs(v-a)<0.0051&&decCount(a)>2)return {res:"ok",v};
+  if(sp.ratio&&decCount(a)>2&&Math.abs(v-a)<0.0051)return {res:"ok",v};
  }
  for(const t of sp.traps||[]){
   if(!isFinite(t.v))continue;
@@ -297,195 +447,173 @@ function checkNum(sp,raw){
  }
  return {res:"ko",msg:sp.ratio?"Ce quotient n'est pas le bon : vérifie quelles longueurs tu divises.":(v<a?DIAG.short:DIAG.long),v,ratio:v/a};
 }
-/* ---------- géométrie des plans ---------- */
-function rot(p,t){const c=Math.cos(t),s=Math.sin(t);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];}
-function orient(pts,lv,r,noRot){ // tourne / retourne la figure (niveaux 1 et 2)
- let t=0,mir=false;
- if(lv>=1){t=noRot?pick([0,0,0.15,-0.15,Math.PI]):pick([0,Math.PI/2,Math.PI,-Math.PI/2,0.35,-0.35,Math.PI+0.3],r);mir=(r||R)()<.5;}
- const o={};for(const k in pts){let p=pts[k];if(mir)p=[-p[0],p[1]];o[k]=rot(p,t);}return o;
+/* ======================================================================
+   OUTILS DE CONFIGURATION
+   ====================================================================== */
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const same=(a,b,x,y)=>(a===x&&b===y)||(a===y&&b===x);
+const BASE_TRIP=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]];
+function tripletOf(a0,b0){ // triplet (a,b,c) de même forme que le triangle de l'écran
+ const r=a0/b0;
+ for(const t of BASE_TRIP){if(Math.abs(t[0]/t[1]-r)<r*.012)return [t[0],t[1],t[2]];if(Math.abs(t[1]/t[0]-r)<r*.012)return [t[1],t[0],t[2]];}
+ return null;
 }
-function triPts(p,q,s){ // triangle de côtés : XY=p, XZ=q, YZ=s ; X en (0,0), Y sur l'axe
- const cx=(p*p+q*q-s*s)/(2*p);const cy=Math.sqrt(Math.max(0,q*q-cx*cx));
- return {X:[0,0],Y:[p,0],Z:[cx,-cy]};
+function fracOf(k){for(let d=1;d<=6;d++){const n=Math.round(k*d);if(n>0&&Math.abs(n/d-k)<1e-6)return [n,d];}return null;}
+/* usages possibles d'une poutre candidate pour un type de question */
+function uses(gen,ch,k,lv){
+ const out=[];const N=ch.N;
+ for(const g of k.cfg){
+  if(g.t==="R"){
+   const hyp=same(k.a,k.b,g.P,g.Q),leg=same(k.a,k.b,g.R,g.P)||same(k.a,k.b,g.R,g.Q);
+   const trip=!!tripletOf(dist(N[g.R],N[g.P]),dist(N[g.R],N[g.Q]));
+   if(gen==="pythHyp"&&hyp&&(lv>0||trip))out.push(g);
+   if(gen==="pythCote"&&leg&&(lv>0||trip))out.push(g);
+   if((gen==="pythRec"||gen==="defiPyth")&&(hyp||leg)&&trip)out.push(g);
+  }
+  if(g.t==="T"||g.t==="P"){
+   const role=same(k.a,k.b,g.M,g.N)?"MN":same(k.a,k.b,g.B,g.C)?"BC":same(k.a,k.b,g.A,g.M)?"AM":same(k.a,k.b,g.A,g.N)?"AN":null;
+   if(!role||!fracOf(dist(N[g.A],N[g.M])/dist(N[g.A],N[g.B])))continue;
+   if(gen==="thalesT"&&g.t==="T")out.push(Object.assign({unk:role},g));
+   if(gen==="thalesP"&&g.t==="P"&&(role==="MN"||role==="BC"))out.push(Object.assign({unk:role},g));
+   if((gen==="thalesRec"||gen==="defiThales")&&(role==="MN"||role==="BC"))out.push(Object.assign({unk:role},g));
+  }
+  if(g.t==="C"&&gen==="chain"&&same(k.a,k.b,g.A,g.D))out.push(g);
+ }
+ return out;
 }
-function angleOK(p,q,s){const c=(p*p+q*q-s*s)/(2*p*q);return c<Math.cos(44*Math.PI/180)&&c>Math.cos(100*Math.PI/180)&&Math.max(p,q)/Math.min(p,q)<2.2;}
+function rolesPts(ch,g,map){const o={};for(const r in map)o[map[r]]=ch.N[g[r]].slice();return o;}
 /* ======================================================================
    PYTHAGORE
    ====================================================================== */
-const TRIP=[[3,4,5],[6,8,10],[5,12,13],[8,6,10],[9,12,15],[12,16,20],[8,15,17],[12,9,15],[15,20,25],[12,5,13],[4,3,5],[15,8,17],[10,24,26]];
-const unitTxt=u=>u==="cm"?"cm":"m";
-const L=(x,u)=>`${tn(x)}\\text{ ${unitTxt(u||"m")}}`;
-function pythData(lv,which){
- // renvoie {a,b,c} (côtés de l'angle droit a,b ; hypoténuse c), mode, dec, unités éventuelles
- const r=R();
- if(lv===0){const t=pick(TRIP.slice(0,12));return {a:t[0],b:t[1],c:t[2],mode:"val",dec:0};}
- if(lv===1){
-  if(r<.45){const t=pick(TRIP),k=pick([0.5,1.5,0.2,2.5,0.4]);return {a:cl6(t[0]*k),b:cl6(t[1]*k),c:cl6(t[2]*k),mode:"val",dec:0};}
-  for(;;){const a=ri(15,90)/10,b=ri(15,90)/10;
-   if(which==="hyp"){const c=Math.sqrt(a*a+b*b);if(!isInt(c*10))return {a,b,c,mode:"round",dec:1,calc:1};}
-   else{const c=ri(Math.ceil(Math.max(a,b)*10)+5,120)/10;const bb=Math.sqrt(c*c-a*a);if(c>a+0.4&&!isInt(bb*10))return {a,b:bb,c,mode:"round",dec:1,calc:1};}}
- }
- // niveau 2
- if(r<.4){ // valeur exacte
-  for(;;){const a=ri(2,9),b=ri(2,9);
-   if(which==="hyp"){const c2=a*a+b*b;if(!isSq(c2))return {a,b,c:Math.sqrt(c2),mode:"exact",n:c2};}
-   else{const c=ri(Math.max(a,b)+1,12);const b2=c*c-a*a;if(b2>0&&!isSq(b2))return {a,b:Math.sqrt(b2),c,mode:"exact",n:b2};}}
- }
- if(r<.7){ // unités mélangées : une longueur en cm, réponse en m
-  for(;;){const a=ri(12,48)*10,bm=ri(10,60)/10; // a en cm
-   const A=a/100;
-   if(which==="hyp"){const c=Math.sqrt(A*A+bm*bm);if(!isInt(c*100))return {a:A,b:bm,c,mode:"round",dec:2,calc:1,mixed:{aCm:a}};}
-   else{const c=ri(Math.ceil(Math.max(A,bm)*10)+4,80)/10;const bb=Math.sqrt(c*c-A*A);if(c>A+0.3&&!isInt(bb*100))return {a:A,b:bb,c,mode:"round",dec:2,calc:1,mixed:{aCm:a}};}}
- }
- for(;;){const a=ri(105,990)/100,b=ri(105,990)/100;
-  if(which==="hyp"){const c=Math.sqrt(a*a+b*b);if(!isInt(c*100))return {a,b,c,mode:"round",dec:2,calc:1};}
-  else{const c=ri(Math.ceil(Math.max(a,b)*10)+3,140)/10;const bb=Math.sqrt(c*c-a*a);if(c>a+0.3&&!isInt(bb*100))return {a,b:bb,c,mode:"round",dec:2,calc:1};}}
-}
-function precTxt(d){return d.mode==="exact"?", en <b>valeur exacte</b>":d.mode==="round"?(d.dec===1?", arrondie au <b>dixième</b> de mètre":", arrondie au <b>centième</b> de mètre"):"";}
+function precTxt(d){return d.mode==="exact"?", en <b>valeur exacte</b>":d.mode==="round"?(d.dec===1?", arrondie au <b>dixième</b> de mètre":", arrondie au <b>centième</b> de mètre"):" (en m)";}
 function resTex(name,d,val){
  if(d.mode==="exact")return `${name}=\\sqrt{${d.n}}\\text{ m}`;
  if(d.mode==="round")return `${name}=\\sqrt{${tn(cl6(val*val))}}\\approx ${tn(rnd(val,d.dec),d.dec)}\\text{ m}`;
  return `${name}=\\sqrt{${tn(cl6(val*val))}}=${tn(val)}\\text{ m}`;
 }
-function rightFig(Lt,a,b,c,lv,unk,lab){
- // Lt = [R (angle droit), P, Q] ; RP=a (vertical), RQ=b, PQ=c
- const [Rn,Pn,Qn]=Lt;
- let pts={[Rn]:[0,0],[Pn]:[0,-a],[Qn]:[b,0]};
- pts=orient(pts,lv);
- const segs=[[Rn,Pn],[Rn,Qn],[Pn,Qn]].map(([x,y])=>({a:x,b:y,u:(unk===x+y||unk===y+x)}));
- return {pts,segs,right:[Rn,Pn,Qn],lens:lab.map(l=>({a:l[0],b:l[1],t:l[2],side:l[3]||0}))};
+// nombres d'un triangle rectangle de même forme que la figure : a = RP, b = RQ, c = PQ
+function rightNums(lv,a0,b0,unk){
+ const t=tripletOf(a0,b0),c0=Math.hypot(a0,b0),r=R();
+ if(lv===0){const m=pick(t[2]<=13?[1,2,3]:t[2]<=17?[1,2]:[1]);return {a:t[0]*m,b:t[1]*m,c:t[2]*m,mode:"val"};}
+ if(lv===1){
+  if(t&&r<.45){const k=pick([0.5,1.5,0.2,2.5,0.4,0.3]);const a=cl6(t[0]*k),b=cl6(t[1]*k),c=cl6(t[2]*k);if(decCount(a)<=1&&decCount(b)<=1&&decCount(c)<=2)return {a,b,c,mode:"val"};}
+  for(let it=0;it<300;it++){const s=(2+R()*9)/Math.max(a0,b0);
+   if(unk==="hyp"){const a=rnd(a0*s,1),b=rnd(b0*s,1);const c=Math.sqrt(a*a+b*b);if(a>=1&&b>=1&&!isInt(c*10))return {a,b,c,mode:"round",dec:1};}
+   else{const c=rnd(c0*s,1),K=rnd((unk==="RP"?b0:a0)*s,1);const U=Math.sqrt(c*c-K*K);if(K>=1&&c>K+.3&&!isInt(U*10))return unk==="RP"?{a:U,b:K,c,mode:"round",dec:1}:{a:K,b:U,c,mode:"round",dec:1};}}
+ }
+ if(lv===2&&r<.4){for(let it=0;it<400;it++){const s=(3+R()*8)/Math.max(a0,b0);
+  if(unk==="hyp"){const a=Math.max(2,Math.round(a0*s+(R()-.5))),b=Math.max(2,Math.round(b0*s+(R()-.5)));const c2=a*a+b*b;if(!isSq(c2)&&Math.abs(a/b-a0/b0)<.2*a0/b0)return {a,b,c:Math.sqrt(c2),mode:"exact",n:c2};}
+  else{const c=Math.round(c0*s),K=Math.max(2,Math.round((unk==="RP"?b0:a0)*s+(R()-.5)));const u2=c*c-K*K;if(u2>0&&!isSq(u2)){const U=Math.sqrt(u2);const rr=unk==="RP"?U/K:K/U;if(Math.abs(rr-a0/b0)<.25*a0/b0)return unk==="RP"?{a:U,b:K,c,mode:"exact",n:u2}:{a:K,b:U,c,mode:"exact",n:u2};}}}}
+ if(lv===2&&r<.7){for(let it=0;it<300;it++){const s=(1.5+R()*5)/Math.max(a0,b0); // une longueur en cm
+  if(unk==="hyp"){const aCm=Math.round(a0*s*10)*10,b=rnd(b0*s,1),a=aCm/100;const c=Math.sqrt(a*a+b*b);if(aCm>=50&&b>=.5&&!isInt(c*100))return {a,b,c,mode:"round",dec:2,cm:"a"};}
+  else{const c=rnd(c0*s,1),kCm=Math.round((unk==="RP"?b0:a0)*s*10)*10,K=kCm/100;const U=Math.sqrt(c*c-K*K);if(kCm>=50&&c>K+.2&&!isInt(U*100))return unk==="RP"?{a:U,b:K,c,mode:"round",dec:2,cm:"b"}:{a:K,b:U,c,mode:"round",dec:2,cm:"a"};}}}
+ for(let it=0;it<300;it++){const s=(2+R()*9)/Math.max(a0,b0);
+  if(unk==="hyp"){const a=rnd(a0*s,2),b=rnd(b0*s,2);const c=Math.sqrt(a*a+b*b);if(a>=1&&b>=1&&!isInt(c*100))return {a,b,c,mode:"round",dec:2};}
+  else{const c=rnd(c0*s,2),K=rnd((unk==="RP"?b0:a0)*s,2);const U=Math.sqrt(c*c-K*K);if(K>=1&&c>K+.3&&!isInt(U*100))return unk==="RP"?{a:U,b:K,c,mode:"round",dec:2}:{a:K,b:U,c,mode:"round",dec:2};}}
+ return {a:3,b:4,c:5,mode:"val"};
 }
-function genPythHyp(lv){
- const d=pythData(lv,"hyp");const [Rn,Pn,Qn]=letters(3);
- const hyp=Pn+Qn,l1=Rn+Pn,l2=Rn+Qn;
- const aTxt=d.mixed?`${fmt(d.mixed.aCm)}\\text{ cm}`:L(d.a),bTxt=L(d.b);
- const fig=rightFig([Rn,Pn,Qn],d.a,d.b,d.c,lv,hyp,[[Rn,Pn,d.mixed?fmt(d.mixed.aCm)+" cm":fmt(d.a)+" m"],[Rn,Qn,fmt(d.b)+" m"],[Pn,Qn,"?"]]);
- const traps=[{v:Math.sqrt(Math.abs(d.a*d.a-d.b*d.b)),msg:DIAG.subHyp},{v:d.a*d.a+d.b*d.b,msg:DIAG.root},{v:d.a+d.b,msg:DIAG.nosq},{v:Math.abs(d.a-d.b),msg:DIAG.nosq}];
- if(d.mixed){const A=d.mixed.aCm;traps.push({v:Math.sqrt(A*A+d.b*d.b),msg:DIAG.unit},{v:d.c*100,msg:DIAG.unitOut},{v:Math.sqrt(A*A+d.b*d.b*1e4),msg:DIAG.unitOut});}
- const conv=d.mixed?`On convertit : $${fmt(d.mixed.aCm)}\\text{ cm}=${L(d.a)}$.<br>`:"";
- const corr=`${conv}Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, donc d'après le <b>théorème de Pythagore</b> :<br>$${hyp}^2=${l1}^2+${l2}^2$<br>$${hyp}^2=${tn(d.a)}^2+${tn(d.b)}^2=${tn(cl6(d.a*d.a))}+${tn(cl6(d.b*d.b))}=${tn(cl6(d.a*d.a+d.b*d.b))}$<br>$${resTex(hyp,d,d.c)}$`;
- return {gen:"pythHyp",notion:"pyth",kind:"num",fig,calc:d.mode==="round"?1:0,
-  prompt:`Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, avec $${l1}=${aTxt}$ et $${l2}=${bTxt}$.<br>Calcule la longueur de la poutre $[${hyp}]$${precTxt(d)}${d.mode==="val"?" (en m)":""}.`,
-  target:hyp,unit:"m",num:{ans:d.c,mode:d.mode,dec:d.dec,traps},corr,len:d.c};
-}
-function genPythCote(lv){
- const d=pythData(lv,"cote");const [Rn,Pn,Qn]=letters(3);
- const hyp=Pn+Qn,l1=Rn+Pn,l2=Rn+Qn;
- const aTxt=d.mixed?`${fmt(d.mixed.aCm)}\\text{ cm}`:L(d.a);
- const fig=rightFig([Rn,Pn,Qn],d.a,d.b,d.c,lv,l2,[[Rn,Pn,d.mixed?fmt(d.mixed.aCm)+" cm":fmt(d.a)+" m"],[Pn,Qn,fmt(d.c)+" m"],[Rn,Qn,"?"]]);
- const traps=[{v:Math.sqrt(d.c*d.c+d.a*d.a),msg:DIAG.addLeg},{v:d.c*d.c-d.a*d.a,msg:DIAG.root},{v:d.c-d.a,msg:DIAG.nosq},{v:d.c+d.a,msg:DIAG.nosq}];
- if(d.mixed){const A=d.mixed.aCm;traps.push({v:Math.sqrt(Math.abs(d.c*d.c*1e4-A*A)),msg:DIAG.unitOut},{v:d.b*100,msg:DIAG.unitOut});}
- const conv=d.mixed?`On convertit : $${fmt(d.mixed.aCm)}\\text{ cm}=${L(d.a)}$.<br>`:"";
- const b2=cl6(d.c*d.c-d.a*d.a);
- const corr=`${conv}Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, donc d'après le <b>théorème de Pythagore</b> :<br>$${hyp}^2=${l1}^2+${l2}^2$, donc $${l2}^2=${hyp}^2-${l1}^2$<br>$${l2}^2=${tn(d.c)}^2-${tn(d.a)}^2=${tn(cl6(d.c*d.c))}-${tn(cl6(d.a*d.a))}=${tn(b2)}$<br>$${resTex(l2,d,d.b)}$`;
- return {gen:"pythCote",notion:"pyth",kind:"num",fig,calc:d.mode==="round"?1:0,
-  prompt:`Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, avec $${hyp}=${L(d.c)}$ et $${l1}=${aTxt}$.<br>Calcule la longueur de la poutre $[${l2}]$${precTxt(d)}${d.mode==="val"?" (en m)":""}.`,
-  target:l2,unit:"m",num:{ans:d.b,mode:d.mode,dec:d.dec,traps},corr,len:d.b};
+function genPyth(lv,ch,g,beam){
+ const N=ch.N,a0=dist(N[g.R],N[g.P]),b0=dist(N[g.R],N[g.Q]);
+ const unk=same(beam[0],beam[1],g.P,g.Q)?"hyp":same(beam[0],beam[1],g.R,g.P)?"RP":"RQ";
+ const d=rightNums(lv,a0,b0,unk);
+ const [Rn,Pn,Qn]=letters(3);
+ const pts=rolesPts(ch,g,{R:Rn,P:Pn,Q:Qn});
+ const sRP=Rn+Pn,sRQ=Rn+Qn,sPQ=Pn+Qn;
+ const lenTxt=w=>w==="a"?(d.cm==="a"?`${fmt(Math.round(d.a*100))}\\text{ cm}`:L(d.a)):w==="b"?(d.cm==="b"?`${fmt(Math.round(d.b*100))}\\text{ cm}`:L(d.b)):L(d.c);
+ const lab=w=>w==="a"?(d.cm==="a"?fmt(Math.round(d.a*100))+" cm":fmt(d.a)+" m"):w==="b"?(d.cm==="b"?fmt(Math.round(d.b*100))+" cm":fmt(d.b)+" m"):fmt(d.c)+" m";
+ const segs=[{a:Rn,b:Pn,u:unk==="RP"},{a:Rn,b:Qn,u:unk==="RQ"},{a:Pn,b:Qn,u:unk==="hyp"}];
+ let prompt,corr,traps,ans,target,lens;
+ const conv=d.cm?`On convertit : $${d.cm==="a"?fmt(Math.round(d.a*100)):fmt(Math.round(d.b*100))}\\text{ cm}=${L(d.cm==="a"?d.a:d.b)}$.<br>`:"";
+ if(unk==="hyp"){
+  target=sPQ;ans=d.c;lens=[{a:Rn,b:Pn,t:lab("a")},{a:Rn,b:Qn,t:lab("b")},{a:Pn,b:Qn,t:"?"}];
+  traps=[{v:Math.sqrt(Math.abs(d.a*d.a-d.b*d.b)),msg:DIAG.subHyp},{v:d.a*d.a+d.b*d.b,msg:DIAG.root},{v:d.a+d.b,msg:DIAG.nosq},{v:Math.abs(d.a-d.b),msg:DIAG.nosq}];
+  if(d.cm){const A=Math.round((d.cm==="a"?d.a:d.b)*100),Bm=d.cm==="a"?d.b:d.a;traps.push({v:Math.sqrt(A*A+Bm*Bm),msg:DIAG.unit},{v:d.c*100,msg:DIAG.unitOut});}
+  prompt=`Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, avec $${sRP}=${lenTxt("a")}$ et $${sRQ}=${lenTxt("b")}$.<br>Calcule la longueur de la poutre $[${sPQ}]$${precTxt(d)}.`;
+  corr=`${conv}Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, donc d'après le <b>théorème de Pythagore</b> :<br>$${sPQ}^2=${sRP}^2+${sRQ}^2$<br>$${sPQ}^2=${tn(d.a)}^2+${tn(d.b)}^2=${tn(cl6(d.a*d.a))}+${tn(cl6(d.b*d.b))}=${tn(cl6(d.a*d.a+d.b*d.b))}$<br>$${resTex(sPQ,d,d.c)}$`;
+ }else{
+  const kn=unk==="RP"?"b":"a",U=unk==="RP"?d.a:d.b,K=unk==="RP"?d.b:d.a,sU=unk==="RP"?sRP:sRQ,sK=unk==="RP"?sRQ:sRP;
+  target=sU;ans=U;lens=[{a:sK[0],b:sK[1],t:lab(kn)},{a:Pn,b:Qn,t:lab("c")},{a:sU[0],b:sU[1],t:"?"}];
+  traps=[{v:Math.sqrt(d.c*d.c+K*K),msg:DIAG.addLeg},{v:d.c*d.c-K*K,msg:DIAG.root},{v:d.c-K,msg:DIAG.nosq},{v:d.c+K,msg:DIAG.nosq}];
+  if(d.cm){const Kc=Math.round(K*100);traps.push({v:Math.sqrt(Math.abs(d.c*d.c*1e4-Kc*Kc)),msg:DIAG.unitOut},{v:U*100,msg:DIAG.unitOut});}
+  const u2=cl6(d.c*d.c-K*K);
+  prompt=`Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, avec $${sPQ}=${L(d.c)}$ et $${sK}=${lenTxt(kn)}$.<br>Calcule la longueur de la poutre $[${sU}]$${precTxt(d)}.`;
+  corr=`${conv}Le triangle $${Rn}${Pn}${Qn}$ est rectangle en $${Rn}$, donc d'après le <b>théorème de Pythagore</b> :<br>$${sPQ}^2=${sRP}^2+${sRQ}^2$, donc $${sU}^2=${sPQ}^2-${sK}^2$<br>$${sU}^2=${tn(d.c)}^2-${tn(K)}^2=${tn(cl6(d.c*d.c))}-${tn(cl6(K*K))}=${tn(u2)}$<br>$${resTex(sU,d,U)}$`;
+ }
+ const fig={pts,segs,right:[Rn,Pn,Qn],lens};
+ return {gen:unk==="hyp"?"pythHyp":"pythCote",notion:"pyth",kind:"num",fig,calc:d.mode==="round"?1:0,prompt,target,unit:"m",num:{ans,mode:d.mode,dec:d.dec,traps},corr,len:ans,parts:{d,unk,Rn,Pn,Qn}};
 }
 /* ----- réciproque / contraposée de Pythagore ----- */
-function recPythData(lv){
+function genPythRec(lv,ch,g){
+ const N=ch.N,a0=dist(N[g.R],N[g.P]),b0=dist(N[g.R],N[g.Q]);const t=tripletOf(a0,b0);
  const right=R()<.55;
- let t=pick(TRIP),k=lv===2?pick([0.1,0.2,0.3,0.5,0.7,1.1,1.3]):pick([1,1,0.5,2]);
+ const k=lv===2?pick([0.1,0.2,0.3,0.5,0.7]):pick([1,1,0.5,2]);
  let a=cl6(t[0]*k),b=cl6(t[1]*k),c=cl6(t[2]*k);
- if(!right){const st=lv===2?pick([0.1,-0.1,0.2]):pick([1,-1,0.5]);c=cl6(c+st*(lv===2?1:1));if(lv<2&&R()<.5){const s2=pick([1,-1]);b=cl6(b+s2);}}
- if(Math.abs(c*c-(a*a+b*b))<1e-9&&!right)c=cl6(c+(lv===2?0.1:1));
- return {a,b,c,right:Math.abs(c*c-(a*a+b*b))<1e-9};
-}
-function genPythRec(lv){
- const d=recPythData(lv);const [Rn,Pn,Qn]=letters(3);
- // côtés : RP=a, RQ=b, PQ=c (le plus long)
- const hyp=Pn+Qn,l1=Rn+Pn,l2=Rn+Qn;
- const tp=triPts(d.b,d.a,d.c); // X=R, Y=Q, Z=P
- let pts={[Rn]:tp.X,[Qn]:tp.Y,[Pn]:tp.Z};pts=orient(pts,lv);
- const order=shuffle([[Rn,Pn,d.a],[Rn,Qn,d.b],[Pn,Qn,d.c]]);
- const fig={pts,segs:[[Rn,Pn],[Rn,Qn],[Pn,Qn]].map(([x,y])=>({a:x,b:y})),right:null,lens:order.map(o=>({a:o[0],b:o[1],t:fmt(o[2])+" m"}))};
- const tri=Rn+Pn+Qn,cc=cl6(d.c*d.c),s=cl6(d.a*d.a+d.b*d.b);
+ if(!right){c=cl6(c+(lv===2?pick([0.1,-0.1,0.2]):pick([1,-1])));if(c<=Math.max(a,b))c=cl6(Math.max(a,b)+(lv===2?0.1:1));if(Math.abs(c*c-a*a-b*b)<1e-9)c=cl6(c+(lv===2?0.1:1));}
+ const isR=Math.abs(c*c-(a*a+b*b))<1e-9;
+ const [Rn,Pn,Qn]=letters(3);
+ const pts=rolesPts(ch,g,{R:Rn,P:Pn,Q:Qn});
+ const hyp=Pn+Qn,l1=Rn+Pn,l2=Rn+Qn,tri=Rn+Pn+Qn;
+ const fig={pts,segs:[[Rn,Pn],[Rn,Qn],[Pn,Qn]].map(([x,y])=>({a:x,b:y})),right:null,lens:[{a:Rn,b:Pn,t:fmt(a)+" m"},{a:Rn,b:Qn,t:fmt(b)+" m"},{a:Pn,b:Qn,t:fmt(c)+" m"}]};
+ const cc=cl6(c*c),s=cl6(a*a+b*b);
  const fields=[];
- if(lv===2){
-  const opts=shuffle([hyp,l1,l2]);
-  fields.push({k:"qcm",label:"Le plus long côté est",opts:opts.map(o=>`$[${o}]$`),ok:opts.indexOf(hyp),bad:"Compare les trois longueurs : le plus long côté est celui qui a la plus grande longueur."});
- }
- fields.push({k:"num",label:lv===2?"Le carré du plus long côté vaut":`$${hyp}^2=$`,num:{ans:cc,mode:"val",traps:[{v:d.c,msg:"Il faut le <b>carré</b> de la longueur (multiplie-la par elle-même)."},{v:cl6(2*d.c),msg:"Le carré de c, c'est c × c, pas 2 × c."},{v:cl6(d.a*d.a),msg:"Ce n'est pas le carré du <b>plus long</b> côté."},{v:cl6(d.b*d.b),msg:"Ce n'est pas le carré du <b>plus long</b> côté."}]}});
- fields.push({k:"num",label:lv===2?"La somme des carrés des deux autres côtés vaut":`$${l1}^2+${l2}^2=$`,num:{ans:s,mode:"val",traps:[{v:cl6(d.a+d.b),msg:"Il faut additionner les <b>carrés</b> des longueurs."},{v:cl6((d.a+d.b)*(d.a+d.b)),msg:"On additionne les carrés : $a^2+b^2$, ce n'est pas $(a+b)^2$."},{v:cl6(2*d.a+2*d.b),msg:"Le carré d'une longueur, c'est la longueur multipliée par elle-même."}]}});
- let opts,ok;
- if(lv===2){
-  opts=[`D'après la <b>réciproque</b> du théorème de Pythagore, $${tri}$ est rectangle en $${Rn}$.`,`D'après le <b>théorème</b> de Pythagore, $${tri}$ est rectangle en $${Rn}$.`,`D'après la <b>contraposée</b> du théorème de Pythagore, $${tri}$ n'est pas rectangle.`,`D'après la <b>réciproque</b> du théorème de Pythagore, $${tri}$ est rectangle en $${Pn}$.`];
-  ok=d.right?0:2;var meta=[{c:"R"},{c:"R",th:1},{c:"N"},{c:"P"}];
- }else{opts=[`$${tri}$ est rectangle en $${Rn}$.`,`$${tri}$ est rectangle en $${Qn}$.`,`$${tri}$ n'est pas rectangle.`];ok=d.right?0:2;var meta=[{c:"R"},{c:"Q"},{c:"N"}];}
+ if(lv===2){const opts=shuffle([hyp,l1,l2]);fields.push({k:"qcm",label:"Le plus long côté est",opts:opts.map(o=>`$[${o}]$`),ok:opts.indexOf(hyp),bad:"Compare les trois longueurs : le plus long côté est celui qui a la plus grande longueur."});}
+ fields.push({k:"num",label:lv===2?"Le carré du plus long côté vaut":`$${hyp}^2=$`,num:{ans:cc,mode:"val",traps:[{v:c,msg:"Il faut le <b>carré</b> de la longueur (multiplie-la par elle-même)."},{v:cl6(2*c),msg:"Le carré d'une longueur, c'est la longueur multipliée par elle-même, pas multipliée par 2."},{v:cl6(a*a),msg:"Ce n'est pas le carré du <b>plus long</b> côté."},{v:cl6(b*b),msg:"Ce n'est pas le carré du <b>plus long</b> côté."}]}});
+ fields.push({k:"num",label:lv===2?"La somme des carrés des deux autres côtés vaut":`$${l1}^2+${l2}^2=$`,num:{ans:s,mode:"val",traps:[{v:cl6(a+b),msg:"Il faut additionner les <b>carrés</b> des longueurs."},{v:cl6((a+b)*(a+b)),msg:"On additionne les carrés : $a^2+b^2$, ce n'est pas $(a+b)^2$."},{v:cl6(2*a+2*b),msg:"Le carré d'une longueur, c'est la longueur multipliée par elle-même."}]}});
+ let opts,ok,meta;
+ if(lv===2){opts=[`D'après la <b>réciproque</b> du théorème de Pythagore, $${tri}$ est rectangle en $${Rn}$.`,`D'après le <b>théorème</b> de Pythagore, $${tri}$ est rectangle en $${Rn}$.`,`D'après la <b>contraposée</b> du théorème de Pythagore, $${tri}$ n'est pas rectangle.`,`D'après la <b>réciproque</b> du théorème de Pythagore, $${tri}$ est rectangle en $${Pn}$.`];ok=isR?0:2;meta=[{c:"R"},{c:"R",th:1},{c:"N"},{c:"P"}];}
+ else{opts=[`$${tri}$ est rectangle en $${Rn}$ : la poutre est d'équerre.`,`$${tri}$ est rectangle en $${Qn}$.`,`$${tri}$ n'est pas rectangle : la poutre n'est pas d'équerre.`];ok=isR?0:2;meta=[{c:"R"},{c:"Q"},{c:"N"}];}
  const perm=shuffle(opts.map((o,i)=>i));
- fields.push({k:"qcm",label:"Conclusion",opts:perm.map(i=>opts[i]),meta:perm.map(i=>meta[i]),ok:perm.indexOf(ok),bad:d.right?"Les deux résultats sont égaux : que peux-tu en conclure ?":"Les deux résultats sont différents : que peux-tu en conclure ?",badT:"Ta conclusion est la bonne, mais pas sa justification : on part de l'égalité des carrés pour conclure, relis le nom du théorème."});
- const corr=`Dans le triangle $${tri}$, le plus long côté est $[${hyp}]$.<br>D'une part : $${hyp}^2=${tn(d.c)}^2=${tn(cc)}$<br>D'autre part : $${l1}^2+${l2}^2=${tn(d.a)}^2+${tn(d.b)}^2=${tn(cl6(d.a*d.a))}+${tn(cl6(d.b*d.b))}=${tn(s)}$<br>`+(d.right?`Donc $${hyp}^2=${l1}^2+${l2}^2$ : d'après la <b>réciproque du théorème de Pythagore</b>, le triangle $${tri}$ est rectangle en $${Rn}$.`:`Donc $${hyp}^2\\neq ${l1}^2+${l2}^2$ : d'après la <b>contraposée du théorème de Pythagore</b>, le triangle $${tri}$ n'est pas rectangle.`);
- return {gen:"pythRec",notion:"recPyth",kind:"steps",fig,fields,calc:lv===2?1:0,right:d.right,
-  prompt:`Momo a assemblé le triangle $${tri}$ avec $${l1}=${L(d.a)}$, $${l2}=${L(d.b)}$ et $${hyp}=${L(d.c)}$.<br>La poutre est-elle bien d'équerre : le triangle $${tri}$ est-il rectangle ?`,corr,len:d.c};
+ fields.push({k:"qcm",label:"Conclusion",opts:perm.map(i=>opts[i]),meta:perm.map(i=>meta[i]),ok:perm.indexOf(ok),bad:isR?"Les deux résultats sont égaux : que peux-tu en conclure ?":"Les deux résultats sont différents : que peux-tu en conclure ?",badT:"Ta conclusion est la bonne, mais pas sa justification : on part de l'égalité (ou non) des carrés pour conclure, relis le nom du théorème."});
+ const corr=`Dans le triangle $${tri}$, le plus long côté est $[${hyp}]$.<br>D'une part : $${hyp}^2=${tn(c)}^2=${tn(cc)}$<br>D'autre part : $${l1}^2+${l2}^2=${tn(a)}^2+${tn(b)}^2=${tn(cl6(a*a))}+${tn(cl6(b*b))}=${tn(s)}$<br>`+(isR?`Donc $${hyp}^2=${l1}^2+${l2}^2$ : d'après la <b>réciproque du théorème de Pythagore</b>, le triangle $${tri}$ est rectangle en $${Rn}$.`:`Donc $${hyp}^2\\neq ${l1}^2+${l2}^2$ : d'après la <b>contraposée du théorème de Pythagore</b>, le triangle $${tri}$ n'est pas rectangle.`);
+ return {gen:"pythRec",notion:"recPyth",kind:"steps",fig,fields,calc:lv===2?1:0,right:isR,
+  prompt:`Momo a mesuré sur le chantier le triangle $${tri}$ : $${l1}=${L(a)}$, $${l2}=${L(b)}$ et $${hyp}=${L(c)}$.<br>La poutre est-elle bien d'équerre : le triangle $${tri}$ est-il rectangle en $${Rn}$ ?<br><small>Sur le plan, on ne voit pas si l'angle est exactement droit : seul le calcul permet de conclure.</small>`,corr,len:c};
 }
 /* ======================================================================
    THALÈS
    ====================================================================== */
-const KS0=[[1,2],[1,3],[2,3],[3,4],[2,5],[3,5]],KS0P=[[1,2],[2,3],[3,4],[3,5]];
-function thalesData(lv,pap){
- // longueurs : petit triangle AM, AN, MN ; grand triangle AB, AC, BC ; k = AM/AB
- for(let it=0;it<500;it++){
-  let k,AB,AC,BC;
-  if(lv===0){const f=pick(pap?KS0P:KS0);k=f[0]/f[1];AB=f[1]*ri(2,5);AC=f[1]*ri(2,5);BC=f[1]*ri(1,5);}
-  else{k=pick([0.4,0.6,0.75,0.8,0.5,0.7,1/3,2/3,1.5,1.25].filter(x=>pap||x<1).filter(x=>!pap||x>=0.5));AB=ri(6,30)/2;AC=ri(6,30)/2;BC=ri(4,30)/2;if(lv===2&&R()<.5){AB=ri(30,140)/10;AC=ri(30,140)/10;}}
-  if(!pap&&k>=1)continue;
+function thalesNums(lv,ch,g){
+ const N=ch.N,AB0=dist(N[g.A],N[g.B]),AC0=dist(N[g.A],N[g.C]),BC0=dist(N[g.B],N[g.C]);
+ const k=dist(N[g.A],N[g.M])/AB0,[kn,kd]=fracOf(k);
+ const u=lv===0?1:lv===1?.5:.1,step=u*kd;
+ for(let it=0;it<300;it++){
+  const s=(lv===0?ri(6,18):lv===1?3+R()*12:2.5+R()*12)/Math.max(AB0,AC0,BC0);
+  const AB=roundTo(AB0*s,step),AC=roundTo(AC0*s,step),BC=roundTo(BC0*s,step);
+  if(AB+AC<=BC||AB+BC<=AC||AC+BC<=AB)continue;
   const AM=cl6(AB*k),AN=cl6(AC*k),MN=cl6(BC*k);
-  if(lv===0&&(!isInt(AM)||!isInt(AN)||!isInt(MN)))continue;
-  if([AM,AN,MN].filter(v=>decCount(v)>2).length>1)continue;
-  if(!angleOK(AB,AC,BC))continue;
-  if(Math.max(AB,AC,BC)>40||Math.min(AM,AN,MN)<0.5)continue;
-  return {k,AB,AC,BC,AM,AN,MN};
+  if([AM,AN,MN].some(x=>x<.5||decCount(x)>2))continue;
+  if(new Set([AB,AC,BC,AM,AN,MN]).size<6&&it<200)continue; // longueurs toutes différentes : pas d'ambiguïté
+  return {k,kn,kd,AB,AC,BC,AM,AN,MN};
  }
- return {k:0.5,AB:8,AC:10,BC:6,AM:4,AN:5,MN:3};
+ return {k,kn,kd,AB:kd*4,AC:kd*5,BC:kd*3,AM:kn*4,AN:kn*5,MN:kn*3};
 }
-function thalesFig(names,d,pap,lv,unkKey,lab,orderTrap,kN){
- const {A,B,C,Mn,Nn}=names;
- const tp=triPts(d.AB,d.AC,d.BC); // X=A, Y=B, Z=C
- let pts={[A]:[0,0],[B]:tp.Y,[C]:tp.Z};
- const sgn=pap?-1:1;
- pts[Mn]=[tp.Y[0]*d.k*sgn,tp.Y[1]*d.k*sgn];
- const sN=orderTrap?-sgn:sgn;
- const k2=kN==null?d.k:kN;pts[Nn]=[tp.Z[0]*k2*sN,tp.Z[1]*k2*sN];
- // base horizontale vers le bas : on fait pointer A vers le haut
- const mid=[(tp.Y[0]+tp.Z[0])/2,(tp.Y[1]+tp.Z[1])/2];const ang=Math.atan2(mid[1],mid[0]);
- for(const kk in pts)pts[kk]=rot(pts[kk],Math.PI/2-ang);
- pts=orient(pts,lv,null,true);
- const segs=[{a:B,b:pap?Mn:A},{a:C,b:pap?Nn:A},{a:B,b:C},{a:Mn,b:Nn}];
- if(!pap){segs[0]={a:A,b:B};segs[1]={a:A,b:C};}
- if(pap&&orderTrap){segs[1]={a:C,b:A};segs.push({a:A,b:Nn});}
- const fig={pts,segs,right:null,lens:lab,unk:unkKey};
- for(const s of segs)if(unkKey&&((s.a+s.b)===unkKey||(s.b+s.a)===unkKey))s.u=true;
- return fig;
+function thalesFigure(ch,g,nm,pap,unkKey,lab){
+ const pts=rolesPts(ch,g,{A:nm.A,B:nm.B,C:nm.C,M:nm.Mn,N:nm.Nn});
+ const {A,B,C,Mn,Nn}=nm;
+ const segs=pap?[{a:B,b:Mn},{a:C,b:Nn},{a:B,b:C},{a:Mn,b:Nn}]:[{a:A,b:B},{a:A,b:C},{a:B,b:C},{a:Mn,b:Nn}];
+ for(const sg of segs)if(unkKey&&((sg.a+sg.b)===unkKey||(sg.b+sg.a)===unkKey))sg.u=true;
+ if(unkKey&&!segs.some(s=>s.u)&&unkKey.length===2)segs.push({a:unkKey[0],b:unkKey[1],u:true});
+ return {pts,segs,right:null,lens:lab};
 }
-function thalesNames(){const [A,B,C,Mn,Nn]=letters(5);return {A,B,C,Mn,Nn};}
-function genThales(lv,pap){
- const d=thalesData(lv,pap),nm=thalesNames(),{A,B,C,Mn,Nn}=nm;
- const pairs=[[A+Mn,A+B,d.AM,d.AB],[A+Nn,A+C,d.AN,d.AC],[Mn+Nn,B+C,d.MN,d.BC]];
- // inconnue dans la paire i, données : l'autre élément de la paire i + la paire j
- let i=ri(0,2),j=pick([0,1,2].filter(x=>x!==i));
- if(lv===0&&R()<.6){i=2;j=0;} // cas le plus classique : MN ou BC
- let unkSmall=R()<.6;
- const unc=pairs.findIndex(p=>decCount(p[2])>2);
- if(unc>=0){i=unc;unkSmall=true;j=pick([0,1,2].filter(x=>x!==i));}
- const [sN,bN,sV,bV]=pairs[i],[sN2,bN2,sV2,bV2]=pairs[j];
+function genThales(lv,ch,g){
+ const pap=g.t==="P";
+ const d=thalesNums(lv,ch,g);
+ const [A,B,C,Mn,Nn]=letters(5);const nm={A,B,C,Mn,Nn};
+ const P=[[A+Mn,A+B,d.AM,d.AB],[A+Nn,A+C,d.AN,d.AC],[Mn+Nn,B+C,d.MN,d.BC]];
+ const U=g.unk;let i,unkSmall;
+ if(U==="MN"){i=2;unkSmall=true;}else if(U==="BC"){i=2;unkSmall=false;}else if(U==="AM"){i=0;unkSmall=true;}else{i=1;unkSmall=true;}
+ const j=pick([0,1,2].filter(x=>x!==i));
+ const [sN,bN,sV,bV]=P[i],[sN2,bN2,sV2,bV2]=P[j];
  const x=unkSmall?sV:bV,xN=unkSmall?sN:bN,oN=unkSmall?bN:sN,oV=unkSmall?bV:sV;
- let mode="val",dec=0;if(!isInt(x*100)||decCount(x)>2){mode="round";dec=1;}
- if(lv===2&&mode==="round")dec=2;
- // option MB (configuration emboîtée, niveau 2) : on donne MB au lieu de AB
  const useMB=!pap&&lv===2&&j===0&&R()<.5;
- const given=[[oN,oV],[sN2,sV2],[bN2,bV2]];
- const g=given.map(([n,v])=>`$${n}=${L(v)}$`);
+ const g2=[[oN,oV],[sN2,sV2],[bN2,bV2]].map(([n,v])=>`$${n}=${L(v)}$`);
+ const lab=[];const add=(n,t)=>lab.push({a:n[0],b:n[1],t,cote:true});
+ add(xN,"?");add(oN,fmt(oV)+" m");
  let mbTxt="";
- if(useMB){const MB=cl6(d.AB-d.AM);g[2]=`$${Mn}${B}=${L(MB)}$`;mbTxt=`$${A}${B}=${A}${Mn}+${Mn}${B}=${tn(d.AM)}+${tn(MB)}=${tn(d.AB)}\\text{ m}$<br>`;}
- const lab=[];
- const addLab=(n,t)=>lab.push({a:n[0],b:n[1],t});
- addLab(xN,"?");addLab(oN,fmt(oV)+" m");
- if(useMB){lab.push({a:Mn,b:B,t:fmt(cl6(d.AB-d.AM))+" m"});addLab(sN2,fmt(sV2)+" m");}else{addLab(sN2,fmt(sV2)+" m");addLab(bN2,fmt(bV2)+" m");}
- // longueur inutile (niveau 2)
+ if(useMB){const MB=cl6(d.AB-d.AM);g2[2]=`$${Mn}${B}=${L(MB)}$`;lab.push({a:Mn,b:B,t:fmt(MB)+" m",cote:true});add(sN2,fmt(sV2)+" m");mbTxt=`$${A}${B}=${A}${Mn}+${Mn}${B}=${tn(d.AM)}+${tn(MB)}=${tn(d.AB)}\\text{ m}$<br>`;}
+ else{add(sN2,fmt(sV2)+" m");add(bN2,fmt(bV2)+" m");}
  let extra="";
- if(lv===2&&R()<.5){const k3=[0,1,2].find(z=>z!==i&&z!==j);const e=pairs[k3];const ev=R()<.5?e[2]:e[3],en=ev===e[2]?e[0]:e[1];extra=`, et $${en}=${L(ev)}$`;addLab(en,fmt(ev)+" m");}
- const fig=thalesFig(nm,d,pap,lv,xN,lab.map(l=>Object.assign(l,{cote:true})));
- // pièges : associations fausses
+ if(lv===2&&R()<.5){const k3=[0,1,2].find(z=>z!==i&&z!==j);const e=P[k3];const sm=R()<.5;const ev=sm?e[2]:e[3],en=sm?e[0]:e[1];extra=`, et $${en}=${L(ev)}$`;add(en,fmt(ev)+" m");}
+ const fig=thalesFigure(ch,g,nm,pap,xN,lab);
  const vals=[oV,sV2,bV2];const traps=[];
  const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
  for(const [p,q,r] of perms){const v=vals[p]*vals[q]/vals[r];traps.push({v,msg:(p===0&&q===2&&r===1)||(p===2&&q===0&&r===1)?DIAG.inv:(pap?DIAG.pairP:DIAG.pairT)});}
@@ -494,256 +622,218 @@ function genThales(lv,pap){
  const fr=(s,b)=>`\\dfrac{${s}}{${b}}`;
  const eqN=`${fr(A+Mn,A+B)}=${fr(A+Nn,A+C)}=${fr(Mn+Nn,B+C)}`;
  const kv={};kv[A+Mn]=d.AM;kv[A+B]=d.AB;kv[A+Nn]=d.AN;kv[A+C]=d.AC;kv[Mn+Nn]=d.MN;kv[B+C]=d.BC;
- const show=n=>n===xN?n:(kv[n]!==undefined&&(n===oN||n===sN2||n===bN2)?tn(kv[n]):n);
+ const show=n=>n===xN?n:((n===oN||n===sN2||n===bN2)?tn(kv[n]):n);
  const eqV=`${fr(show(A+Mn),show(A+B))}=${fr(show(A+Nn),show(A+C))}=${fr(show(Mn+Nn),show(B+C))}`;
  const cross=unkSmall?`${xN}=\\dfrac{${tn(oV)}\\times ${tn(sV2)}}{${tn(bV2)}}`:`${xN}=\\dfrac{${tn(oV)}\\times ${tn(bV2)}}{${tn(sV2)}}`;
- const res=mode==="round"?`\\approx ${tn(rnd(x,dec),dec)}\\text{ m}`:`=${tn(x)}\\text{ m}`;
  const hyp=pap?`Les droites $(${B}${Mn})$ et $(${C}${Nn})$ sont sécantes en $${A}$`:`Les points $${A}$, $${Mn}$, $${B}$ sont alignés, ainsi que $${A}$, $${Nn}$, $${C}$`;
- const corr=`${mbTxt}${hyp}, et les droites $(${Mn}${Nn})$ et $(${B}${C})$ sont parallèles.<br>D'après le <b>théorème de Thalès</b> : $${eqN}$<br>soit $${eqV}$<br>donc $${cross}${res}$`;
- const ctx=pap?`Les croisillons $[${B}${Mn}]$ et $[${C}${Nn}]$ se croisent en $${A}$, et les poutres $(${Mn}${Nn})$ et $(${B}${C})$ sont parallèles.`:`$${Mn}$ est sur la poutre $[${A}${B}]$, $${Nn}$ sur la poutre $[${A}${C}]$, et les traverses $(${Mn}${Nn})$ et $(${B}${C})$ sont parallèles.`;
- const parts={xN,oV,sV2,bV2,unkSmall,eqV,pap};
- return {gen:pap?"thalesP":"thalesT",notion:pap?"thalesP":"thalesT",kind:"num",fig,calc:mode==="round"?1:0,parts,
-  prompt:`${ctx}<br>On donne ${g.join(", ")}${extra}.<br>Calcule la longueur $${xN}$${mode==="round"?(dec===1?", arrondie au <b>dixième</b> de mètre":", arrondie au <b>centième</b> de mètre"):" (en m)"}.`,
-  target:xN,unit:"m",num:{ans:x,mode,dec,traps},corr,len:x};
+ const corr=`${mbTxt}${hyp}, et $(${Mn}${Nn})${PAR}(${B}${C})$.<br>D'après le <b>théorème de Thalès</b> : $${eqN}$<br>soit $${eqV}$<br>donc $${cross}=${tn(x)}\\text{ m}$`;
+ const ctx=pap?`Les croisillons $(${B}${Mn})$ et $(${C}${Nn})$ se croisent en $${A}$, et $(${Mn}${Nn})${PAR}(${B}${C})$.`:`$${Mn}$ est sur $[${A}${B}]$, $${Nn}$ est sur $[${A}${C}]$, et $(${Mn}${Nn})${PAR}(${B}${C})$.`;
+ return {gen:pap?"thalesP":"thalesT",notion:pap?"thalesP":"thalesT",kind:"num",fig,calc:0,
+  parts:{xN,oV,sV2,bV2,unkSmall,eqV,pap},
+  prompt:`${ctx}<br>On donne ${g2.join(", ")}${extra}.<br>Calcule la longueur de la poutre $[${xN}]$ (en m).`,
+  target:xN,unit:"m",num:{ans:x,mode:"val",dec:0,traps},corr,len:x};
 }
 /* ----- réciproque / contraposée de Thalès ----- */
-function genThalesRec(lv){
- const pap=R()<.5;
+function genThalesRec(lv,ch,g){
+ const pap=g.t==="P";
+ const d=thalesNums(lv,ch,g);
  const par=R()<.5;
- const orderTrap=lv===2&&R()<.25;
- // quotients décimaux finis
- const KS=[0.4,0.5,0.6,0.75,0.8,0.7,0.65,0.45,0.55];
- let d;
- for(let it=0;it<400;it++){
-  const k1=pick(KS);let k2=k1;
-  if(!par&&!orderTrap){k2=pick(KS.filter(x=>Math.abs(x-k1)>0.04&&Math.abs(x-k1)<0.2));}
-  const AB=lv===2?ri(20,120)/10:ri(4,24)/2*(R()<.5?1:2),AC=lv===2?ri(20,120)/10:ri(4,24)/2*(R()<.5?1:2);
-  const AM=cl6(AB*k1),AN=cl6(AC*k2);
-  if(decCount(AM)>2||decCount(AN)>2||AM<0.5||AN<0.5)continue;
-  const th=(50+R()*35)*Math.PI/180;const BC=cl6(Math.round(Math.sqrt(AB*AB+AC*AC-2*AB*AC*Math.cos(th))*10)/10);
-  if(!angleOK(AB,AC,BC))continue;
-  d={k:k1,k2,AB,AC,BC,AM,AN,MN:cl6(BC*k1)};break;
- }
- if(!d)d={k:0.5,k2:0.5,AB:8,AC:6,BC:7,AM:4,AN:3,MN:3.5};
- const nm=thalesNames(),{A,B,C,Mn,Nn}=nm;
- const lab=[{a:A,b:Mn,t:fmt(d.AM)+" m",cote:true},{a:A,b:B,t:fmt(d.AB)+" m",cote:true},{a:A,b:Nn,t:fmt(d.AN)+" m",cote:true},{a:A,b:C,t:fmt(d.AC)+" m",cote:true}];
- // pour dessiner : N placé avec k2
- const dd=Object.assign({},d);
- const fig=thalesFig(nm,dd,pap,lv,null,lab,orderTrap,d.k2);
- if(!pap&&orderTrap)fig.segs.push({a:A,b:Nn});
- fig.segs=fig.segs.filter(s=>!(s.a===Mn&&s.b===Nn));fig.segs.push({a:Mn,b:Nn,dash:true});
- fig.dashMN=true;
- const r1=d.AM/d.AB,r2=d.AN/d.AC,tri=`(${Mn}${Nn})`,base=`(${B}${C})`;
+ let AN=d.AN;
+ if(!par){const u=lv===0?1:lv===1?.5:.1;for(let it=0;it<60;it++){const v=cl6(d.AN+pick([-1,1,-2,2])*u*(lv===2?ri(1,3):1));if(v>.4&&Math.abs(v/d.AC-d.k)>.02&&Math.abs(v-d.AC)>.1){AN=v;break;}}if(AN===d.AN)AN=cl6(d.AN+(lv===0?1:.5));}
+ const [A,B,C,Mn,Nn]=letters(5);const nm={A,B,C,Mn,Nn};
+ const lab=[{a:A,b:Mn,t:fmt(d.AM)+" m",cote:true},{a:A,b:B,t:fmt(d.AB)+" m",cote:true},{a:A,b:Nn,t:fmt(AN)+" m",cote:true},{a:A,b:C,t:fmt(d.AC)+" m",cote:true}];
+ const fig=thalesFigure(ch,g,nm,pap,null,lab);
+ fig.segs=fig.segs.map(s=>(s.a===Mn&&s.b===Nn)?{a:Mn,b:Nn,dash:true}:s);
+ const r1=d.AM/d.AB,r2=AN/d.AC,tri=`(${Mn}${Nn})`,base=`(${B}${C})`;
  const fr=(s,b)=>`\\dfrac{${s}}{${b}}`;
  const fields=[
   {k:"num",label:`$${fr(A+Mn,A+B)}=$`,num:{ans:r1,mode:"val",ratio:true,traps:[{v:1/r1,msg:DIAG.inv},{v:d.AM/d.AC,msg:"Garde les longueurs d'une <b>même droite</b> dans un quotient."}]}},
-  {k:"num",label:`$${fr(A+Nn,A+C)}=$`,num:{ans:r2,mode:"val",ratio:true,traps:[{v:1/r2,msg:DIAG.inv},{v:d.AN/d.AB,msg:"Garde les longueurs d'une <b>même droite</b> dans un quotient."}]}},
+  {k:"num",label:`$${fr(A+Nn,A+C)}=$`,num:{ans:r2,mode:"val",ratio:true,traps:[{v:1/r2,msg:DIAG.inv},{v:AN/d.AB,msg:"Garde les longueurs d'une <b>même droite</b> dans un quotient."}]}},
  ];
- let opts,ok;
- if(lv===2){
-  opts=[`Les quotients sont égaux et les points sont alignés dans le même ordre : d'après la <b>réciproque</b> du théorème de Thalès, $${tri}\\parallel ${base}$.`,
-   `Les quotients sont égaux : d'après le <b>théorème</b> de Thalès, $${tri}\\parallel ${base}$.`,
+ let opts,ok,meta;
+ if(lv===2){opts=[`Les quotients sont égaux et les points sont alignés dans le même ordre : d'après la <b>réciproque</b> du théorème de Thalès, $${tri}${PAR}${base}$.`,
+   `Les quotients sont égaux : d'après le <b>théorème</b> de Thalès, $${tri}${PAR}${base}$.`,
    `Les quotients sont différents : d'après la <b>contraposée</b> du théorème de Thalès, $${tri}$ et $${base}$ ne sont pas parallèles.`,
-   `Les points ne sont pas alignés dans le même ordre : $${tri}$ et $${base}$ ne sont pas parallèles.`];
-  ok=orderTrap?3:par?0:2;var meta=[{c:"P"},{c:"P",th:1},{c:"N"},{c:"O"}];
- }else{opts=[`Les poutres $${tri}$ et $${base}$ sont parallèles.`,`Les poutres $${tri}$ et $${base}$ ne sont pas parallèles.`];ok=par?0:1;var meta=[{c:"P"},{c:"N"}];}
+   `Les quotients sont différents : d'après la <b>réciproque</b> du théorème de Thalès, $${tri}$ et $${base}$ ne sont pas parallèles.`];
+  ok=par?0:2;meta=[{c:"P"},{c:"P",th:1},{c:"N"},{c:"N",th:1}];}
+ else{opts=[`Les poutres $${tri}$ et $${base}$ sont parallèles.`,`Les poutres $${tri}$ et $${base}$ ne sont pas parallèles.`];ok=par?0:1;meta=[{c:"P"},{c:"N"}];}
  const perm=shuffle(opts.map((o,i)=>i));
- fields.push({k:"qcm",label:"Conclusion",opts:perm.map(i=>opts[i]),meta:perm.map(i=>meta[i]),badT:"Ta conclusion est la bonne, mais pas sa justification : relis le nom du théorème utilisé.",ok:perm.indexOf(ok),bad:orderTrap?"Les quotients sont égaux… mais regarde bien la position des points sur chaque droite.":(par?"Les deux quotients sont égaux : que peux-tu en conclure ?":"Les deux quotients sont différents : que peux-tu en conclure ?")});
- const ord=pap?`Les points $${Mn}$, $${A}$, $${B}$ d'une part et $${Nn}$, $${A}$, $${C}$ d'autre part sont alignés`:`Les points $${A}$, $${Mn}$, $${B}$ d'une part et $${A}$, $${Nn}$, $${C}$ d'autre part sont alignés`;
- const q1=`$${fr(A+Mn,A+B)}=${fr(tn(d.AM),tn(d.AB))}=${tn(rnd(r1,6))}$`,q2=`$${fr(A+Nn,A+C)}=${fr(tn(d.AN),tn(d.AC))}=${tn(rnd(r2,6))}$`;
- let concl;
- if(orderTrap)concl=`Les quotients sont égaux, mais les points ne sont <b>pas dans le même ordre</b> sur les deux droites ($${Mn}$ et $${B}$ sont de part et d'autre de $${A}$, pas $${Nn}$ et $${C}$, ou l'inverse) : les droites $${tri}$ et $${base}$ ne sont pas parallèles.`;
- else if(par)concl=`Les quotients sont égaux et les points sont alignés dans le même ordre : d'après la <b>réciproque du théorème de Thalès</b>, $${tri}\\parallel ${base}$.`;
- else concl=`Les quotients sont différents : d'après la <b>contraposée du théorème de Thalès</b>, les droites $${tri}$ et $${base}$ ne sont pas parallèles.`;
- const corr=`${ord}.<br>D'une part ${q1} ; d'autre part ${q2}.<br>${concl}`;
- return {gen:"thalesRec",notion:"recThales",kind:"steps",fig,fields,calc:lv===2?1:0,par:par&&!orderTrap,
-  prompt:`${pap?`Les croisillons $(${B}${Mn})$ et $(${C}${Nn})$ se croisent en $${A}$.`:`$${Mn}$ est sur la droite $(${A}${B})$ et $${Nn}$ sur la droite $(${A}${C})$.`} On donne $${A}${Mn}=${L(d.AM)}$, $${A}${B}=${L(d.AB)}$, $${A}${Nn}=${L(d.AN)}$ et $${A}${C}=${L(d.AC)}$.<br>La traverse $${tri}$ est-elle parallèle à la poutre $${base}$ ?<br><small>Les quotients peuvent s'écrire en fraction ou en nombre décimal.</small>`,corr,len:d.MN};
+ fields.push({k:"qcm",label:"Conclusion",opts:perm.map(i=>opts[i]),meta:perm.map(i=>meta[i]),badT:"Ta conclusion est la bonne, mais pas sa justification : relis le nom du théorème utilisé.",ok:perm.indexOf(ok),bad:par?"Les deux quotients sont égaux : que peux-tu en conclure ?":"Les deux quotients sont différents : que peux-tu en conclure ?"});
+ const ord=pap?`Les points $${Mn}$, $${A}$, $${B}$ d'une part et $${Nn}$, $${A}$, $${C}$ d'autre part sont alignés dans le même ordre`:`Les points $${A}$, $${Mn}$, $${B}$ d'une part et $${A}$, $${Nn}$, $${C}$ d'autre part sont alignés dans le même ordre`;
+ const q1=`$${fr(A+Mn,A+B)}=${fr(tn(d.AM),tn(d.AB))}=${tn(rnd(r1,4))}$`,q2=`$${fr(A+Nn,A+C)}=${fr(tn(AN),tn(d.AC))}${decCount(r2)>4?"\\approx ":"="}${tn(rnd(r2,4))}$`;
+ const concl=par?`Les quotients sont égaux : d'après la <b>réciproque du théorème de Thalès</b>, $${tri}${PAR}${base}$.`:`Les quotients sont différents : d'après la <b>contraposée du théorème de Thalès</b>, les droites $${tri}$ et $${base}$ ne sont pas parallèles.`;
+ return {gen:"thalesRec",notion:"recThales",kind:"steps",fig,fields,calc:lv===2?1:0,par,
+  prompt:`${pap?`Les croisillons $(${B}${Mn})$ et $(${C}${Nn})$ se croisent en $${A}$.`:`$${Mn}$ est sur $[${A}${B}]$ et $${Nn}$ sur $[${A}${C}]$.`} On donne $${A}${Mn}=${L(d.AM)}$, $${A}${B}=${L(d.AB)}$, $${A}${Nn}=${L(AN)}$ et $${A}${C}=${L(d.AC)}$.<br>La poutre $${tri}$ est-elle parallèle à la poutre $${base}$ ?<br><small>Longueurs mesurées sur le chantier : sur le plan, on ne voit pas si les poutres sont exactement parallèles, seul le calcul permet de conclure. Les quotients peuvent s'écrire en fraction ou en nombre décimal.</small>`,corr:`${ord}.<br>D'une part ${q1} ; d'autre part ${q2}.<br>${concl}`,len:d.MN};
 }
 /* ======================================================================
-   ENCHAÎNEMENT (problème type brevet)
+   ENCHAÎNEMENT (problème type brevet) : Pythagore puis Thalès
    ====================================================================== */
-const CHAIN2=[[[12,16,20],[20,15,25]],[[9,12,15],[15,20,25]],[[16,12,20],[20,21,29]],[[8,6,10],[10,7.5,12.5]],[[24,18,30],[30,16,34]],[[6,8,10],[10,10.5,14.5]]];
-function genChain(lv,withThales){
+function genChain(lv,ch,g){
+ const N=ch.N,AB0=dist(N[g.A],N[g.B]),BC0=dist(N[g.B],N[g.C]);const t=tripletOf(AB0,BC0);
+ const r=dist(N[g.A],N[g.D])/AB0;
+ let AB,BC,AC;
+ for(let it=0;it<50;it++){const m=lv===2?pick([0.5,0.2,0.3,0.4,0.6]):pick([1,2,0.5,3]);AB=cl6(t[0]*m);BC=cl6(t[1]*m);AC=cl6(t[2]*m);if(decCount(AB*r)<=2&&decCount(AC*r)<=2)break;}
+ const AN=cl6(AC*r),AM=cl6(AB*r);
  const [A,B,C,D,E]=letters(5);
- if(withThales){
-  // ABC rectangle en B : AB, BC donnés -> AC ; N sur [AC] avec AN donné ; M sur [AB] ; (MN)//(BC) -> AM
-  const t=pick(TRIP.slice(0,10)),k=lv===2?pick([0.5,1.5,0.4]):1;
-  const AB=cl6(t[0]*k),BC=cl6(t[1]*k),AC=cl6(t[2]*k);
-  const r=pick([0.4,0.6,0.5,0.8,0.75]);const AN=cl6(AC*r),AM=cl6(AB*r);
-  if(decCount(AM)>2||decCount(AN)>2)return genChain(lv,withThales);
-  // figure : B (angle droit) en bas à gauche, A en haut, C à droite
-  let pts={[B]:[0,0],[A]:[0,-AB],[C]:[BC,0],[D]:[0,-AB+AM],[E]:[BC*r,-AB+AB*r]};
-  pts=orient(pts,lv===2?1:0,null,true);
-  const fig={pts,segs:[{a:A,b:B},{a:B,b:C},{a:A,b:C},{a:D,b:E}],right:[B,A,C],lens:[{a:A,b:B,t:fmt(AB)+" m",cote:true},{a:B,b:C,t:fmt(BC)+" m"},{a:A,b:E,t:fmt(AN)+" m",cote:true},{a:A,b:D,t:"?",cote:true}]};
-  const fields=[
-   {k:"num",label:`1) $${A}${C}=$`,unit:"m",num:{ans:AC,mode:"val",traps:[{v:Math.sqrt(Math.abs(AB*AB-BC*BC)),msg:DIAG.subHyp},{v:AB*AB+BC*BC,msg:DIAG.root},{v:AB+BC,msg:DIAG.nosq}]}},
-   {k:"num",label:`2) $${A}${D}=$`,unit:"m",num:{ans:AM,mode:"val",traps:[{v:AB*AC/AN,msg:DIAG.inv},{v:AN*BC/AC,msg:DIAG.pairT},{v:AN*AC/AB,msg:DIAG.pairT}]}},
-  ];
-  const corr=`1) Le triangle $${A}${B}${C}$ est rectangle en $${B}$, donc d'après le <b>théorème de Pythagore</b> : $${A}${C}^2=${A}${B}^2+${B}${C}^2=${tn(AB)}^2+${tn(BC)}^2=${tn(cl6(AB*AB+BC*BC))}$, donc $${A}${C}=${tn(AC)}\\text{ m}$.<br>2) Les points $${A}$, $${D}$, $${B}$ sont alignés, ainsi que $${A}$, $${E}$, $${C}$, et $(${D}${E})\\parallel(${B}${C})$. D'après le <b>théorème de Thalès</b> : $\\dfrac{${A}${D}}{${A}${B}}=\\dfrac{${A}${E}}{${A}${C}}$, soit $\\dfrac{${A}${D}}{${tn(AB)}}=\\dfrac{${tn(AN)}}{${tn(AC)}}$, donc $${A}${D}=\\dfrac{${tn(AB)}\\times${tn(AN)}}{${tn(AC)}}=${tn(AM)}\\text{ m}$.`;
-  return {gen:"chain",notion:"chain",kind:"steps",fig,fields,calc:lv===2?1:0,
-   prompt:`Le triangle $${A}${B}${C}$ est rectangle en $${B}$, avec $${A}${B}=${L(AB)}$ et $${B}${C}=${L(BC)}$. $${D}$ est sur $[${A}${B}]$, $${E}$ sur $[${A}${C}]$ avec $${A}${E}=${L(AN)}$, et la traverse $(${D}${E})$ est parallèle à $(${B}${C})$.<br>Calcule $${A}${C}$, puis la longueur $${A}${D}$ de la poutre (en m).`,corr,len:AM};
- }
- const pr=pick(CHAIN2),k=lv===2?pick([0.5,0.1,0.2]):1;
- const AB=cl6(pr[0][0]*k),BC=cl6(pr[0][1]*k),AC=cl6(pr[0][2]*k),CD=cl6(pr[1][1]*k),AD=cl6(pr[1][2]*k);
- // ABC rectangle en B ; ACD rectangle en C
- const ang=Math.atan2(AB,BC);
- let pts={[B]:[0,0],[A]:[0,-AB],[C]:[BC,0]};
- const u=[(pts[C][0]-pts[A][0])/AC,(pts[C][1]-pts[A][1])/AC];const n=[u[1],-u[0]];
- const d1=[pts[C][0]+n[0]*CD,pts[C][1]+n[1]*CD],d2=[pts[C][0]-n[0]*CD,pts[C][1]-n[1]*CD];
- pts[D]=Math.hypot(d1[0],d1[1])>Math.hypot(d2[0],d2[1])?d1:d2;
- pts=orient(pts,lv===2?1:0,null,true);
- const fig={pts,segs:[{a:A,b:B},{a:B,b:C},{a:A,b:C},{a:C,b:D},{a:A,b:D,u:true}],right:[B,A,C],right2:[C,A,D],lens:[{a:A,b:B,t:fmt(AB)+" m"},{a:B,b:C,t:fmt(BC)+" m"},{a:C,b:D,t:fmt(CD)+" m"},{a:A,b:D,t:"?"}]};
+ const pts=rolesPts(ch,g,{A,B,C,D,E});
+ const fig={pts,segs:[{a:A,b:B},{a:B,b:C},{a:A,b:C},{a:D,b:E},{a:A,b:D,u:true}],right:[B,A,C],lens:[{a:A,b:B,t:fmt(AB)+" m",cote:true},{a:B,b:C,t:fmt(BC)+" m"},{a:A,b:E,t:fmt(AN)+" m",cote:true},{a:A,b:D,t:"?",cote:true}]};
  const fields=[
   {k:"num",label:`1) $${A}${C}=$`,unit:"m",num:{ans:AC,mode:"val",traps:[{v:Math.sqrt(Math.abs(AB*AB-BC*BC)),msg:DIAG.subHyp},{v:AB*AB+BC*BC,msg:DIAG.root},{v:AB+BC,msg:DIAG.nosq}]}},
-  {k:"num",label:`2) $${A}${D}=$`,unit:"m",num:{ans:AD,mode:"val",traps:[{v:Math.sqrt(Math.abs(CD*CD-AC*AC)),msg:DIAG.subHyp},{v:AC*AC+CD*CD,msg:DIAG.root},{v:AC+CD,msg:DIAG.nosq}]}},
+  {k:"num",label:`2) $${A}${D}=$`,unit:"m",num:{ans:AM,mode:"val",traps:[{v:AB*AC/AN,msg:DIAG.inv},{v:AN*BC/AC,msg:DIAG.pairT},{v:AN*AC/AB,msg:DIAG.pairT}]}},
  ];
- const corr=`1) Le triangle $${A}${B}${C}$ est rectangle en $${B}$, donc d'après le <b>théorème de Pythagore</b> : $${A}${C}^2=${tn(AB)}^2+${tn(BC)}^2=${tn(cl6(AC*AC))}$, donc $${A}${C}=${tn(AC)}\\text{ m}$.<br>2) Le triangle $${A}${C}${D}$ est rectangle en $${C}$, donc d'après le <b>théorème de Pythagore</b> : $${A}${D}^2=${A}${C}^2+${C}${D}^2=${tn(AC)}^2+${tn(CD)}^2=${tn(cl6(AD*AD))}$, donc $${A}${D}=${tn(AD)}\\text{ m}$.`;
+ const corr=`1) Le triangle $${A}${B}${C}$ est rectangle en $${B}$, donc d'après le <b>théorème de Pythagore</b> : $${A}${C}^2=${A}${B}^2+${B}${C}^2=${tn(AB)}^2+${tn(BC)}^2=${tn(cl6(AB*AB+BC*BC))}$, donc $${A}${C}=${tn(AC)}\\text{ m}$.<br>2) Les points $${A}$, $${D}$, $${B}$ sont alignés, ainsi que $${A}$, $${E}$, $${C}$, et $(${D}${E})${PAR}(${B}${C})$. D'après le <b>théorème de Thalès</b> : $\\dfrac{${A}${D}}{${A}${B}}=\\dfrac{${A}${E}}{${A}${C}}$, soit $\\dfrac{${A}${D}}{${tn(AB)}}=\\dfrac{${tn(AN)}}{${tn(AC)}}$, donc $${A}${D}=\\dfrac{${tn(AB)}\\times${tn(AN)}}{${tn(AC)}}=${tn(AM)}\\text{ m}$.`;
  return {gen:"chain",notion:"chain",kind:"steps",fig,fields,calc:lv===2?1:0,
-  prompt:`Le triangle $${A}${B}${C}$ est rectangle en $${B}$ et le triangle $${A}${C}${D}$ est rectangle en $${C}$. On donne $${A}${B}=${L(AB)}$, $${B}${C}=${L(BC)}$ et $${C}${D}=${L(CD)}$.<br>Calcule $${A}${C}$, puis la longueur de la poutre $[${A}${D}]$ (en m).`,corr,len:AD};
+  prompt:`Le triangle $${A}${B}${C}$ est rectangle en $${B}$, avec $${A}${B}=${L(AB)}$ et $${B}${C}=${L(BC)}$. $${D}$ est sur $[${A}${B}]$, $${E}$ sur $[${A}${C}]$ avec $${A}${E}=${L(AN)}$, et $(${D}${E})${PAR}(${B}${C})$.<br>Calcule $${A}${C}$, puis la longueur de la poutre $[${A}${D}]$ (en m).`,corr,len:AM};
 }
 /* ======================================================================
-   DÉFIS D'HIPPOLYTE : trouver l'erreur
+   DÉFIS D'HIPPOLYTE : trouver l'erreur (une seule réponse possible)
    ====================================================================== */
 const ERR={
  sub:"Il a soustrait les carrés au lieu de les additionner.",
- root:"Il a oublié la racine carrée.",
- nosq:"Il a ajouté les longueurs sans les mettre au carré.",
- round:"Son arrondi est faux.",
+ addsq:"Il a additionné les carrés au lieu de les soustraire.",
+ root:"Il a bien utilisé les carrés, mais il a oublié la racine carrée à la fin.",
+ nosq:"Il a ajouté ou soustrait les longueurs elles-mêmes, sans passer par les carrés.",
+ mult:"Il a multiplié chaque longueur par 2 au lieu de l'élever au carré.",
+ round:"Sa méthode est bonne, mais son arrondi est faux.",
  pair:"Ses quotients associent des côtés qui ne se correspondent pas.",
  add:"Il a ajouté ou retiré une même longueur au lieu de multiplier.",
- addsq:"Il a additionné les carrés au lieu de les soustraire.",
+ pyth:"Il a utilisé le théorème de Pythagore au lieu du théorème de Thalès.",
  ok:"Son calcul est juste : rien à redire !",
 };
-function genDefi(lv,notions){
- const kinds=[];if(notions.pyth){kinds.push("hyp","cote");}if(notions.thalesT||notions.thalesP)kinds.push("thales");
- const kind=pick(kinds.length?kinds:["hyp"]);
+// erreurs qui pourraient AUSSI décrire le calcul affiché : jamais proposées ensemble
+const EXCL={nosq:["root","round","mult"],root:["nosq","round"],sub:["round"],addsq:["round"],round:["sub","addsq","root","nosq","mult"],pair:["add"],add:["pair"],ok:[]};
+function genDefi(lv,ch,g){
  const correct=R()<.25;
- let lines=[],err="ok",pool,fig,prompt,corr;
- if(kind==="hyp"||kind==="cote"){
-  const q=kind==="hyp"?genPythHyp(Math.min(lv,1)):genPythCote(Math.min(lv,1));
-  fig=q.fig;const hyp=q.fig.right[1]+q.fig.right[2],R0=q.fig.right[0],P=q.fig.right[1],Q=q.fig.right[2];
-  const a=q.num.ans;const giv=q.fig.lens.filter(l=>l.t!=="?").map(l=>parseFloat(l.t.replace(",",".").replace(/ /g,"")));
-  const [u,v]=giv;
-  const isH=kind==="hyp";
-  const tgt=q.target;
-  pool=isH?["sub","root","nosq","round"]:["addsq","root","nosq","round"];
-  err=correct?"ok":pick(pool.filter(e=>e!=="round"||q.num.mode==="round"));
-  const d=q.num.dec||1;
-  const sq=x=>tn(cl6(x*x));
-  const big=isH?null:Math.max(u,v),small=isH?null:Math.min(u,v);
-  if(isH){
-   const s=cl6(u*u+v*v),df=cl6(Math.abs(u*u-v*v));
+ let lines=[],err="ok",pool,fig,prompt,corr,base;
+ const lvB=Math.min(lv,1);
+ if(g.t==="R"){
+  const ends=pick([[g.P,g.Q],[g.R,g.P],[g.R,g.Q]]);
+  base=genPyth(lvB,ch,g,ends);
+  fig=base.fig;fig.segs.forEach(s=>s.u=false);
+  const P=base.parts,d=P.d,isH=P.unk==="hyp";const tgt=base.target,a=base.num.ans,dd=base.num.dec||1;
+  const u=isH?d.a:d.c,v=isH?d.b:(P.unk==="RP"?d.b:d.a);
+  pool=isH?["sub","root","nosq","round","mult"]:["addsq","root","nosq","round","mult"];
+  err=correct?"ok":pick(pool.filter(e=>e!=="mult"&&(e!=="round"||base.num.mode==="round")));
+  const wrongRound=x=>{const r=rnd(x,dd);const w=r+(x>=r?1:-1)*Math.pow(10,-dd);return tn(cl6(w),dd);};
+  if(isH){const s=cl6(u*u+v*v),df=cl6(Math.abs(u*u-v*v));
    if(err==="sub")lines=[`${tgt}^2=${tn(Math.max(u,v))}^2-${tn(Math.min(u,v))}^2=${tn(df)}`,`${tgt}=\\sqrt{${tn(df)}}\\approx ${tn(rnd(Math.sqrt(df),1),1)}\\text{ m}`];
    else if(err==="root")lines=[`${tgt}^2=${tn(u)}^2+${tn(v)}^2=${tn(s)}`,`${tgt}=${tn(s)}\\text{ m}`];
    else if(err==="nosq")lines=[`${tgt}=${tn(u)}+${tn(v)}=${tn(cl6(u+v))}\\text{ m}`];
-   else if(err==="round")lines=[`${tgt}^2=${tn(u)}^2+${tn(v)}^2=${tn(s)}`,`${tgt}=\\sqrt{${tn(s)}}\\approx ${tn(rnd(Math.sqrt(s),d)+(Math.sqrt(s)>=rnd(Math.sqrt(s),d)?Math.pow(10,-d):-Math.pow(10,-d)),d)}\\text{ m}`];
-   else lines=[`${tgt}^2=${tn(u)}^2+${tn(v)}^2=${tn(s)}`,`${tgt}=\\sqrt{${tn(s)}}`+(q.num.mode==="round"?`\\approx ${tn(rnd(a,d),d)}`:`=${tn(a)}`)+`\\text{ m}`];
-  }else{
-   const df=cl6(big*big-small*small),s=cl6(big*big+small*small);
+   else if(err==="round")lines=[`${tgt}^2=${tn(u)}^2+${tn(v)}^2=${tn(s)}`,`${tgt}=\\sqrt{${tn(s)}}\\approx ${wrongRound(Math.sqrt(s))}\\text{ m}`];
+   else lines=[`${tgt}^2=${tn(u)}^2+${tn(v)}^2=${tn(s)}`,`${tgt}=\\sqrt{${tn(s)}}`+(base.num.mode==="round"?`\\approx ${tn(rnd(a,dd),dd)}`:`=${tn(a)}`)+`\\text{ m}`];
+  }else{const big=u,small=v,df=cl6(big*big-small*small),s=cl6(big*big+small*small);
    if(err==="addsq")lines=[`${tgt}^2=${tn(big)}^2+${tn(small)}^2=${tn(s)}`,`${tgt}=\\sqrt{${tn(s)}}\\approx ${tn(rnd(Math.sqrt(s),1),1)}\\text{ m}`];
    else if(err==="root")lines=[`${tgt}^2=${tn(big)}^2-${tn(small)}^2=${tn(df)}`,`${tgt}=${tn(df)}\\text{ m}`];
    else if(err==="nosq")lines=[`${tgt}=${tn(big)}-${tn(small)}=${tn(cl6(big-small))}\\text{ m}`];
-   else if(err==="round")lines=[`${tgt}^2=${tn(big)}^2-${tn(small)}^2=${tn(df)}`,`${tgt}=\\sqrt{${tn(df)}}\\approx ${tn(rnd(Math.sqrt(df),d)+(Math.sqrt(df)>=rnd(Math.sqrt(df),d)?Math.pow(10,-d):-Math.pow(10,-d)),d)}\\text{ m}`];
-   else lines=[`${tgt}^2=${tn(big)}^2-${tn(small)}^2=${tn(df)}`,`${tgt}=\\sqrt{${tn(df)}}`+(q.num.mode==="round"?`\\approx ${tn(rnd(a,d),d)}`:`=${tn(a)}`)+`\\text{ m}`];
+   else if(err==="round")lines=[`${tgt}^2=${tn(big)}^2-${tn(small)}^2=${tn(df)}`,`${tgt}=\\sqrt{${tn(df)}}\\approx ${wrongRound(Math.sqrt(df))}\\text{ m}`];
+   else lines=[`${tgt}^2=${tn(big)}^2-${tn(small)}^2=${tn(df)}`,`${tgt}=\\sqrt{${tn(df)}}`+(base.num.mode==="round"?`\\approx ${tn(rnd(a,dd),dd)}`:`=${tn(a)}`)+`\\text{ m}`];
   }
-  prompt=q.prompt.replace(/<br>Calcule.*$/,"")+`<br>Voici le calcul d'Hippolyte pour la poutre $[${tgt}]$ :`;
-  corr=q.corr;
+  prompt=base.prompt.replace(/<br>Calcule.*$/,"")+`<br>Voici le calcul d'Hippolyte pour la poutre $[${tgt}]$ :`;corr=base.corr;
  }else{
-  const q=genThales(Math.min(lv,1),!!notions.thalesP&&(!notions.thalesT||R()<.5));
-  fig=q.fig;const P=q.parts,tgt=P.xN;
-  pool=["pair","add","round"];
-  err=correct?"ok":pick(pool.filter(e=>e!=="round"||q.num.mode==="round"));
-  const x=q.num.ans,d=q.num.dec||1;
+  base=genThales(lvB,ch,g);
+  fig=base.fig;fig.segs.forEach(s=>s.u=false);
+  const P=base.parts,tgt=P.xN,x=base.num.ans;
+  pool=["pair","add","pyth"];
+  err=correct?"ok":pick(["pair","add"]);
   const [n1,n2]=P.unkSmall?[P.sV2,P.bV2]:[P.bV2,P.sV2];
-  const fin=v=>q.num.mode==="round"?`\\approx ${tn(rnd(v,d),d)}`:(isInt(v*100)&&decCount(v)<=2?`=${tn(cl6(v))}`:`\\approx ${tn(rnd(v,2),2)}`);
+  const fin=v=>(isInt(v*100)&&decCount(v)<=2)?`=${tn(cl6(v))}`:`\\approx ${tn(rnd(v,2),2)}`;
   lines=[P.eqV];
   if(err==="pair")lines.push(`${tgt}=\\dfrac{${tn(P.oV)}\\times ${tn(n2)}}{${tn(n1)}}${fin(P.oV*n2/n1)}\\text{ m}`);
   else if(err==="add"){const v=cl6(P.oV+(n1-n2));lines.push(`${tgt}=${tn(P.oV)}${n1-n2>=0?"+":"-"}${tn(Math.abs(cl6(n1-n2)))}=${tn(v)}\\text{ m}`);}
-  else if(err==="round"){const v=rnd(x,d)+(x>=rnd(x,d)?Math.pow(10,-d):-Math.pow(10,-d));lines.push(`${tgt}=\\dfrac{${tn(P.oV)}\\times ${tn(n1)}}{${tn(n2)}}\\approx ${tn(v,d)}\\text{ m}`);}
   else lines.push(`${tgt}=\\dfrac{${tn(P.oV)}\\times ${tn(n1)}}{${tn(n2)}}${fin(x)}\\text{ m}`);
-  prompt=q.prompt.replace(/<br>Calcule.*$/,"")+`<br>Voici le calcul d'Hippolyte pour la longueur $${tgt}$ :`;
-  corr=q.corr;
+  prompt=base.prompt.replace(/<br>Calcule.*$/,"")+`<br>Voici le calcul d'Hippolyte pour la longueur $${tgt}$ :`;corr=base.corr;
  }
- const others=shuffle(pool.filter(e=>e!==err&&e!=="ok"));
- let ch=[err].concat(others.slice(0,err==="ok"?3:2));if(err!=="ok")ch.push("ok");
- ch=shuffle(ch);
- return {gen:"defi",notion:kind==="thales"?"thales":"pyth",kind:"qcm",fig,defi:true,
-  prompt,work:lines.filter(Boolean),choices:ch.map(e=>ERR[e]),ok:ch.indexOf(err),err,
-  corr:(err==="ok"?"Le calcul d'Hippolyte est juste. ":`L'erreur d'Hippolyte : ${ERR[err].toLowerCase().replace(/^il /,"il ")}<br>`)+"Calcul attendu :<br>"+corr};
+ // distracteurs : jamais une erreur qui pourrait aussi décrire le calcul affiché
+ const excl=EXCL[err]||[];
+ let others=shuffle(pool.filter(e=>e!==err&&!excl.includes(e)&&(e!=="round"||base.num.mode==="round")));
+ let ch2=[err].concat(others.slice(0,err==="ok"?3:2));if(err!=="ok")ch2.push("ok");
+ ch2=shuffle(ch2);
+ return {gen:"defi",notion:g.t==="R"?"pyth":"thales",kind:"qcm",fig,defi:true,
+  prompt,work:lines.filter(Boolean),choices:ch2.map(e=>ERR[e]),errs:ch2,ok:ch2.indexOf(err),err,base,
+  corr:(err==="ok"?"Le calcul d'Hippolyte est juste. ":`L'erreur d'Hippolyte : ${ERR[err].replace(/^Il /,"il ")}<br>`)+"Calcul attendu :<br>"+corr};
 }
 /* ======================================================================
-   PLAN DE LA PARTIE
+   NOTIONS ET PLAN DE LA PARTIE
    ====================================================================== */
 const NOTIONS={
  pyth:["Théorème de Pythagore","Si un triangle est rectangle, alors le carré de l'hypoténuse (le plus long côté, en face de l'angle droit) est égal à la somme des carrés des deux autres côtés. Si $ABC$ est rectangle en $A$ : $BC^2=AB^2+AC^2$."],
  recPyth:["Réciproque et contraposée de Pythagore","On compare le carré du plus long côté et la somme des carrés des deux autres. Si $BC^2=AB^2+AC^2$, alors d'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$. Si $BC^2\\neq AB^2+AC^2$, alors d'après la contraposée, $ABC$ n'est pas rectangle."],
- thalesT:["Théorème de Thalès (triangles emboîtés)","Si $M\\in(AB)$, $N\\in(AC)$ et $(MN)\\parallel(BC)$, alors d'après le théorème de Thalès : $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$ (petit triangle sur grand triangle)."],
- thalesP:["Théorème de Thalès (configuration papillon)","Si les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)\\parallel(BC)$, alors : $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$. On associe les côtés situés sur la même droite (ou parallèles)."],
- recThales:["Réciproque et contraposée de Thalès","Si les points $A, M, B$ et $A, N, C$ sont alignés dans le même ordre et si $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$, alors d'après la réciproque du théorème de Thalès, $(MN)\\parallel(BC)$. Si $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$, alors d'après la contraposée, les droites ne sont pas parallèles."],
- chain:["Problème en deux étapes","On calcule d'abord la longueur qui manque (souvent avec le théorème de Pythagore), puis on s'en sert dans le deuxième triangle (Pythagore ou Thalès)."],
- thales:["Théorème de Thalès","Si $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)\\parallel(BC)$, alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$."],
+ thalesT:["Théorème de Thalès (triangles emboîtés)",`Si $M\\in(AB)$, $N\\in(AC)$ et $(MN)${PAR}(BC)$, alors d'après le théorème de Thalès : $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$ (petit triangle sur grand triangle).`],
+ thalesP:["Théorème de Thalès (configuration papillon)",`Si les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)${PAR}(BC)$, alors : $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$. On associe les côtés situés sur la même droite (ou parallèles).`],
+ recThales:["Réciproque et contraposée de Thalès",`Si les points $A, M, B$ et $A, N, C$ sont alignés dans le même ordre et si $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$, alors d'après la réciproque du théorème de Thalès, $(MN)${PAR}(BC)$. Si $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$, alors d'après la contraposée, les droites ne sont pas parallèles.`],
+ chain:["Problème en deux étapes","On calcule d'abord la longueur qui manque avec le théorème de Pythagore, puis on s'en sert dans la configuration de Thalès."],
+ thales:["Théorème de Thalès",`Si $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN)${PAR}(BC)$, alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$.`],
 };
 const NOTIONS_DEF={
- "4e":[["pyth","Théorème de Pythagore : calculer une longueur",true],["thalesT","Théorème de Thalès, configuration simple (triangles emboîtés)",false]],
+ "4e":[["pyth","Théorème de Pythagore : calculer une longueur",true],["recPyth","Réciproque et contraposée de Pythagore : l'angle est-il droit ?",true],["thalesT","Théorème de Thalès, configuration simple (triangles emboîtés)",false]],
  "3e":[["pyth","Théorème de Pythagore : calculer une longueur",true],["recPyth","Réciproque et contraposée de Pythagore : l'angle est-il droit ?",true],["thalesT","Théorème de Thalès, triangles emboîtés",true],["thalesP","Théorème de Thalès, configuration papillon",true],["recThales","Réciproque et contraposée de Thalès : deux poutres sont-elles parallèles ? (vue en fin d'année)",false]],
 };
 const GENS={
  pythHyp:{need:n=>n.pyth},pythCote:{need:n=>n.pyth},
- pythRec:{need:(n,lv,cl)=>n.recPyth&&lv>=1&&cl==="3e"},
+ pythRec:{need:(n,lv)=>n.recPyth&&lv>=1},
  thalesT:{need:n=>n.thalesT},thalesP:{need:(n,lv,cl)=>n.thalesP&&cl==="3e"},
  thalesRec:{need:(n,lv,cl)=>n.recThales&&lv>=1&&cl==="3e"},
- chain:{need:(n,lv)=>n.pyth&&lv>=1},
+ chain:{need:(n,lv)=>n.pyth&&(n.thalesT||n.thalesP)&&lv>=1},
 };
 const ZW=[
- {pythHyp:5,pythCote:3,thalesT:1,thalesP:.3,pythRec:.5,thalesRec:.2,chain:0},
+ {pythHyp:5,pythCote:3,thalesT:1,thalesP:.5,pythRec:.8,thalesRec:.3,chain:0},
  {pythCote:3,pythHyp:2,thalesT:3,pythRec:2,thalesP:1,thalesRec:1,chain:0},
  {thalesT:3,thalesP:3,thalesRec:2,pythHyp:2,pythCote:1,pythRec:1,chain:0},
- {thalesP:3,pythRec:3,thalesRec:2,pythCote:2,thalesT:1,pythHyp:1,chain:1},
- {chain:3,thalesP:2,pythRec:2,thalesRec:2,pythHyp:1,pythCote:1,thalesT:1},
+ {thalesP:3,pythRec:3,thalesRec:2,pythCote:2,thalesT:1,pythHyp:1,chain:2},
+ {chain:2,thalesP:2,pythRec:2,thalesRec:2,pythHyp:1,pythCote:1,thalesT:2},
 ];
 const LONG=[0,1,2,3,4,5,6,7,8,9],SHORT=[0,3,5,6,9];
 function chantiers(ver){return ver==="courte"?SHORT:LONG;}
 function plan(seed,cl,notions,lv,ver){
  const r=rng(seed*7+13);
  const list=chantiers(ver);
- const avail=Object.keys(GENS).filter(g=>GENS[g].need(notions,lv,cl));
- if(!avail.length)avail.push("pythHyp");
- const out=[];let prev=null;const count={};
+ let avail=Object.keys(GENS).filter(g=>GENS[g].need(notions,lv,cl));
+ if(!avail.length)avail=["pythHyp"];
+ const out=[];let prev=null;
  list.forEach((c,ci)=>{
-  const z=c>>1,beams=[];
+  const ch=CHS[c],z=ch.zone,beams=[],used=new Set();
   for(let b=0;b<3;b++){
-   const w=avail.map(g=>{let x=ZW[z][g]||0.3;if(g===prev)x*=.15;if(g==="chain"&&(beams.includes("chain")||z<3))x=0;if(g==="chain"&&ver==="courte"&&z<4)x=0;return Math.max(x,0);});
-   let tot=w.reduce((a,b)=>a+b,0);if(tot<=0){w.fill(1);tot=w.length;}
-   let u=r()*tot,k=0;while(u>w[k]&&k<w.length-1){u-=w[k];k++;}
-   const g=avail[k];beams.push(g);prev=g;count[g]=(count[g]||0)+1;
+   const gens=avail.filter(g=>ch.cands.some((k,ki)=>!used.has(ki)&&uses(g,ch,k,lv).length));
+   if(!gens.length)break;
+   const w=gens.map(g=>{let x=ZW[z][g]||0.3;if(g===prev)x*=.2;if(beams.some(bm=>bm.gen===g))x*=.4;if(g==="chain"&&beams.some(bm=>bm.gen==="chain"))x=0;return Math.max(x,0.01);});
+   const tot=w.reduce((a,b)=>a+b,0);let u=r()*tot,k=0;while(u>w[k]&&k<w.length-1){u-=w[k];k++;}
+   const g=gens[k];
+   const opts=[];ch.cands.forEach((cd,ki)=>{if(used.has(ki))return;uses(g,ch,cd,lv).forEach((cf,fi)=>opts.push({ki,fi}));});
+   const o=opts[Math.floor(r()*opts.length)];used.add(o.ki);
+   beams.push({gen:g,cand:o.ki,cfg:o.fi});prev=g;
   }
   const defi=ver==="courte"?ci>=2:(c%2===1);
   out.push({c,beams,defi});
  });
- // chaque notion choisie apparaît au moins une fois
- for(const g of avail){if(count[g])continue;if(g==="chain")continue;
-  let best=null;for(const ch of out)ch.beams.forEach((x,i)=>{if(count[x]>2&&(!best||count[x]>count[best.g]))best={ch,i,g:x};});
-  if(best){count[best.g]--;best.ch.beams[best.i]=g;count[g]=1;}}
  return out;
 }
-function make(gen,lv,cl,notions){
+function cfgOf(c,cand,gen,fi,lv){const ch=CHS[c],k=ch.cands[cand];return uses(gen,ch,k,lv)[fi];}
+function make(gen,lv,cl,notions,where){
+ const ch=CHS[where.c],k=ch.cands[where.cand];const g=cfgOf(where.c,where.cand,gen,where.cfg,lv);
+ let q;
  switch(gen){
-  case"pythHyp":return genPythHyp(lv);
-  case"pythCote":return genPythCote(lv);
-  case"pythRec":return genPythRec(lv);
-  case"thalesT":return genThales(lv,false);
-  case"thalesP":return genThales(lv,true);
-  case"thalesRec":return genThalesRec(lv);
-  case"chain":return genChain(lv,(notions.thalesT||notions.thalesP)&&R()<.6);
-  case"defi":return genDefi(lv,notions);
+  case"pythHyp":case"pythCote":q=genPyth(lv,ch,g,[k.a,k.b]);break;
+  case"pythRec":q=genPythRec(lv,ch,g);break;
+  case"thalesT":case"thalesP":q=genThales(lv,ch,g);break;
+  case"thalesRec":q=genThalesRec(lv,ch,g);break;
+  case"chain":q=genChain(lv,ch,g);break;
  }
- return genPythHyp(lv);
+ q.where=where;return q;
+}
+// défi : une configuration de l'ouvrage du chantier
+function makeDefi(lv,notions,c){
+ const ch=CHS[c];const opts=[];
+ ch.cands.forEach((k,ki)=>{
+  if(notions.pyth)uses("defiPyth",ch,k,0).forEach(g=>opts.push({ki,g}));
+  if(notions.thalesT||notions.thalesP)uses("defiThales",ch,k,0).forEach(g=>{if(g.t==="P"&&!notions.thalesP)return;if(g.t==="T"&&!notions.thalesT)return;opts.push({ki,g});});
+ });
+ if(!opts.length)ch.cands.forEach((k,ki)=>uses("defiPyth",ch,k,0).forEach(g=>opts.push({ki,g})));
+ const o=pick(opts);const q=genDefi(lv,ch,o.g);q.where={c,cand:o.ki};return q;
 }
 /* ---------- vérification d'une question ---------- */
 function check(q,input){
- if(q.kind==="num"){const r=checkNum(q.num,input);return r;}
+ if(q.kind==="num")return checkNum(q.num,input);
  if(q.kind==="qcm"){const i=+input;return i===q.ok?{res:"ok"}:{res:"ko",msg:q.defi?"Ce n'est pas ça : relis chaque ligne du calcul d'Hippolyte et compare avec ce que tu aurais écrit.":"Ce n'est pas la bonne réponse."};}
- // étapes : input = tableau de valeurs (string pour num, index pour qcm)
  const bad=[],msgs=[];let hard=false,invalid=false;
  q.fields.forEach((f,i)=>{
   const v=input[i];
@@ -754,9 +844,8 @@ function check(q,input){
  if(!bad.length)return {res:"ok"};
  return {res:hard?"ko":(invalid?"invalide":"presque"),bad,msg:[...new Set(msgs)].join("<br>")};
 }
-/* réponse attendue (texte) — pour les crochets de test et la correction */
 function answerText(q){
- const nt=sp=>sp.mode==="exact"?"√"+fmt(sp.ans*sp.ans).replace(/ /g,""):sp.mode==="round"?fmt(rnd(sp.ans,sp.dec),sp.dec).replace(/ /g,""):fmt(sp.ans).replace(/ /g,"");
+ const nt=sp=>sp.mode==="exact"?"√"+fmt(sp.ans*sp.ans).replace(/ /g,""):sp.mode==="round"?fmt(rnd(sp.ans,sp.dec),sp.dec).replace(/ /g,""):fmt(rnd(sp.ans,6)).replace(/ /g,"");
  if(q.kind==="num")return nt(q.num);
  if(q.kind==="qcm")return q.ok;
  return q.fields.map(f=>f.k==="num"?nt(f.num):f.ok);
@@ -764,9 +853,9 @@ function answerText(q){
 function ansTex(q){
  if(q.kind==="num"){const sp=q.num;const v=sp.mode==="exact"?`\\sqrt{${fmt(sp.ans*sp.ans).replace(/ /g,"")}}`:sp.mode==="round"?`\\approx ${tn(rnd(sp.ans,sp.dec),sp.dec)}`:tn(sp.ans);return M(`${q.target}${sp.mode==="round"?"":"="}${v}\\text{ m}`);}
  if(q.kind==="qcm")return T(q.choices[q.ok]);
- return q.fields.map(f=>f.k==="num"?T(f.label)+" "+M(f.num.ratio?tn(rnd(f.num.ans,4)):tn(rnd(f.num.ans,4))):T(f.opts[f.ok])).join(" ; ");
+ return q.fields.map(f=>f.k==="num"?T(f.label)+" "+M(tn(rnd(f.num.ans,4))):T(f.opts[f.ok])).join(" ; ");
 }
-return {rng,ri,pick,shuffle,fmt,tn,M,T,parseAns,checkNum,check,make,plan,chantiers,NOTIONS,NOTIONS_DEF,GENS,answerText,ansTex,DIAG,LONG,SHORT,rnd};
+return {rng,ri,pick,shuffle,fmt,tn,M,T,parseAns,checkNum,check,make,makeDefi,plan,uses,chantiers,NOTIONS,NOTIONS_DEF,GENS,answerText,ansTex,DIAG,ERR,EXCL,LONG,SHORT,rnd,CHS,tripletOf,PAR};
 })();
 if(typeof module!=="undefined")module.exports=GEO;
 
@@ -990,55 +1079,8 @@ return A;
 (function(A){
 "use strict";
 const {Renderer,shade,mix,ell,rect,rrect,beamPath,INK,uid}=A;
-/* ---------- chantiers ---------- */
-// types de poutres : d = tablier (route), b = poutre, c = câble, p = pilier
-const C=[];
-function def(o){C.push(o);return o;}
-/* 0 — Passerelle du lavoir */
-(function(){const N={};const B=[190,255,320,385,450];B.forEach((x,i)=>N["B"+i]=[x,236]);[255,320,385].forEach((x,i)=>N["T"+i]=[x,186]);
- def({id:0,nom:"La passerelle du lavoir",zone:0,client:"maire",veh:"velo",mat:"#b9874f",N,
-  beams:[["B0","B1","d"],["B1","B2","d"],["B2","B3","d"],["B3","B4","d"],["B0","T0","b"],["T0","T1","b"],["T1","T2","b"],["T2","B4","b"],["T0","B1","b"],["T0","B2","b"],["T1","B2","b"],["T2","B2","b"],["T2","B3","b"]],
-  slots:[10,11,12],path:[[-70,236],[710,236]],stop:320,meteo:"soleil"});})();
-/* 1 — Rampe et toboggan de l'école */
-(function(){const N={r0:[110,290],r1:[200,240],P0:[290,190],P1:[360,190],g0:[200,290],g1:[290,290],g2:[360,290],s1:[445,240],s2:[530,290],g3:[445,290]};
- def({id:1,nom:"La rampe et le toboggan de l'école",zone:0,client:"maitre",veh:"chariot",mat:"#d4553c",mat2:"#3f6fd6",N,
-  beams:[["r0","r1","d"],["r1","P0","d"],["P0","P1","d"],["P1","s1","d"],["s1","s2","d"],["r1","g0","b"],["P0","g1","b"],["P1","g2","b"],["s1","g3","b"],["P0","g2","b"],["P1","g1","b"],["r1","g1","b"],["s1","g2","b"]],
-  slots:[11,10,8],path:[[-70,290],[110,290],[200,240],[290,190],[360,190],[445,240],[530,290],[710,290]],stop:325,meteo:"vent"});})();
-/* 2 — Pont en treillis */
-(function(){const N={};for(let i=0;i<7;i++)N["B"+i]=[140+60*i,220];for(let i=1;i<6;i++)N["T"+i]=[140+60*i,140];
- const b=[];for(let i=0;i<6;i++)b.push(["B"+i,"B"+(i+1),"d"]);b.push(["B0","T1","b"],["T5","B6","b"]);for(let i=1;i<5;i++)b.push(["T"+i,"T"+(i+1),"b"]);for(let i=1;i<6;i++)b.push(["T"+i,"B"+i,"b"]);b.push(["T1","B2","b"],["T2","B3","b"],["T4","B3","b"],["T5","B4","b"]);
- def({id:2,nom:"Le pont en treillis",zone:1,client:"fermiere",veh:"tracteur",mat:"#6f8f86",N,beams:b,slots:[18,14,19],path:[[-70,220],[710,220]],stop:320,meteo:"pluie"});})();
-/* 3 — La grue du quai et la passerelle de chargement */
-(function(){const N={g0:[230,226],g1:[297,238],g2:[363,250],g3:[430,262],t1:[297,196],t2:[363,208],m0:[120,226],m1:[120,84],m2:[120,52],j1:[300,84],k1:[70,84]};
- def({id:3,nom:"La grue du quai",zone:1,client:"eclusiere",veh:"camion",mat:"#6f8f86",mat2:"#f0b429",N,
-  beams:[["g0","g1","d"],["g1","g2","d"],["g2","g3","d"],["g0","t1","b"],["t1","t2","b"],["t2","g3","b"],["t1","g1","b"],["t2","g2","b"],["t1","g2","b"],["m0","m1","p2"],["m1","m2","p2"],["m1","j1","j"],["m1","k1","j"],["m2","j1","c"],["m2","k1","c"]],
-  slots:[8,7,13],path:[[-70,226],[230,226],[297,238],[363,250],[430,262],[580,262]],stop:330,end:560,meteo:"crue"});})();
-/* 4 — Pont à haubans */
-(function(){const N={};[120,170,220,270,320,370,420,470,520].forEach((x,i)=>N["D"+i]=[x,200]);N.P0=[320,60];N.P1=[320,360];N.a1=[320,72];N.a2=[320,86];N.a3=[320,100];
- const b=[];for(let i=0;i<8;i++)b.push(["D"+i,"D"+(i+1),"d"]);b.push(["P0","P1","p"]);b.push(["a1","D1","c"],["a2","D2","c"],["a3","D3","c"],["a3","D5","c"],["a2","D6","c"],["a1","D7","c"]);
- def({id:4,nom:"Le pont à haubans",zone:2,client:"guide",veh:"bus",mat:"#b5452f",N,beams:b,slots:[12,13,14],path:[[-90,200],[730,200]],stop:320,meteo:"chaleur"});})();
-/* 5 — Viaduc ferroviaire à croisillons */
-(function(){const N={d0:[90,160],d1:[200,160],d2:[320,160],d3:[440,160],d4:[550,160],m1:[200,250],m2:[320,250],m3:[440,250],f1:[200,350],f2:[320,350],f3:[440,350]};
- const b=[["d0","d1","d"],["d1","d2","d"],["d2","d3","d"],["d3","d4","d"],["d1","f1","p"],["d2","f2","p"],["d3","f3","p"],["m1","m2","b"],["m2","m3","b"],
-  ["d1","m2","b"],["d2","m1","b"],["m1","f2","b"],["m2","f1","b"],["d2","m3","b"],["d3","m2","b"],["m2","f3","b"],["m3","f2","b"],["d0","m1","b"],["d4","m3","b"]];
- def({id:5,nom:"Le viaduc à croisillons",zone:2,client:"cheminot",veh:"train",mat:"#8d939a",N,beams:b,slots:[13,14,15],path:[[-200,160],[840,160]],stop:330,meteo:"sable"});})();
-/* 6 — Charpente du refuge */
-(function(){const N={f0:[200,300],f1:[265,300],f2:[330,300],u:[265,334],e0:[390,200],e1:[610,200],ap:[500,110],m:[500,200],r0:[445,155],r1:[555,155]};
- def({id:6,nom:"La charpente du refuge",zone:3,client:"gardienne",veh:"quatre",mat:"#a0703f",N,
-  beams:[["f0","f1","d"],["f1","f2","d"],["f0","u","b"],["u","f2","b"],["f1","u","b"],["e0","e1","b"],["e0","ap","b"],["ap","e1","b"],["ap","m","b"],["r0","r1","b"],["m","r0","b"],["m","r1","b"]],
-  slots:[9,11,3],path:[[-70,300],[200,300],[330,300],[430,300]],stop:265,end:420,meteo:"brouillard",refuge:1});})();
-/* 7 — Pylône du téléphérique */
-(function(){const N={};const lv=[300,250,200,150,100];lv.forEach((y,i)=>{N["L"+i]=[290+25*(300-y)/200,y];N["R"+i]=[370-25*(300-y)/200,y];});N.c0=[286,94];N.c1=[374,94];
- const b=[];for(let i=0;i<4;i++){b.push(["L"+i,"L"+(i+1),"p2"],["R"+i,"R"+(i+1),"p2"],["L"+i,"R"+(i+1),"b"],["R"+i,"L"+(i+1),"b"]);}for(let i=1;i<5;i++)b.push(["L"+i,"R"+i,"b"]);b.push(["c0","c1","b"],["L4","c0","b"],["R4","c1","b"]);
- def({id:7,nom:"Le pylône du téléphérique",zone:3,client:"gardienne",veh:"cabine",mat:"#9aa3ad",N,beams:b,slots:[6,7,10],path:[[-60,173],[700,17]],cable:1,stop:250,meteo:"neige"});})();
-/* 8 — L'échangeur de la ville */
-(function(){const N={d0:[60,310],d1:[160,280],d2:[260,250],d3:[360,220],d4:[460,190],d5:[560,175],d6:[640,175]};[1,2,3,4,5].forEach(i=>N["p"+i]=[N["d"+i][0],332]);
- const b=[];for(let i=0;i<6;i++)b.push(["d"+i,"d"+(i+1),"d"]);for(let i=1;i<6;i++)b.push(["d"+i,"p"+i,"p2"]);for(let i=1;i<5;i++)b.push(["d"+i,"p"+(i+1),"b"]);
- def({id:8,nom:"L'échangeur de la ville",zone:4,client:"capitaine",veh:"pompiers",mat:"#7b8794",N,beams:b,slots:[12,13,14],path:[[-80,310],[60,310],[160,280],[260,250],[360,220],[460,190],[560,175],[720,175]],stop:330,meteo:"nuit"});})();
-/* 9 — Le Grand Pont des Lumières */
-(function(){const N={};const xs=[50,104,158,212,266,320,374,428,482,536,590];xs.forEach((x,i)=>{N["D"+i]=[x,230];N["K"+i]=[x,Math.round(230-140*(1-Math.pow((x-320)/270,2)))];});
- const b=[];for(let i=0;i<10;i++)b.push(["D"+i,"D"+(i+1),"d"]);for(let i=0;i<10;i++)b.push(["K"+i,"K"+(i+1),"b"]);for(let i=1;i<10;i++)b.push(["K"+i,"D"+i,"c"]);
- def({id:9,nom:"Le Grand Pont des Lumières",zone:4,client:"maire",veh:"char",mat:"#d9a441",mat2:"#3f6fd6",N,beams:b,slots:[24,25,23],path:[[-120,230],[760,230]],stop:320,meteo:"orage",grand:1});})();
+/* ---------- chantiers : géométrie partagée avec le moteur (chantiers.js) ---------- */
+const C=CHANTIERS;C.forEach(ch=>{if(!ch.slots)ch.slots=[];});
 A.CHANTIERS=C;
 A.ZONES=[{nom:"Le village",sub:"Printemps, grand soleil"},{nom:"La rivière",sub:"Saison des pluies"},{nom:"Le canyon",sub:"Chaleur et vent de sable"},{nom:"La montagne",sub:"Brouillard et neige"},{nom:"La ville, la nuit",sub:"Néons et orage"}];
 /* ---------- décors (image fixe) ---------- */
@@ -1103,7 +1145,7 @@ function terrain(R,c){
   s+=`<path d="M0 286H640" stroke="#7a6a50" stroke-width="2"/>`;for(let x=0;x<640;x+=24)s+=`<path d="M${x} 286v-18" stroke="#8a7a5a" stroke-width="2"/>`;s+=`<path d="M0 272H640" stroke="#8a7a5a" stroke-width="2"/>`;s+=tree(R,40,286,1.2)+tree(R,480,286,.9);}
  if(c===2){s+=water(250,"#4f86a8");s+=R.fill("M0 214L141 214L152 246L136 290L150 360L0 360Z","#8a6a48")+R.fill("M640 214L499 214L488 246L504 290L490 360L640 360Z","#8a6a48");s+=R.fill("M0 208L141 208L143 220L0 222Z","#5e8e48",{sw:1.4})+R.fill("M640 208L499 208L497 220L640 222Z","#5e8e48",{sw:1.4});}
  if(c===3){s+=water(276,"#4a7f9f");s+=R.fill("M0 226H232L232 360H0Z","#9a9488");for(let y=236;y<360;y+=16)for(let x=(y/16)%2?0:20;x<232;x+=40)s+=`<rect x="${x}" y="${y}" width="40" height="16" fill="none" stroke="#6f6a60" stroke-width="1.3"/>`;
-  s+=R.fill("M410 262H640V300Q640 318 610 318H440Q414 318 410 300Z","#6b3f2a")+R.fill(rect(410,256,230,8),"#3d2a20",{sw:1.4})+R.fill(rect(560,226,60,30),"#efe2c8",{sw:1.4})+R.fill(rect(470,238,40,18),"#c0563a",{sw:1.2});}
+  s+=R.fill("M408 228H640V270Q640 290 610 290H440Q412 290 408 270Z","#6b3f2a")+R.fill(rect(408,224,232,8),"#3d2a20",{sw:1.4})+R.fill(rect(580,192,50,32),"#efe2c8",{sw:1.4})+R.fill(rect(470,206,40,18),"#c0563a",{sw:1.2});}
  if(c===4||c===5){const y=c===4?200:160;
   s+=R.fill(`M0 ${y+6}L${c===4?128:96} ${y+6}L${c===4?140:110} ${y+60}L${c===4?120:96} 360L0 360Z`,"#b05a34")+R.fill(`M640 ${y+6}L${c===4?512:544} ${y+6}L${c===4?500:530} ${y+60}L${c===4?522:546} 360L640 360Z`,"#b05a34");
   s+=R.fill(`M${c===4?136:108} 330Q320 300 ${c===4?504:532} 330V360H${c===4?136:108}Z`,"#7a3a22",{noInk:true})+`<path d="M200 346Q320 336 440 346" stroke="#5aa0c8" stroke-width="6" fill="none" opacity=".8"/>`;
@@ -1114,22 +1156,23 @@ function terrain(R,c){
   s+=R.fill(rect(396,200,208,100),"#8a5a34",{sw:1.8});for(let y=210;y<300;y+=12)s+=`<path d="M396 ${y}H604" stroke="#6a4224" stroke-width="1.5"/>`;s+=R.fill(rect(420,236,30,64),"#5a3a22",{sw:1.4})+R.fill(rect(520,226,40,30),"#ffd879",{sw:1.4,smooth:true});
   s+=`<path d="M380 204L500 104L620 204" fill="none" stroke="#f7fafc" stroke-width="7" stroke-linejoin="round" opacity=".9"/>`;s+=`<text x="500" y="222" font-size="11" font-weight="700" fill="#f3ecdf" text-anchor="middle" font-family="Fredoka,Verdana,sans-serif">REFUGE</text>`;}
  if(c===7){s+=R.fill("M0 330Q320 280 640 260V360H0Z","#eef3f6");s+=R.fill("M-10 360V170H70V360Z","#8a5a34");s+=R.fill("M-16 172L30 140L76 172Z","#5a6a7a",{sw:1.4});s+=sapin(R,560,272,.9,true)+sapin(R,610,268,1.1,true)+sapin(R,180,314,.8,true);}
- if(c===8){s+=R.fill(rect(0,312,640,48),"#2c2f38",{noInk:true});for(let x=10;x<640;x+=60)s+=`<rect x="${x}" y="334" width="30" height="4" fill="#e8e3c8" opacity=".8"/>`;
-  [80,300,520].forEach(x=>{s+=`<path d="M${x} 312V250h14" stroke="#4a5060" stroke-width="4" fill="none"/><circle cx="${x+16}" cy="252" r="5" fill="#ffe8a0"/><circle cx="${x+16}" cy="262" r="26" fill="#ffe8a0" opacity=".12"/>`;});
-  s+=`<g opacity=".55"><path d="M540 312V70M540 70H380M540 70H600M540 52L380 70M540 52L600 70" stroke="#c99a2a" stroke-width="4" fill="none"/></g>`;}
+ if(c===8){s+=R.fill(rect(0,330,640,30),"#2c2f38",{noInk:true});for(let x=10;x<640;x+=60)s+=`<rect x="${x}" y="346" width="30" height="4" fill="#e8e3c8" opacity=".8"/>`;
+  [80,340,600].forEach(x=>{s+=`<path d="M${x} 330V262h14" stroke="#4a5060" stroke-width="4" fill="none"/><circle cx="${x+16}" cy="264" r="5" fill="#ffe8a0"/><circle cx="${x+16}" cy="274" r="26" fill="#ffe8a0" opacity=".12"/>`;});
+  s+=`<g opacity=".55"><path d="M540 330V70M540 70H380M540 70H600M540 52L380 70M540 52L600 70" stroke="#c99a2a" stroke-width="4" fill="none"/></g>`;}
  if(c===9){s+=R.fill(rect(0,252,640,108),"#14244a",{noInk:true});for(let i=0;i<14;i++)s+=`<rect x="${20+i*46}" y="${262+(i%4)*20}" width="${14+(i%3)*8}" height="3" fill="#ffd879" opacity=".55"/>`;
   s+=R.fill("M0 236L54 236L64 252L54 360L0 360Z","#3a4058")+R.fill("M640 236L586 236L576 252L586 360L640 360Z","#3a4058");}
  return s;
 }
 A.bg=bg;
 /* ---------- couches de la structure ---------- */
-const W={d:11,b:7,c:2.6,p:16,p2:8,j:9};
+const W={d:11,b:7,c:2.6,p:16,p2:8,j:9,s:6};
 function beamCol(ch,i,type){
  if(type==="d")return ch.id>=8?"#3d4048":"#56585e";
  if(type==="c")return "#2e3136";
+ if(type==="s")return "#8a7a64";
  if(ch.grand)return ch.N[ch.beams[i][0]][0]<=320?"#d9a441":"#3f6fd6";
  if(ch.id===1)return i%2?ch.mat2:ch.mat;
- if(ch.id===3&&i>=9)return ch.mat2;
+ if(ch.id===3&&!/^(g|t1|t2)/.test(ch.beams[i][0]))return ch.mat2;
  if(type==="p")return shade(ch.mat,-.15);
  return ch.mat;
 }
@@ -1149,7 +1192,7 @@ function beamSVG(ch,i,o){
 A.beamSVG=beamSVG;
 function structure(c,st){
  // st : {placed:[bool,bool,bool], active:j|null, hide:bool}
- const ch=C[c];st=st||{};const placed=st.placed||[false,false,false];
+ const ch=C[c];st=st||{};const placed=st.placed||[];
  let back="",front="";
  ch.beams.forEach((bm,i)=>{
   const j=ch.slots.indexOf(i);
@@ -1596,7 +1639,7 @@ TX.ZONEMSG=[
    ====================================================================== */
 (function(){
 "use strict";
-const VERSION="Version 1 · 30/11/2026";
+const VERSION="Version 2 · 01/12/2026";
 const $=id=>document.getElementById(id);
 const pan=$("pan");
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
@@ -1684,7 +1727,8 @@ function groundAt(ch,x){if(ch.cable)return 331-x*0.11;const p=ART.along(ch.path,
 function drawScene(c,o){
  o=o||{};curC=c;const ch=ART.CHANTIERS[c];
  const lay=$("lay");
- let h=ART.structure(c,{placed,active:o.active});
+ let h=o.noStru?'<g id="stru"></g>':ART.structure(c,{placed,active:o.active});
+ h+=`<g id="lettres"></g>`;
  h+=`<g id="act2"></g><g id="minis">`;
  if(!o.noMinis){const look=S?S.look:"alix";h+=`<g transform="translate(16 ${groundAt(ch,16)})">${ART.mini("nadia",o.emoN||"neutre",.7)}</g><g transform="translate(40 ${groundAt(ch,40)})">${ART.mini(look,o.emoA||"neutre",.7)}</g>`;}
  if(o.hippo)h+=`<g id="hippoMini" transform="translate(616 ${groundAt(ch,616)})">${ART.mini("hippo","neutre",.7,true)}</g>`;
@@ -1822,13 +1866,13 @@ function ask(q,c){
   if(c.intro)h+=dlg(c.who,c.emo||"neutre",c.intro);
   h+=`<div class="qcard"><div class="qhead">${ACC.voix?`<button class="say" id="say" title="Lire la question">🔈 Lire</button>`:""}<button class="say" id="qCalc" title="Calculatrice">🧮</button><span class="tries" id="tries"></span></div><span class="prompt">${GEO.T(q.prompt)}</span>`;
   const [W,H]=planSize();
-  h+=`<div class="plan">${ART.plan(q.fig,W,H,{title:q.defi?"Plan d'Hippolyte":"Plan · poutre "+((c.j||0)+1)+" sur 3",big:ACC.grand})}</div>`;
+  h+=`<div class="plan">${ART.plan(q.fig,W,H,{title:planTitle(q,c),big:ACC.grand})}</div>`;
   if(q.work)h+=`<div class="work">${q.work.map(w=>`<div class="wl">${GEO.M(w)}</div>`).join("")}</div>`;
   if(q.kind==="qcm")h+=`<div class="qcm">${q.choices.map((x,i)=>`<button class="b" data-i="${i}">${i+1}. ${GEO.T(x)}</button>`).join("")}</div>`;
   else if(q.kind==="steps"){h+=`<div class="steps">${q.fields.map((f,i)=>f.k==="num"?`<div class="step" id="st${i}"><span class="lab">${GEO.T(f.label)}</span><input class="mi" data-k="${i}" autocomplete="off" inputmode="decimal" aria-label="${f.label.replace(/[$\\{}]/g,"")}">${f.unit?`<span class="u">${f.unit}</span>`:""}</div>`:`<div class="step" id="st${i}"><span class="lab"><b>${GEO.T(f.label)}</b></span><div class="chs">${f.opts.map((o,k)=>`<button class="ch" data-f="${i}" data-o="${k}">${GEO.T(o)}</button>`).join("")}</div></div>`).join("")}</div><div class="ans"><button class="b pri" id="val">Valider</button></div>`;}
   else h+=`<div class="ans"><input id="rep" autocomplete="off" inputmode="decimal" placeholder="${q.num.mode==="exact"?"ex. √45":"ex. 7,5"}" aria-label="Ta réponse en mètres"><span class="u">m</span><button class="b pri" id="val">Valider</button></div><div style="font-size:13px;color:#5a5048;margin-top:4px">${q.num.mode==="exact"?"Valeur exacte : écris par exemple √45 (touche √ de la calculatrice, ou tape « racine 45 »).":q.num.mode==="round"?"Utilise la calculatrice, puis arrondis comme demandé.":"Virgule ou point acceptés."}</div>`;
   h+=`<div class="rap ${rapVisible(0)?"on":""}" id="rap">📘 <b>${N[0]}</b> — ${GEO.T(N[1])}</div><div id="fb"></div></div>`;
-  pan.innerHTML=h;triesUI();
+  pan.innerHTML=h;triesUI();showLetters(q.fig);
   $("qCalc").onclick=()=>toggleCalc();
   if($("say"))$("say").onclick=()=>speak(q.prompt+(q.kind==="steps"?". "+q.fields.map(f=>f.label).join(". "):""));
   if(q.calc||calcPref())toggleCalc(true);else toggleCalc(false);
@@ -1841,6 +1885,13 @@ function ask(q,c){
   }else{const i=$("rep");i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit(i.value);}});$("val").onclick=()=>submit(i.value);if(!TEST&&window.innerWidth>980)i.focus({preventScroll:true});}
  });
 }
+function planTitle(q,c){return q.defi?"Plan vérifié par Hippolyte (sur notre ouvrage)":"Plan · poutre "+((c.j||0)+1)+" sur "+(c.n||3);}
+/* lettres de la figure posées sur l'ouvrage, pour relier la scène et le plan */
+function showLetters(fig){const g=$("lettres");if(!g)return;let s="";const pts=fig.pts;const ks=Object.keys(pts);const cx=ks.reduce((a,k)=>a+pts[k][0],0)/ks.length,cy=ks.reduce((a,k)=>a+pts[k][1],0)/ks.length;
+ for(const k of ks){const [x,y]=pts[k];let dx=x-cx,dy=y-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const lx=x+dx*11,ly=y+dy*11+4;
+  s+=`<circle cx="${x}" cy="${y}" r="4.2" fill="#ffd34d" stroke="#1d1611" stroke-width="1.4"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" stroke="#0a2748" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round" font-family="Fredoka,Verdana,sans-serif">${k}</text>`;}
+ for(const sg of fig.segs){const a=pts[sg.a],b=pts[sg.b];if(!a||!b||sg.u)continue;s=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#7fe0ff" stroke-width="2" stroke-dasharray="4 3" opacity=".9"/>`+s;}
+ g.innerHTML=s;}
 function triesUI(){const e=$("tries");if(e&&cur)e.textContent="Essai "+Math.min(3,cur.tries+1)+" / 3";}
 function fb(html,cls){const e=$("fb");if(e){e.innerHTML=`<div class="fb ${cls}">${GEO.T(html)}</div>`;try{e.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(x){}}}
 function lock(){pan.querySelectorAll(".qcard input,.qcard .ans .b,.qcm .b,.ch").forEach(e=>e.disabled=true);}
@@ -1892,12 +1943,12 @@ async function fail(msg){
  if(c.c.beam!=null){rebuild();placeRivet(curC);await craneBeam(c.c.beam);}
  endQ(c,{ok:false,tries:3});
 }
-function endQ(c,r){document.body.classList.remove("ques");SND.focus(false);toggleCalc(false);try{speechSynthesis.cancel();}catch(e){}cur=null;c.res(r);}
+function endQ(c,r){const lt=$("lettres");if(lt)lt.innerHTML="";document.body.classList.remove("ques");SND.focus(false);toggleCalc(false);try{speechSynthesis.cancel();}catch(e){}cur=null;c.res(r);}
 function waitBtn(t){return new Promise(res=>{const qc=pan.querySelector(".qcard")||pan;qc.insertAdjacentHTML("beforeend",`<div class="btns"><button class="b pri" id="nx">${t}</button></div>`);const b=$("nx");try{b.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}if(window.innerWidth>980)b.focus({preventScroll:true});b.onclick=()=>{SND.sfx("clic");res();};if(FAST)setTimeout(res,1);});}
 /* ---------------- un chantier ---------------- */
 async function runChantier(idx){
  const P=PLAN[idx],c=P.c,ch=ART.CHANTIERS[c],z=ch.zone;
- S.ci=idx;S.chErr=0;placed=[false,false,false];saveLocal(idx>0||S.rep>0);
+ S.ci=idx;S.chErr=0;ch.slots=P.beams.map(b=>ch.cands[b.cand].i);placed=P.beams.map(()=>false);saveLocal(idx>0||S.rep>0);
  setBg(c);drawScene(c,{});drawMeteo(c);hud();
  SND.play(c===9?"finale":ZSTYLE[z]);SND.ambiance(AMB[c]);
  const prevZ=idx>0?ART.CHANTIERS[PLAN[idx-1].c].zone:-1;
@@ -1906,13 +1957,15 @@ async function runChantier(idx){
  await say(ch.client,"neutre",TX.CLIENTS[c][0]);
  await say("nadia","concentre",TX.CLIENTS[c][1]+`<br><small>📝 Code de reprise (pour continuer plus tard sur un autre ordinateur, au début de ce chantier) :</small><br><span class="code">${S.code||encode(S)}</span> <button class="b" data-copy="${S.code||encode(S)}" title="Copier le code">📋</button>`,"Au travail ! →");
  if(quitFlag)throw QUIT;
- for(let j=0;j<3;j++){
-  if(P.defi&&j===2)await defi(idx);
+ const nb=P.beams.length;
+ for(let j=0;j<nb;j++){
+  if(P.defi&&j===Math.min(2,nb-1))await defi(idx);
   if(quitFlag)throw QUIT;
   setActive(j);
-  const q=GEO.make(P.beams[j],S.lv,S.cl,notObj(S.mask));
+  const b=P.beams[j];
+  const q=GEO.make(b.gen,S.lv,S.cl,notObj(S.mask),{c,cand:b.cand,cfg:b.cfg});
   const who=j===1?"momo":"nadia";
-  await ask(q,{who,emo:"neutre",intro:j===0?line("nadiaFirst"):who==="momo"?line("momoIntro"):line("nadiaIntro"),beam:j,j});
+  await ask(q,{who,emo:"neutre",intro:j===0?line("nadiaFirst"):who==="momo"?line("momoIntro"):line("nadiaIntro"),beam:j,j,n:nb});
   if(S.casques<=0)throw DEFEAT;
   if(quitFlag)throw QUIT;
  }
@@ -1932,7 +1985,7 @@ async function defi(idx){
  rebuild({hippo:true});
  const g=$("hippoMini");if(g&&!FAST){const y=groundAt(ch,616);await tween(900,u=>g.setAttribute("transform",`translate(${(680-64*u).toFixed(1)} ${y})`));}
  await title(TX.defiTitre[0],"Trouve l'erreur… s'il y en a une !");
- const q=GEO.make("defi",S.lv,S.cl,notObj(S.mask));
+ const q=GEO.makeDefi(S.lv,notObj(S.mask),curC);
  await ask(q,{who:"hippo",emo:"neutre",intro:line("hippoIntro"),invert:false});
  SND.play(ch.id===9?"finale":ZSTYLE[ch.zone]);
  rebuild({hippo:false});
@@ -1974,13 +2027,13 @@ async function intro(){
  await cine([
   {f:async()=>{await wait(600);SND.sfx("tonnerre");},t:`<div class="narr">Une nuit d'orage, la grande crue dévale la vallée de l'Hypoténuse…</div>`,d:4500},
   {f:async()=>{SND.sfx("crac");document.querySelectorAll("#stru .bm, #nodes").forEach(e=>{e.style.transformBox="fill-box";e.style.transformOrigin="50% 50%";e.style.transform=`translate(${(Math.random()-.5)*80}px,${200+Math.random()*80}px) rotate(${(Math.random()-.5)*90}deg)`;e.style.opacity=0;});await wait(600);SND.sfx("plouf");},t:`<div class="narr">… et emporte les ponts, les passerelles et les charpentes. Il n'y avait personne dessus : seulement des dégâts.</div>`,d:5500},
-  {f:async()=>{veil.style.opacity=0;$("met").innerHTML=ART.meteo("soleil");SND.ambiance("oiseaux");placed=[false,false,false];drawScene(0,{noMinis:true,noRivet:true});
+  {f:async()=>{veil.style.opacity=0;$("met").innerHTML=ART.meteo("soleil");SND.ambiance("oiseaux");placed=[];drawScene(0,{noMinis:true,noRivet:true,noStru:true});
     const g=$("vehG");g.innerHTML=ART.vehicle("camion");SND.sfx("moteur");await tween(2600,u=>g.setAttribute("transform",`translate(${(-80+170*u).toFixed(1)} 236)`));SND.sfx("klaxon");},t:`<div class="narr">Au matin, une camionnette s'arrête au bord du ruisseau : c'est <b>Équerre &amp; Cie</b>, la petite entreprise de construction de la vallée.</div>`,d:5200},
-  {f:async()=>{drawScene(0,{emoN:"joie"});},t:dlg("nadia","joie","Bonjour ! Moi, c'est Nadia Équerre, cheffe de chantier. Il faut tout reconstruire avant la <b>Fête des Lumières</b>. Tu veux bien être mon apprenti·e ?"),d:6500},
+  {f:async()=>{drawScene(0,{emoN:"joie",noStru:true});},t:dlg("nadia","joie","Bonjour ! Moi, c'est Nadia Équerre, cheffe de chantier. Il faut tout reconstruire avant la <b>Fête des Lumières</b>. Tu veux bien être mon apprenti·e ?"),d:6500},
   {t:dlg("alix","joie","Avec plaisir ! Je sais tenir un mètre ruban… et une calculatrice."),d:4800},
   {t:dlg("thea","neutre","Théa Milet, bureau d'études, en visio. Je vous envoie les plans : chaque poutre doit être coupée à la bonne longueur. Je vous aiderai si besoin."),d:6500},
   {t:dlg("momo","joie","Et moi, je suis à la grue ! Donnez-moi les longueurs, je pose les poutres."),d:4800},
-  {f:async()=>{drawScene(0,{hippo:true,emoN:"surprise"});SND.sfx("klaxon");},t:dlg("hippo","neutre","Hippolyte Ténuse, de Ténuse Ingénierie. Nous travaillons sur les mêmes chantiers… Que la meilleure équipe gagne ! Et si vous avez besoin d'un coup de main, je ne suis jamais loin."),d:7000},
+  {f:async()=>{drawScene(0,{hippo:true,emoN:"surprise",noStru:true});SND.sfx("klaxon");},t:dlg("hippo","neutre","Hippolyte Ténuse, de Ténuse Ingénierie. Nous travaillons sur les mêmes chantiers… Que la meilleure équipe gagne ! Et si vous avez besoin d'un coup de main, je ne suis jamais loin."),d:7000},
   {t:dlg("rivet","joie","Bip bip ! (Rivet, le camion-robot d'essai, teste chaque ouvrage avant tout le monde. Il a une bouée, au cas où.)"),d:5500},
   {t:`<div class="narr"><b>Calcule la longueur de chaque poutre</b> à partir du plan. Une bonne réponse : la poutre se pose et des boulons d'or tombent. Une erreur : l'ouvrage flanche et on réessaie. Trois erreurs : tout s'effondre et tu perds un casque de sécurité.</div>`,d:8000},
  ]);
@@ -2092,7 +2145,7 @@ function accueil(){
   if(k==="lv"){LS.set(K+"niveau",sel.lv);check();}if(k==="ver")LS.set(K+"duree",sel.ver);if(k==="look")LS.set(K+"look",sel.look);
   SND.resume();SND.sfx("clic");});
  $("cAide").onchange=e=>LS.set(K+"calcAide",e.target.checked?"1":"0");
- $("go").onclick=()=>{const nots=Object.assign({},sel.nots);if(sel.cl==="4e"){delete nots.recPyth;delete nots.thalesP;delete nots.recThales;}start(newState(sel.cl,maskOf(nots),sel.lv,sel.ver,sel.look),!LS.get(K+"intro"));};
+ $("go").onclick=()=>{const nots=Object.assign({},sel.nots);if(sel.cl==="4e"){delete nots.thalesP;delete nots.recThales;}start(newState(sel.cl,maskOf(nots),sel.lv,sel.ver,sel.look),!LS.get(K+"intro"));};
  if($("resume"))$("resume").onclick=()=>{const st=Object.assign(newState(saved.cl,saved.mask,saved.lv,saved.ver,saved.look),saved);st.rep=(st.rep||0)+1;start(st,false);};
  $("code").onclick=codeDialog;$("gar").onclick=()=>garage(accueil);
  $("rintro").onclick=async()=>{hideOvl();SND.resume();const keep=S;await intro();if(!keep||keep.demo){S=null;PLAN=null;}accueil();};
