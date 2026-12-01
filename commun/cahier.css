@@ -59,7 +59,7 @@ html.theme-clair {
 }
 
 /* ----- Fiches bristol (grille de chapitres) ----- */
-.chapter-grid.fiches { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.1rem 1rem; }
+.chapter-grid.fiches { grid-template-columns: repeat(auto-fill, minmax(min(178px, 42vw), 1fr)); gap: 1.1rem 1rem; }
 .fiches .chapter-card {
   position: relative;
   min-height: 132px;
@@ -68,11 +68,7 @@ html.theme-clair {
   border: 0;
   border-radius: 3px;
   background-color: var(--bristol);
-  background-image: linear-gradient(var(--bristol-rouge), var(--bristol-rouge)),
-                    repeating-linear-gradient(transparent 0 23px, var(--bristol-ligne) 23px 24px);
-  background-size: 100% 2px, 100% 100%;
-  background-position: 0 2.35rem, 0 2.35rem;
-  background-repeat: no-repeat;
+  background-image: repeating-linear-gradient(transparent 0 23px, var(--bristol-ligne) 23px 24px);
   box-shadow: 0 8px 16px -10px rgba(10, 20, 50, .55);
   transform: rotate(var(--penche, 0deg));
   transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), box-shadow .3s ease;
@@ -89,14 +85,14 @@ html.theme-clair {
   transform: rotate(0deg) translateY(-6px) scale(1.03);
   box-shadow: 0 20px 30px -16px rgba(10, 20, 50, .6);
 }
-.fiches .chapter-card .ch-top { min-height: 1.9rem; }
+.fiches .chapter-card .ch-top { min-height: 1.9rem; align-items: flex-end; margin: 0 -.9rem; padding: 0 .9rem .3rem; border-bottom: 2px solid var(--bristol-rouge); }
 .fiches .chapter-card .ch-num {
   font-family: var(--manuscrit);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
-  line-height: 1;
+  line-height: 1.05;
   color: var(--encre);
   background: none;
   padding: 0;
@@ -109,8 +105,9 @@ html.theme-clair {
   background: none;
   padding: 0;
   font-family: var(--manuscrit);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
+  white-space: nowrap;
   color: var(--encre-rouge);
 }
 
@@ -121,3 +118,67 @@ html.theme-clair {
   .fiches .chapter-card { transform: none; box-shadow: none; border: 1px solid #999; background: #fff; }
   .fiches .chapter-card .ch-desc { display: block; }
 }
+
+/* ----- Bandeau de titre = couverture de cahier + étiquette ----- */
+@media screen {
+  body.cahier .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px 18px 18px 6px;
+    padding-left: clamp(2.6rem, 6vw, 3.4rem);
+    box-shadow: 0 14px 28px -18px rgba(10, 20, 50, .7);
+  }
+  body.cahier .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .3) 0 18px, rgba(255, 255, 255, .14) 18px 20px, transparent 20px),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 7px);
+  }
+  body.cahier .hero > * { position: relative; z-index: 1; }
+  body.cahier .hero .eyebrow {
+    font-family: var(--manuscrit);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+  }
+  body.cahier .hero h1 {
+    display: inline-block;
+    margin: .25rem 0 .1rem;
+    padding: .35rem 1.1rem .45rem;
+    border-radius: 12px;
+    background: #fffdf7;
+    color: #1f2a44;
+    box-shadow: inset 0 0 0 3px #fffdf7, inset 0 0 0 4.5px rgba(30, 64, 175, .35), 0 6px 14px -8px rgba(0, 0, 0, .45);
+    transform: rotate(-.6deg);
+  }
+}
+
+/* ----- Jeux : fiches « photo » avec un morceau de scotch ----- */
+.fiches .jeu-card {
+  background-image: none;
+  padding: .7rem .7rem .8rem;
+  min-height: 0;
+}
+.fiches .jeu-card::before {
+  display: block !important;
+  content: "";
+  position: absolute;
+  top: -10px; left: 50%;
+  width: 84px; height: 22px;
+  margin-left: -42px;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 255, .22); }
+.fiches .jeu-card .miniature { margin: 0 0 .5rem; border-radius: 2px; }
+.fiches .jeu-card .ch-top { min-height: 0; margin: 0; padding: 0 0 .2rem; border-bottom: 0; }
+.fiches .jeu-card .ch-num { font-size: 1.35rem; color: var(--c, var(--encre)); }
+.fiches .jeu-card .ch-title { margin-top: .1rem; line-height: 1.25; font-size: 1.1rem; }
+.chapter-grid.rail.fiches { padding-top: 1rem; }
