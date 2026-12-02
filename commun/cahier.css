@@ -119,43 +119,115 @@ html.theme-clair {
   .fiches .chapter-card .ch-desc { display: block; }
 }
 
-/* ----- Bandeau de titre = couverture de cahier + étiquette ----- */
-@media screen {
-  body.cahier .hero {
-    position: relative;
-    overflow: hidden;
-    border-radius: 6px 18px 18px 6px;
-    padding-left: clamp(2.6rem, 6vw, 3.4rem);
-    box-shadow: 0 14px 28px -18px rgba(10, 20, 50, .7);
-  }
-  body.cahier .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(90deg, rgba(0, 0, 0, .3) 0 18px, rgba(255, 255, 255, .14) 18px 20px, transparent 20px),
-      repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 7px);
-  }
-  body.cahier .hero > * { position: relative; z-index: 1; }
-  body.cahier .hero .eyebrow {
-    font-family: var(--manuscrit);
-    font-size: 1.45rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-    opacity: 1;
-  }
-  body.cahier .hero h1 {
-    display: inline-block;
-    margin: .25rem 0 .1rem;
-    padding: .35rem 1.1rem .45rem;
-    border-radius: 12px;
-    background: #fffdf7;
-    color: #1f2a44;
-    box-shadow: inset 0 0 0 3px #fffdf7, inset 0 0 0 4.5px rgba(30, 64, 175, .35), 0 6px 14px -8px rgba(0, 0, 0, .45);
-    transform: rotate(-.6deg);
-  }
+/* ----- Bandeau de titre : titre surligné sur la feuille + post-it ----- */
+body.cahier .hero {
+  --hero-c: var(--encre);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: center;
+  margin-top: .5rem;
+  padding: 1.4rem 0 1.2rem;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  color: var(--texte-cahier);
+  overflow: visible;
+}
+body.cahier .hero::before, body.cahier .hero::after { display: none; }
+body.cahier .hero > * { grid-column: 1; }
+body.cahier .hero .eyebrow {
+  margin: 0 0 .3rem;
+  font-family: var(--manuscrit);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+  color: var(--hero-c);
+}
+body.cahier .hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 3rem);
+  line-height: 1.14;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  color: var(--texte-cahier);
+}
+body.cahier .hero h1 .surligne {
+  background: linear-gradient(transparent 56%, var(--hero-fluo) 56%, var(--hero-fluo) 94%, transparent 94%) no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 .06em;
+  animation: cahier-surligne 1s cubic-bezier(.6, 0, .2, 1) .45s forwards;
+}
+body.cahier .hero { --hero-fluo: color-mix(in srgb, var(--hero-c) 42%, transparent); }
+@keyframes cahier-surligne { to { background-size: 100% 100%; } }
+body.cahier .hero .meta { margin: .7rem 0 0; font-size: 1.08rem; line-height: 1.5; opacity: 1; color: var(--muted-cahier); }
+body.cahier .hero .page-tabs { margin-top: 1rem; }
+body.cahier .hero .page-tabs a {
+  background: var(--papier);
+  color: var(--hero-c);
+  border: 1.5px solid var(--hero-c);
+  font-weight: 700;
+}
+body.cahier .hero .page-tabs a:hover { background: var(--hero-fluo); }
+body.cahier .hero .page-tabs a[aria-current="page"] { background: var(--hero-c); color: #fff; }
+html:not(.theme-clair) body.cahier .hero .eyebrow,
+html:not(.theme-clair) body.cahier .hero .page-tabs a { color: color-mix(in srgb, var(--hero-c) 55%, #fff); border-color: color-mix(in srgb, var(--hero-c) 55%, #fff); }
+html:not(.theme-clair) body.cahier .hero .page-tabs a[aria-current="page"] { color: #fff; }
+
+/* Le post-it */
+body.cahier .hero .postit {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  position: relative;
+  width: 11.5rem;
+  min-height: 8.5rem;
+  margin: .6rem .4rem .6rem 0;
+  padding: 1.5rem .9rem .9rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .1rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--hero-c) 20%, #fffdf3);
+  color: color-mix(in srgb, var(--hero-c) 65%, #0b1020);
+  box-shadow: 0 16px 22px -16px rgba(40, 30, 10, .6);
+  transform: rotate(var(--postit-angle, -2.5deg));
+  animation: cahier-postit .7s cubic-bezier(.3, 1.5, .5, 1) .5s both;
+}
+body.cahier .hero .postit::before {
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 84px; height: 22px;
+  margin-left: -42px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  transform: rotate(-3deg);
+}
+body.cahier .hero .postit .gros { font: 700 2rem/1.02 var(--manuscrit); }
+body.cahier .hero .postit .petit { font: 700 1.45rem/1.05 var(--manuscrit); opacity: .85; }
+@keyframes cahier-postit { from { opacity: 0; transform: translateY(-26px) rotate(-12deg) scale(1.1); } }
+
+@media (max-width: 640px) {
+  body.cahier .hero { grid-template-columns: minmax(0, 1fr); }
+  body.cahier .hero .postit { grid-column: 1; grid-row: auto; justify-self: start; width: auto; min-height: 0; margin: 1.1rem 0 .2rem .3rem; padding: 1rem 1.1rem .6rem; flex-direction: row; gap: .6rem; align-items: baseline; }
+  body.cahier .hero .postit .gros { font-size: 1.7rem; }
+  body.cahier .hero .postit .petit { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cahier .hero h1 .surligne { animation: none; background-size: 100% 100%; }
+  body.cahier .hero .postit { animation: none; }
+}
+@media print {
+  body.cahier .hero .postit { box-shadow: none; border: 1px solid #999; transform: none; }
 }
 
 /* ----- Jeux : fiches « photo » avec un morceau de scotch ----- */
