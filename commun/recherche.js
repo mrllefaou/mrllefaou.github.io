@@ -162,6 +162,7 @@
     b.className = 'bouton-recherche';
     b.innerHTML = '<span aria-hidden="true">🔎</span><span class="txt">Rechercher</span><kbd>/</kbd>';
     b.setAttribute('aria-label', 'Rechercher dans le site');
+    b.title = 'Rechercher dans le site (touche /)';
     b.addEventListener('click', ouvrir);
     var barre = document.querySelector('.topbar-inner');
     if (barre) {

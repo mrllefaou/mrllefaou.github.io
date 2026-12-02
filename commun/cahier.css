@@ -355,3 +355,31 @@ html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 25
 @media (prefers-reduced-motion: reduce) {
   body.cahier .pager .btn, html body.cahier .bouton-recherche, html body.cahier .bouton-theme, html body.cahier .bouton-impr { transition: none; }
 }
+
+/* ----- Barre du haut : chemin sur une seule ligne, boutons réduits à leur icône dans le coin ----- */
+@media screen {
+  body.cahier .topbar-inner { flex-wrap: nowrap; }
+  body.cahier .topbar .brand { flex: none; }
+  body.cahier .topbar .breadcrumb { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+  html body.cahier .topbar .bouton-recherche,
+  html body.cahier .topbar .bouton-theme,
+  html body.cahier .topbar .bouton-impr {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  html body.cahier .topbar .bouton-recherche { margin-left: auto; }
+  html body.cahier .topbar .bouton-theme,
+  html body.cahier .topbar .bouton-impr { margin-left: .45rem; }
+  html body.cahier .topbar .bouton-recherche .txt,
+  html body.cahier .topbar .bouton-recherche kbd,
+  html body.cahier .topbar .bouton-theme .txt,
+  html body.cahier .topbar .bouton-impr .txt { display: none; }
+}
+@media screen and (max-width: 640px) {
+  body.cahier .topbar-inner { flex-wrap: wrap; row-gap: .35rem; }
+  body.cahier .topbar .breadcrumb { order: 10; flex-basis: 100%; font-size: .9rem; }
+}
