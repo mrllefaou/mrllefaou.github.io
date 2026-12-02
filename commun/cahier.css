@@ -254,3 +254,104 @@ html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 25
 .fiches .jeu-card .ch-num { font-size: 1.35rem; color: var(--c, var(--encre)); }
 .fiches .jeu-card .ch-title { margin-top: .1rem; line-height: 1.25; font-size: 1.1rem; }
 .chapter-grid.rail.fiches { padding-top: 1rem; }
+
+/* ----- Barre du haut : bord de feuille à double trait, fil d'Ariane à l'encre ----- */
+@media screen {
+  body.cahier .topbar {
+    background: color-mix(in srgb, var(--papier) 84%, transparent);
+    border-bottom: 4px double var(--marge);
+    box-shadow: none;
+  }
+  body.cahier .topbar .brand {
+    font-family: var(--manuscrit);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--texte-cahier);
+  }
+  body.cahier .topbar .brand span { color: var(--encre-rouge); }
+  body.cahier .breadcrumb { color: var(--muted-cahier); }
+  body.cahier .breadcrumb a {
+    color: var(--encre);
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(transparent 60%, var(--fluo) 60%) no-repeat;
+    background-size: 0% 100%;
+    transition: background-size .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  body.cahier .breadcrumb a:hover, body.cahier .breadcrumb a:focus-visible { background-size: 100% 100%; text-decoration: none; }
+  body.cahier .breadcrumb .sep { color: var(--encre-rouge); font-family: var(--manuscrit); font-size: 1.2em; }
+
+  /* Boutons Rechercher / Mode sombre / Imprimer : étiquettes tamponnées */
+  html body.cahier .bouton-recherche,
+  html body.cahier .bouton-theme,
+  html body.cahier .bouton-impr {
+    border-radius: 10px;
+    border: 1.5px solid var(--encre);
+    background: var(--papier);
+    color: var(--encre);
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--encre) 35%, transparent);
+    transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .25s ease;
+  }
+  html body.cahier .bouton-recherche:hover,
+  html body.cahier .bouton-theme:hover,
+  html body.cahier .bouton-impr:hover {
+    background: var(--papier);
+    transform: translate(-1px, -2px) rotate(-1.5deg);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--encre) 35%, transparent);
+  }
+  html body.cahier .bouton-recherche kbd { border-color: color-mix(in srgb, var(--encre) 45%, transparent); color: var(--encre); background: transparent; }
+}
+
+/* ----- Boutons de bas de page : post-it (suivant) et étiquettes (retour, précédent) ----- */
+@media screen {
+  body.cahier .pager { gap: 1.2rem 1rem; padding-top: .6rem; }
+  body.cahier .pager .btn {
+    position: relative;
+    padding: .75rem 1.2rem .6rem;
+    border-radius: 2px;
+    border: 0;
+    font-family: var(--manuscrit);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    background: #fde68a;
+    color: #4a3b10;
+    box-shadow: 0 12px 18px -12px rgba(60, 40, 10, .55);
+    transform: rotate(1.6deg);
+    transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s ease;
+  }
+  body.cahier .pager .btn::before {
+    content: "";
+    position: absolute;
+    top: -9px; left: 50%;
+    width: 60px; height: 18px;
+    margin-left: -30px;
+    background: rgba(255, 255, 255, .55);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    transform: rotate(-4deg);
+  }
+  body.cahier .pager .btn.secondary {
+    background: var(--papier);
+    color: var(--encre);
+    border-radius: 10px;
+    border: 1.5px solid var(--encre);
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--encre) 35%, transparent);
+    transform: rotate(-1deg);
+  }
+  body.cahier .pager .btn.secondary::before { display: none; }
+  body.cahier .pager .btn:hover, body.cahier .pager .btn:focus-visible {
+    background: #fde68a;
+    transform: rotate(0deg) translateY(-4px) scale(1.04);
+    box-shadow: 0 18px 24px -14px rgba(60, 40, 10, .6);
+  }
+  body.cahier .pager .btn.secondary:hover, body.cahier .pager .btn.secondary:focus-visible {
+    background: var(--papier);
+    box-shadow: 4px 5px 0 color-mix(in srgb, var(--encre) 35%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cahier .pager .btn, html body.cahier .bouton-recherche, html body.cahier .bouton-theme, html body.cahier .bouton-impr { transition: none; }
+}
