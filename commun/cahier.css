@@ -383,3 +383,80 @@ html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 25
   body.cahier .topbar-inner { flex-wrap: wrap; row-gap: .35rem; }
   body.cahier .topbar .breadcrumb { order: 10; flex-basis: 100%; font-size: .9rem; }
 }
+
+/* ----- Devoirs / évaluations : cadre « Accès protégé » en copie scotchée avec tampon ----- */
+@media screen {
+  body.cahier .card.lock {
+    position: relative;
+    max-width: 40rem;
+    margin-top: 1.6rem;
+    border: 0;
+    border-radius: 3px;
+    background-color: var(--bristol);
+    background-image: repeating-linear-gradient(transparent 0 27px, var(--bristol-ligne) 27px 28px);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 22px 34px -20px rgba(10, 20, 50, .6);
+    transform: rotate(-.6deg);
+    animation: cahier-copie .7s cubic-bezier(.3, 1.4, .5, 1) .2s both;
+  }
+  body.cahier .card.lock::before {
+    content: "";
+    position: absolute;
+    top: -12px; left: 50%;
+    width: 110px; height: 26px;
+    margin-left: -55px;
+    background: rgba(255, 255, 255, .55);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    transform: rotate(-3deg);
+  }
+  body.cahier .card.lock::after {
+    content: "Évaluation";
+    position: absolute;
+    top: 1rem; right: 1.1rem;
+    padding: .1rem .7rem;
+    border: 2.5px solid var(--encre-rouge);
+    border-radius: 8px;
+    color: var(--encre-rouge);
+    font: 700 1.5rem/1.2 var(--manuscrit);
+    transform: rotate(8deg);
+    opacity: .85;
+    animation: cahier-tampon .5s cubic-bezier(.3, 1.6, .5, 1) .8s both;
+  }
+  @keyframes cahier-copie { from { opacity: 0; transform: translateY(-18px) rotate(-5deg); } }
+  @keyframes cahier-tampon { from { opacity: 0; transform: rotate(-6deg) scale(1.8); } }
+  body.cahier .card.lock h2 { padding-right: 9rem; }
+  body.cahier .card.lock h2 .num { background: none; font-size: 1.4rem; }
+  body.cahier .lock-label { font: 700 1.5rem/1 var(--manuscrit); color: var(--encre); }
+  body.cahier .lock-row { align-items: flex-end; gap: 1rem; }
+  body.cahier .lock-row input {
+    flex: 1 1 14rem;
+    border: 0;
+    border-bottom: 2px solid var(--encre);
+    border-radius: 0;
+    background: transparent;
+    padding: .55rem .2rem;
+    box-shadow: none;
+  }
+  body.cahier .lock-row input:focus { box-shadow: none; border-bottom-width: 3px; background: color-mix(in srgb, var(--fluo) 45%, transparent); }
+  body.cahier .lock-row .btn {
+    border: 0;
+    border-radius: 2px;
+    padding: .6rem 1.2rem .5rem;
+    background: #fde68a;
+    color: #4a3b10;
+    font: 700 1.5rem/1.1 var(--manuscrit);
+    box-shadow: 0 12px 18px -12px rgba(60, 40, 10, .55);
+    transform: rotate(1.5deg);
+    transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s ease;
+  }
+  body.cahier .lock-row .btn:hover { background: #fde68a; transform: rotate(0) translateY(-3px) scale(1.03); }
+  body.cahier .lock-msg { color: var(--encre-rouge); font: 700 1.4rem/1.2 var(--manuscrit); }
+}
+@media screen and (max-width: 560px) {
+  body.cahier .card.lock::after { top: .7rem; right: .6rem; font-size: 1.15rem; }
+  body.cahier .card.lock h2 { padding-right: 6.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cahier .card.lock, body.cahier .card.lock::after { animation: none; }
+}
