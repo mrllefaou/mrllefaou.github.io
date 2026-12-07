@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Idle Empire — La Suite Galactique</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{--ink:#1a1410;--paper:#f3ecdc;--paper2:#fbf6ea;--mut:#5a5040;--or:#d2602a;--blue:#26355e;--gold:#e8b23a;--good:#2f7a3a;--bad:#b8352a;
+--head:"Oswald","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;--body:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px}
+body{min-height:100vh;background:#e6dfcf;background-image:repeating-linear-gradient(-35deg,#0000 0 6px,#1a141008 6px 7px)}
+button{font-family:inherit;color:inherit}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:.01em;margin:.2em 0}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
+.top a{color:var(--ink);text-decoration:none;font-weight:700;background:var(--paper2);border:2.5px solid var(--ink);padding:3px 10px;box-shadow:3px 3px 0 var(--ink)}
+.top a:hover{text-decoration:underline}
+.top .ttl{font-family:var(--head);font-weight:700;font-size:20px}
+.btn{border:2.5px solid var(--ink);border-radius:2px;padding:9px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--paper2);box-shadow:3px 3px 0 var(--ink);min-height:44px;transition:transform .06s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.main{background:var(--or);color:#1a1410}.btn.blue{background:var(--blue);color:#fff}
+.btn.sel{background:var(--gold)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.katex{font-size:1.06em}
+code{background:#efe6d2;border:1px solid #cbbd9e;padding:0 4px;border-radius:2px;font-size:.95em}
+.pt{color:var(--mut);font-size:.92em}
+#app{max-width:1340px;margin:0 auto 18px;padding:0 10px}
+#hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--paper2);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px;margin-bottom:10px}
+#hud .era{font-family:var(--head);font-weight:700;font-size:18px}
+#hud .sp{flex:1}
+#hud .hb{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);background:#fff;padding:2px 8px;font-weight:700;white-space:nowrap}
+#hud button{border:2px solid var(--ink);background:#fff;padding:3px 9px;font-size:16px;cursor:pointer;min-height:36px;min-width:40px}
+#hud button.off{opacity:.35}
+.four{display:inline-block;width:16px;height:16px;vertical-align:middle;margin-left:2px;border:2px solid var(--ink);border-radius:50% 50% 3px 3px;background:radial-gradient(circle at 50% 70%,#ffd25a,#d2602a);transition:all .4s}
+.four.off{background:#8a8070;filter:grayscale(1);opacity:.5}
+#main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:14px;align-items:start}
+@media (max-width:960px){#main{display:flex;flex-direction:column}#left{display:contents}#stage{order:1}#panel{order:2}#tab{order:3;margin-top:0}}
+#stage{position:relative;width:100%;aspect-ratio:2/1;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#c8d4d8;overflow:hidden;user-select:none;-webkit-user-select:none}
+#scene{display:block;width:100%;height:100%}
+#scene .pep{cursor:pointer;animation:pep 1s ease-in-out infinite}
+@keyframes pep{50%{transform:translateY(-6px) rotate(8deg)}}
+#scene .bob{animation:bob 3.2s ease-in-out infinite}
+#scene .ch:nth-child(2) .bob{animation-delay:-1.1s}#scene .ch:nth-child(3) .bob{animation-delay:-2.2s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+#scene .smoke circle{animation:smoke 2.6s ease-out infinite}
+@keyframes smoke{0%{transform:translateY(8px);opacity:.1}60%{opacity:.6}100%{transform:translateY(-18px);opacity:0}}
+#scene .glow{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+#scene .flame{animation:flame .25s steps(2) infinite}
+@keyframes flame{50%{transform:translateY(3px)}}
+#scene .glout .bob{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-14px,8px) rotate(-4deg)}}
+#scene .bat.pop{animation:popin .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes popin{0%{transform:translateY(30px);opacity:.3}100%{transform:none;opacity:1}}
+#scene .bat{transform-box:fill-box;transform-origin:bottom}
+#scene .fw{animation:fw 1.4s ease-out forwards}
+@keyframes fw{0%{transform:scale(.1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+#scene .lampion{animation:glow 3s ease-in-out infinite}
+.emo-joie .bob,.por.emo-joie svg{animation:hop .5s ease-in-out 3!important}
+.emo-colere .bob,.por.emo-colere svg{animation:shake .12s linear 6!important}
+.emo-triste .bob,.por.emo-triste svg{animation:slump 1.6s ease-in-out forwards!important}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes slump{100%{transform:translateY(5px) scaleY(.97)}}
+body.calm *{animation:none!important;transition:none!important}
+#cake{position:absolute;left:8px;bottom:8px;border:2.5px solid var(--ink);background:#f5f0e6;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:14px;padding:4px 10px;cursor:pointer;min-height:40px}
+#cake:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.floaty{position:absolute;font-weight:800;color:#fff;text-shadow:0 0 3px #000,1px 1px 0 #000;pointer-events:none;animation:up 1s ease-out forwards;font-family:var(--head)}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+#ff{position:absolute;left:50%;top:10%;transform:translateX(-50%);background:var(--paper2);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 18px;text-align:center;min-width:260px}
+#ff .t{font-family:var(--head);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+#ff .v{font-family:var(--head);font-weight:700;font-size:34px;font-variant-numeric:tabular-nums}
+#ff .ok{color:var(--good);font-weight:700}
+#toast{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-family:var(--head);font-weight:700;font-size:28px;color:#fff;text-shadow:0 0 4px #000,2px 2px 0 #000;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center;white-space:nowrap}
+#toast.on{opacity:1}
+#tab{margin-top:10px;background:var(--paper2);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px}
+#tab .cap{font-family:var(--head);font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#tab .leg{font-size:13px;color:var(--mut)}
+.chart{width:100%;height:auto;display:block}
+#panel{display:flex;flex-direction:column;gap:10px;min-width:0}
+#talk{display:flex;gap:10px;align-items:flex-start}
+.por{flex:0 0 78px;height:78px;border:2.5px solid var(--ink);background:#efe6d2;overflow:hidden}
+.por svg{width:100%;height:100%;display:block}
+.bub{flex:1;background:#fff;border:2.5px solid var(--ink);padding:7px 11px;position:relative;min-height:60px;box-shadow:3px 3px 0 var(--ink)}
+.bub:before{content:"";position:absolute;left:-12px;top:20px;border:7px solid transparent;border-right-color:var(--ink)}
+.bub .who{font-family:var(--head);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.bub p{margin:2px 0 0;line-height:1.4}
+#qcard{background:var(--paper2);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 12px}
+.qhead{display:flex;justify-content:space-between;gap:8px;font-family:var(--head);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:8px;flex-wrap:wrap}
+.tries i{display:inline-block;width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;margin-left:3px;background:var(--gold)}.tries i.off{background:#cbbd9e}
+#qtxt{line-height:1.5}
+#qtxt b{font-weight:700}
+table.tv{border-collapse:collapse;margin:6px 0}table.tv th,table.tv td{border:2px solid var(--ink);padding:3px 9px;text-align:center;background:#fff}table.tv th{background:#efe6d2}
+#qin{margin-top:10px}
+.irow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.irow input{flex:1;min-width:150px;font-size:18px;padding:8px 10px;border:2.5px solid var(--ink);background:#fff;font-family:inherit}
+.irow input:focus{outline:3px solid var(--gold)}
+.prev{font-size:14px;color:var(--mut);margin-top:4px;min-height:22px}
+.qcm{display:grid;gap:7px}
+.qcm button{text-align:left;border:2.5px solid var(--ink);background:#fff;padding:8px 10px;font-size:16px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);min-height:44px}
+.qcm button:hover{background:#fff6dc}.qcm button.no{background:#f3d4cc;text-decoration:line-through;opacity:.7}
+.qcm button .k{display:inline-block;width:22px;font-weight:700;font-family:var(--head)}
+#qfb{margin-top:8px;min-height:0}
+.fb{border:2.5px solid var(--ink);padding:7px 10px;margin-top:6px;line-height:1.4}
+.fb.ok{background:#dcefd8}.fb.bad{background:#f6dcd4}.fb.pr{background:#fff0c8}.fb.rap{background:#e6eaf4}
+.fb .tag{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em;display:block}
+.qbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#bonus{height:8px;border:2px solid var(--ink);background:#fff;margin-top:10px;position:relative}
+#bonus i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:100%}
+#bonus.out i{background:#cbbd9e}
+.blab{font-size:12px;color:var(--mut);margin-top:2px}
+#calc{background:var(--paper2);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 10px}
+#calc .tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#calc .tabs button{border:2px solid var(--ink);background:#fff;padding:4px 12px;font-weight:700;cursor:pointer;min-height:36px}
+#calc .tabs button.sel{background:var(--gold)}
+#calc .tabs .sp{flex:1}
+#calc .tabs .kb{font-size:12px;color:var(--mut)}
+#cIn,.tin{width:100%;font-size:18px;padding:7px 9px;border:2.5px solid var(--ink);background:#fff;font-family:ui-monospace,Consolas,monospace}
+#cOut{font-family:ui-monospace,Consolas,monospace;font-size:20px;text-align:right;min-height:28px;padding:3px 4px;font-weight:700}
+#cHist{font-size:13px;color:var(--mut);text-align:right;min-height:18px;font-family:ui-monospace,Consolas,monospace}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+.keys button{border:2px solid var(--ink);background:#fff;padding:6px 0;font-size:16px;font-weight:700;cursor:pointer;min-height:40px}
+.keys button.op{background:#efe6d2}.keys button.eq{background:var(--or)}
+.trow{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.trow label{font-weight:700;font-size:14px;white-space:nowrap}
+.trow .tin{flex:1;min-width:120px;font-size:16px;padding:5px 7px}
+.trow .sm{flex:0 0 80px;min-width:60px}
+.ttab{width:100%;border-collapse:collapse;margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ttab th,.ttab td{border:1.5px solid var(--ink);padding:2px 6px;text-align:right;background:#fff}
+.ttab th{background:#efe6d2;text-align:center}
+.ttab tr.hit td{background:#ffe8a8;font-weight:700}
+.tnav{display:flex;gap:6px;justify-content:space-between;margin-top:6px}
+.tnav button{border:2px solid var(--ink);background:#fff;font-weight:700;padding:3px 12px;cursor:pointer;min-height:36px}
+.ov{position:fixed;inset:0;background:#1a1410cc;display:flex;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:16px 8px}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);max-width:880px;width:100%;padding:16px 18px;margin:auto}
+.card h1{font-size:40px;line-height:1}
+.card .sub{font-family:var(--head);font-size:20px;color:var(--or);font-weight:700}
+.card .back{margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}.card h1{font-size:32px}}
+.box{border:2.5px solid var(--ink);background:var(--paper2);padding:8px 10px}
+.box h3{font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips .btn{padding:7px 11px;min-height:40px;font-size:15px}
+.chips .btn small{display:block;font-weight:500;font-size:12px}
+.notions{font-size:14.5px;line-height:1.45}
+.notions ul{margin:4px 0;padding-left:18px}
+.meta{font-size:13px;color:var(--mut);margin-top:8px}
+.looks{display:flex;gap:8px}
+.looks button{width:84px;height:84px;padding:0;border:2.5px solid var(--ink);background:#efe6d2;cursor:pointer}
+.looks button.sel{outline:4px solid var(--gold)}
+.looks svg{width:100%;height:100%}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin-top:6px}
+.chk input{width:20px;height:20px;margin-top:1px}
+.codebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.codebox code{font-size:17px;padding:5px 8px;letter-spacing:.06em;background:#fff;border:2px solid var(--ink)}
+#cine{position:fixed;inset:0;z-index:60;background:#0e0b09;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+#cineStage{width:min(100%,calc((100vh - 230px) * 2));aspect-ratio:2/1;border:3px solid #000;position:relative;overflow:hidden;background:#000}
+#cineStage svg{width:100%;height:100%;display:block}
+#cineBox{width:min(100%,calc((100vh - 230px) * 2));margin-top:8px}
+#cineBtns{display:flex;gap:8px;justify-content:flex-end;margin-bottom:6px}
+#cineTalk{display:flex;gap:10px;align-items:flex-start;min-height:92px}
+#cineTalk .bub{font-size:17px}
+.modal .card{max-width:640px}
+.shop{display:grid;gap:8px}
+.shop .it{display:flex;gap:10px;align-items:center;border:2.5px solid var(--ink);background:#fff;padding:7px 10px}
+.shop .it .d{flex:1;font-size:14.5px}
+.shop .it b{font-family:var(--head)}
+.big{font-family:var(--head);font-weight:700;font-size:44px;line-height:1}
+.res td{padding:3px 8px;border-bottom:1px solid #cbbd9e}.res td:last-child{text-align:right;font-weight:700}
+.corr{line-height:1.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="ttl">Idle Empire · La Suite Galactique</span></div>
+
+<div id="app" hidden>
+  <div id="hud">
+    <span class="era" id="hEra">Ère 1</span>
+    <span class="hb" title="Fours allumés (vies)">Fours <span id="hLives"></span></span>
+    <span class="hb" title="Pépites de sucre">🍬 <span id="hPep">0</span></span>
+    <span class="hb" title="Étoiles de sucre (ères sans erreur)">⭐ <span id="hStar">0</span></span>
+    <span class="hb" title="Valeur de l'empire">✦ <span id="hEmp">0</span></span>
+    <span class="sp"></span>
+    <button type="button" id="bCalc" title="Afficher / masquer la calculatrice">🧮</button>
+    <button type="button" id="bMus" title="Musique">🎵</button>
+    <button type="button" id="bSnd" title="Tout le son">🔊</button>
+    <button type="button" id="bPause" title="Pause">⏸</button>
+  </div>
+  <div id="main">
+    <section id="left">
+      <div id="stage"><svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="L'empire de Camille"></svg>
+        <button type="button" id="cake" title="Tapoter le gâteau">🎂 Tapoter</button>
+        <div id="ff" hidden></div><div id="toast"></div></div>
+      <div id="tab" hidden><div class="cap"><span>Tablette de suivi</span><span class="leg" id="tabLeg"></span></div><div id="tabChart"></div></div>
+    </section>
+    <section id="panel" aria-live="polite">
+      <div id="talk"><div class="por" id="talkPor"></div><div class="bub"><b class="who" id="talkWho"></b><p id="talkTxt"></p></div></div>
+      <div id="qcard" hidden>
+        <div class="qhead"><span id="qTitle"></span><span class="tries" id="qTries"></span></div>
+        <div id="qtxt"></div>
+        <div id="qrap"></div>
+        <div id="qin"></div>
+        <div id="qfb"></div>
+        <div class="qbtns" id="qbtns"></div>
+        <div id="bonus"><i></i></div><div class="blab" id="blab">Bonus de rapidité</div>
+      </div>
+      <div id="calc" hidden>
+        <div class="tabs"><button type="button" id="tCalc" class="sel">Calcul</button><button type="button" id="tTable">📊 Table</button><span class="sp"></span><span class="kb" id="kbHelp"></span></div>
+        <div id="pCalc">
+          <div id="cHist"></div>
+          <input id="cIn" autocomplete="off" spellcheck="false" aria-label="Calcul" inputmode="text">
+          <div id="cOut" aria-live="polite"></div>
+          <div class="keys" id="keys"></div>
+        </div>
+        <div id="pTable" hidden>
+          <div class="trow"><label><input type="radio" name="tm" value="f" checked> formule</label><label><input type="radio" name="tm" value="r"> récurrence</label></div>
+          <div id="tExp"><div class="trow"><label for="tF">u(n) =</label><input id="tF" class="tin" autocomplete="off" spellcheck="false" placeholder="ex. 500*1,2^n"></div>
+            <div class="trow"><label for="tF2">v(n) =</label><input id="tF2" class="tin" autocomplete="off" spellcheck="false" placeholder="facultatif (2e colonne)"></div></div>
+          <div id="tRec" hidden><div class="trow"><label for="tU0">u(0) =</label><input id="tU0" class="tin sm" autocomplete="off"><label for="tR">u(n+1) =</label><input id="tR" class="tin" autocomplete="off" spellcheck="false" placeholder="ex. 0,9u+50"></div></div>
+          <div class="trow"><label for="tSeuil">Surligner le 1er n où u(n)</label><select id="tCmp" aria-label="comparaison"><option value=">">&gt;</option><option value="<">&lt;</option></select><input id="tSeuil" class="tin sm" autocomplete="off" aria-label="seuil"><label for="tStart">à partir de n =</label><input id="tStart" class="tin sm" value="0" autocomplete="off"></div>
+          <table class="ttab" id="tOut"></table>
+          <div class="tnav"><button type="button" id="tPrev">◀ 10</button><span class="kb" id="tInfo"></span><button type="button" id="tNext">10 ▶</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="ov" id="accueil">
+  <div class="card">
+    <h1>Idle Empire</h1>
+    <div class="sub">La Suite Galactique</div>
+    <p>Camille reprend le fournil d'Odette la veille du <b>Festival des Comètes</b>. Bâtis un empire sucré, de la petite boulangerie jusqu'à l'anneau de Saturne&nbsp;! Chaque investissement suit une <b>suite</b>&nbsp;: réponds juste et tout se met à produire tout seul.</p>
+    <div class="grid2">
+      <div>
+        <div class="box"><h3>Classe</h3><div class="chips" id="chCls"></div>
+          <label class="chk" id="agWrap" hidden><input type="checkbox" id="optAG"> <span>Bonus&nbsp;: suites arithmético-géométriques (comme en maths complémentaires)</span></label></div>
+        <div class="box" style="margin-top:10px"><h3>Niveau</h3><div class="chips" id="chLvl"></div></div>
+        <div class="box" style="margin-top:10px"><h3>Durée</h3><div class="chips" id="chDur"></div></div>
+        <div class="box" style="margin-top:10px"><h3>Apparence de Camille</h3><div class="looks" id="chLook"></div>
+          <label class="chk"><input type="checkbox" id="optCalm"> <span>Effets réduits (moins d'animations)</span></label></div>
+      </div>
+      <div>
+        <div class="box notions" id="notions"></div>
+        <div class="box" style="margin-top:10px;font-size:14.5px"><h3>Comment ça marche</h3>
+          Chaque bâtiment suit une suite. Pour investir, réponds aux questions (3 essais). À la 3<sup>e</sup> erreur, mauvais placement&nbsp;: un four s'éteint. Plus de four = faillite&nbsp;!<br>La <b>calculatrice</b> (🧮) a un onglet <b>Table</b> pour calculer les termes d'une suite. Le temps s'arrête pendant les questions&nbsp;: répondre vite donne seulement un bonus.</div>
+        <div class="meta" id="recLine"></div>
+      </div>
+    </div>
+    <div class="qbtns" style="margin-top:14px">
+      <button type="button" class="btn main" id="bPlay">▶ Jouer</button>
+      <button type="button" class="btn" id="bResume" hidden>⟳ Reprendre la partie</button>
+      <button type="button" class="btn" id="bCode">🔑 J'ai un code</button>
+      <button type="button" class="btn" id="bIntro">🎬 Revoir l'intro</button>
+    </div>
+    <div id="codeIn" hidden class="codebox"><input id="codeTxt" class="tin" style="max-width:340px" placeholder="IE-XXXXX-XXXXX-XXXXX-X" autocomplete="off" aria-label="Code de reprise"><button type="button" class="btn" id="codeGo">Valider le code</button><span id="codeMsg"></span></div>
+    <p class="meta">Gameplay librement inspiré de <i>Cookie Clicker</i> et d'<i>AdVenture Capitalist</i>. Personnages, graphismes, musiques et textes originaux. · <span id="verLine"></span></p>
+    <div class="back"><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>
+  </div>
+</div>
+
+<div class="ov" id="pause" hidden>
+  <div class="card" style="max-width:560px">
+    <h2>Pause</h2>
+    <p>Le temps est arrêté. Note ton code pour reprendre plus tard au début de cette ère&nbsp;:</p>
+    <div class="codebox"><code id="pCode"></code><button type="button" class="btn" id="pCopy">📋 Copier</button></div>
+    <label class="chk"><input type="checkbox" id="optCalm2"> <span>Effets réduits</span></label>
+    <div class="qbtns" style="margin-top:14px"><button type="button" class="btn main" id="pBack">▶ Reprendre</button><button type="button" class="btn" id="pQuit">← Quitter la partie</button></div>
+  </div>
+</div>
+
+<div class="ov modal" id="modal" hidden><div class="card" id="mCard"></div></div>
+
+<div class="ov" id="fin" hidden>
+  <div class="card" id="finCard"></div>
+</div>
+
+<div id="cine" hidden>
+  <div id="cineStage"><svg id="cineSvg" viewBox="0 0 1200 600" aria-hidden="true"></svg></div>
+  <div id="cineBox">
+    <div id="cineBtns"><button type="button" class="btn" id="cineNext">Suite ▶</button><button type="button" class="btn" id="cineSkip">Passer ⏭</button></div>
+    <div id="cineTalk"><div class="por" id="cinePor"></div><div class="bub"><b class="who" id="cineWho"></b><p id="cineTxt"></p></div></div>
+  </div>
+</div>
+<p class="sr" id="sr" aria-live="assertive"></p>
+<script>
+// ===== math.js : nombres, analyseur d'expressions (sans eval), hasard reproductible =====
+const MX = (() => {
+  // --- hasard reproductible (mulberry32) ---
+  function rng(seed) {
+    let a = seed >>> 0;
+    const f = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    f.int = (lo, hi) => lo + Math.floor(f() * (hi - lo + 1));
+    f.pick = arr => arr[Math.floor(f() * arr.length)];
+    f.shuffle = arr => { const b = arr.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    f.chance = p => f() < p;
+    return f;
+  }
+
+  // --- arrondis et écriture française ---
+  const round = (x, d = 0) => { const k = Math.pow(10, d); return Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * k) / k; };
+  function fr(x, d) {
+    if (!isFinite(x)) return x > 0 ? '+\\infty' : '-\\infty';
+    let v = d === undefined ? round(x, 6) : round(x, d);
+    let neg = v < 0; v = Math.abs(v);
+    let s = d === undefined ? String(v) : v.toFixed(d);
+    if (s.includes('e')) s = v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+    let [ip, dp] = s.split('.');
+    ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+    return (neg ? '−' : '') + ip + (dp ? ',' + dp : '');
+  }
+  // version KaTeX (espace fine et virgule {,})
+  function frK(x, d) {
+    const s = fr(x, d);
+    return s.replace(/,/g, '{,}').replace(/\u202f/g, '\\,').replace(/−/g, '-');
+  }
+  // nombre grand façon idle : 12,4 millions, 3,2 × 10^9
+  function big(x) {
+    x = Math.round(x);
+    if (Math.abs(x) < 1e6) return fr(x);
+    if (Math.abs(x) < 1e9) return fr(round(x / 1e6, 2)) + ' million' + (x >= 2e6 ? 's' : '');
+    if (Math.abs(x) < 1e12) return fr(round(x / 1e9, 2)) + ' milliard' + (x >= 2e9 ? 's' : '');
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    return fr(round(x / Math.pow(10, e), 2)) + ' × 10^' + e;
+  }
+
+  // --- analyseur ---
+  // variables : n (rang), u (terme u_n), Ans ; fonctions : ln, √/sqrt, exp ; constante e
+  function norm(s) {
+    s = String(s || '').trim();
+    s = s.replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/÷/g, '/').replace(/,/g, '.')
+      .replace(/\u202f|\u00a0/g, ' ');
+    s = s.replace(/(\d)\s+(?=\d)/g, '$1'); // 1 285 → 1285
+    s = s.replace(/²/g, '^2').replace(/³/g, '^3');
+    s = s.replace(/\*\*/g, '^');
+    return s;
+  }
+  // enlève un « u_n = », « u(n)= », « u_{n+1} = », « v_n = », « ℓ = » etc.
+  function stripLhs(s) {
+    return s.replace(/^\s*[uvwℓlL]\s*_?\s*(\{\s*n\s*(\+\s*1)?\s*\}|\(\s*n\s*(\+\s*1)?\s*\)|n\s*\+\s*1|n|0|1)?\s*=\s*/, '').replace(/^\s*=\s*/, '');
+  }
+  function tokenize(s) {
+    const t = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        const str = s.slice(i, j); if ((str.match(/\./g) || []).length > 1 || str === '.') throw new Error('nombre');
+        t.push({ k: 'num', v: parseFloat(str) }); i = j; continue;
+      }
+      if (/[a-zA-Zℓ√_{}]/.test(c)) {
+        if (c === '√') { t.push({ k: 'fn', v: 'sqrt' }); i++; continue; }
+        if (c === '_' || c === '{' || c === '}') {
+          // u_n, u_{n} : on avale l'indice n
+          if (c === '_') {
+            let m = s.slice(i).match(/^_\s*(\{\s*n\s*\}|n)/);
+            if (m) { i += m[0].length; continue; }
+          }
+          throw new Error('symbole');
+        }
+        let m = s.slice(i).match(/^(Ans|ans|ANS|sqrt|racine|ln|exp|e|n|u|N|U)/);
+        if (!m) throw new Error('lettre');
+        const w = m[0]; i += w.length;
+        if (/^ans$/i.test(w)) t.push({ k: 'var', v: 'Ans' });
+        else if (w === 'sqrt' || w === 'racine') t.push({ k: 'fn', v: 'sqrt' });
+        else if (w === 'ln' || w === 'exp') t.push({ k: 'fn', v: w });
+        else if (w === 'e') t.push({ k: 'num', v: Math.E, e: 1 });
+        else t.push({ k: 'var', v: w.toLowerCase() });
+        continue;
+      }
+      if ('+-*/^()%'.includes(c)) { t.push({ k: 'op', v: c }); i++; continue; }
+      throw new Error('caractère');
+    }
+    return t;
+  }
+  // AST : {k:'num',v} {k:'var',v} {k:'neg',a} {k:'bin',op,a,b} {k:'fn',f,a}
+  function parse(src, vars) {
+    const toks = tokenize(norm(src)); let p = 0;
+    const peek = () => toks[p], eat = () => toks[p++];
+    const isOp = (v) => peek() && peek().k === 'op' && peek().v === v;
+    function expr() {
+      let a = term();
+      while (isOp('+') || isOp('-')) { const op = eat().v; a = { k: 'bin', op, a, b: term() }; }
+      return a;
+    }
+    function startsFactor(t) { return t && (t.k === 'num' || t.k === 'var' || t.k === 'fn' || (t.k === 'op' && t.v === '(')); }
+    function term() {
+      let a = unary();
+      for (;;) {
+        if (isOp('*') || isOp('/')) { const op = eat().v; a = { k: 'bin', op, a, b: unary() }; }
+        else if (startsFactor(peek())) a = { k: 'bin', op: '*', a, b: power() }; // multiplication implicite
+        else break;
+      }
+      return a;
+    }
+    function unary() {
+      if (isOp('-')) { eat(); return { k: 'neg', a: unary() }; }
+      if (isOp('+')) { eat(); return unary(); }
+      return power();
+    }
+    function power() {
+      let a = postfix();
+      if (isOp('^')) { eat(); const b = unaryPow(); a = { k: 'bin', op: '^', a, b }; }
+      return a;
+    }
+    function unaryPow() { if (isOp('-')) { eat(); return { k: 'neg', a: unaryPow() }; } return power(); }
+    function postfix() {
+      let a = primary();
+      while (isOp('%')) { eat(); a = { k: 'bin', op: '/', a, b: { k: 'num', v: 100 } }; }
+      return a;
+    }
+    function primary() {
+      const t = eat();
+      if (!t) throw new Error('fin');
+      if (t.k === 'num') return { k: 'num', v: t.v };
+      if (t.k === 'var') { if (vars && !vars.includes(t.v)) throw new Error('variable'); return { k: 'var', v: t.v }; }
+      if (t.k === 'fn') {
+        let arg;
+        if (isOp('(')) { eat(); arg = expr(); if (isOp(')')) eat(); }
+        else arg = power();
+        return { k: 'fn', f: t.v, a: arg };
+      }
+      if (t.k === 'op' && t.v === '(') {
+        const a = expr();
+        if (isOp(')')) eat(); // parenthèse fermée automatiquement si oubliée en fin
+        else if (p < toks.length) throw new Error('parenthèse');
+        return a;
+      }
+      throw new Error('inattendu');
+    }
+    const ast = expr();
+    if (p < toks.length) throw new Error('reste');
+    return ast;
+  }
+  function ev(ast, env) {
+    switch (ast.k) {
+      case 'num': return ast.v;
+      case 'var': { const v = env[ast.v]; if (v === undefined) throw new Error('var'); return v; }
+      case 'neg': return -ev(ast.a, env);
+      case 'fn': { const x = ev(ast.a, env); if (ast.f === 'sqrt') return x < 0 ? NaN : Math.sqrt(x); if (ast.f === 'ln') return x <= 0 ? NaN : Math.log(x); return Math.exp(x); }
+      case 'bin': {
+        const a = ev(ast.a, env), b = ev(ast.b, env);
+        if (ast.op === '+') return a + b; if (ast.op === '-') return a - b; if (ast.op === '*') return a * b;
+        if (ast.op === '/') return b === 0 ? NaN : a / b;
+        return Math.pow(a, b);
+      }
+    }
+    return NaN;
+  }
+  function hasVar(ast, v) {
+    if (!ast) return false;
+    if (ast.k === 'var') return ast.v === v;
+    return hasVar(ast.a, v) || hasVar(ast.b, v);
+  }
+  // valeur numérique d'une saisie (pas de variable sauf Ans)
+  function num(src, env = {}) {
+    try { const a = parse(stripLhs(src), Object.keys(env)); const v = ev(a, env); return isFinite(v) ? v : NaN; } catch (e) { return NaN; }
+  }
+  // fonction d'une saisie en n (ou u)
+  function fun(src, vars = ['n']) {
+    try { const a = parse(stripLhs(src), vars); return env => ev(a, env); } catch (e) { return null; }
+  }
+  // deux fonctions de n égales sur n = 0..8 ?
+  function sameFn(f, g, vars = ['n'], pts) {
+    if (!f || !g) return false;
+    pts = pts || (vars[0] === 'u' ? [0, 1, 7, 50, 123.5, 1000, 2500, -40] : [0, 1, 2, 3, 4, 5, 7, 10, 13]);
+    for (const x of pts) {
+      const env = { [vars[0]]: x };
+      let a, b; try { a = f(env); b = g(env); } catch (e) { return false; }
+      if (!isFinite(a) || !isFinite(b)) return false;
+      if (Math.abs(a - b) > 1e-6 * Math.max(1, Math.abs(b))) return false;
+    }
+    return true;
+  }
+  function close(a, b, tol) { return Math.abs(a - b) <= tol + 1e-9 * Math.max(1, Math.abs(b)); }
+  const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+
+  return { rng, round, fr, frK, big, norm, stripLhs, parse, ev, hasVar, num, fun, sameFn, close, gcd };
+})();
+if (false) module.exports = MX;
+
+// ===== gen.js : suites, questions, diagnostics, corrections =====
+const GEN = (() => {
+  const { rng, round, fr, frK } = (typeof MX !== 'undefined') ? MX : require('./math.js');
+  const M = (typeof MX !== 'undefined') ? MX : require('./math.js');
+
+  const CLS = {
+    stmg: { nom: 'Tle STMG', ln: false, ag: false },
+    sti: { nom: 'Tle STI2D', ln: true, ag: false },
+    mc: { nom: 'Tle Maths complémentaires', ln: true, ag: true },
+  };
+  const hasAG = (cls, bonus) => cls === 'mc' || (cls === 'sti' && !!bonus);
+
+  // ---------- suites ----------
+  // S = {type:'A'|'G'|'AG', i0, u0, r, q, t, a, b, l, unit, per, name, ctx}
+  function term(S, n) {
+    if (S.type === 'A') return S.u0 + (n - S.i0) * S.r;
+    if (S.type === 'G') return S.u0 * Math.pow(S.q, n - S.i0);
+    // AG : forme explicite (i0 = 0)
+    return (S.u0 - S.l) * Math.pow(S.a, n) + S.l;
+  }
+  function sumT(S, n1, n2) { let s = 0; for (let k = n1; k <= n2; k++) s += term(S, k); return s; }
+  const K = x => frK(x);              // nombre en KaTeX
+  const KR = (x, d) => frK(round(x, d === undefined ? 6 : d)); // nombre arrondi
+  const qK = S => frK(S.q);
+  const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
+
+  // écriture explicite en KaTeX
+  function explK(S) {
+    if (S.type === 'A') {
+      const r = S.r, sgn = r < 0 ? '-' : '+', ar = K(Math.abs(r));
+      if (S.i0 === 0) return `${K(S.u0)} ${sgn} ${ar}n`;
+      return `${K(S.u0)} ${sgn} ${ar}(n-1)`;
+    }
+    if (S.type === 'G') return S.i0 === 0 ? `${K(S.u0)} \\times ${qK(S)}^{n}` : `${K(S.u0)} \\times ${qK(S)}^{n-1}`;
+    const c = round(S.u0 - S.l, 6);
+    return `${c < 0 ? '-' : ''}${K(Math.abs(c))} \\times ${K(S.a)}^{n} + ${K(S.l)}`;
+  }
+  function recK(S) {
+    if (S.type === 'A') return `u_{n+1} = u_n ${S.r < 0 ? '-' : '+'} ${K(Math.abs(S.r))}`;
+    if (S.type === 'G') return `u_{n+1} = ${qK(S)}\\,u_n`;
+    return `u_{n+1} = ${K(S.a)}\\,u_n + ${K(S.b)}`;
+  }
+
+  // ---------- tirage des paramètres ----------
+  function mkA(R, L, o = {}) {
+    let u0, r;
+    if (L === 1) { u0 = R.int(5, 20) * 10; r = R.pick([5, 10, 15, 20, 25]); }
+    else if (L === 2) { u0 = R.int(20, 400); r = R.int(3, 45); }
+    else { u0 = R.int(100, 900); r = R.pick([2.5, 7.5, 12.5, 4, 17, 23, 35, 1.5, 6.5]); }
+    if (o.dec) { r = -r; u0 = Math.max(u0, Math.abs(r) * 40); }
+    const i0 = (L === 1 || o.i0 === 0) ? 0 : (o.i0 === 1 ? 1 : R.pick([0, 1]));
+    return { type: 'A', i0, u0, r };
+  }
+  function mkG(R, L, o = {}) {
+    let u0, t, dec = !!o.dec;
+    if (L === 1) { u0 = R.pick([100, 200, 400, 500, 1000]); t = dec ? R.pick([10, 20, 50]) : R.pick([10, 20, 50, 100]); }
+    else if (L === 2) { u0 = R.int(10, 200) * 10; t = dec ? R.int(1, 6) * 5 : R.int(1, 8) * 5; }
+    else { u0 = R.int(150, 5000); t = dec ? R.pick([1.5, 2.5, 3.5, 4.5, 6, 7.5, 12]) : R.pick([1.5, 2.5, 3, 3.5, 4, 4.5, 6, 7.5, 8, 12]); }
+    const q = round(dec ? 1 - t / 100 : 1 + t / 100, 6);
+    const i0 = (L === 1 || o.i0 === 0) ? 0 : (o.i0 === 1 ? 1 : R.pick([0, 1]));
+    return { type: 'G', i0, u0, t, q, dec };
+  }
+  function mkAG(R, L, o = {}) {
+    let t, l, b, u0;
+    if (L === 1) { t = R.pick([10, 20, 50]); l = R.pick([500, 1000, 1500, 2000]); }
+    else if (L === 2) { t = R.pick([5, 10, 15, 20, 25]); l = R.int(4, 40) * 100; }
+    else { t = R.pick([4, 6, 8, 12, 15, 2.5, 7.5]); l = R.int(8, 120) * 50; }
+    b = round(l * t / 100, 4);
+    const a = round(1 - t / 100, 6);
+    const below = o.below !== undefined ? o.below : R.chance(0.6);
+    if (below) u0 = L === 1 ? R.pick([0, 100, 200]) : Math.round(l * R.pick([0, 0.1, 0.2, 0.3, 0.4]) / 10) * 10;
+    else u0 = Math.round(l * R.pick([1.5, 2, 2.5, 3]) / 10) * 10;
+    if (u0 === l) u0 += 100;
+    return { type: 'AG', i0: 0, u0, t, a, b, l };
+  }
+
+  // ---------- contextes (ères et bâtiments) ----------
+  // chaque bâtiment : nom, objet produit, unité de temps, et le type de suite
+  const ERAS = [
+    { id: 1, nom: 'Le Fournil', lieu: 'Terre · petit matin', hote: 'odette' },
+    { id: 2, nom: 'La Rumeur sucrée', lieu: 'Terre · centre-ville', hote: 'ines' },
+    { id: 3, nom: 'Le Port spatial', lieu: 'Terre · crépuscule', hote: 'remi' },
+    { id: 4, nom: 'La Base lunaire', lieu: 'Lune', hote: 'nour' },
+    { id: 5, nom: 'La Colonie de l’anneau', lieu: 'Anneau de Saturne', hote: 'tomas' },
+    { id: 6, nom: 'Le Festival des Comètes', lieu: 'Grande finale', hote: 'yuna' },
+  ];
+  const BAT = {
+    four: { nom: 'Four à brioches', obj: 'brioches', per: 'jour', ico: 'four' },
+    etal: { nom: 'Étal du marché', obj: 'croissants', per: 'jour', ico: 'etal' },
+    franchise: { nom: 'Franchise du centre', obj: 'clients', per: 'jour', ico: 'kiosque' },
+    levain: { nom: 'Atelier du levain', obj: 'kilos de pâte', per: 'jour', ico: 'atelier' },
+    navette: { nom: 'Navette cargo', obj: 'caisses de gâteaux', per: 'jour', ico: 'navette' },
+    entrepot: { nom: 'Entrepôt du port', obj: 'caisses', per: 'jour', ico: 'entrepot' },
+    reserve: { nom: 'Réserve lunaire', obj: 'macarons', per: 'jour', ico: 'dome' },
+    serre: { nom: 'Serre lunaire', obj: 'fraises', per: 'jour', ico: 'serre' },
+    colonie: { nom: 'Colonie de l’anneau', obj: 'habitants', per: 'mois', ico: 'colonie' },
+    sirop: { nom: 'Réservoir de sirop', obj: 'litres de sirop', per: 'jour', ico: 'reservoir' },
+    chapiteau: { nom: 'Grand chapiteau', obj: 'visiteurs', per: 'jour', ico: 'chapiteau' },
+    fusee: { nom: 'Fusée-gâteau', obj: 'parts de gâteau', per: 'jour', ico: 'fusee' },
+  };
+
+  // description d'une suite dans son contexte (HTML + KaTeX)
+  function desc(S) {
+    const B = S.bat, per = B.per, d0 = S.i0 === 0 ? `le ${per} 0 (ouverture)` : `le ${per} 1`;
+    const art = per === 'mois' ? 'chaque mois' : per === 'semaine' ? 'chaque semaine' : 'chaque jour';
+    const veille = per === 'mois' ? 'le mois précédent' : 'la veille';
+    let s;
+    if (S.type === 'A') {
+      s = `${cap(d0)}, ${B.verbe || 'on compte'} $${K(S.u0)}$ ${B.obj}. Ensuite, ${art}, on en compte $${K(Math.abs(S.r))}$ de ${S.r < 0 ? 'moins' : 'plus'} que ${veille}.`;
+    } else if (S.type === 'G') {
+      const evo = S.showQ ? `le nombre est multiplié par $${qK(S)}$` : (S.dec ? `le nombre diminue de $${K(S.t)}\\,\\%$` : (S.t === 100 ? 'le nombre double' : `le nombre augmente de $${K(S.t)}\\,\\%$`));
+      s = `${cap(d0)}, ${B.verbe || 'on compte'} $${K(S.u0)}$ ${B.obj}. Ensuite, ${art}, ${evo}.`;
+    } else {
+      s = `${cap(`le ${per} 0`)}, on compte $${K(S.u0)}$ ${B.obj}. ${cap(art)}, ${B.agTxt ? B.agTxt(S) : `$${K(S.t)}\\,\\%$ disparaissent puis $${K(S.b)}$ s'ajoutent`}.`;
+    }
+    return s + ` On note $u_n$ le nombre ${de(B.obj)} le ${per} $n$.`;
+  }
+  function de(o) { return /^[aeiouyhéèê]/i.test(o) ? 'd’' + o : 'de ' + o; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  const AGTXT = {
+    reserve: S => `Gloutonne aspire $${K(S.t)}\\,\\%$ du stock pendant la nuit, puis la navette en livre $${K(S.b)}$ au matin`,
+    serre: S => `$${K(S.t)}\\,\\%$ des fraises sont cueillies, puis $${K(S.b)}$ nouvelles fraises mûrissent`,
+    colonie: S => `$${K(S.t)}\\,\\%$ des habitants repartent vers la Terre, puis $${K(S.b)}$ nouveaux colons arrivent`,
+    sirop: S => `Gloutonne aspire $${K(S.t)}\\,\\%$ du sirop, puis les pompes en ajoutent $${K(S.b)}$ litres`,
+    chapiteau: S => `$${K(S.t)}\\,\\%$ des spectateurs de la veille ne reviennent pas, puis $${K(S.b)}$ nouveaux visiteurs arrivent`,
+    fusee: S => `$${K(S.t)}\\,\\%$ des parts sont mangées, puis le four en cuit $${K(S.b)}$ nouvelles`,
+  };
+
+  function mkSuite(R, L, batKey, type, o = {}) {
+    let S = type === 'A' ? mkA(R, L, o) : type === 'G' ? mkG(R, L, o) : mkAG(R, L, o);
+    S.bat = Object.assign({}, BAT[batKey], { key: batKey, agTxt: AGTXT[batKey] });
+    if (type === 'G' && (L === 1 && S.t !== 100 && R.chance(0.3))) S.showQ = true;
+    return S;
+  }
+
+  // ---------- rappels d'Odette ----------
+  const RAP = {
+    A: 'Suite arithmétique de raison $r$ : $u_{n+1} = u_n + r$, donc $u_n = u_0 + nr$ (ou $u_n = u_1 + (n-1)r$ si l’on part de $u_1$).',
+    G: 'Suite géométrique de raison $q$ : $u_{n+1} = q\\,u_n$, donc $u_n = u_0 \\times q^n$ (ou $u_1 \\times q^{n-1}$). Une hausse de $t\\,\\%$ donne $q = 1 + \\frac{t}{100}$ ; une baisse de $t\\,\\%$ donne $q = 1 - \\frac{t}{100}$.',
+    sommeA: 'Somme de termes consécutifs d’une suite arithmétique : $\\text{nombre de termes} \\times \\dfrac{\\text{premier} + \\text{dernier}}{2}$. Du rang $p$ au rang $n$, il y a $n - p + 1$ termes.',
+    sommeG: 'Somme de termes consécutifs d’une suite géométrique ($q \\neq 1$) : $\\text{premier terme} \\times \\dfrac{1 - q^{\\text{nombre de termes}}}{1 - q}$. Du rang $p$ au rang $n$, il y a $n - p + 1$ termes.',
+    var: 'Arithmétique : croissante si $r > 0$, décroissante si $r < 0$. Géométrique à termes positifs : croissante si $q > 1$, décroissante si $0 < q < 1$.',
+    seuil: 'Pour un seuil, on cherche le plus petit $n$ qui convient : calcule les termes un à un (onglet Table de la calculatrice) et repère le premier rang où la condition est vraie.',
+    seuilLn: 'Pour un seuil avec une suite géométrique : $u_0 q^n > S \\iff q^n > \\frac{S}{u_0} \\iff n \\ln q > \\ln \\frac{S}{u_0}$. Attention : si $0 < q < 1$, $\\ln q < 0$ et l’inégalité change de sens. Tu peux aussi utiliser la Table.',
+    lim: 'Limite de $q^n$ : si $q > 1$, $q^n \\to +\\infty$ ; si $0 < q < 1$, $q^n \\to 0$.',
+    nat: 'On ajoute toujours le même nombre : arithmétique. On multiplie toujours par le même nombre (même pourcentage) : géométrique. On multiplie puis on ajoute : arithmético-géométrique, $u_{n+1} = a\\,u_n + b$.',
+    natTab: 'Différences $u_{n+1} - u_n$ toutes égales : arithmétique. Quotients $\\frac{u_{n+1}}{u_n}$ tous égaux : géométrique.',
+    AG: 'Suite arithmético-géométrique $u_{n+1} = a\\,u_n + b$ : le point fixe $\\ell$ vérifie $\\ell = a\\ell + b$, donc $\\ell = \\dfrac{b}{1-a}$. La suite $v_n = u_n - \\ell$ est géométrique de raison $a$, d’où $u_n = (u_0 - \\ell)\\,a^n + \\ell$.',
+    agLim: 'Si $0 < a < 1$, $a^n \\to 0$, donc $u_n = (u_0-\\ell)a^n + \\ell \\to \\ell$.',
+    agVar: 'Avec $u_n = (u_0-\\ell)a^n + \\ell$ et $0 < a < 1$ : si $u_0 < \\ell$, $(u_0 - \\ell)a^n$ est négatif et se rapproche de 0, la suite est croissante ; si $u_0 > \\ell$, elle est décroissante.',
+    compare: 'Pour comparer deux offres, calcule les termes des deux suites jour après jour (Table de la calculatrice, deux colonnes) et repère le premier jour où l’une dépasse l’autre.',
+  };
+
+  // ---------- fabrique de questions ----------
+  // q = {key, kind:'num'|'int'|'expr'|'qcm', prompt, ans, opts, tol, round, traps[], hint, rappel, corr, calc, table, t, chart, ff}
+  function roundInfo(v, S) {
+    if (isInt(v)) return { d: 0, txt: '' };
+    const money = S && S.bat && S.bat.money;
+    return money ? { d: 2, txt: ' Arrondis au centime.' } : { d: 0, txt: ' Arrondis à l’unité.' };
+  }
+  function trapsNum(list) { return list.filter(t => isFinite(t.v)); }
+
+  // --- nature (texte) ---
+  function qNat(S, ctx) {
+    const ag = ctx.ag;
+    const opts = [
+      { t: 'arithmétique', ok: S.type === 'A', msg: 'Ici, on ne rajoute pas toujours la même quantité.' },
+      { t: 'géométrique', ok: S.type === 'G', msg: S.type === 'A' ? 'On ajoute la même quantité chaque fois : on ne multiplie pas.' : 'Il y a une multiplication, mais aussi un ajout constant.' },
+    ];
+    if (ag) opts.push({ t: 'arithmético-géométrique', ok: S.type === 'AG', msg: 'Il n’y a qu’une seule opération chaque fois, pas « multiplier puis ajouter ».' });
+    opts.push({ t: 'ni arithmétique, ni géométrique', ok: false, msg: 'Relis : chaque terme se déduit du précédent par une règle fixe.' });
+    const typeName = { A: 'arithmétique', G: 'géométrique', AG: 'arithmético-géométrique' }[S.type];
+    return {
+      key: 'nat', kind: 'qcm', S,
+      prompt: `${desc(S)}<br><b>Quelle est la nature de la suite $(u_n)$ ?</b>`,
+      opts: opts.map(o => ({ t: o.t, msg: o.msg })), ans: opts.findIndex(o => o.ok),
+      hint: 'Regarde l’opération qui fait passer d’un terme au suivant : ajouter ? multiplier ? les deux ?',
+      rappel: RAP.nat,
+      corr: `D’un ${S.bat.per} au suivant : $${recK(S)}$.<br>La suite est donc <b>${typeName}</b>${S.type === 'A' ? ` de raison $r = ${K(S.r)}$` : S.type === 'G' ? ` de raison $q = ${qK(S)}$` : ` avec $a = ${K(S.a)}$ et $b = ${K(S.b)}$`}.`,
+      t: 40, chart: { S, upto: 8 },
+    };
+  }
+
+  // --- nature (tableau de valeurs) ---
+  function qNatTab(R, L, ctx) {
+    const kind = R.pick(['A', 'G', 'X']);
+    let vals = [], r, q, S;
+    const n0 = 0;
+    if (kind === 'A') { const u0 = R.int(4, 30) * 10; r = L === 1 ? R.pick([5, 10, 20, 25]) : R.int(3, 40) * (R.chance(0.25) ? -1 : 1); for (let k = 0; k < 5; k++) vals.push(u0 + k * r); }
+    else if (kind === 'G') { const u0 = R.pick([100, 200, 400, 500, 800, 1000, 1600]); q = L === 1 ? R.pick([2, 1.5, 0.5]) : R.pick([1.5, 1.2, 0.8, 0.5, 1.1, 2, 0.9]); for (let k = 0; k < 5; k++) vals.push(round(u0 * Math.pow(q, k), 4)); }
+    else { const u0 = R.int(2, 20) * 10, c = R.int(2, 6) * 5; for (let k = 0; k < 5; k++) vals.push(u0 + c * k * k); }
+    const tab = `<table class="tv"><tr><th>$n$</th>${vals.map((_, k) => `<td>$${k + n0}$</td>`).join('')}</tr><tr><th>$u_n$</th>${vals.map(v => `<td>$${K(v)}$</td>`).join('')}</tr></table>`;
+    const diffs = vals.slice(1).map((v, k) => round(v - vals[k], 6));
+    const quots = vals.slice(1).map((v, k) => round(v / vals[k], 6));
+    // options
+    const opts = [];
+    const rWrong = diffs[0];
+    if (kind === 'A') {
+      opts.push({ t: `arithmétique de raison $${K(r)}$`, ok: true });
+      opts.push({ t: `géométrique de raison $${K(quots[0])}$`, msg: `Calcule tous les quotients : ils ne sont pas égaux (${quots.slice(0, 3).map(x => '$' + KR(x, 3) + '$').join(', ')}…).` });
+      opts.push({ t: `arithmétique de raison $${K(vals[0])}$`, msg: 'La raison est la différence entre deux termes consécutifs, pas le premier terme.' });
+    } else if (kind === 'G') {
+      opts.push({ t: `géométrique de raison $${K(q)}$`, ok: true });
+      opts.push({ t: `arithmétique de raison $${K(rWrong)}$`, msg: `Les différences ne sont pas toutes égales (${diffs.slice(0, 3).map(x => '$' + K(x) + '$').join(', ')}…).` });
+      opts.push({ t: `géométrique de raison $${K(round(1 / q, 4))}$`, msg: 'La raison est $\\frac{u_{n+1}}{u_n}$ : le terme suivant divisé par le précédent, pas l’inverse.' });
+    } else {
+      opts.push({ t: `arithmétique de raison $${K(rWrong)}$`, msg: `Les différences changent : ${diffs.map(x => '$' + K(x) + '$').join(', ')}.` });
+      opts.push({ t: `géométrique de raison $${KR(quots[0], 3)}$`, msg: 'Les quotients ne sont pas égaux.' });
+    }
+    opts.push({ t: 'ni arithmétique, ni géométrique', ok: kind === 'X', msg: kind === 'A' ? 'Les différences sont toutes égales.' : 'Les quotients sont tous égaux.' });
+    const sh = R.shuffle(opts);
+    return {
+      key: 'natTab', kind: 'qcm',
+      prompt: `Rémi Croissance te montre les ventes d’une de ses boutiques :${tab}<b>Quelle est la nature de la suite $(u_n)$ ?</b>`,
+      opts: sh.map(o => ({ t: o.t, msg: o.msg || '' })), ans: sh.findIndex(o => o.ok),
+      hint: 'Calcule les différences $u_{n+1} - u_n$, puis les quotients $\\frac{u_{n+1}}{u_n}$.',
+      rappel: RAP.natTab,
+      corr: `Différences : ${diffs.map(x => '$' + K(x) + '$').join(' ; ')}.<br>Quotients : ${quots.map(x => '$' + KR(x, 4) + '$').join(' ; ')}.<br>` +
+        (kind === 'A' ? `Les différences sont égales : suite <b>arithmétique de raison $${K(r)}$</b>.` : kind === 'G' ? `Les quotients sont égaux : suite <b>géométrique de raison $${K(q)}$</b>.` : 'Ni les différences ni les quotients ne sont constants : la suite n’est <b>ni arithmétique, ni géométrique</b>.'),
+      t: 55, calc: true,
+    };
+  }
+
+  // --- raison ---
+  function qRaison(S) {
+    let ans, traps = [], corr;
+    if (S.type === 'A') {
+      ans = S.r;
+      traps.push({ v: -S.r, msg: S.r < 0 ? 'Le nombre diminue : la raison est négative.' : 'Le nombre augmente : la raison est positive.' });
+      traps.push({ v: S.u0, msg: 'Ça, c’est le premier terme, pas la raison.' });
+      corr = `Chaque ${S.bat.per}, on ${S.r < 0 ? 'retire' : 'ajoute'} $${K(Math.abs(S.r))}$ : $${recK(S)}$.<br>La raison est $r = ${K(S.r)}$.`;
+    } else {
+      ans = S.q;
+      if (!S.showQ) {
+        traps.push({ v: S.t, msg: `Une ${S.dec ? 'baisse' : 'hausse'} de $${K(S.t)}\\,\\%$ ne veut pas dire « multiplier par $${K(S.t)}$ ».`, k: 'taux' });
+        traps.push({ v: S.t / 100, msg: `$${K(S.t / 100)}$, c’est le taux. Il faut ${S.dec ? 'le retirer à 1' : 'ajouter 1'} : on garde ${S.dec ? 'ce qui reste' : 'l’ancien nombre plus la hausse'}.`, k: 'taux' });
+        traps.push({ v: S.dec ? 1 + S.t / 100 : 1 - S.t / 100, msg: S.dec ? 'C’est une baisse : $q = 1 - \\frac{t}{100}$.' : 'C’est une hausse : $q = 1 + \\frac{t}{100}$.', k: 'signe' });
+        traps.push({ v: 100 + (S.dec ? -S.t : S.t), msg: 'Presque ! Mais en écriture décimale : divise par 100.' });
+      }
+      corr = S.showQ ? `Chaque ${S.bat.per}, on multiplie par $${qK(S)}$ : $q = ${qK(S)}$.` :
+        `${S.dec ? 'Baisser' : 'Augmenter'} de $${K(S.t)}\\,\\%$, c’est multiplier par $1 ${S.dec ? '-' : '+'} \\frac{${K(S.t)}}{100} = ${qK(S)}$.<br>La suite est géométrique de raison $q = ${qK(S)}$.`;
+    }
+    return {
+      key: 'raison', kind: 'num', S, ans, tol: 1e-9, near: S.type === 'G' ? 0.006 : 0, presqueMsg: 'Presque ! Ne l’arrondis pas : $q = 1 \\pm \\frac{t}{100}$ exactement.', traps,
+      prompt: `${desc(S)}<br><b>Quelle est la raison de la suite $(u_n)$ ?</b>${S.type === 'G' ? ' <span class="pt">(nombre décimal)</span>' : ''}`,
+      hint: S.type === 'A' ? 'Que fait-on au nombre d’un jour à l’autre ? On ajoute ou on retire combien ?' : 'Une hausse de $t\\,\\%$ revient à multiplier par $1 + \\frac{t}{100}$.',
+      rappel: S.type === 'A' ? RAP.A : RAP.G, corr, t: 45, chart: { S, upto: 8 },
+    };
+  }
+
+  // --- terme u_N ---
+  function pickN(R, L, S, lo, hi) {
+    if (S.type === 'G' && S.dec) hi = Math.min(hi, 15);
+    let N = R.int(lo, hi);
+    if (S.type === 'A' && S.r < 0) { while (N > 1 && term(S, N) < 0) N--; }
+    while (N > S.i0 + 2 && Math.abs(term(S, N)) < 20) N--;
+    return Math.max(N, S.i0 + 2);
+  }
+  function qTerme(R, L, S, o = {}) {
+    const N = o.N || pickN(R, L, S, L === 1 ? 5 : 8, L === 1 ? 10 : L === 2 ? 20 : 40);
+    const v = term(S, N); const ri = roundInfo(v, S);
+    const traps = [];
+    const per = S.bat.per;
+    if (S.type === 'A') {
+      traps.push({ v: S.u0 + (N - S.i0 + 1) * S.r, msg: `Décalage d’indice : ${S.i0 === 0 ? `de $u_0$ à $u_{${N}}$ il y a ${N} pas, pas ${N + 1}` : `de $u_1$ à $u_{${N}}$ il y a ${N - 1} pas`}.`, k: 'indice' });
+      traps.push({ v: S.u0 + (N - S.i0 - 1) * S.r, msg: `Décalage d’indice : compte bien le nombre de ${per}s entre le premier terme et $u_{${N}}$.`, k: 'indice' });
+      traps.push({ v: S.u0 * Math.pow(Math.abs(S.r), N - S.i0), msg: 'La suite est arithmétique : on ajoute la raison, on ne multiplie pas.', k: 'confusion' });
+    } else if (S.type === 'G') {
+      traps.push({ v: S.u0 * Math.pow(S.q, N - S.i0 + 1), msg: 'Décalage d’indice : vérifie l’exposant de $q$.', k: 'indice' });
+      traps.push({ v: S.u0 * Math.pow(S.q, N - S.i0 - 1), msg: 'Décalage d’indice : vérifie l’exposant de $q$.', k: 'indice' });
+      traps.push({ v: S.u0 + (N - S.i0) * (S.u0 * (S.q - 1)), msg: 'La suite est géométrique : on multiplie par $q$ à chaque fois, la hausse n’est pas la même chaque jour.', k: 'confusion' });
+      if (!S.showQ) traps.push({ v: S.u0 * Math.pow(S.t / 100, N - S.i0), msg: 'La raison est $q = 1 ' + (S.dec ? '-' : '+') + ' \\frac{t}{100}$, pas $\\frac{t}{100}$.', k: 'taux' });
+    } else {
+      // AG : seulement u_2 / u_3 (voir qAgTerme)
+    }
+    const nb = N - S.i0;
+    const corr = S.type === 'A'
+      ? `$u_{${N}} = u_{${S.i0}} ${S.r < 0 ? '-' : '+'} ${nb} \\times ${K(Math.abs(S.r))} = ${K(S.u0)} ${S.r < 0 ? '-' : '+'} ${K(Math.abs(nb * S.r))} = ${K(v)}$.`
+      : `$u_{${N}} = u_{${S.i0}} \\times q^{${nb}} = ${K(S.u0)} \\times ${qK(S)}^{${nb}} \\approx ${KR(v, 4)}$${ri.txt ? `, soit environ $${KR(v, ri.d)}$` : ''}.`;
+    return {
+      key: 'terme', kind: 'num', S, ans: v, tol: ri.txt ? (ri.d === 2 ? 0.005 : 0.5) : 1e-6, near: ri.txt ? (ri.d === 2 ? 0.02 : 1.5) : 0, traps: trapsNum(traps),
+      prompt: `${desc(S)}<br><b>Combien y aura-t-il ${de(S.bat.obj)} le ${per} ${N}, c’est-à-dire $u_{${N}}$ ?</b>${ri.txt}`,
+      hint: S.type === 'A' ? `Entre $u_{${S.i0}}$ et $u_{${N}}$, on ajoute la raison ${nb} fois.` : `Entre $u_{${S.i0}}$ et $u_{${N}}$, on multiplie ${nb} fois par $q$.`,
+      rappel: S.type === 'A' ? RAP.A : RAP.G, corr, t: 60, calc: S.type !== 'A',
+      table: S.type === 'G' ? `${tblG(S)}` : null,
+      chart: { S, upto: Math.min(N, 40), mark: N }, ff: { S, to: N, v, lab: `${cap(per)} ${N}` },
+    };
+  }
+  const tblG = S => `${String(S.u0)}*${String(S.q)}^(n${S.i0 ? '-1' : ''})`;
+  const tblA = S => `${String(S.u0)}${S.r < 0 ? '-' : '+'}${String(Math.abs(S.r))}*(n${S.i0 ? '-1' : ''})`;
+
+  // --- forme explicite ---
+  function qExpl(S) {
+    const f = env => term(S, env.n);
+    const traps = [];
+    const c = (g, msg, k) => traps.push({ f: g, msg, k });
+    if (S.type === 'A') {
+      c(e => S.u0 + (e.n - (1 - S.i0)) * S.r, S.i0 === 0 ? 'Le premier terme est $u_0$ : $u_n = u_0 + nr$ (sans « $n - 1$ »).' : 'Le premier terme est $u_1$ : $u_n = u_1 + (n-1)r$.', 'indice');
+      c(e => S.u0 * Math.pow(Math.abs(S.r), e.n - S.i0), 'Suite arithmétique : on ajoute $nr$, on ne met pas de puissance.', 'confusion');
+      c(e => S.u0 + e.n, 'Il manque la raison devant $n$.');
+      c(e => S.r + S.u0 * (e.n - S.i0), 'Tu as inversé le premier terme et la raison.');
+    } else {
+      c(e => S.u0 * Math.pow(S.q, e.n - (1 - S.i0)), S.i0 === 0 ? 'Le premier terme est $u_0$ : l’exposant est $n$.' : 'Le premier terme est $u_1$ : l’exposant est $n - 1$.', 'indice');
+      c(e => S.u0 + (e.n - S.i0) * S.q, 'Suite géométrique : $q$ est en exposant, pas multiplié par $n$.', 'confusion');
+      if (!S.showQ) {
+        c(e => S.u0 * Math.pow(S.t, e.n - S.i0), 'La raison est $q = 1 ' + (S.dec ? '-' : '+') + ' \\frac{t}{100}$, pas $t$.', 'taux');
+        c(e => S.u0 * Math.pow(S.t / 100, e.n - S.i0), 'La raison est $q = 1 ' + (S.dec ? '-' : '+') + ' \\frac{t}{100}$.', 'taux');
+        c(e => S.u0 * Math.pow(S.dec ? 1 + S.t / 100 : 1 - S.t / 100, e.n - S.i0), S.dec ? 'C’est une baisse : $q < 1$.' : 'C’est une hausse : $q > 1$.', 'signe');
+      }
+      c(e => Math.pow(S.u0 * S.q, e.n - S.i0), 'Seul $q$ est à la puissance $n$, pas le produit $u_0 q$.');
+    }
+    return {
+      key: 'expl', kind: 'expr', vars: ['n'], S, ans: f, traps,
+      prompt: `${desc(S)}<br><b>Exprime $u_n$ en fonction de $n$.</b> <span class="pt">(ex. : ${S.type === 'A' ? '<code>200 + 15n</code>' : '<code>500*1,2^n</code>'})</span>`,
+      hint: S.type === 'A' ? `Premier terme $u_{${S.i0}}$, raison $r$ : combien de fois ajoute-t-on $r$ pour arriver à $u_n$ ?` : `Premier terme $u_{${S.i0}}$, raison $q$ : combien de fois multiplie-t-on par $q$ pour arriver à $u_n$ ?`,
+      rappel: S.type === 'A' ? RAP.A : RAP.G,
+      corr: `${S.type === 'A' ? 'Suite arithmétique' : 'Suite géométrique'} de premier terme $u_{${S.i0}} = ${K(S.u0)}$ et de raison $${S.type === 'A' ? 'r = ' + K(S.r) : 'q = ' + qK(S)}$ :<br>$u_n = ${explK(S)}$.`,
+      t: 75, chart: { S, upto: 8 },
+    };
+  }
+
+  // --- sens de variation ---
+  function qVar(S) {
+    let ans;
+    if (S.type === 'A') ans = S.r > 0 ? 0 : 1;
+    else if (S.type === 'G') ans = S.q > 1 ? 0 : 1;
+    else ans = S.u0 < S.l ? 0 : 1;
+    const opts = [
+      { t: 'croissante', msg: S.type === 'A' ? 'La raison est négative : on retire chaque fois.' : S.type === 'G' ? 'Avec $0 < q < 1$, chaque terme est plus petit que le précédent.' : 'Le stock de départ est au-dessus du point fixe : il redescend vers lui.' },
+      { t: 'décroissante', msg: S.type === 'A' ? 'La raison est positive : on ajoute chaque fois.' : S.type === 'G' ? 'Avec $q > 1$ et des termes positifs, chaque terme est plus grand que le précédent.' : 'Le départ est sous le point fixe : la suite monte vers lui.' },
+      { t: 'constante', msg: 'Les termes changent d’un rang à l’autre.' },
+      { t: 'ni croissante, ni décroissante', msg: 'Elle évolue toujours dans le même sens ici.' },
+    ];
+    let corr;
+    if (S.type === 'A') corr = `La raison $r = ${K(S.r)}$ est ${S.r > 0 ? 'positive' : 'négative'} : la suite est <b>${S.r > 0 ? 'croissante' : 'décroissante'}</b>.`;
+    else if (S.type === 'G') corr = `Les termes sont positifs et $q = ${qK(S)}$ ${S.q > 1 ? '$> 1$' : 'est entre 0 et 1'} : la suite est <b>${S.q > 1 ? 'croissante' : 'décroissante'}</b>.`;
+    else corr = `$\\ell = ${K(S.l)}$ et $u_0 = ${K(S.u0)}$ ${S.u0 < S.l ? '$< \\ell$' : '$> \\ell$'}. Avec $u_n = (u_0-\\ell)a^n + \\ell$ et $0 < a < 1$, le terme $(u_0 - \\ell)a^n$ ${S.u0 < S.l ? 'est négatif et augmente vers 0' : 'est positif et diminue vers 0'} : la suite est <b>${S.u0 < S.l ? 'croissante' : 'décroissante'}</b>.`;
+    return {
+      key: S.type === 'AG' ? 'agVar' : 'var', kind: 'qcm', S, opts, ans,
+      prompt: `${desc(S)}${S.type === 'AG' ? `<br>Le point fixe vaut $\\ell = ${K(S.l)}$.` : ''}<br><b>Quel est le sens de variation de la suite $(u_n)$ ?</b>`,
+      hint: S.type === 'AG' ? 'Compare $u_0$ et $\\ell$.' : S.type === 'A' ? 'Regarde le signe de la raison.' : 'Compare la raison $q$ à 1.',
+      rappel: S.type === 'AG' ? RAP.agVar : RAP.var, corr, t: 40, chart: { S, upto: 12 },
+    };
+  }
+
+  // --- somme ---
+  function qSomme(R, L, S) {
+    let p = S.i0, n;
+    if (L === 1) n = p + R.int(4, 6); else if (L === 2) n = p + R.int(7, 15); else { n = p + R.int(12, 30); if (R.chance(0.5)) p = S.i0 + R.int(2, 5); }
+    if (S.type === 'A' && S.r < 0) { while (term(S, n) < 0) n--; }
+    const cnt = n - p + 1, first = term(S, p), last = term(S, n);
+    const v = sumT(S, p, n), ri = roundInfo(v, S);
+    const traps = [];
+    if (S.type === 'A') {
+      traps.push({ v: (cnt - 1) * (first + last) / 2, msg: `Compte les termes : du rang ${p} au rang ${n}, il y en a $${n} - ${p} + 1 = ${cnt}$.`, k: 'nbTermes' });
+      traps.push({ v: (cnt + 1) * (first + last) / 2, msg: `Compte les termes : du rang ${p} au rang ${n}, il y en a ${cnt}.`, k: 'nbTermes' });
+      traps.push({ v: sumT(S, p, n - 1), msg: `Il manque le dernier ${S.bat.per} : compte les termes de ${p} à ${n} inclus.`, k: 'nbTermes' });
+      traps.push({ v: sumT(S, p, n + 1), msg: `Un ${S.bat.per} de trop : de ${p} à ${n} inclus.`, k: 'nbTermes' });
+      traps.push({ v: last, msg: 'Ça, c’est la production du dernier jour seulement. On veut le total cumulé.' });
+    } else {
+      traps.push({ v: first * (1 - Math.pow(S.q, cnt - 1)) / (1 - S.q), msg: `Nombre de termes : du rang ${p} au rang ${n}, il y en a ${cnt}, donc l’exposant est ${cnt}.`, k: 'nbTermes' });
+      traps.push({ v: first * (1 - Math.pow(S.q, cnt + 1)) / (1 - S.q), msg: `Nombre de termes : ${cnt}, pas ${cnt + 1}.`, k: 'nbTermes' });
+      traps.push({ v: last, msg: 'Ça, c’est la production du dernier jour. On veut le total cumulé.' });
+      traps.push({ v: cnt * (first + last) / 2, msg: 'Cette formule (moyenne × nombre de termes) ne marche que pour une suite arithmétique.', k: 'confusion' });
+    }
+    const per = S.bat.per;
+    const corr = S.type === 'A'
+      ? `Du ${per} ${p} au ${per} ${n}, il y a $${n} - ${p} + 1 = ${cnt}$ termes.<br>$u_{${p}} = ${K(first)}$ et $u_{${n}} = ${K(last)}$.<br>Total $= ${cnt} \\times \\dfrac{${K(first)} + ${K(last)}}{2} = ${K(v)}$.`
+      : `Du ${per} ${p} au ${per} ${n}, il y a $${cnt}$ termes, le premier est $u_{${p}} ${isInt(first) ? '=' : '\\approx'} ${KR(first, 3)}$.<br>Total $= u_{${p}} \\times \\dfrac{1 - ${qK(S)}^{${cnt}}}{1 - ${qK(S)}} \\approx ${KR(v, 3)}$${ri.txt ? `, soit environ $${KR(v, ri.d)}$` : ''}.`;
+    return {
+      key: 'somme', kind: 'num', S, ans: v, tol: ri.txt ? (ri.d === 2 ? 0.005 : 0.5) : 1e-6, near: ri.txt ? 1.5 : 0, traps: trapsNum(traps),
+      prompt: `${desc(S)}<br><b>Combien ${de(S.bat.obj)} au total, cumulés du ${per} ${p} au ${per} ${n} inclus ?</b>${ri.txt}`,
+      hint: `Commence par compter les termes : du rang ${p} au rang ${n} inclus.`,
+      rappel: S.type === 'A' ? RAP.sommeA : RAP.sommeG, corr, t: 90, calc: true,
+      table: S.type === 'G' ? tblG(S) : tblA(S),
+      chart: { S, upto: Math.min(n, 40), from: p, sum: true }, ff: { S, to: n, v, lab: `Total ${per}s ${p} à ${n}`, sum: true },
+    };
+  }
+
+  // --- seuil ---
+  function firstN(f, test, start = 0, max = 2000) { for (let n = start; n <= max; n++) if (test(f(n))) return n; return -1; }
+  function qSeuil(R, L, S, ctx) {
+    const up = S.type === 'A' ? S.r > 0 : S.type === 'G' ? S.q > 1 : S.u0 < S.l;
+    let target, n, tries = 0;
+    const lo = L === 1 ? 4 : 6, hi = L === 1 ? 12 : L === 2 ? 25 : 45;
+    do {
+      const k = R.int(lo, hi);
+      let raw = term(S, k) + (term(S, k - 1) - term(S, k)) * R.pick([0.3, 0.5, 0.7]);
+      // seuil « rond »
+      const mag = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.abs(raw))) - 1));
+      target = Math.round(raw / mag) * mag;
+      n = firstN(m => term(S, m), up ? x => x > target : x => x < target, S.i0);
+      tries++;
+    } while ((n < lo || n > hi || Math.abs(term(S, n) - target) < 1e-6 || Math.abs(term(S, n - 1) - target) < 1e-6) && tries < 60);
+    const per = S.bat.per;
+    const what = up ? `dépasse $${K(target)}$` : `passe sous $${K(target)}$`;
+    const lnTxt = ctx.ln && S.type === 'G'
+      ? `<br>Avec ln : $${K(S.u0)} \\times ${qK(S)}^{n${S.i0 ? '-1' : ''}} ${up ? '>' : '<'} ${K(target)} \\iff n${S.i0 ? '-1' : ''} ${up ? '>' : '>'} \\dfrac{\\ln(${KR(target / S.u0, 4)})}{\\ln(${qK(S)})} \\approx ${KR(Math.log(target / S.u0) / Math.log(S.q), 3)}$${S.q < 1 ? ' (sens changé car $\\ln q < 0$)' : ''}.` : '';
+    const eq = x => isInt(x) ? '=' : '\\approx';
+    const corr = `$u_{${n - 1}} ${eq(term(S, n - 1))} ${KR(term(S, n - 1), 2)} ${up ? '\\le' : '\\ge'} ${K(target)}$ et $u_{${n}} ${eq(term(S, n))} ${KR(term(S, n), 2)} ${up ? '>' : '<'} ${K(target)}$.`
+      + lnTxt + `<br>Le premier ${per} où le nombre ${what} est le <b>${per} ${n}</b>.`;
+    return {
+      key: S.type === 'AG' ? 'agSeuil' : 'seuil', kind: 'int', S, ans: n, target, up,
+      traps: [{ v: n - 1, msg: `Au ${per} ${n - 1}, le seuil n’est pas encore ${up ? 'dépassé' : 'franchi'} : vérifie $u_{${n - 1}}$.`, k: 'seuil' }, { v: n + 1, msg: `On cherche le PREMIER ${per} : regarde aussi $u_{${n}}$.`, k: 'seuil' }],
+      prompt: `${desc(S)}<br><b>À partir de quel ${per} le nombre ${de(S.bat.obj)} ${what} ?</b> <span class="pt">(donne le rang $n$)</span>`,
+      hint: 'Utilise l’onglet Table de la calculatrice : entre la formule de $u_n$ et repère le premier rang qui convient.',
+      rappel: ctx.ln && S.type === 'G' ? RAP.seuilLn : RAP.seuil, corr, t: 95, calc: true,
+      table: S.type === 'G' ? tblG(S) : S.type === 'A' ? tblA(S) : null, tableRec: S.type === 'AG' ? { u0: S.u0, f: `${S.a}*u+${S.b}` } : null,
+      chart: { S, upto: Math.min(n + 3, 50), seuil: target }, ff: { S, to: n, v: term(S, n), lab: `${cap(per)} ${n} : seuil ${up ? 'dépassé' : 'franchi'}` },
+    };
+  }
+
+  // --- comparaison de deux offres ---
+  function qCompare(R, L, ctx, money) {
+    let A, G, n, tries = 0;
+    do {
+      const a0 = L === 1 ? R.int(5, 15) * 100 : R.int(30, 200) * 10;
+      const r = L === 1 ? R.pick([50, 100, 150, 200]) : R.int(4, 30) * 5;
+      const g0 = L === 1 ? R.pick([100, 200, 300, 400, 500]) : R.int(5, 60) * 10;
+      const t = L === 1 ? R.pick([10, 20, 50]) : L === 2 ? R.int(2, 6) * 5 : R.pick([4, 6, 7.5, 8, 9, 12, 15]);
+      A = { type: 'A', i0: 0, u0: a0, r }; G = { type: 'G', i0: 0, u0: g0, t, q: round(1 + t / 100, 6) };
+      n = -1; for (let m = 0; m < 200; m++) if (term(G, m) > term(A, m)) { n = m; break; }
+      tries++;
+    } while ((n < (L === 1 ? 3 : 5) || n > (L === 1 ? 14 : 40)) && tries < 80);
+    const unit = money ? 'euros' : 'gâteaux';
+    const S = { type: 'G', i0: 0, u0: G.u0, q: G.q, t: G.t, bat: { per: 'jour', obj: unit, nom: 'Offre de Rémi' } };
+    const corr = `Offre 1 : $a_n = ${K(A.u0)} + ${K(A.r)}n$. Offre 2 : $b_n = ${K(G.u0)} \\times ${K(G.q)}^n$.<br>$a_{${n - 1}} = ${K(term(A, n - 1))}$ et $b_{${n - 1}} \\approx ${KR(term(G, n - 1), 1)}$ : l’offre 1 est encore devant.<br>$a_{${n}} = ${K(term(A, n))}$ et $b_{${n}} \\approx ${KR(term(G, n), 1)}$ : l’offre 2 passe devant le <b>jour ${n}</b>.`;
+    return {
+      key: 'compare', kind: 'int', ans: n, S, A, G,
+      traps: [{ v: n - 1, msg: `Au jour ${n - 1}, l’offre 2 n’a pas encore dépassé l’offre 1.`, k: 'seuil' }, { v: n + 1, msg: `On cherche le PREMIER jour : regarde déjà le jour ${n}.`, k: 'seuil' }],
+      prompt: `Rémi Croissance propose deux contrats de livraison (le jour 0 est le premier jour) :<br>• <b>Offre 1</b> : $${K(A.u0)}$ ${unit} le jour 0, puis $${K(A.r)}$ de plus chaque jour ;<br>• <b>Offre 2</b> : $${K(G.u0)}$ ${unit} le jour 0, puis une hausse de $${K(G.t)}\\,\\%$ chaque jour.<br><b>À partir de quel jour l’offre 2 rapporte-t-elle plus que l’offre 1 (le même jour) ?</b>`,
+      hint: 'Écris les deux formules, puis compare-les jour après jour avec la Table (deux colonnes).',
+      rappel: RAP.compare, corr, t: 100, calc: true, table: tblG(G), table2: tblA(A),
+      chart: { S: G, S2: A, upto: Math.min(n + 4, 45) }, ff: { S: G, to: n, v: term(G, n), lab: `Jour ${n} : l’offre 2 passe devant` },
+    };
+  }
+
+  // --- limite (géométrique) ---
+  function qLim(S) {
+    const up = S.q > 1;
+    const opts = [{ t: '$+\\infty$', msg: 'Avec $0 < q < 1$, $q^n$ devient de plus en plus petit.' }, { t: '$0$', msg: 'Avec $q > 1$, $q^n$ grandit sans limite.' }, { t: `$${K(S.u0)}$`, msg: 'Le premier terme ne reste pas fixe : on multiplie par $q$ à chaque fois.' }, { t: 'pas de limite', msg: 'Les termes évoluent toujours dans le même sens : il y a une limite (finie ou infinie).' }];
+    return {
+      key: 'lim', kind: 'qcm', S, opts, ans: up ? 0 : 1,
+      prompt: `${desc(S)}<br>On a $u_n = ${explK(S)}$.<br><b>Quelle est la limite de $u_n$ quand $n$ tend vers $+\\infty$ ?</b>`,
+      hint: 'Compare la raison $q$ à 1.', rappel: RAP.lim,
+      corr: `$q = ${qK(S)}$ ${up ? '$> 1$, donc $' + qK(S) + '^n \\to +\\infty$' : 'est entre 0 et 1, donc $' + qK(S) + '^n \\to 0$'} et, comme $${K(S.u0)} > 0$, $\\lim u_n = ${up ? '+\\infty' : '0'}$.`,
+      t: 45, chart: { S, upto: 30 },
+    };
+  }
+
+  // --- arithmético-géométrique ---
+  function qAgRec(S) {
+    const f = e => S.a * e.u + S.b;
+    const traps = [
+      { f: e => (1 + S.t / 100) * e.u + S.b, msg: `Il s’agit d’une perte de $${K(S.t)}\\,\\%$ : on multiplie par $1 - \\frac{${K(S.t)}}{100}$.`, k: 'signe' },
+      { f: e => (S.t / 100) * e.u + S.b, msg: `Multiplier par $${K(S.t / 100)}$ donne ce qui disparaît, pas ce qui reste.`, k: 'taux' },
+      { f: e => S.a * e.u - S.b, msg: `On ajoute $${K(S.b)}$, on ne les retire pas.` },
+      { f: e => S.a * (e.u + S.b), msg: 'L’ordre compte : d’abord le pourcentage, puis l’ajout.' },
+      { f: e => e.u - S.t + S.b, msg: `Retirer $${K(S.t)}\\,\\%$, ce n’est pas retirer $${K(S.t)}$.`, k: 'taux' },
+    ];
+    return {
+      key: 'agRec', kind: 'expr', vars: ['u'], S, ans: f, traps,
+      prompt: `${desc(S)}<br><b>Exprime $u_{n+1}$ en fonction de $u_n$.</b> <span class="pt">(écris <code>u</code> pour $u_n$, ex. : <code>0,9u + 50</code>)</span>`,
+      hint: `Retirer $${K(S.t)}\\,\\%$, c’est multiplier par $1 - \\frac{${K(S.t)}}{100}$. Puis on ajoute.`,
+      rappel: RAP.AG, corr: `On garde $${K(100 - S.t)}\\,\\%$ (on multiplie par $${K(S.a)}$), puis on ajoute $${K(S.b)}$ :<br>$${recK(S)}$.`,
+      t: 60, chart: { S, upto: 10 },
+    };
+  }
+  function qAgTerme(S) {
+    const N = 2, u1 = S.a * S.u0 + S.b, v = S.a * u1 + S.b, ri = roundInfo(v, S);
+    return {
+      key: 'agTerme', kind: 'num', S, ans: v, tol: ri.txt ? 0.5 : 1e-6, near: ri.txt ? 1.5 : 0,
+      traps: trapsNum([{ v: u1, msg: 'Ça, c’est $u_1$. Recommence une fois pour $u_2$.', k: 'indice' }, { v: S.a * v + S.b, msg: 'Un tour de trop : $u_0 \\to u_1 \\to u_2$.', k: 'indice' }, { v: (1 + S.t / 100) * ((1 + S.t / 100) * S.u0 + S.b) + S.b, msg: 'C’est une perte : on multiplie par un nombre plus petit que 1.', k: 'signe' }, { v: S.a * S.a * (S.u0 + S.b), msg: 'Applique la règle dans l’ordre à chaque étape : multiplier, puis ajouter.' }]),
+      prompt: `${desc(S)}<br>On a $${recK(S)}$.<br><b>Calcule $u_2$.</b>${ri.txt}`,
+      hint: 'Calcule d’abord $u_1$ à partir de $u_0$, puis $u_2$ à partir de $u_1$.', rappel: RAP.AG,
+      corr: `$u_1 = ${K(S.a)} \\times ${K(S.u0)} + ${K(S.b)} = ${KR(u1, 3)}$<br>$u_2 = ${K(S.a)} \\times ${KR(u1, 3)} + ${K(S.b)} = ${KR(v, 3)}$.`,
+      t: 60, calc: true, chart: { S, upto: 6, mark: 2 }, ff: { S, to: 2, v, lab: `${cap(S.bat.per)} 2` },
+    };
+  }
+  function qAgFix(S) {
+    return {
+      key: 'agFix', kind: 'num', S, ans: S.l, tol: 0.005, near: 0,
+      traps: trapsNum([{ v: S.b / (1 + S.a), msg: '$\\ell = a\\ell + b$ donne $\\ell - a\\ell = b$, donc $\\ell(1 - a) = b$.', k: 'pointFixe' }, { v: S.b / (S.a - 1), msg: 'Attention au signe : $\\ell(1-a) = b$, donc $\\ell = \\frac{b}{1-a}$.', k: 'pointFixe' }, { v: S.b / S.a, msg: 'On ne divise pas par $a$ : $\\ell = \\frac{b}{1-a}$.', k: 'pointFixe' }, { v: S.b * (1 - S.a), msg: 'On divise par $1 - a$, on ne multiplie pas.', k: 'pointFixe' }, { v: S.u0, msg: 'Le point fixe ne dépend pas de $u_0$.' }]),
+      prompt: `${desc(S)}<br>On a $${recK(S)}$.<br><b>Calcule le point fixe $\\ell$, solution de $\\ell = ${K(S.a)}\\,\\ell + ${K(S.b)}$.</b>`,
+      hint: 'Regroupe les $\\ell$ du même côté.', rappel: RAP.AG,
+      corr: `$\\ell = ${K(S.a)}\\ell + ${K(S.b)} \\iff \\ell - ${K(S.a)}\\ell = ${K(S.b)} \\iff ${K(round(1 - S.a, 6))}\\,\\ell = ${K(S.b)} \\iff \\ell = \\dfrac{${K(S.b)}}{${K(round(1 - S.a, 6))}} = ${K(S.l)}$.<br>À long terme, le nombre ${de(S.bat.obj)} se stabilise autour de $${K(S.l)}$.`,
+      t: 60, calc: true, chart: { S, upto: 25, seuil: S.l },
+    };
+  }
+  function qAgV0(S, L) {
+    const v0 = S.u0 - S.l;
+    return {
+      key: 'agV0', kind: 'num', S, ans: v0, tol: 0.005,
+      traps: trapsNum([{ v: S.u0 + S.l, msg: '$v_n = u_n - \\ell$ : on soustrait $\\ell$.' }, { v: S.l - S.u0, msg: 'Attention à l’ordre : $v_0 = u_0 - \\ell$.' }, { v: S.u0, msg: 'Il faut retirer $\\ell$.' }]),
+      prompt: `${desc(S)}<br>On a $${recK(S)}$${L < 3 ? ` et le point fixe vaut $\\ell = ${K(S.l)}$` : ''}. On pose $v_n = u_n - \\ell$${L < 3 ? '' : ' (où $\\ell$ est le point fixe)'}.<br><b>Calcule $v_0$.</b>`,
+      hint: L < 3 ? '$v_0 = u_0 - \\ell$.' : 'Calcule d’abord $\\ell = \\frac{b}{1-a}$.', rappel: RAP.AG,
+      corr: `${L < 3 ? '' : `$\\ell = \\dfrac{${K(S.b)}}{1 - ${K(S.a)}} = ${K(S.l)}$.<br>`}$v_0 = u_0 - \\ell = ${K(S.u0)} - ${K(S.l)} = ${K(v0)}$.`,
+      t: 50, calc: L === 3,
+    };
+  }
+  function qAgQ(S) {
+    const opts = [
+      { t: `géométrique de raison $${K(S.a)}$`, msg: '' },
+      { t: `géométrique de raison $${K(S.b)}$`, msg: '$b$ disparaît dans $v_{n+1} = u_{n+1} - \\ell$ : regarde le calcul.' },
+      { t: `arithmétique de raison $${K(S.b)}$`, msg: '$v_{n+1} = a\\,v_n$ : on multiplie, on n’ajoute pas.' },
+      S.t === 50 ? { t: `géométrique de raison $1{,}5$`, msg: 'C’est une perte : on multiplie par un nombre plus petit que 1.' }
+        : { t: `géométrique de raison $${K(round(S.t / 100, 4))}$`, msg: `$${K(round(S.t / 100, 4))}$ est la part qui disparaît, pas le coefficient multiplicateur.` },
+    ];
+    return {
+      key: 'agQ', kind: 'qcm', S, opts, ans: 0,
+      prompt: `${desc(S)}<br>On a $${recK(S)}$ et $\\ell = ${K(S.l)}$. On pose $v_n = u_n - ${K(S.l)}$.<br><b>Quelle est la nature de la suite $(v_n)$ ?</b>`,
+      hint: 'Calcule $v_{n+1} = u_{n+1} - \\ell$ en remplaçant $u_{n+1}$ par $a u_n + b$.', rappel: RAP.AG,
+      corr: `$v_{n+1} = u_{n+1} - ${K(S.l)} = ${K(S.a)}u_n + ${K(S.b)} - ${K(S.l)} = ${K(S.a)}u_n - ${K(round(S.a * S.l, 4))} = ${K(S.a)}(u_n - ${K(S.l)}) = ${K(S.a)}\\,v_n$.<br>$(v_n)$ est <b>géométrique de raison $${K(S.a)}$</b>.`,
+      t: 50,
+    };
+  }
+  function qAgExpl(S) {
+    const c = S.u0 - S.l, f = e => c * Math.pow(S.a, e.n) + S.l;
+    const traps = [
+      { f: e => c * Math.pow(S.a, e.n), msg: 'Ça, c’est $v_n$. Pour $u_n$, il faut rajouter $\\ell$.' },
+      { f: e => (S.u0 + S.l) * Math.pow(S.a, e.n) + S.l, msg: '$v_0 = u_0 - \\ell$, pas $u_0 + \\ell$.' },
+      { f: e => c * Math.pow(S.a, e.n) - S.l, msg: '$u_n = v_n + \\ell$ : on ajoute $\\ell$.' },
+      { f: e => S.u0 * Math.pow(S.a, e.n) + S.l, msg: 'Le premier terme de $(v_n)$ est $v_0 = u_0 - \\ell$.' },
+      { f: e => c * Math.pow(S.a, e.n - 1) + S.l, msg: 'On part de $v_0$ : l’exposant est $n$.', k: 'indice' },
+      { f: e => c * Math.pow(S.b, e.n) + S.l, msg: 'La raison de $(v_n)$ est $a$, pas $b$.' },
+    ];
+    return {
+      key: 'agExpl', kind: 'expr', vars: ['n'], S, ans: f, traps,
+      prompt: `${desc(S)}<br>On a $${recK(S)}$, $\\ell = ${K(S.l)}$, et $v_n = u_n - \\ell$ est géométrique de raison $${K(S.a)}$.<br><b>Exprime $u_n$ en fonction de $n$.</b> <span class="pt">(ex. : <code>-800*0,9^n + 1000</code>)</span>`,
+      hint: 'Écris d’abord $v_n = v_0 \\times a^n$, puis $u_n = v_n + \\ell$.', rappel: RAP.AG,
+      corr: `$v_0 = ${K(S.u0)} - ${K(S.l)} = ${K(c)}$, donc $v_n = ${K(c)} \\times ${K(S.a)}^n$.<br>$u_n = v_n + \\ell = ${explK(S)}$.`,
+      t: 90, chart: { S, upto: 20, seuil: S.l },
+    };
+  }
+  function qAgLim(S) {
+    return {
+      key: 'agLim', kind: 'num', S, ans: S.l, tol: 0.005,
+      traps: trapsNum([{ v: 0, msg: 'C’est $a^n$ qui tend vers 0, pas $u_n$ : il reste $+\\ell$.' }, { v: S.u0, msg: 'La suite ne reste pas à sa valeur de départ.' }, { v: S.u0 - S.l, msg: 'Ça, c’est $v_0$.' }]),
+      prompt: `${desc(S)}<br>On a montré que $u_n = ${explK(S)}$.<br><b>Vers quelle valeur $u_n$ tend-il quand $n$ tend vers $+\\infty$ ?</b>`,
+      hint: `Que devient $${K(S.a)}^n$ quand $n$ devient très grand ?`, rappel: RAP.agLim,
+      corr: `$0 < ${K(S.a)} < 1$ donc $${K(S.a)}^n \\to 0$, et $u_n \\to 0 + ${K(S.l)} = ${K(S.l)}$.<br>Le nombre ${de(S.bat.obj)} se stabilise autour de $${K(S.l)}$.`,
+      t: 50, chart: { S, upto: 30, seuil: S.l },
+    };
+  }
+
+  // --- défi de Rémi (trouve l'erreur) ---
+  const ERR = {
+    ok: 'Rémi a raison',
+    indice: 'Décalage d’indice (mauvais exposant ou mauvais nombre de pas)',
+    nbTermes: 'Mauvais nombre de termes dans la somme',
+    confusion: 'Il a confondu suite arithmétique et suite géométrique',
+    taux: 'Raison mal lue : le taux n’est pas la raison ($q = 1 \\pm \\frac{t}{100}$)',
+    signe: 'Il a pris une baisse pour une hausse (ou l’inverse)',
+    pointFixe: 'Point fixe mal calculé ($\\ell = \\frac{b}{1-a}$)',
+  };
+  const EXCL = { indice: ['nbTermes'], nbTermes: ['indice'], taux: ['signe'], signe: ['taux'] };
+  function qDefi(R, L, ctx, S) {
+    // choisir un type de calcul compatible
+    const kinds = S.type === 'AG' ? ['fix', 'termeAG'] : S.type === 'G' ? ['termeG', 'sommeG', 'raisonG'] : ['termeA', 'sommeA'];
+    const kind = R.pick(kinds);
+    const errsFor = { termeA: ['indice', 'confusion'], sommeA: ['nbTermes', 'confusion'], termeG: ['indice', 'confusion', 'taux'], sommeG: ['nbTermes', 'confusion'], raisonG: ['taux', 'signe'], fix: ['pointFixe'], termeAG: ['signe'] };
+    const err = R.chance(0.25) ? 'ok' : R.pick(errsFor[kind]);
+    let claim = '', truth = '';
+    const per = S.bat.per;
+    const N = (L === 1 ? R.int(5, 9) : R.int(8, 20));
+    if (kind === 'termeA') {
+      const v = term(S, N);
+      let w = v, calc;
+      if (err === 'indice') { w = S.u0 + (N - S.i0 + (S.i0 === 0 ? -1 : 1)) * S.r; calc = `${K(S.u0)} ${S.r < 0 ? '-' : '+'} ${N - S.i0 + (S.i0 === 0 ? -1 : 1)} \\times ${K(Math.abs(S.r))}`; }
+      else if (err === 'confusion') { w = S.u0 * Math.pow(Math.abs(S.r), 2); calc = `${K(S.u0)} \\times ${K(Math.abs(S.r))}^{2}`; }
+      else calc = `${K(S.u0)} ${S.r < 0 ? '-' : '+'} ${N - S.i0} \\times ${K(Math.abs(S.r))}`;
+      if (err === 'confusion') claim = `« Le ${per} ${N}, il y aura $u_{${N}} = ${calc} = ${K(w)}$ ${S.bat.obj}. »`;
+      else claim = `« Le ${per} ${N}, il y aura $u_{${N}} = ${calc} = ${K(w)}$ ${S.bat.obj}. »`;
+      truth = `$u_{${N}} = ${K(S.u0)} ${S.r < 0 ? '-' : '+'} ${N - S.i0} \\times ${K(Math.abs(S.r))} = ${K(v)}$.`;
+    } else if (kind === 'sommeA') {
+      const p = S.i0, n = p + N, cnt = n - p + 1, v = sumT(S, p, n), f = term(S, p), l = term(S, n);
+      let c = cnt, w = v; let calc;
+      if (err === 'nbTermes') { c = cnt - 1; w = c * (f + l) / 2; }
+      if (err === 'confusion') { calc = `${K(f)} \\times \\dfrac{1 - ${K(Math.abs(S.r))}^{${cnt}}}{1 - ${K(Math.abs(S.r))}}`; w = NaN; }
+      else calc = `${c} \\times \\dfrac{${K(f)} + ${K(l)}}{2} = ${K(w)}`;
+      claim = `« Du ${per} ${p} au ${per} ${n}, le total vaut $${calc}$. »`;
+      truth = `Il y a $${n} - ${p} + 1 = ${cnt}$ termes : total $= ${cnt} \\times \\dfrac{${K(f)} + ${K(l)}}{2} = ${K(v)}$.`;
+    } else if (kind === 'termeG') {
+      const v = term(S, N);
+      let calc;
+      if (err === 'indice') calc = `${K(S.u0)} \\times ${qK(S)}^{${N - S.i0 + (S.i0 === 0 ? 1 : -1)}}`;
+      else if (err === 'confusion') calc = `${K(S.u0)} + ${N - S.i0} \\times ${qK(S)}`;
+      else if (err === 'taux') calc = `${K(S.u0)} \\times ${K(S.t)}^{${N - S.i0}}`;
+      else calc = `${K(S.u0)} \\times ${qK(S)}^{${N - S.i0}}`;
+      claim = `« Le ${per} ${N}, il y aura $u_{${N}} = ${calc}$ ${S.bat.obj}. »`;
+      truth = `$u_{${N}} = ${K(S.u0)} \\times ${qK(S)}^{${N - S.i0}} \\approx ${KR(v, 1)}$.`;
+    } else if (kind === 'sommeG') {
+      const p = S.i0, n = p + N, cnt = n - p + 1, f = term(S, p);
+      let calc;
+      if (err === 'nbTermes') calc = `${K(f)} \\times \\dfrac{1 - ${qK(S)}^{${cnt - 1}}}{1 - ${qK(S)}}`;
+      else if (err === 'confusion') calc = `${cnt} \\times \\dfrac{${K(f)} + ${KR(term(S, n), 1)}}{2}`;
+      else calc = `${K(f)} \\times \\dfrac{1 - ${qK(S)}^{${cnt}}}{1 - ${qK(S)}}`;
+      claim = `« Du ${per} ${p} au ${per} ${n}, le total vaut $${calc}$. »`;
+      truth = `Il y a $${cnt}$ termes : total $= ${K(f)} \\times \\dfrac{1 - ${qK(S)}^{${cnt}}}{1 - ${qK(S)}} \\approx ${KR(sumT(S, p, n), 1)}$.`;
+    } else if (kind === 'raisonG') {
+      let w = S.q;
+      if (err === 'taux') w = S.t / 100; else if (err === 'signe') w = S.dec ? 1 + S.t / 100 : 1 - S.t / 100;
+      claim = `« La raison de la suite est $q = ${K(round(w, 6))}$. »`;
+      truth = `${S.dec ? 'Baisse' : 'Hausse'} de $${K(S.t)}\\,\\%$ : $q = 1 ${S.dec ? '-' : '+'} \\frac{${K(S.t)}}{100} = ${qK(S)}$.`;
+    } else if (kind === 'fix') {
+      let w = S.l, calc = `\\dfrac{${K(S.b)}}{1 - ${K(S.a)}}`;
+      if (err === 'pointFixe') { calc = R.chance(0.5) ? `\\dfrac{${K(S.b)}}{1 + ${K(S.a)}}` : `\\dfrac{${K(S.b)}}{${K(S.a)}}`; }
+      claim = `« Le point fixe vaut $\\ell = ${calc}$. »`;
+      truth = `$\\ell = \\dfrac{b}{1-a} = \\dfrac{${K(S.b)}}{1 - ${K(S.a)}} = ${K(S.l)}$.`;
+    } else { // termeAG
+      const u1 = S.a * S.u0 + S.b;
+      let calc = `${K(S.a)} \\times ${K(S.u0)} + ${K(S.b)}`;
+      if (err === 'signe') calc = `${K(round(1 + S.t / 100, 4))} \\times ${K(S.u0)} + ${K(S.b)}`;
+      claim = `« Le ${per} 1, on aura $u_1 = ${calc}$. »`;
+      truth = `On garde $${K(100 - S.t)}\\,\\%$ : $u_1 = ${K(S.a)} \\times ${K(S.u0)} + ${K(S.b)} = ${KR(u1, 2)}$.`;
+    }
+    // options : la bonne + 3 distracteurs sans ambiguïté
+    const pool = Object.keys(ERR).filter(k => k !== err && !(EXCL[err] || []).includes(k) && (S.type === 'AG' || k !== 'pointFixe'));
+    let others = R.shuffle(pool.filter(k => k !== 'ok')).slice(0, err === 'ok' ? 3 : 2);
+    let keys = err === 'ok' ? ['ok', ...others] : ['ok', err, ...others];
+    keys = R.shuffle(keys);
+    return {
+      key: 'defi', kind: 'qcm', defi: true, S,
+      prompt: `<b>Défi de Rémi Croissance.</b> ${desc(S)}<br>Rémi affirme : ${claim}<br><b>Qu’en penses-tu ?</b>`,
+      opts: keys.map(k => ({ t: ERR[k], msg: k === 'ok' ? 'Regarde de plus près le calcul de Rémi.' : 'Ce n’est pas cette erreur-là.' })), ans: keys.indexOf(err),
+      hint: 'Refais le calcul toi-même, puis compare avec celui de Rémi.', rappel: S.type === 'AG' ? RAP.AG : S.type === 'A' ? RAP.A : RAP.G,
+      corr: (err === 'ok' ? 'Rémi a raison : ' : `Erreur : ${ERR[err].replace(/\(.*\)/, '').toLowerCase()}.<br>`) + truth,
+      t: 75, calc: S.type !== 'A',
+    };
+  }
+
+  // ---------- plan de partie ----------
+  // chaque ère : 2 bâtiments × 2 questions (+ défi éventuel)
+  function plan(cls, L, duree, bonus, seed) {
+    const R = rng(seed);
+    const ag = hasAG(cls, bonus), ctx = { cls, ag, ln: CLS[cls].ln, L };
+    const eras = duree === 'courte' ? [1, 4, 6] : [1, 2, 3, 4, 5, 6];
+    const out = [];
+    for (const e of eras) {
+      const Re = rng(seed * 31 + e * 977);
+      out.push(Object.assign({}, ERAS[e - 1], { bats: makeEra(e, Re, L, ctx, duree) }));
+    }
+    return out;
+  }
+  function mk(R, L, key, type, o) { return mkSuite(R, L, key, type, o); }
+  function makeEra(e, R, L, ctx, duree) {
+    const courte = duree === 'courte', ag = ctx.ag, B = [];
+    const bat = (key, S, qs) => B.push({ key, nom: BAT[key].nom, ico: BAT[key].ico, S, qs });
+    const defi = (S) => ({ defi: qDefi(R, L, ctx, S) });
+    if (e === 1) {
+      const S1 = mk(R, L, 'four', 'A', { i0: 0 }); bat('four', S1, [qNat(S1, ctx), qTerme(R, L, S1)]);
+      const S2 = mk(R, L, 'etal', 'A'); bat('etal', S2, [qExpl(S2), qSomme(R, L, S2)]);
+    } else if (e === 2) {
+      const S1 = mk(R, L, 'franchise', 'G'); bat('franchise', S1, [qRaison(S1), qTerme(R, L, S1)]);
+      const S2 = mk(R, L, 'levain', 'G'); bat('levain', S2, [qExpl(S2), ag ? qSeuil(R, L, S2, ctx) : qVar(S2)]);
+    } else if (e === 3) {
+      const S1 = mk(R, L, 'navette', 'G', { dec: false }); bat('navette', S1, [qSomme(R, L, S1), ctx.ln ? qLim(S1) : qSeuil(R, L, S1, ctx)]);
+      const S2 = mk(R, L, 'entrepot', 'A'); bat('entrepot', S2, [qNatTab(R, L, ctx), qCompare(R, L, ctx)]);
+      B.defi = qDefi(R, L, ctx, mk(R, L, 'navette', 'G'));
+    } else if (e === 4) {
+      if (ag) {
+        const S1 = mk(R, L, 'reserve', 'AG', { below: true }); const S2 = mk(R, L, 'serre', 'AG');
+        if (courte) { bat('reserve', S1, [qAgRec(S1), qAgFix(S1)]); bat('serre', S2, [qAgV0(S2, L), qAgExpl(S2)]); }
+        else { bat('reserve', S1, [qNat(S1, ctx), qAgRec(S1)]); bat('serre', S2, [qAgTerme(S2), qAgFix(S2)]); }
+      } else {
+        const S1 = mk(R, L, 'reserve', 'G', { dec: true }); bat('reserve', S1, [qRaison(S1), qTerme(R, L, S1)]);
+        const S2 = mk(R, L, 'serre', 'G', { dec: true }); bat('serre', S2, courte ? [qSomme(R, L, S2), qSeuil(R, L, S2, ctx)] : [qVar(S2), qSeuil(R, L, S2, ctx)]);
+      }
+    } else if (e === 5) {
+      if (ag) {
+        const S1 = mk(R, L, 'colonie', 'AG'); bat('colonie', S1, [qAgV0(S1, L), qAgQ(S1)]);
+        const S2 = mk(R, L, 'sirop', 'AG'); bat('sirop', S2, [qAgExpl(S2), qAgLim(S2)]);
+      } else {
+        const S1 = mk(R, L, 'colonie', 'G'); bat('colonie', S1, [qExpl(S1), qSomme(R, L, S1)]);
+        const S2 = mk(R, L, 'sirop', 'G', { dec: true }); bat('sirop', S2, [ctx.ln ? qLim(S2) : qNatTab(R, L, ctx), qCompare(R, L, ctx)]);
+      }
+    } else {
+      if (ag) {
+        const S1 = mk(R, L, 'chapiteau', 'AG');
+        if (courte) bat('chapiteau', S1, [qAgLim(S1), qSeuil(R, L, S1, ctx)]); else bat('chapiteau', S1, [qSeuil(R, L, S1, ctx), qVar(S1)]);
+        const S2 = mk(R, L, 'fusee', 'G'); bat('fusee', S2, [qCompare(R, L, ctx), courte ? qTerme(R, L, S2) : qSomme(R, L, S2)]);
+        B.defi = qDefi(R, L, ctx, mk(R, L, 'chapiteau', 'AG'));
+      } else {
+        const S1 = mk(R, L, 'chapiteau', 'G'); bat('chapiteau', S1, courte ? [qExpl(S1), qVar(S1)] : [qNat(S1, ctx), qSeuil(R, L, S1, ctx)]);
+        const S2 = mk(R, L, 'fusee', 'A'); bat('fusee', S2, courte ? [qCompare(R, L, ctx), qNatTab(R, L, ctx)] : [qTerme(R, L, S2), qCompare(R, L, ctx)]);
+        B.defi = qDefi(R, L, ctx, mk(R, L, 'chapiteau', R.pick(['A', 'G'])));
+      }
+    }
+    if (e === 3 && courte) delete B.defi;
+    return B;
+  }
+
+  // ---------- vérification d'une réponse ----------
+  // renvoie {ok, presque, msg, trap}
+  function check(q, input, choice) {
+    if (q.kind === 'qcm') {
+      if (choice === q.ans) return { ok: true };
+      const o = q.opts[choice]; return { ok: false, msg: o && o.msg, trap: q.defi ? null : null };
+    }
+    if (q.kind === 'expr') {
+      const g = M.fun(input, q.vars);
+      if (!g) return { ok: false, invalid: true, msg: 'Je n’arrive pas à lire ton expression. Exemple : ' + (q.vars[0] === 'u' ? '<code>0,9u + 50</code>' : '<code>500*1,2^n</code>') + '.' };
+      if (q.vars[0] === 'n' && !M.hasVar(M.parse(M.stripLhs(input), q.vars), 'n')) return { ok: false, msg: 'Ton expression doit dépendre de $n$.' };
+      if (q.vars[0] === 'u' && !M.hasVar(M.parse(M.stripLhs(input), q.vars), 'u')) return { ok: false, msg: 'Ton expression doit dépendre de $u_n$ (écris <code>u</code>).' };
+      if (M.sameFn(g, q.ans, q.vars)) return { ok: true };
+      for (const t of q.traps) if (M.sameFn(g, t.f, q.vars)) return { ok: false, msg: t.msg, trap: t.k };
+      return { ok: false };
+    }
+    const x = M.num(input);
+    if (!isFinite(x)) return { ok: false, invalid: true, msg: 'Écris un nombre (virgule ou point acceptés).' };
+    if (q.kind === 'int') {
+      if (Math.abs(x - q.ans) < 1e-9) return { ok: true };
+      for (const t of q.traps || []) if (Math.abs(x - t.v) < 1e-9) return { ok: false, msg: t.msg, trap: t.k };
+      return { ok: false };
+    }
+    if (M.close(x, q.ans, q.tol || 1e-9)) return { ok: true };
+    for (const t of q.traps || []) {
+      if (Math.abs(t.v - q.ans) <= Math.max(q.tol || 0, 1e-6) * 2) continue; // piège qui coïncide avec la réponse
+      const tt = Math.max(q.tol || 0, Math.abs(t.v) > 50 ? 0.5 : 0.01);
+      if (M.close(x, t.v, tt)) return { ok: false, msg: t.msg, trap: t.k };
+    }
+    if (q.near && M.close(x, q.ans, q.near)) return { ok: false, presque: true, msg: q.presqueMsg || 'Presque ! Vérifie ton arrondi (garde plus de décimales pendant le calcul).' };
+    return { ok: false };
+  }
+
+  return { CLS, ERAS, BAT, plan, check, term, sumT, hasAG, explK, desc, RAP, mkSuite, qNat, qNatTab, qRaison, qTerme, qExpl, qVar, qSomme, qSeuil, qCompare, qLim, qAgRec, qAgTerme, qAgFix, qAgV0, qAgQ, qAgExpl, qAgLim, qDefi };
+})();
+if (false) module.exports = GEN;
+
+// ===== texts.js : répliques (tirées sans remise) et scènes =====
+const TX = {
+  NOTIONS: {
+    stmg: ['<b>Suites arithmétiques</b> : raison, terme $u_n$, forme explicite, sens de variation, somme de termes.', '<b>Suites géométriques</b> : raison et taux d’évolution ($q = 1 \\pm \\frac{t}{100}$), forme explicite, sens de variation, somme de termes.', '<b>Reconnaître</b> une suite à partir d’un texte ou d’un tableau de valeurs.', '<b>Seuils</b> et <b>comparaison</b> de deux offres avec la table de la calculatrice.'],
+    sti: ['<b>Suites arithmétiques</b> : raison, terme $u_n$, forme explicite, sens de variation, somme.', '<b>Suites géométriques</b> : raison ($q = 1 \\pm \\frac{t}{100}$), forme explicite, variations, somme, <b>limite de $q^n$</b>.', '<b>Seuils</b> (table de la calculatrice ou logarithme) et <b>comparaison</b> de deux offres.'],
+    stiAG: ['<b>Bonus</b> : suites arithmético-géométriques $u_{n+1} = a u_n + b$, point fixe, suite $v_n = u_n - \\ell$, limite.'],
+    mc: ['<b>Suites arithmétiques et géométriques</b> : raison, forme explicite, somme, variations, limite de $q^n$, seuils.', '<b>Suites arithmético-géométriques</b> $u_{n+1} = a u_n + b$ : relation de récurrence, point fixe $\\ell = \\frac{b}{1-a}$, suite auxiliaire $v_n = u_n - \\ell$, forme explicite, limite, sens de variation, seuil.', '<b>Comparaison</b> de deux placements.'],
+  },
+  REVOIR: { nat: 'Reconnaître la nature d’une suite', natTab: 'Reconnaître une suite dans un tableau', raison: 'Raison (et taux d’évolution)', terme: 'Calculer un terme $u_n$', expl: 'Forme explicite de $u_n$', var: 'Sens de variation', somme: 'Somme de termes consécutifs', seuil: 'Seuil (« à partir de quel rang »)', compare: 'Comparer deux suites', lim: 'Limite de $q^n$', agRec: 'Relation de récurrence $u_{n+1} = a u_n + b$', agTerme: 'Calculer des termes par récurrence', agFix: 'Point fixe $\\ell$', agV0: 'Suite auxiliaire $v_n = u_n - \\ell$', agQ: 'Nature de la suite auxiliaire', agExpl: 'Forme explicite d’une suite arithmético-géométrique', agLim: 'Limite d’une suite arithmético-géométrique', agSeuil: 'Seuil (arithmético-géométrique)', agVar: 'Sens de variation (arithmético-géométrique)', defi: 'Repérer une erreur de calcul' },
+  HOTE: {
+    odette: 'Odette Fourneau', ines: 'Inès Taux', remi: 'Rémi Croissance', nour: 'Capitaine Nour Séléné', tomas: 'Dr Tomas Anneau', yuna: 'Mme Yuna Comète', camille: 'Camille', levain: 'Levain', gloutonne: 'Gloutonne', narr: '',
+  },
+  ERA: {
+    1: [['odette', 'sourire', 'Tout commence ici, au fournil. Chaque investissement suit une suite : regarde bien d’un jour à l’autre ce qui change.'], ['levain', 'joie', 'Blop ! Je suis prêt à gonfler.']],
+    2: [['ines', 'sourire', 'Inès Taux, de la banque du quartier. Je finance tes franchises… à condition que tes pourcentages soient justes.'], ['levain', 'neutre', 'Une hausse en pourcentage, ça se multiplie. Retiens bien ça !']],
+    3: [['remi', 'malice', 'Bienvenue au port spatial ! Ici, on compte les cargaisons… et j’ai quelques contrats à te proposer.'], ['camille', 'neutre', 'Je lirai les petites lignes, Rémi.']],
+    4: [['nour', 'neutre', 'Capitaine Nour Séléné, base lunaire. Une petite voleuse rôde dans le ciel : on l’appelle Gloutonne.'], ['gloutonne', 'malice', 'Miam… je ne prends qu’un petit pourcentage. Chaque nuit.']],
+    5: [['tomas', 'sourire', 'Dr Tomas Anneau, bienvenue sur l’anneau de Saturne ! La colonie a faim de gâteaux… mais les habitants vont et viennent.'], ['levain', 'surprise', 'Des départs ET des arrivées ? Il va falloir être précis !']],
+    6: [['yuna', 'neutre', 'Mme Yuna Comète, présidente du jury. Le Festival des Comètes commence : montrez-nous de quoi votre empire est capable !'], ['remi', 'sourire', 'Dernière ligne droite, Camille. Que le meilleur gagne !']],
+  },
+  BAT: {
+    four: ['odette', 'Premier chantier : un four à brioches. Il en produit un peu plus chaque jour.'],
+    etal: ['odette', 'Un étal sur la place du marché ! Les croissants vont partir comme des petits pains.'],
+    franchise: ['ines', 'Une franchise en centre-ville : la clientèle grimpe en pourcentage, jour après jour.'],
+    levain: ['levain', 'L’atelier du levain ! Je me reconnais là-dedans : je grossis toujours du même pourcentage.'],
+    navette: ['remi', 'Ta navette cargo est prête. Combien de caisses vas-tu envoyer au total ?'],
+    entrepot: ['remi', 'Un entrepôt sur le port. Et j’ai deux offres de livraison pour le remplir…'],
+    reserve: ['nour', 'La réserve lunaire. Attention : Gloutonne aspire une partie du stock chaque nuit.'],
+    serre: ['nour', 'La serre lunaire : on cueille, ça repousse… Le stock va-t-il se stabiliser ?'],
+    colonie: ['tomas', 'La colonie de l’anneau compte ses habitants chaque mois.'],
+    sirop: ['tomas', 'Le réservoir de sirop. Gloutonne en boit un peu, les pompes en remettent.'],
+    chapiteau: ['yuna', 'Le grand chapiteau du festival ouvre ses portes !'],
+    fusee: ['yuna', 'La fusée-gâteau, pièce maîtresse du festival. Le jury regarde de près.'],
+  },
+  OK: [
+    ['levain', 'joie', 'Blop ! Je gonfle !'], ['levain', 'joie', 'Pile ce qu’il fallait. Ça produit tout seul maintenant.'], ['camille', 'joie', 'Yes ! Le compteur s’emballe.'],
+    ['levain', 'sourire', 'Calcul impeccable, rien à reprendre.'], ['odette', 'sourire', 'Voilà du travail bien levé.'], ['levain', 'joie', 'Même Gloutonne n’a rien vu venir.'],
+    ['camille', 'sourire', 'Un investissement de plus dans l’empire.'], ['levain', 'sourire', 'Ça monte, ça monte…'], ['odette', 'joie', 'Quarante ans de fournées, et je n’aurais pas fait mieux.'],
+    ['levain', 'joie', 'Je deviens énorme. C’est bon signe, non ?'], ['camille', 'joie', 'Et une machine de plus qui tourne !'], ['levain', 'sourire', 'Bien vu pour l’indice.'],
+    ['odette', 'sourire', 'Exactement. On passe à la suite… si j’ose dire.'], ['levain', 'joie', 'Les clients font déjà la queue !'], ['camille', 'sourire', 'J’adore quand tout tombe juste.'],
+    ['levain', 'joie', 'Croustillant à l’extérieur, exact à l’intérieur.'], ['odette', 'joie', 'Bravo ! Même la pâte a applaudi.'], ['levain', 'sourire', 'Tu as fait ça de tête ou à la table ? Peu importe : c’est juste.'],
+  ],
+  OK_HOTE: {
+    ines: ['La banque valide. Tes taux sont nickel.', 'Dossier accepté. J’aime les gens qui savent ce que veut dire « plus 5 % ».'],
+    remi: ['Pas mal… pas mal du tout.', 'Hmm. Tu calcules plus vite que mes comptables.'],
+    nour: ['Bien reçu, base lunaire. Calcul confirmé.', 'Parfait. Gloutonne va devoir se contenter des miettes.'],
+    tomas: ['Excellent ! La colonie est sauvée… du moins pour ce mois-ci.', 'Rigoureux. J’adore.'],
+    yuna: ['Le jury prend note : sans faute.', 'Impressionnant.'],
+  },
+  BAD: [
+    ['levain', 'surprise', 'Hum… ça ne lève pas. Reprends tranquillement.'], ['levain', 'neutre', 'Pas tout à fait. Relis l’énoncé : on ajoute ou on multiplie ?'], ['levain', 'triste', 'Blop… raté. Mais il te reste des essais.'],
+    ['camille', 'surprise', 'Ah, non ? Je recompte.'], ['levain', 'neutre', 'Regarde bien le premier rang : $u_0$ ou $u_1$ ?'], ['levain', 'surprise', 'Le compteur fait la grimace. Encore un essai !'],
+  ],
+  PRESQUE: [['levain', 'surprise', 'Tout près ! Garde plus de décimales jusqu’au bout du calcul.']],
+  FAIL: [['odette', 'triste', 'Mauvais placement… un four s’éteint. Regardons la correction ensemble.'], ['levain', 'triste', 'Blop… je me dégonfle un peu. Voici comment il fallait faire.'], ['camille', 'triste', 'Aïe. Je note la méthode pour la prochaine fois.']],
+  DEFI_IN: ['Petit défi entre concurrents : j’ai fait un calcul. Il y a peut-être une erreur… à toi de voir !', 'Mes comptables ont préparé ce calcul. Tu valides ?', 'Défi ! Trouve s’il y a une erreur dans mon calcul.'],
+  DEFI_OK: ['Bien vu… Je vais revoir mes calculs.', 'Touché ! Tu as l’œil.', 'D’accord, d’accord, tu as gagné celui-là.'],
+  DEFI_KO: ['Ha ! Je t’ai eu… mais fair-play, voici la correction.', 'Pas cette fois ! Regarde le détail.'],
+  BAD_GEN: {
+    nat: 'Que fait-on d’un rang au suivant : ajouter un nombre fixe ? multiplier par un nombre fixe ? les deux ?',
+    raison: 'Relis bien : la raison décrit le passage d’un terme au suivant.',
+    terme: 'Compte combien de fois on applique la raison entre le premier terme et celui demandé.',
+    expl: 'Vérifie ton expression avec $n$ = premier rang : tu dois retrouver le premier terme.',
+    somme: 'Calcule le nombre de termes, le premier et le dernier, puis applique la formule.',
+    seuil: 'Utilise la Table de la calculatrice et repère le premier rang qui convient.',
+    compare: 'Calcule les deux offres jour par jour (Table, deux colonnes).',
+    agTerme: 'Applique la règle deux fois : $u_0 \\to u_1 \\to u_2$.',
+    agFix: 'Résous $\\ell = a\\ell + b$.',
+    agV0: '$v_0 = u_0 - \\ell$.',
+    agExpl: '$u_n = v_n + \\ell$ avec $v_n = v_0 \\times a^n$.',
+    agLim: 'Que devient $a^n$ quand $n$ est très grand ?',
+    agSeuil: 'Table de la calculatrice en mode récurrence : $u(0)$, puis $u(n+1) = a\\,u + b$.',
+  },
+  INTRO: [
+    { who: 'narr', txt: 'Petit matin, rue du Fournil. Demain soir, toute la galaxie fête le Festival des Comètes.', sc: { chars: [{ key: 'odette', x: 760 }, { key: 'camille', x: 900 }] } },
+    { who: 'odette', emo: 'sourire', txt: 'Camille ! J’ai passé quarante ans derrière ce four. Cette année, c’est moi qui organise le Festival des Comètes.' },
+    { who: 'odette', emo: 'neutre', txt: 'Alors le fournil est à toi. Le festival a lieu dans l’espace : il faudra un empire pour nourrir toute la galaxie.' },
+    { who: 'camille', emo: 'surprise', txt: 'Un empire ? Avec un seul four ?' },
+    { who: 'levain', emo: 'surprise', txt: 'Blop ! Moi, c’est Levain. Je gonfle quand tu as raison… et je te souffle des conseils quand tu te trompes.', sc: { chars: [{ key: 'levain', x: 640 }, { key: 'odette', x: 760 }, { key: 'camille', x: 900 }] } },
+    { who: 'odette', emo: 'neutre', txt: 'Chaque investissement suit une suite : on ajoute, on multiplie, ou les deux. Calcule juste, et tout produira tout seul.' },
+    { who: 'remi', emo: 'malice', txt: 'Rémi Croissance, de Croissance & Cie, juste en face. Que le meilleur empire gagne. Fair-play, promis.', sc: { chars: [{ key: 'levain', x: 640 }, { key: 'odette', x: 760 }, { key: 'camille', x: 900 }, { key: 'remi', x: 1080 }] } },
+    { who: 'narr', txt: 'Tout là-haut, un petit trou noir gourmand vient d’ouvrir un œil…', sc: { glout: { emo: 'malice', x: 600, y: 110, k: .7 } } },
+    { who: 'camille', emo: 'joie', txt: 'Allez, Levain : on allume les fours !' },
+  ],
+  FIN: [
+    { who: 'narr', txt: 'Festival des Comètes. Toute la galaxie fait la queue devant les stands de Camille.' },
+    { who: 'yuna', emo: 'sourire', txt: 'Le jury est unanime : c’est l’empire le mieux calculé de toute la galaxie !' },
+    { who: 'gloutonne', emo: 'triste', txt: 'Snif… Tout est si bien calculé que je n’arrive plus à rien aspirer.', sc: { glout: { emo: 'triste', x: 600, y: 130, k: 1 } } },
+    { who: 'camille', emo: 'sourire', txt: 'Et si tu cuisais au lieu d’avaler ? Avec ta gravité, tu ferais un four parfait.' },
+    { who: 'gloutonne', emo: 'joie', txt: 'Un four à gravité ? Miam… j’accepte !', fx: 'four' },
+    { who: 'remi', emo: 'sourire', txt: 'Bien joué, Camille. L’an prochain, on bâtit un empire ensemble ?' },
+    { who: 'odette', emo: 'joie', txt: 'Quarante ans de fournées, et je n’avais jamais vu ça. Je suis fière de toi.', fx: 'fw' },
+    { who: 'levain', emo: 'joie', txt: 'Blop ! Je n’ai jamais autant gonflé de ma vie !', fx: 'fw' },
+  ],
+  PERDU: [
+    { who: 'narr', txt: 'Un à un, les fours de l’empire s’éteignent…' },
+    { who: 'levain', emo: 'triste', txt: 'Blop… je me dégonfle de moitié à chaque instant : $u_{n+1} = 0{,}5\\,u_n$.', fx: 'shrink' },
+    { who: 'remi', emo: 'neutre', txt: 'Hé, Camille. Si tu veux, je te prête un four demain. Fair-play.' },
+    { who: 'odette', emo: 'sourire', txt: 'On rallume demain. Les suites, ça se travaille : relis tes corrections, et on repart.' },
+  ],
+};
+
+// ===== art.js : style « roman graphique clair » (contour encré, hachures, une lumière chaude) =====
+const ART = (() => {
+  const INK = '#1a1410', LW = 2.6;
+  const W = 1200, H = 600, GROUND = 470;
+  let uid = 0; const nid = p => p + (++uid);
+  const adj = (c, l) => {
+    let r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+    const f = l < 0 ? 0 : 255, k = Math.abs(l);
+    r = Math.round(r + (f - r) * k); g = Math.round(g + (f - g) * k); b = Math.round(b + (f - b) * k);
+    return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+
+  // motifs partagés (une seule fois dans la page)
+  const DEFS = `<pattern id="ieHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V6" stroke="${INK}" stroke-width="1.3" opacity=".5"/></pattern>
+<pattern id="ieHatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0 V5" stroke="${INK}" stroke-width="1.1" opacity=".55"/></pattern>
+<pattern id="ieHatchSky" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><path d="M0 0 V9" stroke="${INK}" stroke-width=".9" opacity=".18"/></pattern>
+<filter id="ieGrain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .14 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<radialGradient id="ieGlow"><stop offset="0" stop-color="#ffc46a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>`;
+
+  // ---------- personnages ----------
+  // une figure = liste de formes (remplissage, ombre hachurée à droite, contour), puis détails par-dessus
+  function Fig(cx) { this.cx = cx; this.sh = []; this.top = []; }
+  Fig.prototype.add = function (d, f, shade = true) { this.sh.push([d, f, shade]); return this; };
+  Fig.prototype.feat = function (s) { this.top.push(s); return this; };
+  Fig.prototype.svg = function () {
+    const id = nid('cl');
+    let o = `<clipPath id="${id}"><rect x="${this.cx + 6}" y="-200" width="260" height="1400"/></clipPath>`;
+    for (const [d, f, s] of this.sh) {
+      o += `<path d="${d}" fill="${f}"/>`;
+      if (s && f !== 'none') o += `<path d="${d}" fill="url(#ieHatch)" clip-path="url(#${id})"/>`;
+      o += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${LW}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    return o + this.top.join('');
+  };
+
+  const SKIN = { a: '#f0c8a8', b: '#d9a07c', c: '#b27a56', d: '#8a5a3c', e: '#6e4630' };
+  // visage avec émotion
+  function face(x, hy, emo = 'neutre', o = {}) {
+    const L = INK; let s = '';
+    const eyeY = hy - 1;
+    for (const sx of [-1, 1]) {
+      const ex = x + sx * 8.5;
+      if (emo === 'joie') s += `<path d="M${ex - 5} ${eyeY + 1} Q${ex} ${eyeY - 5} ${ex + 5} ${eyeY + 1}" fill="none" stroke="${L}" stroke-width="2.2" stroke-linecap="round"/>`;
+      else if (emo === 'surprise') s += `<ellipse cx="${ex}" cy="${eyeY}" rx="4.6" ry="5.4" fill="#fbf7f0" stroke="${L}" stroke-width="1.3"/><circle cx="${ex}" cy="${eyeY}" r="2" fill="${o.iris || '#2a1a10'}"/>`;
+      else {
+        const lid = emo === 'colere' ? 1.5 : emo === 'triste' ? 1 : 0;
+        s += `<path d="M${ex - 4.6} ${eyeY} Q${ex} ${eyeY - 4.4 + lid} ${ex + 4.6} ${eyeY} Q${ex} ${eyeY + 2.4} ${ex - 4.6} ${eyeY}Z" fill="#fbf7f0" stroke="${L}" stroke-width="1.2"/><circle cx="${ex + .3}" cy="${eyeY}" r="2" fill="${o.iris || '#2a1a10'}"/>`;
+      }
+      // sourcils
+      let b;
+      if (emo === 'colere') b = `M${ex - 5 * sx * -1} ${hy - 11} L${ex + 5 * sx * -1} ${hy - 7}`;
+      else if (emo === 'triste') b = `M${ex - 5 * sx * -1} ${hy - 7.5} L${ex + 5 * sx * -1} ${hy - 11}`;
+      else if (emo === 'surprise') b = `M${ex - 5} ${hy - 11.5} Q${ex} ${hy - 14.5} ${ex + 5} ${hy - 11.5}`;
+      else b = `M${ex - 5} ${hy - 8.5} Q${ex} ${hy - 11} ${ex + 5} ${hy - 8.5}`;
+      s += `<path d="${b}" fill="none" stroke="${o.brow || L}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    s += `<path d="M${x + 1} ${hy + 1} L${x + 3.5} ${hy + 9} L${x - .5} ${hy + 10}" fill="none" stroke="${L}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const my = hy + 16;
+    if (emo === 'joie') s += `<path d="M${x - 8} ${my - 1} Q${x} ${my + 10} ${x + 8} ${my - 1}Z" fill="#7a2a2a" stroke="${L}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x - 6} ${my} H${x + 6}" stroke="#fff" stroke-width="2"/>`;
+    else if (emo === 'sourire') s += `<path d="M${x - 7} ${my - 1} Q${x} ${my + 5} ${x + 7} ${my - 1}" fill="none" stroke="${L}" stroke-width="1.8" stroke-linecap="round"/>`;
+    else if (emo === 'colere') s += `<rect x="${x - 6}" y="${my - 2}" width="12" height="5" rx="1.5" fill="#fff" stroke="${L}" stroke-width="1.5"/><path d="M${x - 2} ${my - 2} V${my + 3} M${x + 2} ${my - 2} V${my + 3}" stroke="${L}" stroke-width="1"/>`;
+    else if (emo === 'triste') s += `<path d="M${x - 6} ${my + 3} Q${x} ${my - 2} ${x + 6} ${my + 3}" fill="none" stroke="${L}" stroke-width="1.8" stroke-linecap="round"/><path d="M${x + 12} ${hy + 3} q-2 5 0 7 q2 -2 0 -7" fill="#9fd0ff" stroke="${L}" stroke-width=".8"/>`;
+    else if (emo === 'surprise') s += `<ellipse cx="${x}" cy="${my + 1}" rx="3.6" ry="4.6" fill="#7a2a2a" stroke="${L}" stroke-width="1.5"/>`;
+    else if (emo === 'malice') s += `<path d="M${x - 6} ${my} Q${x + 1} ${my + 4} ${x + 8} ${my - 2}" fill="none" stroke="${L}" stroke-width="1.8" stroke-linecap="round"/>`;
+    else s += `<path d="M${x - 6} ${my - .5} Q${x} ${my + 3} ${x + 6} ${my - .5}" fill="none" stroke="${L}" stroke-width="1.7" stroke-linecap="round"/>`;
+    if (o.glasses) { for (const sx of [-1, 1]) s += `<circle cx="${x + sx * 8.5}" cy="${eyeY}" r="6.6" fill="none" stroke="${o.glasses}" stroke-width="1.9"/>`; s += `<path d="M${x - 2} ${eyeY - .5} L${x + 2} ${eyeY - .5}" stroke="${o.glasses}" stroke-width="1.9"/>`; }
+    if (o.lines) s += `<path d="M${x - 14} ${hy + 12} q2 3 0 6 M${x + 14} ${hy + 12} q-2 3 0 6" fill="none" stroke="${L}" stroke-width="1" opacity=".6"/>`;
+    if (o.beard) s += `<path d="M${x - 17} ${hy + 6} Q${x - 14} ${hy + 30} ${x} ${hy + 31} Q${x + 14} ${hy + 30} ${x + 17} ${hy + 6} Q${x + 10} ${hy + 22} ${x} ${hy + 22} Q${x - 10} ${hy + 22} ${x - 17} ${hy + 6}Z" fill="${o.beard}" stroke="${L}" stroke-width="1.6"/>`;
+    return s;
+  }
+  // corps debout ; renvoie y des épaules
+  function body(F, x, b, c) {
+    const sh = b - 262 - (c.tall || 0), wa = b - 152, S = c.shoulder || 40, hip = c.hip || 29;
+    F.add(`M${x - hip} ${wa} L${x - 3} ${wa} L${x - 6} ${b - 10} L${x - 22} ${b - 10}Z`, c.pants);
+    F.add(`M${x + 3} ${wa} L${x + hip} ${wa} L${x + 22} ${b - 10} L${x + 6} ${b - 10}Z`, c.pants);
+    F.add(`M${x - 26} ${b - 12} L${x - 4} ${b - 12} L${x - 2} ${b} L${x - 34} ${b} Q${x - 34} ${b - 8} ${x - 26} ${b - 12}Z`, c.shoes || '#2a2420', false);
+    F.add(`M${x + 4} ${b - 12} L${x + 26} ${b - 12} Q${x + 34} ${b - 8} ${x + 34} ${b} L${x + 2} ${b}Z`, c.shoes || '#2a2420', false);
+    for (const sx of [-1, 1]) {
+      if (c.pose === 'hip' && sx === 1) {
+        F.add(`M${x + S - 6} ${sh + 6} L${x + S + 10} ${sh + 14} L${x + S + 30} ${b - 200} L${x + hip + 6} ${b - 150} L${x + hip - 6} ${b - 158} L${x + S + 14} ${b - 198} L${x + S - 6} ${sh + 40}Z`, c.top);
+        F.add(`M${x + hip + 6} ${b - 150} L${x + hip - 6} ${b - 158} L${x + hip - 12} ${b - 150} Q${x + hip - 4} ${b - 140} ${x + hip + 6} ${b - 150}Z`, c.skin);
+        continue;
+      }
+      if (c.pose === 'wave' && sx === -1) {
+        F.add(`M${x - S + 6} ${sh + 6} L${x - S - 10} ${sh + 12} L${x - S - 34} ${sh - 40} L${x - S - 22} ${sh - 46} L${x - S - 4} ${sh + 30}Z`, c.top);
+        F.add(`M${x - S - 34} ${sh - 40} L${x - S - 22} ${sh - 46} L${x - S - 26} ${sh - 64} Q${x - S - 36} ${sh - 62} ${x - S - 34} ${sh - 40}Z`, c.skin);
+        continue;
+      }
+      F.add(`M${x + sx * (S - 6)} ${sh + 6} L${x + sx * (S + 10)} ${sh + 14} L${x + sx * (S + 16)} ${b - 205} L${x + sx * (S + 13)} ${b - 148} L${x + sx * (S - 1)} ${b - 148} L${x + sx * (S + 1)} ${b - 205} L${x + sx * (S - 8)} ${sh + 40}Z`, c.top);
+      F.add(`M${x + sx * (S + 13)} ${b - 148} L${x + sx * (S - 1)} ${b - 148} L${x + sx * S} ${b - 128} Q${x + sx * (S + 7)} ${b - 120} ${x + sx * (S + 13)} ${b - 130}Z`, c.skin);
+    }
+    F.add(`M${x - S} ${sh + 4} Q${x} ${sh - 6} ${x + S} ${sh + 4} L${x + hip + 2} ${wa + 6} L${x - hip - 2} ${wa + 6}Z`, c.top);
+    return sh;
+  }
+  function head(F, x, hy, skin) {
+    F.add(`M${x - 8} ${hy + 22} L${x + 8} ${hy + 22} L${x + 8} ${hy + 40} L${x - 8} ${hy + 40}Z`, skin);
+    F.add(`M${x - 20} ${hy - 6} C${x - 20} ${hy - 34} ${x + 20} ${hy - 34} ${x + 20} ${hy - 6} C${x + 20} ${hy + 14} ${x + 9} ${hy + 27} ${x} ${hy + 27} C${x - 9} ${hy + 27} ${x - 20} ${hy + 14} ${x - 20} ${hy - 6}Z`, skin);
+    F.add(`M${x - 20} ${hy - 2} q-6 2 -3 9 q3 3 4 0Z M${x + 20} ${hy - 2} q6 2 3 9 q-3 3 -4 0Z`, skin);
+  }
+  const curly = (x, hy, c) => {
+    let d = `M${x - 22} ${hy - 2} L${x - 24} ${hy - 14} `;
+    const pts = [[-24, -14], [-20, -28], [-8, -36], [6, -36], [18, -30], [24, -16], [22, -4]];
+    for (let i = 0; i < pts.length - 1; i++) { const [a, b1] = pts[i], [cc, e] = pts[i + 1]; d += `Q${x + (a + cc) / 2 + (a < cc ? 2 : -2)} ${hy + (b1 + e) / 2 - 7} ${x + cc} ${hy + e} `; }
+    return d + `Q${x + 12} ${hy - 20} ${x} ${hy - 22} Q${x - 12} ${hy - 20} ${x - 22} ${hy - 2}Z`;
+  };
+  // fiches des personnages
+  const CH = {
+    camille: { nom: 'Camille', draw(F, x, b, emo, look) {
+      const A = look !== 'B';
+      const c = { skin: A ? SKIN.b : SKIN.c, top: A ? '#d9822b' : '#4f8a5b', pants: '#3b4660', shoulder: 38, hip: 28, pose: emo === 'joie' ? 'wave' : null };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 26} ${sh + 40} L${x + 26} ${sh + 40} L${x + 31} ${b - 118} L${x - 31} ${b - 118}Z`, '#26355e');
+      F.feat(`<path d="M${x} ${sh + 58} l4 9 10 1 -7.5 6.5 2.5 9.5 -9 -5 -9 5 2.5 -9.5 -7.5 -6.5 10 -1z" fill="#ffd25a" stroke="${INK}" stroke-width="1"/>`);
+      const hy = sh - 44;
+      if (!A) F.add(`M${x + 16} ${hy - 14} Q${x + 44} ${hy + 6} ${x + 30} ${hy + 44} Q${x + 26} ${hy + 14} ${x + 12} ${hy - 4}Z`, '#2a1d16');
+      head(F, x, hy, c.skin);
+      if (A) { F.add(curly(x, hy), '#4a2e1e'); F.add(`M${x - 21} ${hy - 13} Q${x} ${hy - 24} ${x + 22} ${hy - 12} L${x + 21} ${hy - 7} Q${x} ${hy - 18} ${x - 21} ${hy - 8}Z`, '#c8452f', false); }
+      else F.add(`M${x - 21} ${hy - 2} C${x - 24} ${hy - 36} ${x + 24} ${hy - 36} ${x + 21} ${hy - 2} Q${x + 16} ${hy - 20} ${x} ${hy - 22} Q${x - 16} ${hy - 20} ${x - 21} ${hy - 2}Z`, '#2a1d16');
+      F.feat(face(x, hy + 2, emo, { glasses: A ? null : '#2a2a2a' }));
+      return hy;
+    } },
+    odette: { nom: 'Odette Fourneau', draw(F, x, b, emo) {
+      const c = { skin: SKIN.d, top: '#e0662c', pants: '#e0662c', shoulder: 37, hip: 29, tall: -6 };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 24} ${sh + 44} L${x + 24} ${sh + 44} L${x + 29} ${b - 112} L${x - 29} ${b - 112}Z`, '#f5f0e6');
+      F.feat(`<path d="M${x - 14} ${sh + 2} L${x} ${sh + 24} L${x + 14} ${sh + 2}" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="${x - 24}" cy="${sh + 24}" r="6" fill="#26355e" stroke="${INK}" stroke-width="1.2"/><circle cx="${x - 24}" cy="${sh + 24}" r="2" fill="#ffd25a"/>`);
+      const hy = sh - 44;
+      F.add(`M${x - 13} ${hy - 30} a13 11 0 1 0 26 0 a13 11 0 1 0 -26 0`, '#d8d8d8');
+      head(F, x, hy, c.skin);
+      F.add(`M${x - 21} ${hy + 2} C${x - 24} ${hy - 36} ${x + 24} ${hy - 36} ${x + 21} ${hy + 2} Q${x + 18} ${hy - 18} ${x + 4} ${hy - 22} Q${x - 14} ${hy - 18} ${x - 21} ${hy + 2}Z`, '#d8d8d8');
+      F.feat(face(x, hy + 2, emo, { glasses: '#c99a3a', lines: true }));
+      return hy;
+    } },
+    remi: { nom: 'Rémi Croissance', draw(F, x, b, emo) {
+      const c = { skin: SKIN.e, top: '#5a3a8a', pants: '#2c3038', shoulder: 42, hip: 30, tall: 8, pose: 'hip' };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 10} ${sh} L${x} ${sh + 40} L${x + 10} ${sh} Z`, '#f5f0e6', false);
+      F.add(`M${x - 10} ${sh} L${x - 22} ${sh + 60} L${x} ${sh + 40}Z M${x + 10} ${sh} L${x + 22} ${sh + 60} L${x} ${sh + 40}Z`, '#4a2e74');
+      F.feat(`<path d="M${x} ${sh + 6} l-9 -5 0 10z M${x} ${sh + 6} l9 -5 0 10z" fill="#e8b23a" stroke="${INK}" stroke-width="1.2"/>`);
+      const hy = sh - 44; head(F, x, hy, c.skin);
+      F.add(`M${x - 21} ${hy - 4} C${x - 24} ${hy - 34} ${x - 4} ${hy - 42} ${x + 12} ${hy - 40} C${x + 30} ${hy - 38} ${x + 30} ${hy - 24} ${x + 22} ${hy - 14} Q${x + 16} ${hy - 26} ${x + 2} ${hy - 24} Q${x - 12} ${hy - 22} ${x - 21} ${hy - 4}Z`, '#1e1612');
+      F.feat(face(x, hy + 2, emo === 'neutre' ? 'malice' : emo));
+      return hy;
+    } },
+    ines: { nom: 'Inès Taux', draw(F, x, b, emo) {
+      const c = { skin: SKIN.b, top: '#2f6b5a', pants: '#1f2a33', shoulder: 37, hip: 28 };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 9} ${sh} L${x} ${sh + 26} L${x + 9} ${sh}Z`, '#f5f0e6', false);
+      const hy = sh - 44;
+      F.add(`M${x - 25} ${hy + 22} L${x - 25} ${hy - 10} C${x - 25} ${hy - 40} ${x + 25} ${hy - 40} ${x + 25} ${hy - 10} L${x + 25} ${hy + 22}Z`, '#151012');
+      head(F, x, hy, c.skin);
+      F.add(`M${x - 22} ${hy - 4} C${x - 22} ${hy - 34} ${x + 22} ${hy - 34} ${x + 22} ${hy - 4} Q${x + 8} ${hy - 22} ${x - 22} ${hy - 4}Z`, '#151012');
+      F.feat(`<circle cx="${x - 22}" cy="${hy + 10}" r="3" fill="#e8b23a" stroke="${INK}"/><circle cx="${x + 22}" cy="${hy + 10}" r="3" fill="#e8b23a" stroke="${INK}"/>` + face(x, hy + 2, emo));
+      return hy;
+    } },
+    nour: { nom: 'Capitaine Nour Séléné', draw(F, x, b, emo) {
+      const c = { skin: SKIN.c, top: '#3d5a8a', pants: '#3d5a8a', shoulder: 40, hip: 30, shoes: '#d8d8d8' };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 40} ${sh + 4} L${x + 40} ${sh + 4} L${x + 36} ${sh + 22} L${x - 36} ${sh + 22}Z`, '#c8c8d0', false);
+      F.feat(`<rect x="${x + 10}" y="${sh + 40}" width="18" height="12" fill="#ffd25a" stroke="${INK}" stroke-width="1.2"/>`);
+      const hy = sh - 44; head(F, x, hy, c.skin);
+      F.add(`M${x - 21} ${hy - 2} C${x - 24} ${hy - 36} ${x + 24} ${hy - 36} ${x + 21} ${hy - 2} Q${x + 18} ${hy - 22} ${x} ${hy - 24} Q${x - 18} ${hy - 22} ${x - 21} ${hy - 2}Z M${x + 14} ${hy - 22} Q${x + 30} ${hy - 10} ${x + 24} ${hy + 20} Q${x + 20} ${hy} ${x + 12} ${hy - 12}Z`, '#2a1d16');
+      F.feat(face(x, hy + 2, emo));
+      return hy;
+    } },
+    tomas: { nom: 'Dr Tomas Anneau', draw(F, x, b, emo) {
+      const c = { skin: SKIN.a, top: '#efeae0', pants: '#4a4a52', shoulder: 40, hip: 30, tall: 4 };
+      const sh = body(F, x, b, c);
+      F.add(`M${x - 8} ${sh} L${x} ${sh + 30} L${x + 8} ${sh}Z`, '#6a3a3a', false);
+      const hy = sh - 44; head(F, x, hy, c.skin);
+      F.add(`M${x - 21} ${hy - 6} C${x - 22} ${hy - 30} ${x - 8} ${hy - 34} ${x} ${hy - 30} C${x + 8} ${hy - 34} ${x + 22} ${hy - 30} ${x + 21} ${hy - 6} Q${x + 16} ${hy - 20} ${x + 2} ${hy - 22} Q${x - 14} ${hy - 20} ${x - 21} ${hy - 6}Z`, '#8a5a2a');
+      F.feat(face(x, hy + 2, emo, { glasses: '#2a2a2a', beard: '#8a5a2a' }));
+      return hy;
+    } },
+    yuna: { nom: 'Mme Yuna Comète', draw(F, x, b, emo) {
+      const c = { skin: SKIN.a, top: '#b8482e', pants: '#2a2028', shoulder: 37, hip: 28, tall: -2 };
+      const sh = body(F, x, b, c);
+      F.feat(`<path d="M${x - 30} ${sh + 10} L${x - 20} ${sh + 70} M${x + 30} ${sh + 10} L${x + 20} ${sh + 70}" stroke="#e8b23a" stroke-width="2.4"/>`);
+      const hy = sh - 44;
+      F.add(`M${x - 11} ${hy - 34} a11 10 0 1 0 22 0 a11 10 0 1 0 -22 0`, '#1a1214');
+      head(F, x, hy, c.skin);
+      F.add(`M${x - 21} ${hy + 4} C${x - 24} ${hy - 36} ${x + 24} ${hy - 36} ${x + 21} ${hy + 4} Q${x + 14} ${hy - 20} ${x} ${hy - 22} Q${x - 14} ${hy - 20} ${x - 21} ${hy + 4}Z`, '#1a1214');
+      F.feat(`<path d="M${x - 4} ${hy - 42} l4 -10 4 10" fill="#ffd25a" stroke="${INK}" stroke-width="1.2"/>` + face(x, hy + 2, emo));
+      return hy;
+    } },
+  };
+  // Levain (boule de pâte) et Gloutonne (petit trou noir)
+  function levain(x, y, emo = 'neutre', k = 1) {
+    const F = new Fig(x);
+    F.add(`M${x - 44 * k} ${y + 30 * k} Q${x - 54 * k} ${y - 12 * k} ${x - 22 * k} ${y - 30 * k} Q${x} ${y - 46 * k} ${x + 24 * k} ${y - 30 * k} Q${x + 56 * k} ${y - 12 * k} ${x + 44 * k} ${y + 30 * k} Q${x} ${y + 38 * k} ${x - 44 * k} ${y + 30 * k}Z`, '#efdcb2');
+    for (const [bx, by, r] of [[-28, -6, 3.5], [30, 2, 3], [-14, 18, 2.5], [22, 20, 2.2]]) F.feat(`<circle cx="${x + bx * k}" cy="${y + by * k}" r="${r * k}" fill="none" stroke="${INK}" stroke-width="1" opacity=".55"/>`);
+    const e = x, ey = y - 6 * k;
+    let f = '';
+    if (emo === 'joie') f = `<path d="M${e - 14} ${ey + 1} q5 -6 10 0 M${e + 4} ${ey + 1} q5 -6 10 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M${e - 7} ${ey + 9} Q${e} ${ey + 18} ${e + 7} ${ey + 9}Z" fill="#7a2a2a" stroke="${INK}" stroke-width="1.4"/>`;
+    else if (emo === 'triste') f = `<circle cx="${e - 9}" cy="${ey}" r="2.6" fill="${INK}"/><circle cx="${e + 9}" cy="${ey}" r="2.6" fill="${INK}"/><path d="M${e - 6} ${ey + 14} Q${e} ${ey + 9} ${e + 6} ${ey + 14}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M${e - 15} ${ey + 2} q-2 5 0 7 q2 -2 0 -7" fill="#9fd0ff" stroke="${INK}" stroke-width=".8"/>`;
+    else if (emo === 'surprise') f = `<circle cx="${e - 9}" cy="${ey}" r="3.6" fill="${INK}"/><circle cx="${e + 9}" cy="${ey}" r="3.6" fill="${INK}"/><ellipse cx="${e}" cy="${ey + 12}" rx="3.4" ry="4.4" fill="#7a2a2a" stroke="${INK}" stroke-width="1.3"/>`;
+    else if (emo === 'colere') f = `<circle cx="${e - 9}" cy="${ey}" r="2.6" fill="${INK}"/><circle cx="${e + 9}" cy="${ey}" r="2.6" fill="${INK}"/><path d="M${e - 14} ${ey - 9} L${e - 5} ${ey - 5} M${e + 14} ${ey - 9} L${e + 5} ${ey - 5}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M${e - 5} ${ey + 12} H${e + 5}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+    else f = `<circle cx="${e - 9}" cy="${ey}" r="2.6" fill="${INK}"/><circle cx="${e + 9}" cy="${ey}" r="2.6" fill="${INK}"/><path d="M${e - 5} ${ey + 10} Q${e} ${ey + 14} ${e + 5} ${ey + 10}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+    F.feat(f);
+    return F.svg();
+  }
+  function gloutonne(x, y, emo = 'neutre', k = 1) {
+    let s = `<g transform="translate(${x} ${y}) scale(${k})">`;
+    s += `<ellipse cx="0" cy="4" rx="86" ry="20" fill="none" stroke="#b874d6" stroke-width="7" opacity=".9"/><circle r="44" fill="#0c0818" stroke="${INK}" stroke-width="2.6"/><circle r="40" fill="none" stroke="#7b4bd6" stroke-width="2" opacity=".6"/><path d="M-86 4 Q0 34 86 4" fill="none" stroke="#b874d6" stroke-width="7"/>`;
+    const Y = '#ffe08a';
+    if (emo === 'joie') s += `<path d="M-20 -6 Q-13 -14 -6 -6 M6 -6 Q13 -14 20 -6" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/><path d="M-12 10 Q0 24 12 10Z" fill="${Y}"/>`;
+    else if (emo === 'triste') s += `<path d="M-20 -10 L-6 -6 M20 -10 L6 -6" stroke="${Y}" stroke-width="3" stroke-linecap="round"/><path d="M-10 18 Q0 10 10 18" fill="none" stroke="${Y}" stroke-width="2.6" stroke-linecap="round"/>`;
+    else if (emo === 'malice' || emo === 'colere') s += `<path d="M-20 -12 L-6 -6 M20 -12 L6 -6" stroke="${Y}" stroke-width="3" stroke-linecap="round"/><circle cx="-12" cy="-3" r="3.5" fill="${Y}"/><circle cx="12" cy="-3" r="3.5" fill="${Y}"/><path d="M-12 12 Q2 20 14 8" fill="none" stroke="${Y}" stroke-width="2.6" stroke-linecap="round"/>`;
+    else if (emo === 'surprise') s += `<circle cx="-12" cy="-5" r="6" fill="${Y}"/><circle cx="12" cy="-5" r="6" fill="${Y}"/><ellipse cx="0" cy="14" rx="5" ry="6" fill="${Y}"/>`;
+    else s += `<ellipse cx="-12" cy="-5" rx="5" ry="6.5" fill="${Y}"/><ellipse cx="12" cy="-5" rx="5" ry="6.5" fill="${Y}"/><path d="M-10 12 Q0 18 12 10" fill="none" stroke="${Y}" stroke-width="2.4" stroke-linecap="round"/>`;
+    return s + '</g>';
+  }
+  function person(key, x, b, emo = 'neutre', look) {
+    if (key === 'levain') return levain(x, b - 40, emo);
+    if (key === 'gloutonne') return gloutonne(x, b - 80, emo, .8);
+    const F = new Fig(x); CH[key].draw(F, x, b, emo, look); return F.svg();
+  }
+  // portrait (tête recadrée) pour les dialogues
+  const HEADY = { camille: 254, odette: 260, remi: 246, ines: 254, nour: 254, tomas: 250, yuna: 256 };
+  function portrait(key, emo = 'neutre', look) {
+    let inner, vb;
+    if (key === 'levain') { inner = levain(60, 66, emo, 1); vb = '0 0 120 120'; }
+    else if (key === 'gloutonne') { inner = gloutonne(60, 60, emo, .62); vb = '0 0 120 120'; }
+    else if (key === 'narr') { return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#efe6d2"/><path d="M30 80 L60 30 L90 80Z" fill="#ffd25a" stroke="${INK}" stroke-width="3"/><circle cx="60" cy="62" r="4" fill="${INK}"/></svg>`; }
+    else { inner = person(key, 480, 560, emo, look); const hy = HEADY[key]; vb = `${480 - 52} ${hy - 58} 104 104`; }
+    return `<svg viewBox="${vb}" aria-hidden="true"><defs>${DEFS}</defs><rect x="-2000" y="-2000" width="5000" height="5000" fill="#efe6d2"/><rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#ieHatchSky)"/>${inner}</svg>`;
+  }
+
+  // ---------- décors des ères ----------
+  const AMB = {
+    1: { sky: ['#8fb0c8', '#c8d4d8', '#f2d2a8'], far: '#8a96a6', ground: '#9a8a78', stars: 0 },
+    2: { sky: ['#9fc0d8', '#d8e0e0', '#f6e0b8'], far: '#7d8a9a', ground: '#8f8478', stars: 0 },
+    3: { sky: ['#3a4a7a', '#6a6aa0', '#e0a08a'], far: '#4a4a6a', ground: '#6a5a52', stars: 25 },
+    4: { sky: ['#232a46', '#36406a', '#59628e'], far: '#5a5e72', ground: '#a8a8b0', stars: 70 },
+    5: { sky: ['#1e1a3a', '#3a2e66', '#6a4e8e'], far: '#3a3456', ground: '#7a7a90', stars: 90 },
+    6: { sky: ['#3a2a5e', '#7a4a7e', '#e88a7a'], far: '#4a2e52', ground: '#6a4a52', stars: 30 },
+  };
+  function stars(n, seed) { let s = '', a = seed; const r = () => (a = (a * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < n; i++) s += `<circle cx="${(r() * W).toFixed(0)}" cy="${(r() * 300).toFixed(0)}" r="${(0.8 + r() * 1.4).toFixed(1)}" fill="#fff" opacity="${(0.5 + r() * 0.5).toFixed(2)}"/>`; return s; }
+  function backdrop(e) {
+    const A = AMB[e]; let s = '';
+    s += `<linearGradient id="ieSky${e}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.sky[0]}"/><stop offset=".55" stop-color="${A.sky[1]}"/><stop offset="1" stop-color="${A.sky[2]}"/></linearGradient>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#ieSky${e})"/><rect width="${W}" height="320" fill="url(#ieHatchSky)"/>`;
+    s += stars(A.stars, e * 77);
+    const sil = (d, f) => `<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="1.6"/><path d="${d}" fill="url(#ieHatch)" opacity=".35"/>`;
+    if (e === 1) {
+      s += `<circle cx="980" cy="110" r="44" fill="#fff3d6" stroke="${INK}" stroke-width="2.4"/>`;
+      s += sil(`M0 ${GROUND} L0 380 L70 380 L70 350 L110 330 L150 350 L150 390 L260 390 L260 360 L330 360 L330 400 L520 400 L520 350 L560 330 L600 350 L600 395 L760 395 L760 370 L840 370 L840 405 L1000 405 L1000 360 L1080 360 L1080 400 L1200 400 L1200 ${GROUND}Z`, A.far);
+    } else if (e === 2) {
+      s += `<circle cx="200" cy="100" r="40" fill="#fff6e0" stroke="${INK}" stroke-width="2.4"/>`;
+      s += sil(`M0 ${GROUND} L0 300 L80 300 L80 250 L160 250 L160 330 L240 330 L240 220 L300 200 L360 220 L360 340 L470 340 L470 260 L560 260 L560 320 L700 320 L700 240 L780 240 L780 300 L900 300 L900 210 L980 210 L980 330 L1080 330 L1080 270 L1200 270 L1200 ${GROUND}Z`, A.far);
+      s += `<path d="M0 405 H1200" stroke="${INK}" stroke-width="2"/><path d="M0 412 H1200" stroke="${INK}" stroke-width="1" opacity=".6"/>`;
+    } else if (e === 3) {
+      s += `<circle cx="1000" cy="380" r="70" fill="#f6b48a" opacity=".85"/>`;
+      s += sil(`M0 ${GROUND} L0 400 L200 400 L200 380 L260 380 L260 410 L1200 410 L1200 ${GROUND}Z`, A.far);
+      s += `<path d="M262 ${GROUND} L262 170 L292 170 L292 ${GROUND} M292 220 L318 220 M292 280 L318 280 M292 340 L318 340" fill="none" stroke="${INK}" stroke-width="3"/><path d="M262 170 L277 140 L292 170" fill="#c8452f" stroke="${INK}" stroke-width="2"/>`;
+    } else if (e === 4) {
+      s += `<circle cx="210" cy="120" r="46" fill="#7fb0e0" stroke="${INK}" stroke-width="2.4"/><path d="M180 105 q15 -10 30 5 q-5 20 -25 15Z M215 135 q15 -5 20 10 q-10 8 -22 0Z" fill="#6aa06a" stroke="${INK}" stroke-width="1.2"/>`;
+      s += sil(`M0 ${GROUND} L0 400 Q120 360 260 395 Q400 420 520 390 Q700 350 860 395 Q1000 420 1200 385 L1200 ${GROUND}Z`, A.far);
+    } else if (e === 5) {
+      s += `<g transform="rotate(-12 930 150)"><ellipse cx="930" cy="150" rx="210" ry="40" fill="none" stroke="#e8d4a0" stroke-width="10" opacity=".7"/><circle cx="930" cy="150" r="92" fill="#e8c27a" stroke="${INK}" stroke-width="2.6"/><circle cx="930" cy="150" r="92" fill="url(#ieHatch)" opacity=".25"/><path d="M845 130 Q930 120 1015 135 M840 160 Q930 152 1020 166" stroke="#c89a4a" stroke-width="6" fill="none"/><path d="M720 150 Q930 215 1140 150" fill="none" stroke="#e8d4a0" stroke-width="10"/></g>`;
+      s += sil(`M0 ${GROUND} L0 410 L1200 410 L1200 ${GROUND}Z`, A.far);
+      s += `<path d="M0 410 H1200" stroke="#8fd0ff" stroke-width="2" opacity=".6"/>`;
+    } else {
+      s += sil(`M0 ${GROUND} L0 390 L1200 390 L1200 ${GROUND}Z`, A.far);
+      // guirlande de lampions
+      for (let g = 0; g < 2; g++) {
+        const y0 = 70 + g * 60; s += `<path d="M0 ${y0} Q300 ${y0 + 60} 600 ${y0} Q900 ${y0 + 60} 1200 ${y0}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+        for (let i = 1; i < 12; i++) { const x = i * 100, t = (x % 600) / 600, y = y0 + 4 * 60 * t * (1 - t) * .5 + 8; s += `<ellipse cx="${x}" cy="${y.toFixed(0)}" rx="9" ry="12" fill="${['#ffd25a', '#f08a6a', '#8fd0ff'][i % 3]}" stroke="${INK}" stroke-width="1.4" class="lampion"/>`; }
+      }
+    }
+    s += `<rect y="${GROUND}" width="${W}" height="${H - GROUND}" fill="${A.ground}"/><rect y="${GROUND}" width="${W}" height="${H - GROUND}" fill="url(#ieHatch)" opacity=".45"/><path d="M0 ${GROUND} H${W}" stroke="${INK}" stroke-width="2.6"/>`;
+    if (e === 4) for (const [cx, cy, r] of [[150, 540, 30], [700, 520, 22], [1050, 555, 34]]) s += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r / 3}" fill="${adj(A.ground, -.15)}" stroke="${INK}" stroke-width="1.6"/>`;
+    // le fournil d'Odette reste le « QG » sur Terre
+    if (e <= 3) s += fournil(40, GROUND, e === 3 ? .7 : 1);
+    return s;
+  }
+  function fournil(x, g, k) {
+    const w = 240 * k, h = 230 * k, y = g - h; let s = `<g class="fournil">`;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d8c4a8" stroke="${INK}" stroke-width="${LW}"/><rect x="${x + w * .62}" y="${y}" width="${w * .38}" height="${h}" fill="url(#ieHatch)" opacity=".45"/>`;
+    s += `<path d="M${x - 8} ${y} L${x + w + 8} ${y} L${x + w - 4} ${y + 36 * k} L${x + 4} ${y + 36 * k}Z" fill="#a8402e" stroke="${INK}" stroke-width="${LW}"/>`;
+    s += `<rect x="${x + 18 * k}" y="${y + 60 * k}" width="${128 * k}" height="${104 * k}" fill="#ffd480" stroke="${INK}" stroke-width="${LW}"/>`;
+    for (const [bx, by] of [[44, 140], [82, 140], [120, 140], [63, 112], [101, 112]]) s += `<ellipse cx="${x + bx * k}" cy="${y + by * k}" rx="${15 * k}" ry="${10 * k}" fill="#b87a32" stroke="${INK}" stroke-width="1.4"/>`;
+    s += `<rect x="${x + 164 * k}" y="${y + 72 * k}" width="${56 * k}" height="${158 * k}" fill="#26355e" stroke="${INK}" stroke-width="${LW}"/>`;
+    s += `<rect x="${x + 26 * k}" y="${y - 40 * k}" width="${188 * k}" height="${32 * k}" fill="#26355e" stroke="${INK}" stroke-width="${LW}"/><text x="${x + 120 * k}" y="${y - 18 * k}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${15 * k}" letter-spacing="2" fill="#e8b23a">FOURNIL D'ODETTE</text>`;
+    s += `<path d="M${x + 18 * k} ${y + 164 * k} L${x + 146 * k} ${y + 164 * k} L${x + 230 * k} ${g + 30} L${x - 40 * k} ${g + 30}Z" fill="#ffc060" opacity=".18"/>`;
+    return s + '</g>';
+  }
+
+  // ---------- bâtiments (sprites) ----------
+  // état : 0 = à construire (pointillés), 1 = construit, 2 = en production, -1 = en panne
+  const BW = 210;
+  function bat(ico, x, st) {
+    const g = GROUND; let s = '';
+    const dash = st === 0 ? ` stroke-dasharray="8 7" fill-opacity=".25"` : '';
+    const P = (d, f, hatch = true) => `<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${LW}" stroke-linejoin="round"${dash}/>` + (hatch && st !== 0 ? `<path d="${d}" fill="url(#ieHatch)" opacity=".3"/>` : '');
+    const glow = (cx, cy, r) => st === 2 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#ieGlow)" class="glow"/>` : '';
+    const smoke = (cx, cy) => st === 2 ? `<g class="smoke"><circle cx="${cx}" cy="${cy}" r="10" fill="#fff" opacity=".55"/><circle cx="${cx + 10}" cy="${cy - 22}" r="14" fill="#fff" opacity=".4"/><circle cx="${cx + 4}" cy="${cy - 48}" r="18" fill="#fff" opacity=".25"/></g>` : st === -1 ? `<g class="smoke bad"><circle cx="${cx}" cy="${cy}" r="12" fill="#444" opacity=".6"/><circle cx="${cx + 10}" cy="${cy - 24}" r="16" fill="#333" opacity=".5"/></g>` : '';
+    switch (ico) {
+      case 'four':
+        s += P(`M${x} ${g} L${x} ${g - 110} Q${x + 100} ${g - 220} ${x + 200} ${g - 110} L${x + 200} ${g}Z`, '#b8644a');
+        s += P(`M${x + 150} ${g - 150} L${x + 150} ${g - 215} L${x + 180} ${g - 215} L${x + 180} ${g - 125}Z`, '#8a4a3a');
+        s += glow(x + 100, g - 60, 90) + P(`M${x + 55} ${g} L${x + 55} ${g - 60} Q${x + 100} ${g - 110} ${x + 145} ${g - 60} L${x + 145} ${g}Z`, st === 2 ? '#ffb04a' : '#3a2a22', false) + smoke(x + 165, g - 235); break;
+      case 'etal':
+        s += P(`M${x + 10} ${g} L${x + 10} ${g - 90} L${x + 190} ${g - 90} L${x + 190} ${g}Z`, '#c8a070');
+        s += P(`M${x - 5} ${g - 90} L${x + 15} ${g - 160} L${x + 185} ${g - 160} L${x + 205} ${g - 90}Z`, '#d8d0c0');
+        for (let i = 0; i < 5; i++) s += `<path d="M${x - 5 + i * 42} ${g - 90} L${x + 15 + i * 34} ${g - 160} L${x + 32 + i * 34} ${g - 160} L${x + 16 + i * 42} ${g - 90}Z" fill="#c8452f" stroke="${INK}" stroke-width="1.2"${dash}/>`;
+        if (st > 0) for (let i = 0; i < 5; i++) s += `<path d="M${x + 25 + i * 32} ${g - 92} q12 -18 24 0Z" fill="#e0a050" stroke="${INK}" stroke-width="1.4"/>`;
+        s += glow(x + 100, g - 100, 80); break;
+      case 'kiosque':
+        s += P(`M${x} ${g} L${x} ${g - 170} L${x + 200} ${g - 170} L${x + 200} ${g}Z`, '#2f6b5a');
+        s += P(`M${x + 20} ${g} L${x + 20} ${g - 110} L${x + 110} ${g - 110} L${x + 110} ${g}Z`, st === 2 ? '#ffd480' : '#4a5a5a', false);
+        s += P(`M${x - 10} ${g - 170} L${x + 210} ${g - 170} L${x + 200} ${g - 200} L${x} ${g - 200}Z`, '#f5f0e6', false);
+        s += st > 0 ? `<text x="${x + 100}" y="${g - 179}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15" fill="#2f6b5a">ODETTE &amp; CIE</text>` : '';
+        s += glow(x + 65, g - 55, 70); break;
+      case 'atelier':
+        s += P(`M${x} ${g} L${x} ${g - 140} L${x + 100} ${g - 200} L${x + 200} ${g - 140} L${x + 200} ${g}Z`, '#a08670');
+        s += P(`M${x + 55} ${g - 20} Q${x + 50} ${g - 120} ${x + 100} ${g - 125} Q${x + 150} ${g - 120} ${x + 145} ${g - 20}Z`, '#cfe0e8', false);
+        s += st > 0 ? `<path d="M${x + 62} ${g - 30} Q${x + 60} ${g - 90} ${x + 100} ${g - ((st === 2) ? 105 : 80)} Q${x + 140} ${g - 90} ${x + 138} ${g - 30}Z" fill="#efdcb2" stroke="${INK}" stroke-width="1.6" class="${st === 2 ? 'rise' : ''}"/>` : ''; break;
+      case 'navette':
+        s += P(`M${x + 10} ${g} L${x + 190} ${g} L${x + 175} ${g - 20} L${x + 25} ${g - 20}Z`, '#6a6a72');
+        s += P(`M${x + 70} ${g - 20} L${x + 70} ${g - 170} Q${x + 100} ${g - 240} ${x + 130} ${g - 170} L${x + 130} ${g - 20}Z`, '#e8e4dc');
+        s += P(`M${x + 70} ${g - 60} L${x + 40} ${g - 20} L${x + 70} ${g - 30}Z M${x + 130} ${g - 60} L${x + 160} ${g - 20} L${x + 130} ${g - 30}Z`, '#c8452f', false);
+        s += `<circle cx="${x + 100}" cy="${g - 150}" r="13" fill="${st === 2 ? '#ffd480' : '#4a6a8a'}" stroke="${INK}" stroke-width="2"${dash}/>`;
+        s += st === 2 ? `<path d="M${x + 85} ${g - 20} L${x + 100} ${g + 10} L${x + 115} ${g - 20}" fill="#ffb04a" opacity=".8" class="flame"/>` : ''; break;
+      case 'entrepot':
+        s += P(`M${x} ${g} L${x} ${g - 130} Q${x + 100} ${g - 190} ${x + 200} ${g - 130} L${x + 200} ${g}Z`, '#7a8a9a');
+        if (st > 0) for (const [cx, cy] of [[30, 0], [75, 0], [52, -36], [120, 0], [150, 0]]) s += `<rect x="${x + cx}" y="${g - 36 + cy}" width="40" height="36" fill="#c8a070" stroke="${INK}" stroke-width="1.6"/><path d="M${x + cx} ${g - 36 + cy} l40 36 M${x + cx + 40} ${g - 36 + cy} l-40 36" stroke="${INK}" stroke-width=".8" opacity=".6"/>`;
+        break;
+      case 'dome':
+        s += P(`M${x} ${g} Q${x} ${g - 160} ${x + 100} ${g - 160} Q${x + 200} ${g - 160} ${x + 200} ${g}Z`, '#c8ccd8');
+        s += `<path d="M${x + 30} ${g - 120} Q${x + 100} ${g - 60} ${x + 170} ${g - 120} M${x + 100} ${g - 160} L${x + 100} ${g}" stroke="${INK}" stroke-width="1.4" fill="none" opacity=".6"${dash}/>`;
+        s += P(`M${x + 70} ${g} L${x + 70} ${g - 50} L${x + 130} ${g - 50} L${x + 130} ${g}Z`, st === 2 ? '#ffd480' : '#5a5e72', false) + glow(x + 100, g - 40, 70); break;
+      case 'serre':
+        s += P(`M${x} ${g} L${x} ${g - 100} Q${x + 100} ${g - 200} ${x + 200} ${g - 100} L${x + 200} ${g}Z`, '#cfe8e0');
+        for (let i = 1; i < 5; i++) s += `<path d="M${x + i * 40} ${g} L${x + i * 40} ${g - 100 - Math.sin(i / 5 * Math.PI) * 60}" stroke="${INK}" stroke-width="1.2"/>`;
+        if (st > 0) for (let i = 0; i < 6; i++) s += `<circle cx="${x + 30 + i * 28}" cy="${g - 25 - (i % 2) * 18}" r="8" fill="#d8453a" stroke="${INK}" stroke-width="1.2"/>`;
+        break;
+      case 'colonie':
+        s += P(`M${x + 40} ${g} L${x + 60} ${g - 60} L${x + 140} ${g - 60} L${x + 160} ${g}Z`, '#8a8a98');
+        s += P(`M${x + 20} ${g - 60} Q${x + 100} ${g - 200} ${x + 180} ${g - 60}Z`, '#c8ccd8');
+        for (let i = 0; i < 4; i++) s += `<rect x="${x + 50 + i * 26}" y="${g - 110 + Math.abs(1.5 - i) * 12}" width="14" height="12" fill="${st === 2 ? '#ffd480' : '#4a5068'}" stroke="${INK}" stroke-width="1.2"${dash}/>`;
+        s += glow(x + 100, g - 100, 80); break;
+      case 'reservoir':
+        s += P(`M${x + 30} ${g} L${x + 30} ${g - 170} Q${x + 100} ${g - 200} ${x + 170} ${g - 170} L${x + 170} ${g}Z`, '#d8c8b0');
+        if (st > 0) s += `<rect x="${x + 50}" y="${g - (st === 2 ? 120 : 60)}" width="100" height="${st === 2 ? 110 : 50}" fill="#c87a2a" stroke="${INK}" stroke-width="1.6" class="${st === 2 ? 'rise' : ''}"/>`;
+        s += P(`M${x + 50} ${g - 10} L${x + 50} ${g - 150} L${x + 150} ${g - 150} L${x + 150} ${g - 10}Z`, 'none', false); break;
+      case 'chapiteau':
+        s += P(`M${x} ${g} L${x + 20} ${g - 110} L${x + 100} ${g - 190} L${x + 180} ${g - 110} L${x + 200} ${g}Z`, '#d8d0c0');
+        for (let i = 0; i < 4; i++) s += `<path d="M${x + 100} ${g - 190} L${x + 20 + i * 54} ${g - 110 + (i % 3 === 0 ? 0 : 0)} L${x + 40 + i * 54} ${g - 110}Z" fill="#b8482e" stroke="${INK}" stroke-width="1.2"${dash}/>`;
+        s += `<path d="M${x + 100} ${g - 190} L${x + 100} ${g - 220} L${x + 125} ${g - 210} L${x + 100} ${g - 200}" fill="#ffd25a" stroke="${INK}" stroke-width="1.6"/>`;
+        s += P(`M${x + 80} ${g} L${x + 80} ${g - 60} L${x + 120} ${g - 60} L${x + 120} ${g}Z`, st === 2 ? '#ffd480' : '#3a2a22', false) + glow(x + 100, g - 30, 80); break;
+      case 'fusee':
+        s += P(`M${x + 50} ${g} L${x + 50} ${g - 40} L${x + 150} ${g - 40} L${x + 150} ${g}Z`, '#e8d8c0');
+        s += P(`M${x + 60} ${g - 40} L${x + 60} ${g - 80} L${x + 140} ${g - 80} L${x + 140} ${g - 40}Z`, '#f2c0c8');
+        s += P(`M${x + 70} ${g - 80} L${x + 70} ${g - 115} L${x + 130} ${g - 115} L${x + 130} ${g - 80}Z`, '#e8d8c0');
+        s += P(`M${x + 70} ${g - 115} Q${x + 100} ${g - 190} ${x + 130} ${g - 115}Z`, '#c8452f', false);
+        s += st > 0 ? `<circle cx="${x + 100}" cy="${g - 140}" r="7" fill="#fff" stroke="${INK}" stroke-width="1.4"/><path d="M${x + 55} ${g - 40} q10 -10 20 0 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="#fff" stroke-width="3"/>` : '';
+        s += st === 2 ? `<path d="M${x + 80} ${g} L${x + 100} ${g + 20} L${x + 120} ${g}" fill="#ffb04a" opacity=".8" class="flame"/>` : ''; break;
+    }
+    if (st === -1) s += `<path d="M${x + 40} ${g - 60} l30 -30 M${x + 70} ${g - 60} l-30 -30" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>`;
+    s += smoke(x + 100, g - 220).replace(/^$/, '');
+    return s;
+  }
+
+  // ---------- scène complète ----------
+  // st = {era, bats:[{ico, st, label}], chars:[{key, x, emo}], glout:{emo, show}}
+  const SLOT = [330, 600];
+  function scene(st) {
+    let s = `<defs>${DEFS}</defs><g id="ieBg">${backdrop(st.era)}</g><g id="ieBats">`;
+    (st.bats || []).forEach((b, i) => {
+      const x = SLOT[i]; s += `<g class="bat b${i}" data-i="${i}">${bat(b.ico, x, b.st)}</g>`;
+      if (b.st !== 0 || true) {
+        const lab = b.label || ''; const w = Math.max(120, lab.length * 8.4 + 20);
+        s += `<g class="lab"><rect x="${x + 100 - w / 2}" y="${GROUND + 14}" width="${w}" height="30" rx="3" fill="#f5f0e6" stroke="${INK}" stroke-width="2"/><text x="${x + 100}" y="${GROUND + 35}" text-anchor="middle" font-family="'Arial Narrow','Roboto Condensed',Arial,sans-serif" font-weight="bold" font-size="16" fill="${INK}">${lab}</text></g>`;
+        if (b.count) s += `<g class="cnt"><text x="${x + 100}" y="${GROUND + 66}" text-anchor="middle" font-family="'Arial Narrow',Arial,sans-serif" font-weight="bold" font-size="17" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">${b.count}</text></g>`;
+      }
+    });
+    s += `</g><g id="ieChars">`;
+    for (const c of st.chars || []) { const k = c.k || .78; s += `<g class="ch ch-${c.key}" data-k="${c.key}" transform="translate(${c.x} ${GROUND}) scale(${k}) translate(${-c.x} ${-GROUND})"><g class="bob">${person(c.key, c.x, GROUND + (c.dy || 0), c.emo || 'neutre', st.look)}</g></g>`; }
+    s += `</g>`;
+    if (st.glout) s += `<g id="ieGlout" class="glout"><g class="bob">${gloutonne(st.glout.x || 700, st.glout.y || 100, st.glout.emo || 'malice', st.glout.k || .9)}</g></g>`;
+    s += `<g id="ieFx"></g><rect width="${W}" height="${H}" filter="url(#ieGrain)" pointer-events="none"/>`;
+    return s;
+  }
+
+  // nuage de points (tablette)
+  function chart(c, w = 420, h = 200) {
+    const S = c.S, from = c.from !== undefined ? c.from : (S.i0 || 0), upto = Math.max(from + 3, c.upto || 8);
+    const T = (typeof GEN !== 'undefined' ? GEN : require('./gen.js')).term;
+    const pts = [], pts2 = [];
+    for (let n = (S.i0 || 0); n <= upto; n++) pts.push([n, T(S, n)]);
+    if (c.S2) for (let n = 0; n <= upto; n++) pts2.push([n, T(c.S2, n)]);
+    const ys = pts.concat(pts2).map(p => p[1]).concat(c.seuil !== undefined ? [c.seuil] : []);
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys) * 1.08 || 1;
+    const L = 46, R = 12, Tm = 12, B = 26;
+    const X = n => L + (n - (S.i0 || 0)) / Math.max(1, upto - (S.i0 || 0)) * (w - L - R), Y = v => h - B - (v - y0) / (y1 - y0) * (h - Tm - B);
+    let s = `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="Nuage de points de la suite"><rect width="${w}" height="${h}" fill="#fbf6ea"/>`;
+    // graduations
+    const step = niceStep((y1 - y0) / 4);
+    for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) s += `<path d="M${L} ${Y(v).toFixed(1)} H${w - R}" stroke="#d8ccb4" stroke-width="1"/><text x="${L - 4}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#5a5040">${short(v)}</text>`;
+    const nst = Math.max(1, Math.ceil((upto - (S.i0 || 0)) / 10));
+    for (let n = (S.i0 || 0); n <= upto; n += nst) s += `<text x="${X(n).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#5a5040">${n}</text>`;
+    s += `<path d="M${L} ${Tm} V${h - B} H${w - R}" stroke="${INK}" stroke-width="1.6" fill="none"/><text x="${w - R}" y="${h - B - 4}" text-anchor="end" font-size="11" font-style="italic" fill="${INK}">n</text>`;
+    if (c.seuil !== undefined) s += `<path d="M${L} ${Y(c.seuil).toFixed(1)} H${w - R}" stroke="#c8452f" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    for (const [n, v] of pts2) s += `<path d="M${X(n) - 4} ${Y(v) + 3} L${X(n)} ${Y(v) - 4} L${X(n) + 4} ${Y(v) + 3}Z" fill="#2f6b5a" class="pt2"/>`;
+    for (const [n, v] of pts) s += `<circle cx="${X(n).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${c.mark === n ? 5.5 : 3.6}" fill="${c.mark === n ? '#e8b23a' : '#d2602a'}" stroke="${INK}" stroke-width="1" class="pt"/>`;
+    return s + '</svg>';
+  }
+  function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9)))); const m = x / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+  function short(v) { const a = Math.abs(v); if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace('.', ',') + ' M'; if (a >= 1e4) return Math.round(v / 1e3) + ' k'; return String(Math.round(v * 100) / 100).replace('.', ','); }
+
+  // feu d'artifice (SVG)
+  function firework(x, y, col) {
+    let s = `<g class="fw" style="transform-origin:${x}px ${y}px">`;
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; s += `<path d="M${x} ${y} L${(x + Math.cos(a) * 60).toFixed(0)} ${(y + Math.sin(a) * 60).toFixed(0)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`; }
+    return s + '</g>';
+  }
+  // pièce de sucre (pépite)
+  function pepite(x, y) { return `<g class="pep" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y - 16} L${x + 14} ${y} L${x} ${y + 16} L${x - 14} ${y}Z" fill="#ffd25a" stroke="${INK}" stroke-width="2.2"/><path d="M${x - 4} ${y - 6} L${x} ${y - 10}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`; }
+
+  return { W, H, GROUND, SLOT, DEFS, scene, bat, person, portrait, chart, firework, pepite, levain, gloutonne, backdrop, CH, INK, AMB };
+})();
+if (false) module.exports = ART;
+
+// ===== audio.js : musique en couches (une couche de plus par bâtiment en production) + bruitages =====
+const AU = (() => {
+  let ac = null, master, musG, sfxG, timer = null, track = null, step = 0, nextT = 0, layers = 1, target = 1;
+  let musicOn = true, sfxOn = true, noiseBuf = null;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  function init() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    master = ac.createGain(); master.gain.value = .8; master.connect(ac.destination);
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(master);
+    musG = ac.createGain(); musG.gain.value = musicOn ? .42 : 0; musG.connect(comp);
+    sfxG = ac.createGain(); sfxG.gain.value = sfxOn ? .7 : 0; sfxG.connect(comp);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function env(g, t, a, peak, dec, sus = 0) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(Math.max(sus, 0.0001), t + a + dec); }
+  function osc(type, f, t, dur, vol, dest, o = {}) {
+    const g = ac.createGain(), x = ac.createOscillator(); x.type = type; x.frequency.setValueAtTime(f, t);
+    if (o.detune) x.detune.value = o.detune;
+    if (o.glide) x.frequency.exponentialRampToValueAtTime(o.glide, t + dur);
+    let node = x;
+    if (o.lp) { const fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(o.lp, t); if (o.lpEnd) fl.frequency.exponentialRampToValueAtTime(o.lpEnd, t + dur); fl.Q.value = o.q || .7; x.connect(fl); node = fl; }
+    node.connect(g); g.connect(dest);
+    env(g, t, o.a || .005, vol, o.d || dur, o.s || 0);
+    if (o.s) g.gain.setTargetAtTime(0.0001, t + dur, .08);
+    x.start(t); x.stop(t + dur + .5);
+  }
+  function noise(t, dur, vol, dest, type = 'highpass', f = 6000) {
+    const s = ac.createBufferSource(); s.buffer = noiseBuf; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f;
+    const g = ac.createGain(); s.connect(fl); fl.connect(g); g.connect(dest); env(g, t, .002, vol, dur); s.start(t); s.stop(t + dur + .05);
+  }
+  // instruments
+  const I = {
+    kick: (t) => osc('sine', 120, t, .22, .9, musG, { glide: 42 }),
+    brush: (t, v = .12) => noise(t, .09, v, musG, 'bandpass', 3200),
+    hat: (t, v = .07) => noise(t, .04, v, musG, 'highpass', 8000),
+    snare: (t) => { noise(t, .14, .25, musG, 'bandpass', 1800); osc('triangle', 190, t, .08, .2, musG); },
+    bass: (m, t, d) => osc('triangle', mtof(m), t, d, .45, musG, { lp: 900, a: .01 }),
+    keys: (m, t, d, v = .12) => { osc('sine', mtof(m), t, d, v, musG, { a: .006, d: d }); osc('sine', mtof(m) * 2, t, d * .5, v * .25, musG, { a: .004 }); },
+    pad: (m, t, d, v = .05) => { for (const dt of [-7, 7]) osc('sawtooth', mtof(m), t, d, v, musG, { a: .35, d: d, s: v * .7, lp: 1100, detune: dt }); },
+    pluck: (m, t, v = .12) => osc('triangle', mtof(m), t, .25, v, musG, { lp: 3000, lpEnd: 600 }),
+    bell: (m, t, v = .1) => { osc('sine', mtof(m), t, 1.4, v, musG); osc('sine', mtof(m) * 2.76, t, .5, v * .3, musG); },
+    brass: (m, t, d, v = .1) => osc('sawtooth', mtof(m), t, d, v, musG, { a: .03, lp: 600, lpEnd: 2400, d: d }),
+    lead: (m, t, d, v = .09) => osc('square', mtof(m), t, d, v, musG, { lp: 2200, a: .01, d: d }),
+  };
+  // accords : [fondamentale MIDI, intervalles]
+  const MAJ7 = [0, 4, 7, 11], MIN7 = [0, 3, 7, 10], DOM7 = [0, 4, 7, 10], MIN = [0, 3, 7], MAJ = [0, 4, 7], SUS = [0, 5, 7, 10];
+  const TR = {
+    e1: { bpm: 84, swing: .18, ch: [[48, MAJ7], [45, MIN7], [50, MIN7], [43, DOM7]], style: 'jazz' },
+    e2: { bpm: 100, swing: 0, ch: [[41, MAJ7], [46, MAJ7], [43, MIN7], [48, DOM7]], style: 'bossa' },
+    e3: { bpm: 104, swing: 0, ch: [[45, MIN], [45, MIN], [41, MAJ], [40, MAJ]], style: 'noir' },
+    e4: { bpm: 72, swing: 0, ch: [[50, MIN7], [46, MAJ7], [43, MIN7], [45, SUS]], style: 'lune' },
+    e5: { bpm: 92, swing: 0, ch: [[40, MIN], [48, MAJ], [43, MAJ], [50, MAJ]], style: 'space' },
+    e6: { bpm: 120, swing: 0, ch: [[48, MAJ], [43, MAJ], [45, MIN], [41, MAJ]], style: 'fete' },
+    intro: { bpm: 84, swing: .18, ch: [[48, MAJ7], [45, MIN7], [50, MIN7], [43, DOM7]], style: 'jazz' },
+    fin: { bpm: 126, swing: 0, ch: [[48, MAJ], [41, MAJ], [43, MAJ], [48, MAJ]], style: 'fete' },
+    perdu: { bpm: 60, swing: 0, ch: [[45, MIN], [41, MAJ], [38, MIN], [40, MAJ]], style: 'lune' },
+  };
+  function tick() {
+    if (!ac || !track) return;
+    const T = TR[track], spb = 60 / T.bpm / 4; // double-croche
+    while (nextT < ac.currentTime + .15) {
+      const t = nextT + (step % 2 ? T.swing * spb : 0);
+      play16(T, step, t, spb);
+      nextT += spb; step++;
+    }
+  }
+  function play16(T, s, t, spb) {
+    const bar = Math.floor(s / 16), k = s % 16, [root, iv] = T.ch[bar % T.ch.length];
+    const L = layers, notes = iv.map(i => root + 12 + i);
+    const st = T.style;
+    // couche 1 : nappe + basse
+    if (k === 0) { for (const n of notes.slice(0, 3)) I.pad(n + 12, t, spb * 16, st === 'fete' ? .03 : .045); }
+    if (st === 'jazz' || st === 'bossa') { if (k % 4 === 0) I.bass(root + (k === 8 ? 7 : k === 12 ? (iv[1]) : 0), t, spb * 3.5); }
+    else if (st === 'noir' || st === 'space') { if (k % 2 === 0) I.bass(root + (k % 8 === 6 ? 12 : 0), t, spb * 1.6); }
+    else if (st === 'lune') { if (k === 0) I.bass(root, t, spb * 15); }
+    else { if (k % 4 === 0) I.bass(root + (k % 8 === 4 ? 7 : 0), t, spb * 3); }
+    // couche 2 : batterie
+    if (L >= 2) {
+      if (st === 'jazz') { if (k % 4 === 0) I.brush(t, k % 8 === 4 ? .16 : .1); if (k % 4 === 2) I.hat(t, .05); if (k === 0) I.kick(t); }
+      else if (st === 'bossa') { if (k === 0 || k === 6 || k === 8) I.kick(t); if ([3, 6, 10, 13].includes(k)) I.brush(t, .1); if (k % 2 === 0) I.hat(t, .04); }
+      else if (st === 'lune') { if (k === 8) I.brush(t, .06); }
+      else { if (k % 4 === 0) I.kick(t); if (k % 8 === 4) I.snare(t); if (k % 2 === 1 || st === 'fete') I.hat(t, .05); }
+    }
+    // couche 3 : accords rythmiques / arpège
+    if (L >= 3) {
+      if (st === 'jazz' && (k === 0 || k === 6 || k === 10)) notes.forEach(n => I.keys(n, t, spb * 3, .06));
+      else if (st === 'bossa' && [0, 3, 6, 10, 12].includes(k)) notes.forEach(n => I.keys(n, t, spb * 2, .05));
+      else if ((st === 'noir' || st === 'space') && k % 2 === 0) I.pluck(notes[(k / 2) % notes.length] + 12, t, .08);
+      else if (st === 'lune' && k % 4 === 0) I.bell(notes[(k / 4) % notes.length] + 12, t, .05);
+      else if (st === 'fete' && k % 4 === 2) notes.forEach(n => I.brass(n + 12, t, spb * 1.5, .035));
+    }
+    // couche 4 : mélodie
+    if (L >= 4) {
+      const pat = [0, -1, 2, -1, 1, -1, 3, 2, -1, 1, -1, 0, 2, -1, -1, -1];
+      const p = pat[(k + bar * 3) % 16];
+      if (p >= 0) { const m = notes[p % notes.length] + 24; if (st === 'fete') I.brass(m, t, spb * 1.8, .06); else if (st === 'lune') I.bell(m, t, .06); else if (st === 'jazz' || st === 'bossa') I.keys(m, t, spb * 2, .08); else I.lead(m, t, spb * 1.5, .045); }
+    }
+  }
+  function play(name, nLayers) {
+    if (!ac) return;
+    if (track !== name) { track = name; step = 0; nextT = ac.currentTime + .08; }
+    if (nLayers) layers = nLayers;
+    if (!timer) timer = setInterval(tick, 30);
+  }
+  function stop() { track = null; }
+  function setLayers(n) { layers = Math.max(1, Math.min(4, n)); }
+  function setMusic(on) { musicOn = on; if (musG) musG.gain.setTargetAtTime(on ? .42 : 0, ac.currentTime, .1); }
+  function setSfx(on) { sfxOn = on; if (sfxG) sfxG.gain.setTargetAtTime(on ? .7 : 0, ac.currentTime, .05); }
+  function duck(on) { if (musG && musicOn) musG.gain.setTargetAtTime(on ? .26 : .42, ac.currentTime, .2); }
+  function sfx(n) {
+    if (!ac || !sfxOn) return; const t = ac.currentTime + .01, S = sfxG;
+    const o = (type, f, dt, dur, v, op) => osc(type, f, t + dt, dur, v, S, op || {});
+    switch (n) {
+      case 'ok': o('triangle', 660, 0, .12, .3); o('triangle', 990, .09, .2, .3); break;
+      case 'bad': o('sawtooth', 160, 0, .25, .18, { lp: 700 }); o('sawtooth', 120, .12, .3, .16, { lp: 600 }); break;
+      case 'presque': o('triangle', 520, 0, .12, .2); o('triangle', 500, .12, .15, .2); break;
+      case 'coin': o('square', 1320, 0, .06, .12, { lp: 5000 }); o('square', 1760, .05, .1, .12, { lp: 5000 }); break;
+      case 'build': o('sine', 90, 0, .25, .6, { glide: 50 }); noise(t, .12, .2, S, 'lowpass', 900); break;
+      case 'lose': [440, 392, 330, 262].forEach((f, i) => o('triangle', f, i * .14, .22, .25)); break;
+      case 'ff': [0, 4, 7, 12, 16].forEach((d, i) => o('triangle', mtof(72 + d), i * .06, .12, .14)); break;
+      case 'win': [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => o('triangle', mtof(m), i * .08, .3, .2)); break;
+      case 'click': o('sine', 880, 0, .04, .1); break;
+      case 'whoosh': noise(t, .5, .25, S, 'bandpass', 1200); break;
+      case 'boom': o('sine', 70, 0, .5, .5, { glide: 35 }); noise(t, .4, .2, S, 'lowpass', 500); break;
+      case 'aspire': o('sawtooth', 600, 0, .8, .08, { glide: 80, lp: 1500 }); break;
+    }
+  }
+  return { init, play, stop, setLayers, setMusic, setSfx, sfx, duck, get on() { return !!ac; } };
+})();
+
+// ===== game.js : déroulement de la partie =====
+(() => {
+  const VERSION = 'Version 1 · 07/12/2026';
+  const $ = id => document.getElementById(id);
+  const LS = { get(k, d) { try { const v = localStorage.getItem('idleEmpire_' + k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('idleEmpire_' + k, v); } catch (e) { } }, del(k) { try { localStorage.removeItem('idleEmpire_' + k); } catch (e) { } } };
+  const TEST = location.hash.includes('test');
+  const LV = [null, { nom: 'Apprenti·e', coef: 1, vies: 3, f: 1.3 }, { nom: 'Pâtissier·ère', coef: 1.5, vies: 2, f: 1.1 }, { nom: 'Empereur·rice du sucre', coef: 2.5, vies: 1, f: .9 }];
+  const ICO = { four: 'four', etal: 'etal', franchise: 'kiosque', levain: 'atelier', navette: 'navette', entrepot: 'entrepot', reserve: 'dome', serre: 'serre', colonie: 'colonie', sirop: 'reservoir', chapiteau: 'chapiteau', fusee: 'fusee' };
+  const HOST = { 1: 'odette', 2: 'ines', 3: 'remi', 4: 'nour', 5: 'tomas', 6: 'yuna' };
+  const sleep = ms => new Promise(r => setTimeout(r, TEST && G.fast ? Math.min(ms, 5) : ms));
+  const calm = () => document.body.classList.contains('calm');
+
+  // ---------- KaTeX ----------
+  function tex(s) {
+    if (!s) return '';
+    const parts = String(s).split('$');
+    return parts.map((p, i) => {
+      if (i % 2 === 0) return p;
+      try { return katex.renderToString(p, { throwOnError: false }); } catch (e) { return p.replace(/</g, '&lt;'); }
+    }).join('');
+  }
+  function toTex(a) {
+    if (!a) return '';
+    const P = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
+    const pr = n => n.k === 'bin' ? P[n.op] : n.k === 'neg' ? 1.5 : 9;
+    const w = (n, p) => pr(n) < p ? `\\left(${toTex(n)}\\right)` : toTex(n);
+    switch (a.k) {
+      case 'num': return a.v === Math.E ? 'e' : MX.frK(a.v);
+      case 'var': return a.v === 'u' ? 'u_n' : a.v === 'Ans' ? '\\text{Ans}' : a.v;
+      case 'neg': return '-' + w(a.a, 2);
+      case 'fn': return a.f === 'sqrt' ? `\\sqrt{${toTex(a.a)}}` : `\\${a.f}\\left(${toTex(a.a)}\\right)`;
+      case 'bin':
+        if (a.op === '/') return `\\dfrac{${toTex(a.a)}}{${toTex(a.b)}}`;
+        if (a.op === '^') return `{${w(a.a, 4)}}^{${toTex(a.b)}}`;
+        if (a.op === '*') return `${w(a.a, 2)} \\times ${w(a.b, 2)}`;
+        return `${w(a.a, 1)} ${a.op} ${a.op === '-' ? w(a.b, 2) : w(a.b, 1)}`;
+    }
+    return '';
+  }
+
+  // ---------- état ----------
+  const G = {
+    cls: LS.get('classe', 'stmg'), L: +LS.get('niveau', 1), duree: LS.get('duree', 'longue'), look: LS.get('look', 'A'), bonus: LS.get('bonusAG', '0') === '1',
+    fast: false, running: false,
+  };
+  function ctx() { return { cls: G.cls, ag: GEN.hasAG(G.cls, G.bonus), ln: GEN.CLS[G.cls].ln, L: G.L }; }
+  function newRun(seed) {
+    Object.assign(G, { seed: seed || (1 + Math.floor(Math.random() * 65000)), eraIdx: 0, lives: LV[G.L].vies, pep: 0, earned: 0, stars: 0, good: 0, bad: 0, streak: 0, items: { dore: 0, horloge: 0, secours: 0, lampions: 0 }, empire: 0, revoir: {}, defisOk: 0, reprises: 0 });
+    G.plan = GEN.plan(G.cls, G.L, G.duree, G.bonus, G.seed);
+    G.used = {};
+  }
+  function pickLine(pool, key) {
+    G.used = G.used || {}; const u = G.used[key] = G.used[key] || [];
+    let idx = pool.map((_, i) => i).filter(i => !u.includes(i));
+    if (!idx.length) { u.length = 0; idx = pool.map((_, i) => i); }
+    const i = idx[Math.floor(Math.random() * idx.length)]; u.push(i); return pool[i];
+  }
+
+  // ---------- code de reprise (base 32 Crockford + CRC-8) ----------
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const CLSK = ['stmg', 'sti', 'mc'];
+  const FIELDS = [['v', 2], ['cls', 2], ['bonus', 1], ['L', 2], ['duree', 1], ['look', 1], ['era', 3], ['lives', 2], ['pep', 10], ['earned', 11], ['stars', 3], ['good', 7], ['bad', 8], ['dore', 1], ['horloge', 1], ['secours', 1], ['lampions', 1], ['seed', 16], ['reprises', 4]];
+  function crc8(bits) { let c = 0; for (const b of bits) { const x = ((c >> 7) & 1) ^ b; c = ((c << 1) & 0xff) ^ (x ? 0x07 : 0); } return c; }
+  function encode(S) {
+    const vals = { v: 1, cls: CLSK.indexOf(S.cls), bonus: S.bonus ? 1 : 0, L: S.L - 1, duree: S.duree === 'courte' ? 1 : 0, look: S.look === 'B' ? 1 : 0, era: S.eraIdx, lives: S.lives, pep: Math.min(1023, S.pep), earned: Math.min(2047, S.earned), stars: Math.min(7, S.stars), good: Math.min(127, S.good), bad: Math.min(255, S.bad), dore: S.items.dore, horloge: S.items.horloge, secours: S.items.secours, lampions: S.items.lampions, seed: S.seed & 0xffff, reprises: Math.min(15, S.reprises) };
+    const bits = [];
+    for (const [k, n] of FIELDS) for (let i = n - 1; i >= 0; i--) bits.push((vals[k] >> i) & 1);
+    const c = crc8(bits); for (let i = 7; i >= 0; i--) bits.push((c >> i) & 1);
+    while (bits.length % 5) bits.push(0);
+    let s = ''; for (let i = 0; i < bits.length; i += 5) s += B32[bits.slice(i, i + 5).reduce((a, b) => a * 2 + b, 0)];
+    return 'IE-' + s.match(/.{1,5}/g).join('-');
+  }
+  function decode(code) {
+    let s = String(code || '').toUpperCase().replace(/^IE-?/, '').replace(/[^0-9A-Z]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0');
+    const bits = [];
+    for (const ch of s) { const v = B32.indexOf(ch); if (v < 0) return null; for (let i = 4; i >= 0; i--) bits.push((v >> i) & 1); }
+    const n = FIELDS.reduce((a, f) => a + f[1], 0);
+    if (bits.length < n + 8 || bits.length >= n + 8 + 5) return null;
+    const data = bits.slice(0, n), c = bits.slice(n, n + 8).reduce((a, b) => a * 2 + b, 0);
+    if (crc8(data) !== c) return null;
+    if (bits.slice(n + 8).some(b => b)) return null;
+    let p = 0; const o = {};
+    for (const [k, w] of FIELDS) { o[k] = data.slice(p, p + w).reduce((a, b) => a * 2 + b, 0); p += w; }
+    if (o.v !== 1 || o.cls > 2 || o.L > 2) return null;
+    const duree = o.duree ? 'courte' : 'longue', nEra = duree === 'courte' ? 3 : 6;
+    if (o.era >= nEra || o.lives < 1 || o.lives > LV[o.L + 1].vies) return null;
+    if (o.bonus && CLSK[o.cls] !== 'sti') return null;
+    return { cls: CLSK[o.cls], bonus: !!o.bonus, L: o.L + 1, duree, look: o.look ? 'B' : 'A', eraIdx: o.era, lives: o.lives, pep: o.pep, earned: o.earned, stars: o.stars, good: o.good, bad: o.bad, items: { dore: o.dore, horloge: o.horloge, secours: o.secours, lampions: o.lampions }, seed: o.seed, reprises: o.reprises };
+  }
+
+  // ---------- accueil ----------
+  function buildHome() {
+    $('verLine').textContent = VERSION;
+    const ch = $('chCls'); ch.innerHTML = '';
+    for (const k of CLSK) { const b = mkBtn(GEN.CLS[k].nom, () => { G.cls = k; LS.set('classe', k); buildHome(); }); if (k === G.cls) b.classList.add('sel'); ch.appendChild(b); }
+    $('agWrap').hidden = G.cls !== 'sti'; $('optAG').checked = G.bonus;
+    const lv = $('chLvl'); lv.innerHTML = '';
+    for (let i = 1; i <= 3; i++) { const b = mkBtn(`${LV[i].nom}<small>${LV[i].vies} four${LV[i].vies > 1 ? 's' : ''} · ×${String(LV[i].coef).replace('.', ',')}</small>`, () => { G.L = i; LS.set('niveau', i); buildHome(); }); if (i === G.L) b.classList.add('sel'); lv.appendChild(b); }
+    const du = $('chDur'); du.innerHTML = '';
+    for (const [k, t] of [['courte', 'Courte<small>3 ères · ≈ 15 min</small>'], ['longue', 'Longue<small>6 ères · ≈ 30 min</small>']]) { const b = mkBtn(t, () => { G.duree = k; LS.set('duree', k); buildHome(); }); if (k === G.duree) b.classList.add('sel'); du.appendChild(b); }
+    const lk = $('chLook'); lk.innerHTML = '';
+    for (const k of ['A', 'B']) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = ART.portrait('camille', 'sourire', k); b.setAttribute('aria-label', 'Apparence ' + k); if (k === G.look) b.classList.add('sel'); b.onclick = () => { G.look = k; LS.set('look', k); buildHome(); }; lk.appendChild(b); }
+    let n = TX.NOTIONS[G.cls].slice(); if (G.cls === 'sti' && G.bonus) n = n.concat(TX.NOTIONS.stiAG);
+    $('notions').innerHTML = `<h3>Notions abordées · ${GEN.CLS[G.cls].nom}</h3><ul>${n.map(x => `<li>${tex(x)}</li>`).join('')}</ul>${G.cls === 'stmg' ? '<p class="pt">Pas de suites arithmético-géométriques en STMG. La calculatrice n’a pas de touche ln : les seuils se cherchent avec la Table.</p>' : ''}`;
+    const rk = recKey(); const r = LS.get(rk, null);
+    $('recLine').textContent = r ? `Record (${GEN.CLS[G.cls].nom}${G.cls === 'sti' && G.bonus ? ' + bonus' : ''}, ${LV[G.L].nom}, partie ${G.duree}) : ${Number(r).toLocaleString('fr-FR')} points` : 'Pas encore de record pour ces réglages.';
+    const sv = LS.get('sauvegarde', null); $('bResume').hidden = !sv || !decode(sv);
+    $('optCalm').checked = LS.get('effets', '0') === '1'; document.body.classList.toggle('calm', $('optCalm').checked);
+  }
+  function recKey() { return `record_${G.cls}${G.cls === 'sti' && G.bonus ? '-ag' : ''}_${G.L}_${G.duree}`; }
+  function mkBtn(html, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = html; b.onclick = () => { AU.sfx('click'); fn(); }; return b; }
+
+  // ---------- HUD et scène ----------
+  let sceneState = null;
+  function hud() {
+    const E = G.plan[G.eraIdx];
+    $('hEra').textContent = `Ère ${G.eraIdx + 1}/${G.plan.length} · ${E.nom}`;
+    $('hLives').innerHTML = Array.from({ length: Math.max(LV[G.L].vies, G.lives) }, (_, i) => `<i class="four${i < G.lives ? '' : ' off'}"></i>`).join('');
+    $('hPep').textContent = G.pep; $('hStar').textContent = G.stars; $('hEmp').textContent = MX.big(G.empire);
+  }
+  function drawScene(extra = {}) {
+    const E = G.plan[G.eraIdx];
+    sceneState = Object.assign({ era: E.id, look: G.look, bats: E.bats.map(b => ({ ico: ICO[b.key], st: b.st || 0, label: b.nom, count: b.count || '' })), chars: [{ key: 'levain', x: 850, emo: extra.levEmo || 'neutre' }, { key: 'camille', x: 950, emo: extra.camEmo || 'neutre' }, { key: extra.host || HOST[E.id], x: 1090, emo: extra.hostEmo || 'neutre' }], glout: E.id >= 4 || extra.glout ? { emo: extra.gloutEmo || 'malice' } : null }, extra.state || {});
+    $('scene').innerHTML = ART.scene(sceneState);
+    if (G.items.lampions && E.id < 6) addLampions();
+  }
+  function addLampions() {
+    let s = '<g>'; for (let i = 0; i < 9; i++) s += `<ellipse cx="${120 + i * 120}" cy="${30 + (i % 2) * 8}" rx="8" ry="11" fill="${['#ffd25a', '#f08a6a', '#8fd0ff'][i % 3]}" stroke="#1a1410" stroke-width="1.4" class="lampion"/>`;
+    $('scene').insertAdjacentHTML('beforeend', s + '<path d="M0 22 Q600 60 1200 22" fill="none" stroke="#1a1410" stroke-width="1.4"/></g>');
+  }
+  function setEmo(key, emo) {
+    const g = $('scene').querySelector(`.ch-${key}`); if (!g || !sceneState) return;
+    const c = sceneState.chars.find(c => c.key === key); if (!c) return; c.emo = emo;
+    const k = c.k || .78;
+    g.outerHTML = `<g class="ch ch-${key} emo-${emo}" data-k="${key}" transform="translate(${c.x} ${ART.GROUND}) scale(${k}) translate(${-c.x} ${-ART.GROUND})"><g class="bob">${ART.person(key, c.x, ART.GROUND, emo, G.look)}</g></g>`;
+  }
+  function setBat(i, st, count) {
+    const E = G.plan[G.eraIdx], b = E.bats[i]; b.st = st; if (count !== undefined) b.count = count;
+    const g = $('scene').querySelector(`.bat.b${i}`); if (!g) return;
+    g.innerHTML = ART.bat(ICO[b.key], ART.SLOT[i], st);
+    g.classList.remove('pop'); void g.getBoundingClientRect(); if (st > 0) g.classList.add('pop');
+    const cnt = $('scene').querySelector(`#ieBats .cnt:nth-of-type(${i + 1})`);
+    drawCounts();
+  }
+  function drawCounts() {
+    const E = G.plan[G.eraIdx]; const gb = $('scene').querySelector('#ieBats'); if (!gb) return;
+    gb.querySelectorAll('.cnt').forEach(n => n.remove());
+    E.bats.forEach((b, i) => { if (b.count) gb.insertAdjacentHTML('beforeend', `<g class="cnt"><text x="${ART.SLOT[i] + 100}" y="${ART.GROUND + 66}" text-anchor="middle" font-family="'Arial Narrow',Arial,sans-serif" font-weight="bold" font-size="17" fill="#fff" stroke="#1a1410" stroke-width="3" paint-order="stroke">${b.count}</text></g>`); });
+  }
+  function talk(who, emo, txt) {
+    $('talkPor').className = 'por emo-' + (emo || 'neutre');
+    $('talkPor').innerHTML = ART.portrait(who, emo || 'neutre', G.look);
+    $('talkWho').textContent = TX.HOTE[who] || '';
+    $('talkTxt').innerHTML = tex(txt);
+    if (who !== 'narr' && sceneState && sceneState.chars.some(c => c.key === who)) setEmo(who, emo || 'neutre');
+  }
+  function toast(t, ms = 1400) { const e = $('toast'); e.innerHTML = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), ms); }
+  function floaty(txt, xPct, yPct) { const d = document.createElement('div'); d.className = 'floaty'; d.textContent = txt; d.style.left = xPct + '%'; d.style.top = yPct + '%'; $('stage').appendChild(d); setTimeout(() => d.remove(), 1000); }
+
+  // production idle (cosmétique) : l'empire produit en continu hors questions
+  function prodPerDay() { let s = 0; for (let e = 0; e <= G.eraIdx; e++) for (const b of G.plan[e].bats) if (b.st === 2 && b.cur) s += Math.max(0, b.cur); return s; }
+  setInterval(() => { if (!G.running || G.paused || G.inQuestion) return; const p = prodPerDay(); if (p > 0) { G.empire += p / 8; $('hEmp').textContent = MX.big(G.empire); } }, 1000);
+  let cakeN = 0;
+  $('cake').onclick = () => { if (!G.running) return; AU.sfx('click'); const k = 1 + G.plan[G.eraIdx].bats.filter(b => b.st === 2).length + G.eraIdx; G.empire += k * 10; cakeN++; $('hEmp').textContent = MX.big(G.empire); floaty('+' + k * 10 + ' ✦', 6 + Math.random() * 8, 70); };
+
+  // ---------- tablette (nuage de points) ----------
+  function showChart(c, leg) {
+    if (!c || !c.S) { $('tab').hidden = true; return; }
+    $('tab').hidden = false; $('tabChart').innerHTML = ART.chart(c, 520, 200);
+    $('tabLeg').textContent = leg || (c.S2 ? '● offre 2   ▲ offre 1' : c.seuil !== undefined ? '● termes de la suite   - - - seuil' : '● termes de la suite');
+  }
+
+  // ---------- calculatrice ----------
+  const CALC = { ans: 0, hist: [], start: 0 };
+  function buildKeys() {
+    const K = ['7', '8', '9', '÷', '(', ')', '4', '5', '6', '×', '^', '√', '1', '2', '3', '−', 'ln', 'Ans', '0', ',', '⌫', '+', 'C', '='];
+    $('keys').innerHTML = K.map(k => `<button type="button" class="${k === '=' ? 'eq' : /[÷×−+^(),√]|ln|Ans|C|⌫/.test(k) ? 'op' : ''}" data-k="${k}" ${k === 'ln' && !ctx().ln ? 'disabled title="pas de ln dans cette classe"' : ''}>${k}</button>`).join('');
+    $('keys').querySelectorAll('button').forEach(b => b.onclick = () => calcKey(b.dataset.k));
+    $('kbHelp').textContent = `Entrée = calculer · Échap = effacer · A = Ans · R = √${ctx().ln ? ' · L = ln' : ''} · T = table`;
+  }
+  function ins(el, txt) { const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? el.value.length; el.value = el.value.slice(0, s) + txt + el.value.slice(e); el.focus(); el.selectionStart = el.selectionEnd = s + txt.length; }
+  function calcKey(k) {
+    const el = $('cIn');
+    if (k === '=') return calcEval();
+    if (k === 'C') { el.value = ''; $('cOut').textContent = ''; el.focus(); return; }
+    if (k === '⌫') { const s = el.selectionStart; if (s > 0) { el.value = el.value.slice(0, s - 1) + el.value.slice(s); el.selectionStart = el.selectionEnd = s - 1; } el.focus(); return; }
+    if (k === 'ln') return ins(el, 'ln(');
+    if (k === '√') return ins(el, '√(');
+    if (k === 'Ans') return ins(el, 'Ans');
+    ins(el, { '÷': '/', '×': '*', '−': '-' }[k] || k);
+  }
+  function calcEval() {
+    const el = $('cIn'), src = el.value.trim(); if (!src) return;
+    if (!ctx().ln && /ln/i.test(src)) { $('cOut').textContent = 'pas de ln ici : utilise la Table'; return; }
+    const v = MX.num(src, { Ans: CALC.ans });
+    if (!isFinite(v)) { $('cOut').textContent = 'Erreur de syntaxe'; return; }
+    CALC.ans = v; const r = MX.fr(Math.abs(v) < 1e15 ? MX.round(v, 8) : v);
+    $('cOut').textContent = '= ' + r; CALC.hist.unshift(src + ' = ' + r); CALC.hist = CALC.hist.slice(0, 2);
+    $('cHist').textContent = CALC.hist.slice(1).join('  ·  ');
+  }
+  $('cIn').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); calcEval(); }
+    else if (e.key === 'Escape') { e.preventDefault(); calcKey('C'); }
+    else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
+      const k = e.key.toLowerCase();
+      if (k === 'a') { e.preventDefault(); ins($('cIn'), 'Ans'); }
+      else if (k === 'r') { e.preventDefault(); ins($('cIn'), '√('); }
+      else if (k === 'l') { e.preventDefault(); if (ctx().ln) ins($('cIn'), 'ln('); }
+      else if (k === 't') { e.preventDefault(); calcTab('table'); }
+      else if (/[a-z]/.test(k) && k !== 'e') e.preventDefault();
+    }
+  });
+  function calcTab(t) {
+    $('tCalc').classList.toggle('sel', t === 'calc'); $('tTable').classList.toggle('sel', t === 'table');
+    $('pCalc').hidden = t !== 'calc'; $('pTable').hidden = t !== 'table';
+    if (t === 'table') { tableDraw(); } else $('cIn').focus();
+  }
+  $('tCalc').onclick = () => calcTab('calc'); $('tTable').onclick = () => calcTab('table');
+  document.querySelectorAll('input[name=tm]').forEach(r => r.onchange = () => { const rec = document.querySelector('input[name=tm]:checked').value === 'r'; $('tExp').hidden = rec; $('tRec').hidden = !rec; tableDraw(); });
+  ['tF', 'tF2', 'tU0', 'tR', 'tSeuil', 'tStart', 'tCmp'].forEach(id => $(id).addEventListener('input', () => tableDraw()));
+  ['tF', 'tF2', 'tU0', 'tR', 'tSeuil', 'tStart'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Escape') { $(id).value = ''; tableDraw(); } if (e.key === 'Enter') { e.preventDefault(); tableDraw(); } }));
+  $('tPrev').onclick = () => { $('tStart').value = Math.max(0, (parseInt($('tStart').value) || 0) - 10); tableDraw(); };
+  $('tNext').onclick = () => { $('tStart').value = (parseInt($('tStart').value) || 0) + 10; tableDraw(); };
+  function tableDraw() {
+    const rec = document.querySelector('input[name=tm]:checked').value === 'r';
+    const st = Math.max(0, parseInt($('tStart').value) || 0);
+    const seuil = $('tSeuil').value.trim() ? MX.num($('tSeuil').value) : NaN, cmp = $('tCmp').value;
+    let f1 = null, f2 = null, vals = [], vals2 = [];
+    const allowLn = ctx().ln;
+    const bad = s => !allowLn && /ln/i.test(s);
+    if (rec) {
+      const u0 = MX.num($('tU0').value), g = bad($('tR').value) ? null : MX.fun($('tR').value, ['u', 'n']);
+      if (isFinite(u0) && g) { let u = u0; for (let n = 0; n < st + 10; n++) { if (n >= st) vals.push(u); u = g({ u, n }); } }
+    } else {
+      f1 = bad($('tF').value) ? null : MX.fun($('tF').value, ['n']); f2 = $('tF2').value.trim() && !bad($('tF2').value) ? MX.fun($('tF2').value, ['n']) : null;
+      for (let n = st; n < st + 10; n++) { vals.push(f1 ? safe(f1, n) : NaN); if (f2) vals2.push(safe(f2, n)); }
+    }
+    // premier rang qui dépasse le seuil (recherche au-delà de la page)
+    let hit = -1;
+    if (isFinite(seuil)) {
+      if (rec) { const u0 = MX.num($('tU0').value), g = MX.fun($('tR').value, ['u', 'n']); if (isFinite(u0) && g) { let u = u0; for (let n = 0; n < 2000; n++) { if (cmp === '>' ? u > seuil : u < seuil) { hit = n; break; } u = g({ u, n }); } } }
+      else if (f1) for (let n = 0; n < 2000; n++) { const v = safe(f1, n); if (cmp === '>' ? v > seuil : v < seuil) { hit = n; break; } }
+    }
+    const fmt = v => isFinite(v) ? MX.fr(MX.round(v, 4)) : '—';
+    let h = `<tr><th>n</th><th>u(n)</th>${vals2.length ? '<th>v(n)</th>' : ''}</tr>`;
+    vals.forEach((v, i) => { const n = st + i; h += `<tr${n === hit ? ' class="hit"' : ''}><td>${n}</td><td>${fmt(v)}</td>${vals2.length ? `<td>${fmt(vals2[i])}</td>` : ''}</tr>`; });
+    if (!vals.length) h += `<tr><td colspan="3" style="text-align:center">Entre ${rec ? 'u(0) et la relation (u = terme précédent)' : 'une formule en n'}</td></tr>`;
+    $('tOut').innerHTML = h;
+    $('tInfo').textContent = isFinite(seuil) ? (hit >= 0 ? `1er n : ${hit}` : 'seuil non atteint') : '';
+  }
+  const safe = (f, n) => { try { return f({ n }); } catch (e) { return NaN; } };
+  function prefillTable(q) {
+    const set = (id, v) => { $(id).value = v || ''; };
+    if (G.L === 1 && (q.table || q.tableRec)) {
+      if (q.tableRec) { document.querySelector('input[name=tm][value=r]').checked = true; set('tU0', String(q.tableRec.u0)); set('tR', q.tableRec.f.replace(/\./g, ',')); }
+      else { document.querySelector('input[name=tm][value=f]').checked = true; set('tF', q.table.replace(/\./g, ',')); set('tF2', q.table2 ? q.table2.replace(/\./g, ',') : ''); }
+      if (q.target !== undefined) { set('tSeuil', String(q.target)); $('tCmp').value = q.up ? '>' : '<'; } else set('tSeuil', '');
+      $('tStart').value = 0;
+      document.querySelectorAll('input[name=tm]').forEach(r => r.onchange && r.onchange());
+      return true;
+    }
+    return false;
+  }
+  function showCalc(on) { $('calc').hidden = !on; $('bCalc').classList.toggle('off', !on); if (on) buildKeys(); }
+  $('bCalc').onclick = () => showCalc($('calc').hidden);
+
+  // ---------- question ----------
+  let Q = null;
+  function nowS() { return performance.now() / 1000; }
+  function elapsed() { if (!Q) return 0; return Q.acc + (G.paused ? 0 : nowS() - Q.t0); }
+  setInterval(() => {
+    if (!Q || G.paused) return;
+    const lim = Q.lim, e = elapsed(), r = Math.max(0, 1 - e / lim);
+    const bar = $('bonus'); bar.querySelector('i').style.width = (r * 100).toFixed(1) + '%'; bar.classList.toggle('out', r <= 0);
+    $('blab').textContent = r > 0 ? `Bonus de rapidité : +2 🍬 encore ${Math.ceil(lim - e)} s` : 'Bonus de rapidité écoulé (pas de pénalité)';
+  }, 250);
+  function ask(q, info) {
+    return new Promise(res => {
+      G.inQuestion = true; AU.duck(true);
+      const maxT = q.defi ? 2 : 3;
+      Q = { q, tries: 0, maxT, res, t0: nowS(), acc: 0, lim: q.t * LV[G.L].f * (G.items.horloge ? 1.3 : 1), info, order: null, done: false };
+      $('qcard').hidden = false;
+      $('qTitle').textContent = info.title;
+      triesUI();
+      $('qtxt').innerHTML = tex(q.prompt);
+      $('qrap').innerHTML = (G.L === 1 && q.rappel) ? rapBox(q) : '';
+      $('qfb').innerHTML = '';
+      const qin = $('qin'); qin.innerHTML = '';
+      const btns = $('qbtns'); btns.innerHTML = '';
+      if (q.kind === 'qcm') {
+        let ord = q.opts.map((_, i) => i);
+        if (['agQ', 'lim', 'natTab'].includes(q.key) || q.defi) ord = shuffle(ord);
+        Q.order = ord;
+        qin.innerHTML = `<div class="qcm">${ord.map((oi, j) => `<button type="button" data-o="${oi}"><span class="k">${j + 1}.</span> ${tex(q.opts[oi].t)}</button>`).join('')}</div>`;
+        qin.querySelectorAll('button').forEach(b => b.onclick = () => submit(+b.dataset.o, b));
+      } else {
+        const ph = q.kind === 'expr' ? (q.vars[0] === 'u' ? 'ex. 0,9u + 50' : 'expression en n') : q.kind === 'int' ? 'rang n' : 'ta réponse';
+        qin.innerHTML = `<div class="irow"><input id="ans" autocomplete="off" spellcheck="false" inputmode="${q.kind === 'int' ? 'numeric' : 'text'}" placeholder="${ph}" aria-label="Réponse"><button type="button" class="btn main" id="bVal">Valider</button></div><div class="prev" id="prev"></div>`;
+        const inp = $('ans');
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } if (e.key === 'Escape') { inp.value = ''; updPrev(); } });
+        inp.addEventListener('input', updPrev);
+        $('bVal').onclick = () => submit();
+        setTimeout(() => { if (!matchMedia('(pointer:coarse)').matches) inp.focus(); }, 60);
+      }
+      const need = !!(q.calc || q.table || q.tableRec);
+      if (need) { showCalc(true); if (!prefillTable(q)) { /* laisser la saisie de l'élève */ } calcTab((q.table || q.tableRec) && (q.key.includes('euil') || q.key === 'compare') ? 'table' : 'calc'); }
+      if (q.chart && /euil|compare/.test(q.key)) showChart(Object.assign({}, q.chart, { upto: (q.chart.S.i0 || 0) + 4, mark: undefined }), 'premiers termes (la suite après ta réponse)');
+      else showChart(q.chart);
+    });
+  }
+  function rapBox(q) { return `<div class="fb rap"><span class="tag">Rappel d'Odette</span>${tex(q.rappel)}</div>`; }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function triesUI() { if (!Q) return; $('qTries').innerHTML = 'essais' + Array.from({ length: Q.maxT }, (_, i) => `<i class="${i < Q.maxT - Q.tries ? '' : 'off'}"></i>`).join(''); }
+  function updPrev() {
+    if (!Q) return; const v = $('ans').value.trim(), p = $('prev');
+    if (!v) { p.innerHTML = ''; return; }
+    try { const a = MX.parse(MX.stripLhs(v), Q.q.kind === 'expr' ? Q.q.vars : []); p.innerHTML = 'Lu : ' + tex('$' + (Q.q.kind === 'expr' ? (Q.q.vars[0] === 'u' ? 'u_{n+1} = ' : 'u_n = ') : '') + toTex(a) + '$'); }
+    catch (e) { p.textContent = Q.q.kind === 'expr' ? 'Expression incomplète…' : ''; }
+  }
+  function submit(choice, btn) {
+    if (!Q || Q.done || G.paused) return;
+    const q = Q.q; let r;
+    if (q.kind === 'qcm') { if (btn && btn.classList.contains('no')) return; r = GEN.check(q, '', choice); }
+    else { const v = $('ans').value.trim(); if (!v) return; r = GEN.check(q, v); if (r.invalid) { fb('pr', 'Saisie illisible', r.msg); AU.sfx('presque'); return; } }
+    if (r.ok) return success();
+    if (r.presque) { fb('pr', 'Presque !', r.msg); AU.sfx('presque'); talk(...pickLine(TX.PRESQUE, 'pr')); return; }
+    Q.tries++; G.bad++; G.streak = 0; triesUI(); AU.sfx('bad');
+    if (btn) btn.classList.add('no');
+    const left = Q.maxT - Q.tries;
+    if (!G.revoir[q.key]) G.revoir[q.key] = 0; G.revoir[q.key]++;
+    G.eraErr = true;
+    if (left <= 0) return failQ();
+    const gen = TX.BAD_GEN[q.key] || q.hint;
+    fb('bad', `Pas encore… (${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''})`, (r.msg || gen) + (r.msg ? '' : ''));
+    const [who, emo, line] = pickLine(TX.BAD, 'bad'); talk(who, emo, line);
+    if (sceneState) setEmo('camille', 'surprise');
+    const showRap = G.L === 1 || (G.L === 2 && Q.tries >= 1) || (G.L === 3 && Q.tries >= 2);
+    if (showRap && q.rappel && !$('qrap').innerHTML) $('qrap').innerHTML = rapBox(q);
+    if (q.kind !== 'qcm') { $('ans').select(); }
+  }
+  function fb(cls, tag, msg) { $('qfb').innerHTML = `<div class="fb ${cls}"><span class="tag">${tag}</span>${tex(msg || '')}</div>`; }
+  function success() {
+    const q = Q.q, e = elapsed();
+    Q.done = true; G.good++; G.streak++;
+    const base = q.defi ? [4, 2, 1][Q.tries] : [5, 3, 2][Q.tries];
+    let gain = base;
+    const fast = e <= Q.lim; if (fast) gain += 2;
+    if (G.streak >= 3) gain += G.items.dore ? 2 : 1;
+    AU.sfx('ok'); fb('ok', 'Juste !', `+${gain} 🍬${fast ? ' (dont +2 rapidité)' : ''}${G.streak >= 3 ? ` · série de ${G.streak}` : ''}`);
+    finishQ({ ok: true, gain, tries: Q.tries });
+  }
+  function failQ() {
+    const q = Q.q; Q.done = true;
+    if (!q.defi) { G.lives--; hud(); AU.sfx('lose'); }
+    finishQ({ ok: false, gain: 0, tries: Q.tries });
+  }
+  function finishQ(r) {
+    const res = Q.res, q = Q.q; Q.done = true;
+    $('qin').querySelectorAll('button,input').forEach(b => b.disabled = true);
+    G.inQuestion = false; AU.duck(false);
+    const QQ = Q; Q = null;
+    res(Object.assign(r, { q }));
+  }
+  function correction(q, title) {
+    return modal(`<h2>${title || 'Correction'}</h2><div class="corr">${tex(q.corr)}</div>${q.rappel ? `<div class="fb rap" style="margin-top:10px"><span class="tag">À retenir</span>${tex(q.rappel)}</div>` : ''}`, [['Compris', 'main']]);
+  }
+  function modal(html, buttons, opts = {}) {
+    return new Promise(res => {
+      $('mCard').innerHTML = html + `<div class="qbtns" style="margin-top:14px">${buttons.map((b, i) => `<button type="button" class="btn ${b[1] || ''}" data-i="${i}">${b[0]}</button>`).join('')}</div>`;
+      $('modal').hidden = false;
+      $('mCard').querySelectorAll('.qbtns button').forEach(b => b.onclick = () => { AU.sfx('click'); $('modal').hidden = true; res(+b.dataset.i); });
+      if (opts.after) opts.after();
+      const f = $('mCard').querySelector('.qbtns button'); if (f) setTimeout(() => f.focus(), 30);
+    });
+  }
+
+  // ---------- pépites à ramasser ----------
+  function spawnPep(n, bi) {
+    return new Promise(res => {
+      if (n <= 0) return res();
+      const gx = bi !== undefined ? ART.SLOT[bi] + 100 : 600;
+      let left = n; const fx = $('scene').querySelector('#ieFx'); if (!fx) return res();
+      const done = () => { if (--left <= 0) res(); };
+      for (let i = 0; i < n; i++) {
+        const x = gx - 90 + Math.random() * 180, y = 250 + Math.random() * 140;
+        fx.insertAdjacentHTML('beforeend', ART.pepite(Math.round(x), Math.round(y)));
+        const el = fx.lastElementChild; let got = false;
+        const grab = () => { if (got) return; got = true; G.pep++; G.earned++; $('hPep').textContent = G.pep; AU.sfx('coin'); el.remove(); done(); };
+        el.addEventListener('pointerdown', grab);
+        setTimeout(grab, (TEST ? 30 : 2400) + i * 60);
+      }
+    });
+  }
+
+  // ---------- avance rapide (vérifie la prévision) ----------
+  async function fastForward(ff, bi) {
+    if (!ff) return;
+    const box = $('ff'); box.hidden = false; AU.sfx('ff');
+    const S = ff.S, per = (S.bat && S.bat.per) || 'jour', from = S.i0 || 0, to = ff.to;
+    const dur = calm() || TEST ? 300 : 2200, t0 = performance.now();
+    await new Promise(r => {
+      const step = () => {
+        const k = Math.min(1, (performance.now() - t0) / dur), n = Math.round(from + (to - from) * k);
+        const v = ff.sum ? GEN.sumT(S, from, n) : GEN.term(S, n);
+        box.innerHTML = `<div class="t">⏩ Avance rapide · ${per} ${n}</div><div class="v">${MX.fr(MX.round(v, v < 100 ? 2 : 0))}</div>`;
+        if (k < 1 && !TEST) requestAnimationFrame(step); else r();
+      };
+      step();
+    });
+    const v = ff.v; G.empire += Math.abs(ff.sum ? v : GEN.sumT(S, from, Math.min(to, from + 60))) || 0; hud();
+    box.innerHTML = `<div class="t">${ff.lab}</div><div class="v">${MX.fr(MX.round(v, Math.abs(v) < 100 ? 2 : 0))}</div><div class="ok">✓ Prévision vérifiée</div>`;
+    if (bi !== undefined) { const b = G.plan[G.eraIdx].bats[bi]; if (b && !ff.sum) { b.cur = v; } }
+    if (ff.chart) showChart(ff.chart);
+    await sleep(calm() ? 700 : 1500);
+    box.hidden = true;
+  }
+
+  // ---------- déroulement ----------
+  async function play(resume) {
+    G.running = true; $('accueil').hidden = true; $('app').hidden = false; $('fin').hidden = true;
+    showCalc(false); hud();
+    try {
+      for (; G.eraIdx < G.plan.length; G.eraIdx++) {
+        await era();
+        if (G.eraIdx < G.plan.length - 1) await shop();
+      }
+      await victory();
+    } catch (e) {
+      if (e === 'defaite') await defeat(); else if (e !== 'quit') { console.error(e); }
+    }
+  }
+  function saveNow() { const c = encode(G); LS.set('sauvegarde', c); return c; }
+  async function era() {
+    const E = G.plan[G.eraIdx]; G.eraErr = false;
+    E.bats.forEach(b => { b.st = 0; b.count = ''; b.cur = 0; });
+    $('qcard').hidden = true; $('tab').hidden = true;
+    const code = saveNow();
+    AU.play('e' + E.id, 1);
+    drawScene(); hud();
+    const host = HOST[E.id];
+    talk(host, 'neutre', `Ère ${G.eraIdx + 1} : ${E.nom}.`);
+    AU.sfx('whoosh');
+    await modal(`<div style="display:flex;gap:14px;align-items:center"><div class="por" style="flex-basis:96px;height:96px">${ART.portrait(host, 'sourire', G.look)}</div><div><div class="sub">Ère ${G.eraIdx + 1} sur ${G.plan.length} · ${E.lieu}</div><h2 style="font-size:32px">${E.nom}</h2></div></div>
+      ${TX.ERA[E.id].map(([w, m, t]) => `<p><b>${TX.HOTE[w]}</b> : ${tex(t)}</p>`).join('')}
+      <div class="box" style="margin-top:8px"><b>Code de reprise</b> (pour revenir au début de cette ère) :<div class="codebox"><code>${code}</code><button type="button" class="btn" id="mCopy">📋 Copier</button></div></div>`, [['C’est parti ▶', 'main']], { after: () => { $('mCopy').onclick = () => copy(code, $('mCopy')); } });
+    for (let i = 0; i < E.bats.length; i++) await building(i);
+    if (E.bats.defi) await defi(E.bats.defi);
+    // bilan
+    const star = !G.eraErr; if (star) G.stars++;
+    hud(); AU.sfx('win');
+    setEmo('camille', 'joie'); setEmo('levain', 'joie');
+    await modal(`<h2>Bilan · ${E.nom}</h2><p>${star ? '⭐ <b>Étoile de sucre</b> : ère sans aucune erreur !' : 'Ère terminée. Pas d’étoile cette fois (au moins une erreur).'}</p><p>Pépites : <b>${G.pep}</b> 🍬 · Fours allumés : <b>${G.lives}</b> · Empire : <b>${MX.big(G.empire)}</b> ✦</p>`, [[G.eraIdx < G.plan.length - 1 ? 'Décoller vers l’ère suivante 🚀' : 'Vers le grand final ✨', 'main']]);
+  }
+  async function building(i) {
+    const E = G.plan[G.eraIdx], b = E.bats[i];
+    const [who, line] = TX.BAT[b.key];
+    talk(who, 'sourire', line);
+    for (let k = 0; k < b.qs.length; k++) {
+      const q = b.qs[k];
+      const r = await ask(q, { title: `${b.nom} · question ${k + 1}/${b.qs.length}` });
+      if (r.ok) {
+        setBat(i, k === 0 && b.qs.length > 1 ? 1 : 2);
+        AU.sfx('build');
+        const ln = Math.random() < .35 && TX.OK_HOTE[HOST[E.id]] ? [HOST[E.id], 'sourire', pickLine(TX.OK_HOTE[HOST[E.id]], 'okh' + E.id)] : pickLine(TX.OK, 'ok');
+        talk(...ln); setEmo('levain', 'joie');
+        await spawnPep(r.gain, i);
+        await fastForward(q.ff && Object.assign({ chart: q.chart }, q.ff), i);
+      } else {
+        setBat(i, -1);
+        talk(...pickLine(TX.FAIL, 'fail')); setEmo('camille', 'triste');
+        await correction(q, 'Mauvais placement · correction');
+        if (G.lives <= 0) throw 'defaite';
+        setBat(i, k === 0 && b.qs.length > 1 ? 1 : 2);
+      }
+      updCount(i);
+      AU.setLayers(1 + E.bats.filter(x => x.st === 2).length + (G.eraIdx >= 2 ? 1 : 0));
+    }
+  }
+  function updCount(i) {
+    const E = G.plan[G.eraIdx], b = E.bats[i], S = b.S;
+    if (b.st !== 2) return;
+    const n = (S.i0 || 0) + 5 + G.eraIdx, v = GEN.term(S, n); b.cur = v;
+    b.count = `${S.bat.per === 'mois' ? 'M' : 'J'}${n} · ${MX.fr(MX.round(v, 0))} / ${S.bat.per}`; drawCounts();
+  }
+  async function defi(q) {
+    talk('remi', 'malice', pickLine(TX.DEFI_IN, 'din'));
+    const r = await ask(q, { title: 'Défi de Rémi · 2 essais, sans perte de four' });
+    if (r.ok) { G.defisOk++; talk('remi', 'surprise', pickLine(TX.DEFI_OK, 'dok')); await spawnPep(r.gain); }
+    else { talk('remi', 'malice', pickLine(TX.DEFI_KO, 'dko')); await correction(q, 'Défi de Rémi · correction'); }
+  }
+  const SHOP = [
+    { k: 'dore', nom: 'Levain doré', prix: 12, d: 'Bonus de série : +2 🍬 au lieu de +1 dès 3 réussites d’affilée.' },
+    { k: 'horloge', nom: 'Horloge de cuisine', prix: 10, d: 'Le bonus de rapidité dure 30 % plus longtemps.' },
+    { k: 'secours', nom: 'Four de secours', prix: 25, d: 'Rallume un four éteint (une seule fois par partie).' },
+    { k: 'lampions', nom: 'Guirlande de lampions', prix: 6, d: 'Pour la beauté du décor.' },
+  ];
+  async function shop() {
+    for (; ;) {
+      const html = `<h2>Boutique de l’empire</h2><p>Tu as <b>${G.pep}</b> 🍬. Les achats ne baissent pas ton score (il compte les pépites gagnées).</p><div class="shop">${SHOP.map((s, i) => {
+        const own = G.items[s.k], can = !own && G.pep >= s.prix && !(s.k === 'secours' && G.lives >= LV[G.L].vies);
+        return `<div class="it"><div class="d"><b>${s.nom}</b> · ${s.prix} 🍬<br>${s.d}${s.k === 'secours' && G.lives >= LV[G.L].vies && !own ? ' <i>(tous tes fours sont allumés)</i>' : ''}</div><button type="button" class="btn" data-b="${i}" ${can ? '' : 'disabled'}>${own ? 'Acheté' : 'Acheter'}</button></div>`;
+      }).join('')}</div>`;
+      let bought = -1;
+      const r = await modal(html, [['Continuer ▶', 'main']], { after: () => { $('mCard').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { bought = +b.dataset.b; $('mCard').querySelector('.qbtns button').click(); }); } });
+      if (bought < 0) break;
+      const s = SHOP[bought]; G.pep -= s.prix; G.items[s.k] = 1; AU.sfx('coin');
+      if (s.k === 'secours') G.lives = Math.min(LV[G.L].vies, G.lives + 1);
+      hud();
+    }
+  }
+  function score(win) {
+    const prec = G.good / Math.max(1, G.good + G.bad);
+    const base = G.earned * 50 + G.stars * 200 + (win ? 1000 : 0) + G.lives * 200;
+    return { prec, base, total: Math.round(base * LV[G.L].coef * (0.5 + 0.5 * prec)) };
+  }
+  async function victory() {
+    LS.del('sauvegarde'); AU.play('fin', 4);
+    await cine(TX.FIN, { era: 6, chars: [{ key: 'levain', x: 835, k: .7 }, { key: 'odette', x: 905, k: .7 }, { key: 'camille', x: 985, k: .7 }, { key: 'remi', x: 1065, k: .7 }, { key: 'yuna', x: 1145, k: .7 }], bats: [{ ico: 'chapiteau', st: 2, label: 'Grand chapiteau' }, { ico: 'fusee', st: 2, label: 'Fusée-gâteau' }], glout: { emo: 'malice', x: 600, y: 120, k: .8 } });
+    end(true);
+  }
+  async function defeat() {
+    LS.del('sauvegarde'); AU.play('perdu', 2);
+    const E = G.plan[G.eraIdx];
+    await cine(TX.PERDU, { era: E.id, chars: [{ key: 'levain', x: 850 }, { key: 'camille', x: 935 }, { key: 'odette', x: 1025 }, { key: 'remi', x: 1120 }], bats: E.bats.map(b => ({ ico: ICO[b.key], st: -1, label: b.nom })), glout: E.id >= 4 ? { emo: 'malice' } : null });
+    end(false);
+  }
+  function end(win) {
+    G.running = false; Q = null;
+    $('app').hidden = true;
+    const s = score(win), rk = recKey(), old = +LS.get(rk, 0), rec = s.total > old;
+    if (rec) LS.set(rk, s.total);
+    const rv = Object.entries(G.revoir).sort((a, b) => b[1] - a[1]).map(([k]) => TX.REVOIR[k]).filter(Boolean);
+    $('finCard').innerHTML = `<h1>${win ? 'Festival réussi !' : 'Faillite… pour cette fois'}</h1>
+      <div class="sub">${GEN.CLS[G.cls].nom}${G.cls === 'sti' && G.bonus ? ' + bonus' : ''} · ${LV[G.L].nom} · partie ${G.duree}</div>
+      <div class="grid2" style="margin-top:10px"><div class="box"><div class="big">${s.total.toLocaleString('fr-FR')}</div><div>points${rec ? ' · <b>nouveau record !</b>' : old ? ` · record : ${old.toLocaleString('fr-FR')}` : ''}</div>
+      <table class="res" style="margin-top:8px;width:100%"><tr><td>Pépites gagnées × 50</td><td>${G.earned * 50}</td></tr><tr><td>Étoiles de sucre × 200</td><td>${G.stars * 200}</td></tr><tr><td>Festival réussi</td><td>${win ? 1000 : 0}</td></tr><tr><td>Fours allumés × 200</td><td>${G.lives * 200}</td></tr><tr><td>Coefficient du niveau</td><td>× ${String(LV[G.L].coef).replace('.', ',')}</td></tr><tr><td>Précision (${G.good} juste${G.good > 1 ? 's' : ''}, ${G.bad} essai${G.bad > 1 ? 's' : ''} faux)</td><td>× ${(0.5 + 0.5 * s.prec).toFixed(2).replace('.', ',')}</td></tr></table></div>
+      <div class="box"><h3>Notions à revoir</h3>${rv.length ? '<ul>' + rv.map(x => `<li>${tex(x)}</li>`).join('') + '</ul>' : '<p>Rien à signaler : bravo !</p>'}<p class="pt">Empire final : ${MX.big(G.empire)} ✦ · défis de Rémi réussis : ${G.defisOk}</p></div></div>
+      <p class="meta">Gameplay librement inspiré de <i>Cookie Clicker</i> et d'<i>AdVenture Capitalist</i>. Personnages, graphismes, musiques et textes originaux.</p>
+      <div class="qbtns"><button type="button" class="btn main" id="fAgain">⟳ Rejouer</button><button type="button" class="btn" id="fHome">Changer de réglages</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>`;
+    $('fin').hidden = false;
+    $('fAgain').onclick = () => { $('fin').hidden = true; start(); };
+    $('fHome').onclick = () => { $('fin').hidden = true; AU.stop(); buildHome(); $('accueil').hidden = false; };
+    if (win) AU.sfx('win');
+  }
+
+  // ---------- cinématiques ----------
+  function cine(lines, sc) {
+    return new Promise(async res => {
+      const cv = $('cine'); cv.hidden = false;
+      let st = JSON.parse(JSON.stringify(sc)); st.look = G.look;
+      let i = 0, skip = false, next = null;
+      const draw = () => { $('cineSvg').innerHTML = ART.scene(st); };
+      $('cineSkip').onclick = () => { skip = true; next && next(); };
+      $('cineNext').onclick = () => { AU.sfx('click'); next && next(); };
+      draw();
+      for (i = 0; i < lines.length && !skip; i++) {
+        const L = lines[i];
+        if (L.sc) { if (L.sc.chars) st.chars = L.sc.chars; if (L.sc.glout) st.glout = L.sc.glout; }
+        if (L.who !== 'narr' && st.chars) st.chars.forEach(c => { if (c.key === L.who) c.emo = L.emo || 'neutre'; });
+        if (L.who === 'gloutonne' && st.glout) st.glout.emo = L.emo;
+        draw();
+        if (L.fx === 'fw' && !calm()) { const fx = $('cineSvg').querySelector('#ieFx'); for (let k = 0; k < 5; k++) setTimeout(() => { if (fx) fx.insertAdjacentHTML('beforeend', ART.firework(150 + Math.random() * 900, 80 + Math.random() * 180, ['#ffd25a', '#f08a6a', '#8fd0ff', '#fff'][k % 4])); AU.sfx('boom'); }, k * 380); }
+        if (L.fx === 'four' && st.glout) { const g = $('cineSvg').querySelector('#ieGlout'); if (g) g.insertAdjacentHTML('afterbegin', `<circle cx="${st.glout.x}" cy="${st.glout.y}" r="80" fill="url(#ieGlow)"/>`); }
+        if (L.fx === 'shrink') { const lv = $('cineSvg').querySelector('.ch-levain .bob'); if (lv) { let k = 1; const sh = () => { k *= .5; lv.style.transformOrigin = '640px 470px'; lv.style.transform = `scale(${k})`; if (k > .07 && !calm()) setTimeout(sh, 650); }; setTimeout(sh, 300); } }
+        $('cinePor').className = 'por emo-' + (L.emo || 'neutre');
+        $('cinePor').innerHTML = ART.portrait(L.who, L.emo || 'neutre', G.look);
+        $('cineWho').textContent = TX.HOTE[L.who] || ''; $('cineTxt').innerHTML = tex(L.txt);
+        const ms = TEST ? 10 : Math.min(6000, Math.max(4000, L.txt.length * 55));
+        await new Promise(r => { next = r; setTimeout(r, ms); });
+        next = null;
+        if (!TEST) await new Promise(r => setTimeout(r, 400));
+      }
+      cv.hidden = true; res();
+    });
+  }
+
+  // ---------- démarrage, pause, son ----------
+  function start(resumeData) {
+    AU.init();
+    if (resumeData) {
+      Object.assign(G, { cls: resumeData.cls, bonus: resumeData.bonus, L: resumeData.L, duree: resumeData.duree, look: resumeData.look });
+      newRun(resumeData.seed);
+      Object.assign(G, { eraIdx: resumeData.eraIdx, lives: resumeData.lives, pep: resumeData.pep, earned: resumeData.earned, stars: resumeData.stars, good: resumeData.good, bad: resumeData.bad, items: resumeData.items, reprises: resumeData.reprises + 1 });
+    } else newRun();
+    G.paused = false;
+    const go = () => play(!!resumeData);
+    if (!resumeData && LS.get('intro', '0') !== '1' && !TEST) { LS.set('intro', '1'); $('accueil').hidden = true; AU.play('intro', 3); cine(TX.INTRO, { era: 1, chars: [] }).then(go); }
+    else go();
+  }
+  $('bPlay').onclick = () => { AU.sfx('click'); start(); };
+  $('bResume').onclick = () => { const d = decode(LS.get('sauvegarde', '')); if (d) start(d); };
+  $('bCode').onclick = () => { $('codeIn').hidden = !$('codeIn').hidden; $('codeTxt').focus(); };
+  $('codeGo').onclick = () => { const d = decode($('codeTxt').value); if (!d) { $('codeMsg').textContent = 'Code non reconnu : vérifie chaque caractère.'; return; } $('codeMsg').textContent = ''; start(d); };
+  $('codeTxt').addEventListener('keydown', e => { if (e.key === 'Enter') $('codeGo').click(); });
+  $('bIntro').onclick = () => { AU.init(); AU.play('intro', 3); $('accueil').hidden = true; cine(TX.INTRO, { era: 1, chars: [] }).then(() => { AU.stop(); $('accueil').hidden = false; }); };
+  $('optAG').onchange = () => { G.bonus = $('optAG').checked; LS.set('bonusAG', G.bonus ? '1' : '0'); buildHome(); };
+  const setCalm = v => { document.body.classList.toggle('calm', v); LS.set('effets', v ? '1' : '0'); $('optCalm').checked = v; $('optCalm2').checked = v; };
+  $('optCalm').onchange = () => setCalm($('optCalm').checked); $('optCalm2').onchange = () => setCalm($('optCalm2').checked);
+  function pause(on) {
+    if (on === G.paused || !G.running) return;
+    if (on) { if (Q) { Q.acc += nowS() - Q.t0; } G.paused = true; $('pCode').textContent = LS.get('sauvegarde', ''); $('optCalm2').checked = calm(); $('pause').hidden = false; }
+    else { if (Q) Q.t0 = nowS(); G.paused = false; $('pause').hidden = true; }
+  }
+  $('bPause').onclick = () => pause(true); $('pBack').onclick = () => pause(false);
+  $('pCopy').onclick = () => copy($('pCode').textContent, $('pCopy'));
+  $('pQuit').onclick = () => { pause(false); G.running = false; Q = null; $('modal').hidden = true; $('app').hidden = true; AU.stop(); buildHome(); $('accueil').hidden = false; location.hash = ''; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G.running && !TEST) pause(true); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && G.running && !$('pause').hidden) { pause(false); return; }
+    if (!Q || Q.done || Q.q.kind !== 'qcm' || G.paused) return;
+    if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    const n = parseInt(e.key); if (n >= 1 && n <= (Q.order || []).length) { const b = $('qin').querySelectorAll('.qcm button')[n - 1]; if (b && !b.disabled) b.click(); }
+  });
+  let mus = LS.get('son', '11');
+  function applySound() { AU.setMusic(mus[0] === '1'); AU.setSfx(mus[1] === '1'); $('bMus').classList.toggle('off', mus[0] !== '1'); $('bSnd').classList.toggle('off', mus[1] !== '1' && mus[0] !== '1'); LS.set('son', mus); }
+  $('bMus').onclick = () => { AU.init(); mus = (mus[0] === '1' ? '0' : '1') + mus[1]; applySound(); };
+  $('bSnd').onclick = () => { AU.init(); const on = mus === '00'; mus = on ? '11' : '00'; applySound(); };
+  function copy(t, b) { try { navigator.clipboard.writeText(t).then(() => { b.textContent = '✓ Copié'; }); } catch (e) { b.textContent = 'Sélectionne le code'; } }
+
+  // ---------- démos et crochets de test ----------
+  buildHome(); applySound();
+  const h = location.hash;
+  if (h === '#intro' || h === '#fin' || h === '#perdu') {
+    newRun(1234); $('accueil').hidden = true;
+    const back = () => { AU.stop(); $('accueil').hidden = false; $('fin').hidden = true; };
+    document.addEventListener('click', function once() { AU.init(); AU.play(h === '#fin' ? 'fin' : h === '#perdu' ? 'perdu' : 'intro', 3); document.removeEventListener('click', once); });
+    if (h === '#intro') cine(TX.INTRO, { era: 1, chars: [] }).then(back);
+    else if (h === '#fin') victory(); else { G.eraIdx = G.plan.length - 1; defeat(); }
+  }
+  window.IE = {
+    VERSION, G, encode, decode, GEN, MX,
+    start(cls, L, duree, o = {}) { G.cls = cls; G.L = L; G.duree = duree; G.bonus = !!o.bonus; G.look = o.look || 'A'; G.fast = true; start(o.resume || null); },
+    get q() { return Q && Q.q; },
+    answer(good) {
+      if (!Q || Q.done) return false; const q = Q.q;
+      if (q.kind === 'qcm') { const i = good ? q.ans : q.opts.findIndex((_, k) => k !== q.ans); const b = [...$('qin').querySelectorAll('.qcm button')].find(b => +b.dataset.o === i); b.click(); return true; }
+      const inp = $('ans');
+      if (good) {
+        if (q.kind === 'expr') { const S = q.S; inp.value = q.key === 'expl' ? (S.type === 'A' ? `${S.u0}+${S.r}*(n-${S.i0})` : `${S.u0}*${S.q}^(n-${S.i0})`) : q.key === 'agRec' ? `${S.a}u+${S.b}` : `(${S.u0}-${S.l})*${S.a}^n+${S.l}`; }
+        else inp.value = String(q.kind === 'int' ? q.ans : MX.round(q.ans, q.tol >= .5 ? 0 : q.tol >= .005 ? 2 : 6)).replace('.', ',');
+      } else inp.value = q.kind === 'expr' ? '12345n' : '-987654';
+      $('bVal').click(); return true;
+    },
+    modalOpen() { return !$('modal').hidden; }, clickModal(i = 0) { const b = $('mCard').querySelectorAll('.qbtns button')[i]; if (b) b.click(); },
+    cineOpen() { return !$('cine').hidden; }, finOpen() { return !$('fin').hidden; },
+  };
+})();
+
+</script>
+</body>
+</html>
