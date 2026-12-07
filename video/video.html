@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidéos méthode · Maths</title>
+  <meta name="description" content="Des vidéos courtes avec Prof Pi : une méthode de maths par vidéo, pas à pas.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../maths/style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    /* Miniature verticale de la vidéo en haut de sa carte */
+    .video-card { gap: .45rem; }
+    .video-card .miniature { position: relative; display: block; margin: -.2rem 0 .2rem; border-radius: 12px; overflow: hidden; aspect-ratio: 9 / 16;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .18); background: #fdfcf7; }
+    .video-card .miniature img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .video-card:hover .miniature img, .video-card:focus-visible .miniature img { transform: scale(1.04); }
+    .video-card .duree { position: absolute; right: .4rem; bottom: .4rem; padding: .1rem .45rem; border-radius: 6px;
+      background: rgba(28, 35, 51, .85); color: #fff; font-size: .8rem; font-weight: 700; }
+    .video-card .play { position: absolute; inset: 0; margin: auto; width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--c) 88%, #000); color: #fff; font-size: 1.2rem; padding-left: .2rem; opacity: 0; transform: scale(.8);
+      transition: opacity .25s ease, transform .25s ease; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+    .video-card:hover .play, .video-card:focus-visible .play, .video-card.en-cours .play { opacity: 1; transform: none; }
+    .video-card.en-cours { outline: 3px solid var(--c); outline-offset: 2px; }
+    .video-card .ch-title { font-size: 1rem; }
+    @media (prefers-reduced-motion: reduce) { .video-card .miniature img, .video-card .play { transition: none; } }
+
+    /* ===== Page des vidéos : filtres par classe et rayons par notion ===== */
+    .page-videos main, .page-videos .topbar-inner { max-width: 1180px; }
+    .page-videos [hidden] { display: none !important; }
+
+    .filtres { margin: 1.25rem 0 0; padding: 1rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1.25rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .classes { flex: 1 1 260px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; padding: .3rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+    .classe { font: inherit; font-weight: 700; font-size: 1rem; min-height: 46px; padding: 0 .4rem; border: 0; border-radius: 9px;
+      background: transparent; color: var(--text); cursor: pointer; position: relative;
+      transition: background .25s ease, color .25s ease, transform .15s ease; }
+    .classe:hover { background: var(--primary-soft); }
+    .classe[aria-pressed="true"] { background: linear-gradient(135deg, #e11d77, #4b1d7a); color: #fff; box-shadow: 0 6px 18px rgba(225, 29, 119, .35); }
+    .classe:active { transform: scale(.96); }
+    .classe:focus-visible, .recherche input:focus-visible, .notions a:focus-visible, .fleche:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .recherche { flex: 1 1 260px; display: flex; flex-direction: column; gap: .3rem; }
+    .recherche label { font-size: .85rem; font-weight: 700; color: var(--muted); }
+    .recherche input { font: inherit; font-size: 1rem; min-height: 46px; padding: .5rem .85rem; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+    .compteur { flex-basis: 100%; margin: 0; font-weight: 700; color: var(--muted); font-size: .95rem; }
+    .compteur:empty { display: none; }
+
+    .rayons-cadre { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem; }
+    .notions { flex: 1 1 210px; max-width: 240px; position: sticky; top: 4.5rem; padding: .75rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .notions-titre { margin: .2rem .5rem .4rem; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .notions ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
+    .notions a { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .35rem .6rem; border-radius: 10px;
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.25; transition: background .2s ease, transform .2s ease; }
+    .notions a:hover { background: var(--primary-soft); transform: translateX(3px); }
+    .notions .nom { flex: 1; }
+    .notions .nb { font-size: .8rem; font-weight: 800; min-width: 1.7rem; text-align: center; padding: .05rem .4rem; border-radius: 999px;
+      background: var(--bg); color: var(--muted); }
+    .pastille { width: .8rem; height: .8rem; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+
+    .rayons { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 2.25rem; }
+    .rayon { scroll-margin-top: 4.5rem; animation: rayon-entre .6s cubic-bezier(.2, .8, .2, 1) both; }
+    .rayon-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+    .rayon h2 { margin: 0; display: flex; align-items: center; gap: .65rem; font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.2; }
+    .rayon-info { margin: 0; color: var(--muted); font-weight: 600; font-size: .92rem; }
+    .rayon-fleches { margin-left: auto; display: flex; gap: .4rem; }
+    .fleche { font: inherit; font-size: 1.5rem; line-height: 1; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      background: color-mix(in srgb, var(--c) 14%, var(--surface)); color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .15s ease, background .2s ease, opacity .2s ease; }
+    .fleche:hover { background: color-mix(in srgb, var(--c) 30%, var(--surface)); transform: scale(1.08); }
+    .fleche:disabled { opacity: .35; cursor: default; transform: none; }
+    .rayon { container-type: inline-size; }
+    .chapter-grid.rail { display: flex; gap: 1rem; margin-top: .8rem; padding: .4rem .2rem .9rem; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-padding: .2rem;
+      scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c) 55%, transparent) transparent; }
+    /* 4 vidéos visibles en entier, puis défilement horizontal */
+    .rail > li { flex: 0 0 calc((100% - 3rem) / 4); min-width: 0; scroll-snap-align: start; }
+    @container (max-width: 640px) { .rail > li { flex-basis: calc((100% - 2rem) / 3); } }
+    @container (max-width: 420px) { .rail > li { flex-basis: 46%; } }
+    .rail::-webkit-scrollbar { height: 10px; }
+    .rail::-webkit-scrollbar-track { background: color-mix(in srgb, var(--c) 10%, transparent); border-radius: 999px; margin: 0 .4rem; }
+    .rail::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--c) 55%, transparent); border-radius: 999px;
+      border: 2px solid transparent; background-clip: padding-box; }
+    .rail::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--c) 80%, transparent); }
+
+    .rayons { flex: 999 1 480px; }
+    .page-videos main, .page-videos .topbar-inner { max-width: 1400px; }
+    .bouton-defile { font: inherit; font-weight: 800; min-height: 46px; padding: 0 1.1rem; border: 0; border-radius: 12px; cursor: pointer;
+      color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 6px 18px rgba(37, 99, 235, .35);
+      transition: transform .15s ease; }
+    .bouton-defile:hover { transform: translateY(-1px); }
+    .bouton-defile:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+    /* Lecteur sur le côté (grand écran) ou en plein écran (téléphone) */
+    .lecteur { flex: 0 0 330px; position: sticky; top: 4.5rem; padding: .8rem; display: flex; flex-direction: column; gap: .6rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .lecteur video { width: 100%; aspect-ratio: 9 / 16; max-height: calc(100vh - 13rem); border-radius: 12px; background: #fdfcf7; display: block; object-fit: contain; }
+    .lecteur-titre { margin: 0; font-weight: 800; line-height: 1.25; }
+    .lecteur-chap { margin: 0; color: var(--muted); font-size: .85rem; font-weight: 700; }
+    .lecteur-nav { display: flex; gap: .5rem; }
+    .lecteur-nav button, .lecteur-fermer { font: inherit; font-weight: 700; flex: 1; min-height: 44px; border-radius: 10px; cursor: pointer;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .lecteur-nav button:hover { background: var(--primary-soft); }
+    .lecteur-nav button:disabled { opacity: .4; cursor: default; }
+    .lecteur-fermer { display: none; flex: none; width: 44px; position: absolute; top: .6rem; right: .6rem; font-size: 1.3rem; z-index: 2; }
+    .lecteur-vide { margin: 0; color: var(--muted); font-size: .92rem; }
+    @media (max-width: 1100px) {
+      .lecteur { position: fixed; inset: 0; z-index: 50; top: 0; border-radius: 0; flex: none; justify-content: center; align-items: center;
+        background: rgba(15, 18, 28, .94); color: #fff; border: 0; }
+      .lecteur:not(.ouvert) { display: none; }
+      .lecteur video { width: auto; height: calc(100dvh - 9rem); max-height: none; max-width: 100%; }
+      .lecteur-titre, .lecteur-chap { color: #fff; text-align: center; }
+      .lecteur-nav { width: min(100%, 420px); }
+      .lecteur-fermer { display: block; }
+      .lecteur-vide { display: none; }
+    }
+
+    /* Mode défilement : une vidéo par écran, on glisse pour passer à la suivante */
+    .defile { position: fixed; inset: 0; z-index: 60; background: #0f121c; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; }
+    .defile[hidden] { display: none; }
+    .defile section { height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: .6rem; padding: .8rem; box-sizing: border-box; }
+    .defile video { height: calc(100dvh - 5.5rem); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #fdfcf7; }
+    .defile h3 { margin: 0; color: #fff; font-size: 1rem; text-align: center; }
+    .defile-fermer { position: fixed; top: .8rem; right: .8rem; z-index: 61; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+      font-size: 1.5rem; background: rgba(255, 255, 255, .92); color: #1c2333; }
+    .defile-aide { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 61; margin: 0; padding: .35rem .8rem; border-radius: 999px;
+      background: rgba(255, 255, 255, .9); color: #1c2333; font-size: .85rem; font-weight: 700; pointer-events: none; transition: opacity .6s ease; }
+    body.sans-defilement { overflow: hidden; }
+
+    @keyframes rayon-entre { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 820px) {
+      .notions { position: static; max-width: none; flex-basis: 100%; }
+      .notions ul { flex-direction: row; flex-wrap: wrap; gap: .35rem; }
+      .notions a { background: var(--bg); border: 1px solid var(--border); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rayon, .classe, .notions a, .fleche { animation: none; transition: none; }
+    }
+    @media print {
+      .filtres, .notions, .rayon-fleches, .lecteur { display: none; }
+      .chapter-grid.rail { flex-wrap: wrap; overflow: visible; }
+    }
+  </style>
+</head>
+<body class="cahier page-videos">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Vidéos<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">← Accueil du site</a><span class="sep">›</span><span>Vidéos</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#1c2333)">
+      <p class="eyebrow">Maths · Vidéos méthode</p>
+      <h1>🎬 Vidéos méthode</h1>
+      <p class="meta">Une méthode par vidéo, pas à pas avec Prof Pi · moins d'une minute chacune</p>
+    </section>
+
+    <p class="intro">Choisis ta classe, puis la méthode à revoir.</p>
+
+    <section class="filtres" aria-label="Filtrer les vidéos">
+      <div class="classes" role="group" aria-label="Classe">
+        <button type="button" class="classe" data-classe="toutes" aria-pressed="true">Toutes</button>
+        <button type="button" class="classe" data-classe="3e" aria-pressed="false">3e</button>
+      </div>
+      <div class="recherche">
+        <label for="recherche-video">Rechercher une méthode</label>
+        <input id="recherche-video" type="search" placeholder="ex. image, Thalès, puissances…" autocomplete="off">
+      </div>
+      <button type="button" class="bouton-defile" id="ouvrir-defile">▶ Mode défilement</button>
+      <p class="compteur" aria-live="polite"></p>
+    </section>
+
+    <div class="rayons-cadre">
+      <nav class="notions" aria-label="Chapitres">
+        <p class="notions-titre">Chapitres</p>
+        <ul>
+          <li><a href="#rayon-c1" data-notion="c1" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">1. Les fonctions</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c2" data-notion="c2" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">2. Thalès et triangles semblables</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c3" data-notion="c3" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">3. Calcul littéral</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c4" data-notion="c4" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">4. Trigonométrie</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c5" data-notion="c5" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">5. Statistiques et pourcentages</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c6" data-notion="c6" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">6. Géométrie dans l&#x27;espace</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c7" data-notion="c7" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">7. Équations et inéquations</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c8" data-notion="c8" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">8. Probabilités</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c9" data-notion="c9" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">9. Fonctions linéaires et affines</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c10" data-notion="c10" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">10. Transformations</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c11" data-notion="c11" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">11. Puissances</span><span class="nb"></span></a></li>
+          <li><a href="#rayon-c12" data-notion="c12" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">12. Réciproque de Thalès</span><span class="nb"></span></a></li>
+        </ul>
+      </nav>
+
+      <div class="rayons">
+      <section class="rayon" id="rayon-c1" data-notion="c1" aria-labelledby="titre-c1" style="--c:#2563EB">
+        <div class="rayon-tete">
+          <h2 id="titre-c1"><span class="pastille" aria-hidden="true"></span>1. Les fonctions</h2>
+          <p class="rayon-info">8 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-1.mp4" data-video="3e/1-1.mp4" data-id="1.1" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Nombre de départ et résultat"><span class="duree">56 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.1</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Nombre de départ et résultat</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-2.mp4" data-video="3e/1-2.mp4" data-id="1.2" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une image"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.2</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Calculer une image</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-3.mp4" data-video="3e/1-3.mp4" data-id="1.3" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une image avec un carré"><span class="duree">44 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.3</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Calculer une image avec un carré</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-4.mp4" data-video="3e/1-4.mp4" data-id="1.4" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un antécédent"><span class="duree">49 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.4</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Calculer un antécédent</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-5.mp4" data-video="3e/1-5.mp4" data-id="1.5" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Lire une image sur un graphique"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.5</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Lire une image sur un graphique</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-6.mp4" data-video="3e/1-6.mp4" data-id="1.6" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Lire un antécédent sur un graphique"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.6</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Lire un antécédent sur un graphique</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-7.mp4" data-video="3e/1-7.mp4" data-id="1.7" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Lire un tableau de valeurs"><span class="duree">30 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.7</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">Lire un tableau de valeurs</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/1-8.mp4" data-video="3e/1-8.mp4" data-id="1.8" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/1-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : D&#x27;un programme de calcul à une fonction"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 1.8</span><span class="ch-icon" aria-hidden="true">ƒ</span></span>
+              <span class="ch-title">D&#x27;un programme de calcul à une fonction</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c2" data-notion="c2" aria-labelledby="titre-c2" style="--c:#7C3AED">
+        <div class="rayon-tete">
+          <h2 id="titre-c2"><span class="pastille" aria-hidden="true"></span>2. Thalès et triangles semblables</h2>
+          <p class="rayon-info">5 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/2-1.mp4" data-video="3e/2-1.mp4" data-id="2.1" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/2-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Reconnaître une configuration de Thalès"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 2.1</span><span class="ch-icon" aria-hidden="true">△</span></span>
+              <span class="ch-title">Reconnaître une configuration de Thalès</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/2-2.mp4" data-video="3e/2-2.mp4" data-id="2.2" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/2-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Écrire l&#x27;égalité de Thalès"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 2.2</span><span class="ch-icon" aria-hidden="true">△</span></span>
+              <span class="ch-title">Écrire l&#x27;égalité de Thalès</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/2-3.mp4" data-video="3e/2-3.mp4" data-id="2.3" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/2-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une longueur avec Thalès"><span class="duree">50 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 2.3</span><span class="ch-icon" aria-hidden="true">△</span></span>
+              <span class="ch-title">Calculer une longueur avec Thalès</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/2-4.mp4" data-video="3e/2-4.mp4" data-id="2.4" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/2-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver le coefficient d&#x27;agrandissement ou de réduction"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 2.4</span><span class="ch-icon" aria-hidden="true">△</span></span>
+              <span class="ch-title">Trouver le coefficient d&#x27;agrandissement ou de réduction</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/2-5.mp4" data-video="3e/2-5.mp4" data-id="2.5" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/2-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Montrer que deux triangles sont semblables"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 2.5</span><span class="ch-icon" aria-hidden="true">△</span></span>
+              <span class="ch-title">Montrer que deux triangles sont semblables</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c3" data-notion="c3" aria-labelledby="titre-c3" style="--c:#EA580C">
+        <div class="rayon-tete">
+          <h2 id="titre-c3"><span class="pastille" aria-hidden="true"></span>3. Calcul littéral</h2>
+          <p class="rayon-info">9 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-1.mp4" data-video="3e/3-1.mp4" data-id="3.1" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Réduire une expression"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.1</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Réduire une expression</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-2.mp4" data-video="3e/3-2.mp4" data-id="3.2" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Enlever des parenthèses précédées d&#x27;un signe moins"><span class="duree">31 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.2</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Enlever des parenthèses précédées d&#x27;un signe moins</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-3.mp4" data-video="3e/3-3.mp4" data-id="3.3" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Développer avec la simple distributivité"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.3</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Développer avec la simple distributivité</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-4.mp4" data-video="3e/3-4.mp4" data-id="3.4" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Factoriser avec un facteur commun"><span class="duree">49 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.4</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Factoriser avec un facteur commun</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-5.mp4" data-video="3e/3-5.mp4" data-id="3.5" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Développer avec la double distributivité"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.5</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Développer avec la double distributivité</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-6.mp4" data-video="3e/3-6.mp4" data-id="3.6" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Identité remarquable"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.6</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Identité remarquable</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-7.mp4" data-video="3e/3-7.mp4" data-id="3.7" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Identité remarquable"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.7</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Identité remarquable</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-8.mp4" data-video="3e/3-8.mp4" data-id="3.8" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Identité remarquable"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.8</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Identité remarquable</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/3-9.mp4" data-video="3e/3-9.mp4" data-id="3.9" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/3-9.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Factoriser avec a² − b²"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 3.9</span><span class="ch-icon" aria-hidden="true">x²</span></span>
+              <span class="ch-title">Factoriser avec a² − b²</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c4" data-notion="c4" aria-labelledby="titre-c4" style="--c:#0891B2">
+        <div class="rayon-tete">
+          <h2 id="titre-c4"><span class="pastille" aria-hidden="true"></span>4. Trigonométrie</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-1.mp4" data-video="3e/4-1.mp4" data-id="4.1" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Repérer l&#x27;hypoténuse, le côté adjacent et le côté opposé"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.1</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Repérer l&#x27;hypoténuse, le côté adjacent et le côté opposé</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-2.mp4" data-video="3e/4-2.mp4" data-id="4.2" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Choisir la bonne formule"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.2</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Choisir la bonne formule</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-3.mp4" data-video="3e/4-3.mp4" data-id="4.3" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une longueur, l&#x27;inconnue en haut de la fraction"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.3</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Calculer une longueur, l&#x27;inconnue en haut de la fraction</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-4.mp4" data-video="3e/4-4.mp4" data-id="4.4" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une longueur, l&#x27;inconnue en bas de la fraction"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.4</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Calculer une longueur, l&#x27;inconnue en bas de la fraction</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-5.mp4" data-video="3e/4-5.mp4" data-id="4.5" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un angle"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.5</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Calculer un angle</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/4-6.mp4" data-video="3e/4-6.mp4" data-id="4.6" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/4-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Régler sa calculatrice en degrés"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 4.6</span><span class="ch-icon" aria-hidden="true">∠</span></span>
+              <span class="ch-title">Régler sa calculatrice en degrés</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c5" data-notion="c5" aria-labelledby="titre-c5" style="--c:#16A34A">
+        <div class="rayon-tete">
+          <h2 id="titre-c5"><span class="pastille" aria-hidden="true"></span>5. Statistiques et pourcentages</h2>
+          <p class="rayon-info">10 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-1.mp4" data-video="3e/5-1.mp4" data-id="5.1" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une moyenne"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.1</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Calculer une moyenne</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-2.mp4" data-video="3e/5-2.mp4" data-id="5.2" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une moyenne pondérée"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.2</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Calculer une moyenne pondérée</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-3.mp4" data-video="3e/5-3.mp4" data-id="5.3" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Médiane, effectif impair"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.3</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Médiane, effectif impair</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-4.mp4" data-video="3e/5-4.mp4" data-id="5.4" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Médiane, effectif pair"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.4</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Médiane, effectif pair</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-5.mp4" data-video="3e/5-5.mp4" data-id="5.5" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer l&#x27;étendue"><span class="duree">25 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.5</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Calculer l&#x27;étendue</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-6.mp4" data-video="3e/5-6.mp4" data-id="5.6" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Appliquer un pourcentage"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.6</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Appliquer un pourcentage</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-7.mp4" data-video="3e/5-7.mp4" data-id="5.7" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un pourcentage"><span class="duree">26 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.7</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Calculer un pourcentage</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-8.mp4" data-video="3e/5-8.mp4" data-id="5.8" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Augmenter de t %"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.8</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Augmenter de t %</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-9.mp4" data-video="3e/5-9.mp4" data-id="5.9" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-9.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Diminuer de t %"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.9</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Diminuer de t %</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/5-10.mp4" data-video="3e/5-10.mp4" data-id="5.10" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/5-10.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver le pourcentage d&#x27;évolution"><span class="duree">30 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 5.10</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Trouver le pourcentage d&#x27;évolution</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c6" data-notion="c6" aria-labelledby="titre-c6" style="--c:#DB2777">
+        <div class="rayon-tete">
+          <h2 id="titre-c6"><span class="pastille" aria-hidden="true"></span>6. Géométrie dans l&#x27;espace</h2>
+          <p class="rayon-info">8 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-1.mp4" data-video="3e/6-1.mp4" data-id="6.1" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Volume d&#x27;un prisme ou d&#x27;un cylindre"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.1</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Volume d&#x27;un prisme ou d&#x27;un cylindre</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-2.mp4" data-video="3e/6-2.mp4" data-id="6.2" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Volume d&#x27;une pyramide ou d&#x27;un cône"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.2</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Volume d&#x27;une pyramide ou d&#x27;un cône</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-3.mp4" data-video="3e/6-3.mp4" data-id="6.3" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Volume d&#x27;une boule"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.3</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Volume d&#x27;une boule</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-4.mp4" data-video="3e/6-4.mp4" data-id="6.4" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Aire d&#x27;une sphère"><span class="duree">32 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.4</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Aire d&#x27;une sphère</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-5.mp4" data-video="3e/6-5.mp4" data-id="6.5" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Section d&#x27;un pavé ou d&#x27;un cylindre"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.5</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Section d&#x27;un pavé ou d&#x27;un cylindre</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-6.mp4" data-video="3e/6-6.mp4" data-id="6.6" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Section d&#x27;une sphère"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.6</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Section d&#x27;une sphère</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-7.mp4" data-video="3e/6-7.mp4" data-id="6.7" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Agrandissement, réduction : effet sur les aires et les volumes"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.7</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Agrandissement, réduction : effet sur les aires et les volumes</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/6-8.mp4" data-video="3e/6-8.mp4" data-id="6.8" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/6-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Se repérer sur la Terre"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 6.8</span><span class="ch-icon" aria-hidden="true">◯</span></span>
+              <span class="ch-title">Se repérer sur la Terre</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c7" data-notion="c7" aria-labelledby="titre-c7" style="--c:#2563EB">
+        <div class="rayon-tete">
+          <h2 id="titre-c7"><span class="pastille" aria-hidden="true"></span>7. Équations et inéquations</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-1.mp4" data-video="3e/7-1.mp4" data-id="7.1" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre une équation : 5x + 3 = 2"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.1</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Résoudre une équation : 5x + 3 = 2</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-2.mp4" data-video="3e/7-2.mp4" data-id="7.2" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Quand deux fonctions sont égales : x des deux côtés"><span class="duree">41 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.2</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Quand deux fonctions sont égales : x des deux côtés</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-3.mp4" data-video="3e/7-3.mp4" data-id="7.3" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre une équation produit"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.3</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Résoudre une équation produit</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-4.mp4" data-video="3e/7-4.mp4" data-id="7.4" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre x² = a"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.4</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Résoudre x² = a</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-5.mp4" data-video="3e/7-5.mp4" data-id="7.5" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre une inéquation"><span class="duree">41 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.5</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Résoudre une inéquation</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/7-6.mp4" data-video="3e/7-6.mp4" data-id="7.6" style="--c:#2563EB">
+              <span class="miniature"><img src="3e/7-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Mettre un problème en équation"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 7.6</span><span class="ch-icon" aria-hidden="true">=</span></span>
+              <span class="ch-title">Mettre un problème en équation</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c8" data-notion="c8" aria-labelledby="titre-c8" style="--c:#7C3AED">
+        <div class="rayon-tete">
+          <h2 id="titre-c8"><span class="pastille" aria-hidden="true"></span>8. Probabilités</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-1.mp4" data-video="3e/8-1.mp4" data-id="8.1" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Le vocabulaire : issue, événement"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.1</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Le vocabulaire : issue, événement</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-2.mp4" data-video="3e/8-2.mp4" data-id="8.2" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une probabilité"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.2</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Calculer une probabilité</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-3.mp4" data-video="3e/8-3.mp4" data-id="8.3" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : L&#x27;événement contraire"><span class="duree">30 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.3</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">L&#x27;événement contraire</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-4.mp4" data-video="3e/8-4.mp4" data-id="8.4" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Vérifier ses probabilités"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.4</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Vérifier ses probabilités</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-5.mp4" data-video="3e/8-5.mp4" data-id="8.5" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Deux épreuves avec un arbre"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.5</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Deux épreuves avec un arbre</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/8-6.mp4" data-video="3e/8-6.mp4" data-id="8.6" style="--c:#7C3AED">
+              <span class="miniature"><img src="3e/8-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Fréquence et probabilité"><span class="duree">31 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 8.6</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Fréquence et probabilité</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c9" data-notion="c9" aria-labelledby="titre-c9" style="--c:#EA580C">
+        <div class="rayon-tete">
+          <h2 id="titre-c9"><span class="pastille" aria-hidden="true"></span>9. Fonctions linéaires et affines</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-1.mp4" data-video="3e/9-1.mp4" data-id="9.1" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Reconnaître une fonction linéaire ou affine"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.1</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Reconnaître une fonction linéaire ou affine</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-2.mp4" data-video="3e/9-2.mp4" data-id="9.2" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer le coefficient directeur"><span class="duree">32 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.2</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Calculer le coefficient directeur</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-3.mp4" data-video="3e/9-3.mp4" data-id="9.3" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer l&#x27;ordonnée à l&#x27;origine"><span class="duree">32 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.3</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Calculer l&#x27;ordonnée à l&#x27;origine</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-4.mp4" data-video="3e/9-4.mp4" data-id="9.4" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Lire m et p sur un graphique"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.4</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Lire m et p sur un graphique</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-5.mp4" data-video="3e/9-5.mp4" data-id="9.5" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Tracer une fonction affine"><span class="duree">44 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.5</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Tracer une fonction affine</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/9-6.mp4" data-video="3e/9-6.mp4" data-id="9.6" style="--c:#EA580C">
+              <span class="miniature"><img src="3e/9-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Tracer une fonction linéaire"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 9.6</span><span class="ch-icon" aria-hidden="true">↗</span></span>
+              <span class="ch-title">Tracer une fonction linéaire</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c10" data-notion="c10" aria-labelledby="titre-c10" style="--c:#0891B2">
+        <div class="rayon-tete">
+          <h2 id="titre-c10"><span class="pastille" aria-hidden="true"></span>10. Transformations</h2>
+          <p class="rayon-info">5 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/10-1.mp4" data-video="3e/10-1.mp4" data-id="10.1" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/10-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Construire l&#x27;image par une translation"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 10.1</span><span class="ch-icon" aria-hidden="true">↻</span></span>
+              <span class="ch-title">Construire l&#x27;image par une translation</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/10-2.mp4" data-video="3e/10-2.mp4" data-id="10.2" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/10-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Construire l&#x27;image par une rotation"><span class="duree">46 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 10.2</span><span class="ch-icon" aria-hidden="true">↻</span></span>
+              <span class="ch-title">Construire l&#x27;image par une rotation</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/10-3.mp4" data-video="3e/10-3.mp4" data-id="10.3" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/10-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Homothétie de rapport positif"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 10.3</span><span class="ch-icon" aria-hidden="true">↻</span></span>
+              <span class="ch-title">Homothétie de rapport positif</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/10-4.mp4" data-video="3e/10-4.mp4" data-id="10.4" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/10-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Homothétie de rapport négatif"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 10.4</span><span class="ch-icon" aria-hidden="true">↻</span></span>
+              <span class="ch-title">Homothétie de rapport négatif</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/10-5.mp4" data-video="3e/10-5.mp4" data-id="10.5" style="--c:#0891B2">
+              <span class="miniature"><img src="3e/10-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Reconnaître une transformation dans une frise ou un pavage"><span class="duree">31 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 10.5</span><span class="ch-icon" aria-hidden="true">↻</span></span>
+              <span class="ch-title">Reconnaître une transformation dans une frise ou un pavage</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c11" data-notion="c11" aria-labelledby="titre-c11" style="--c:#16A34A">
+        <div class="rayon-tete">
+          <h2 id="titre-c11"><span class="pastille" aria-hidden="true"></span>11. Puissances</h2>
+          <p class="rayon-info">9 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-1.mp4" data-video="3e/11-1.mp4" data-id="11.1" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une puissance"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.1</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Calculer une puissance</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-2.mp4" data-video="3e/11-2.mp4" data-id="11.2" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Exposant négatif"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.2</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Exposant négatif</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-3.mp4" data-video="3e/11-3.mp4" data-id="11.3" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Le signe d&#x27;une puissance"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.3</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Le signe d&#x27;une puissance</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-4.mp4" data-video="3e/11-4.mp4" data-id="11.4" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Les puissances de 10"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.4</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Les puissances de 10</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-5.mp4" data-video="3e/11-5.mp4" data-id="11.5" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Produit de deux puissances"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.5</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Produit de deux puissances</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-6.mp4" data-video="3e/11-6.mp4" data-id="11.6" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Quotient de deux puissances"><span class="duree">31 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.6</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Quotient de deux puissances</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-7.mp4" data-video="3e/11-7.mp4" data-id="11.7" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Puissance d&#x27;une puissance"><span class="duree">29 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.7</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Puissance d&#x27;une puissance</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-8.mp4" data-video="3e/11-8.mp4" data-id="11.8" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Écriture scientifique d&#x27;un grand nombre"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.8</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Écriture scientifique d&#x27;un grand nombre</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/11-9.mp4" data-video="3e/11-9.mp4" data-id="11.9" style="--c:#16A34A">
+              <span class="miniature"><img src="3e/11-9.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Écriture scientifique d&#x27;un petit nombre"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 11.9</span><span class="ch-icon" aria-hidden="true">10ⁿ</span></span>
+              <span class="ch-title">Écriture scientifique d&#x27;un petit nombre</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-c12" data-notion="c12" aria-labelledby="titre-c12" style="--c:#DB2777">
+        <div class="rayon-tete">
+          <h2 id="titre-c12"><span class="pastille" aria-hidden="true"></span>12. Réciproque de Thalès</h2>
+          <p class="rayon-info">3 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/12-1.mp4" data-video="3e/12-1.mp4" data-id="12.1" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/12-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Vérifier que les points sont dans le même ordre"><span class="duree">32 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 12.1</span><span class="ch-icon" aria-hidden="true">∥</span></span>
+              <span class="ch-title">Vérifier que les points sont dans le même ordre</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/12-2.mp4" data-video="3e/12-2.mp4" data-id="12.2" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/12-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Démontrer que deux droites sont parallèles"><span class="duree">46 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 12.2</span><span class="ch-icon" aria-hidden="true">∥</span></span>
+              <span class="ch-title">Démontrer que deux droites sont parallèles</span>
+            </a>
+          </li>
+          <li data-classes="3e">
+            <a class="chapter-card video-card" href="3e/12-3.mp4" data-video="3e/12-3.mp4" data-id="12.3" style="--c:#DB2777">
+              <span class="miniature"><img src="3e/12-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Démontrer que deux droites ne sont pas parallèles"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">3e · 12.3</span><span class="ch-icon" aria-hidden="true">∥</span></span>
+              <span class="ch-title">Démontrer que deux droites ne sont pas parallèles</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+        <p class="aucun" hidden>Aucune vidéo ne correspond pour l'instant. Essaie un autre mot.</p>
+      </div>
+
+      <aside class="lecteur" aria-label="Lecteur vidéo">
+        <button type="button" class="lecteur-fermer" aria-label="Fermer le lecteur">✕</button>
+        <video controls playsinline preload="none" poster=""></video>
+        <p class="lecteur-chap"></p>
+        <p class="lecteur-titre">Choisis une vidéo</p>
+        <p class="lecteur-vide">Clique sur une autre vidéo : elle se lance ici.</p>
+        <div class="lecteur-nav">
+          <button type="button" data-pas="-1">‹ Précédente</button>
+          <button type="button" data-pas="1">Suivante ›</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="defile" id="defile" hidden role="dialog" aria-modal="true" aria-label="Mode défilement"></div>
+
+    <p class="defile-aide" id="defile-aide" hidden>Glisse vers le haut pour la vidéo suivante</p>
+    <button type="button" class="defile-fermer" id="fermer-defile" hidden aria-label="Quitter le mode défilement">✕</button>
+
+    <script>
+    (function () {
+      var CLE = 'videos-classe';
+      var boutons = [].slice.call(document.querySelectorAll('.classe'));
+      var champ = document.getElementById('recherche-video');
+      var rayons = [].slice.call(document.querySelectorAll('.rayon'));
+      var liens = [].slice.call(document.querySelectorAll('.notions a'));
+      var compteur = document.querySelector('.compteur');
+      var aucun = document.querySelector('.aucun');
+      var noms = { '3e': '3e' };
+      var classe = 'toutes';
+      try {
+        var p = new URLSearchParams(location.search).get('classe') || localStorage.getItem(CLE);
+        if (p && noms[p]) classe = p;
+      } catch (e) {}
+
+      function sansAccent(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+      function visibles() {
+        return [].slice.call(document.querySelectorAll('.rail > li:not([hidden]) .video-card')).filter(function (a) {
+          return !a.closest('.rayon').hidden;
+        });
+      }
+
+      function appliquer() {
+        var q = sansAccent(champ.value.trim());
+        var total = 0;
+        boutons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.classe === classe ? 'true' : 'false'); });
+        rayons.forEach(function (r) {
+          var n = 0;
+          [].forEach.call(r.querySelectorAll('.rail > li'), function (li) {
+            var okClasse = classe === 'toutes' || (' ' + li.dataset.classes + ' ').indexOf(' ' + classe + ' ') >= 0;
+            var okTexte = !q || sansAccent(li.textContent + ' ' + r.querySelector('h2').textContent).indexOf(q) >= 0;
+            li.hidden = !(okClasse && okTexte);
+            if (!li.hidden) n++;
+          });
+          r.hidden = n === 0;
+          r.querySelector('.rayon-info').textContent = n + (n > 1 ? ' vidéos' : ' vidéo');
+          var lien = liens.filter(function (a) { return a.dataset.notion === r.dataset.notion; })[0];
+          if (lien) { lien.querySelector('.nb').textContent = n; lien.parentNode.hidden = n === 0; }
+          total += n;
+          majFleches(r);
+        });
+        aucun.hidden = total > 0;
+        compteur.textContent = total + (total > 1 ? ' vidéos' : ' vidéo') + (classe === 'toutes' ? '' : ' en ' + noms[classe]);
+      }
+
+      function majFleches(r) {
+        var rail = r.querySelector('.rail');
+        r.querySelector('.rayon-fleches').hidden = r.hidden || rail.scrollWidth <= rail.clientWidth + 4;
+        var f = r.querySelectorAll('.fleche');
+        f[0].disabled = rail.scrollLeft <= 4;
+        f[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      }
+
+      boutons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          classe = b.dataset.classe;
+          try { if (classe === 'toutes') localStorage.removeItem(CLE); else localStorage.setItem(CLE, classe); } catch (e) {}
+          try {
+            var u = new URL(location.href);
+            if (classe === 'toutes') u.searchParams.delete('classe'); else u.searchParams.set('classe', classe);
+            history.replaceState(null, '', u);
+          } catch (e) {}
+          appliquer();
+        });
+      });
+      champ.addEventListener('input', appliquer);
+
+      rayons.forEach(function (r) {
+        var rail = r.querySelector('.rail');
+        rail.addEventListener('scroll', function () { majFleches(r); }, { passive: true });
+        [].forEach.call(r.querySelectorAll('.fleche'), function (f) {
+          f.addEventListener('click', function () {
+            rail.scrollBy({ left: Number(f.dataset.sens) * rail.clientWidth * 0.85, behavior: 'smooth' });
+          });
+        });
+      });
+      window.addEventListener('resize', function () { rayons.forEach(majFleches); });
+
+      /* ----- Lecteur ----- */
+      var lecteur = document.querySelector('.lecteur');
+      var video = lecteur.querySelector('video');
+      var titre = lecteur.querySelector('.lecteur-titre');
+      var chap = lecteur.querySelector('.lecteur-chap');
+      var navs = lecteur.querySelectorAll('.lecteur-nav button');
+      var courante = null;
+      var petit = window.matchMedia('(max-width: 1100px)');
+
+      function infos(a) {
+        return { titre: a.querySelector('.ch-title').textContent, id: a.dataset.id,
+                 chap: a.closest('.rayon').querySelector('h2').textContent.trim() };
+      }
+
+      function lire(a, auto) {
+        if (courante) courante.classList.remove('en-cours');
+        courante = a;
+        a.classList.add('en-cours');
+        var i = infos(a);
+        video.preload = 'metadata';
+        video.src = a.dataset.video;
+        video.poster = a.querySelector('img').getAttribute('src');
+        titre.textContent = i.id + ' · ' + i.titre;
+        chap.textContent = i.chap;
+        lecteur.classList.add('ouvert');
+        if (petit.matches) document.body.classList.add('sans-defilement');
+        var l = visibles(), k = l.indexOf(a);
+        navs[0].disabled = k <= 0;
+        navs[1].disabled = k < 0 || k >= l.length - 1;
+        try { history.replaceState(null, '', '#v' + i.id); } catch (e) {}
+        if (auto !== false) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      }
+
+      function fermerLecteur() {
+        video.pause();
+        lecteur.classList.remove('ouvert');
+        document.body.classList.remove('sans-defilement');
+      }
+
+      document.querySelector('.rayons').addEventListener('click', function (ev) {
+        var a = ev.target.closest('.video-card');
+        if (!a) return;
+        ev.preventDefault();
+        lire(a);
+      });
+      [].forEach.call(navs, function (b) {
+        b.addEventListener('click', function () {
+          var l = visibles(), k = l.indexOf(courante) + Number(b.dataset.pas);
+          if (l[k]) { lire(l[k]); l[k].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
+        });
+      });
+      video.addEventListener('ended', function () {
+        var l = visibles(), k = l.indexOf(courante) + 1;
+        if (l[k] && !petit.matches) lire(l[k]);
+      });
+      lecteur.querySelector('.lecteur-fermer').addEventListener('click', fermerLecteur);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') { if (!defile.hidden) fermerDefile(); else if (petit.matches) fermerLecteur(); }
+      });
+
+      /* ----- Mode défilement ----- */
+      var defile = document.getElementById('defile');
+      var fermer = document.getElementById('fermer-defile');
+      var aide = document.getElementById('defile-aide');
+      var obs = null;
+
+      function ouvrirDefile() {
+        var l = visibles();
+        if (!l.length) return;
+        fermerLecteur();
+        defile.innerHTML = '';
+        l.forEach(function (a) {
+          var i = infos(a);
+          var s = document.createElement('section');
+          var v = document.createElement('video');
+          v.setAttribute('playsinline', ''); v.controls = true; v.preload = 'none';
+          v.dataset.src = a.dataset.video; v.poster = a.querySelector('img').getAttribute('src');
+          var h = document.createElement('h3'); h.textContent = i.id + ' · ' + i.titre;
+          s.appendChild(v); s.appendChild(h); defile.appendChild(s);
+        });
+        defile.hidden = false; fermer.hidden = false; aide.hidden = false; aide.style.opacity = 1;
+        setTimeout(function () { aide.style.opacity = 0; }, 3500);
+        document.body.classList.add('sans-defilement');
+        var depart = courante ? l.indexOf(courante) : 0;
+        defile.scrollTop = Math.max(0, depart) * defile.clientHeight;
+        obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target.querySelector('video');
+            if (e.isIntersecting && e.intersectionRatio > 0.6) {
+              if (!v.src) v.src = v.dataset.src;
+              var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+              var n = e.target.nextElementSibling;
+              if (n) { var nv = n.querySelector('video'); if (!nv.src) { nv.src = nv.dataset.src; nv.preload = 'metadata'; } }
+            } else { v.pause(); }
+          });
+        }, { root: defile, threshold: [0, 0.6, 1] });
+        [].forEach.call(defile.children, function (s) { obs.observe(s); });
+        [].forEach.call(defile.querySelectorAll('video'), function (v) {
+          v.addEventListener('ended', function () {
+            var n = v.parentNode.nextElementSibling;
+            if (n) n.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+        fermer.focus();
+      }
+
+      function fermerDefile() {
+        if (obs) obs.disconnect();
+        [].forEach.call(defile.querySelectorAll('video'), function (v) { v.pause(); });
+        defile.innerHTML = '';
+        defile.hidden = true; fermer.hidden = true; aide.hidden = true;
+        document.body.classList.remove('sans-defilement');
+      }
+
+      document.getElementById('ouvrir-defile').addEventListener('click', ouvrirDefile);
+      fermer.addEventListener('click', fermerDefile);
+
+      appliquer();
+
+      /* Lien direct vers une vidéo : video.html#v1.2 */
+      var m = /^#v([\d.]+)$/.exec(location.hash);
+      var a0 = m ? document.querySelector('.video-card[data-id="' + m[1] + '"]') : null;
+      if (a0) { lire(a0, false); a0.scrollIntoView({ block: 'center' }); }
+      else if (!petit.matches && visibles()[0]) {
+        /* grand écran : la première vidéo attend dans le lecteur, sans se lancer */
+        lire(visibles()[0], false);
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }
+    })();
+    </script>
+  </main>
+
+  <footer>Mathématiques · Vidéos méthode
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
+</html>

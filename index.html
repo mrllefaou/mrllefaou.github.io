@@ -198,6 +198,7 @@
         <li><a href="maths/maths.html"><span class="num" aria-hidden="true">2</span><span class="titre">Maths</span><span class="desc">3e → Terminale · cours, cartes mentales, QCM</span><span class="points" aria-hidden="true"></span><span class="page">4 niveaux →</span></a></li>
         <li><a href="orientation/orientation-3e.html"><span class="num" aria-hidden="true">3</span><span class="titre">Orientation 3e</span><span class="desc">Métiers, formations, ton plan A, B et C</span><span class="points" aria-hidden="true"></span><span class="page">ma fiche →</span></a></li>
         <li><a href="jeu/jeu.html"><span class="num" aria-hidden="true">4</span><span class="titre">Jeux</span><span class="desc">Des jeux de maths pour t'entraîner en t'amusant</span><span class="points" aria-hidden="true"></span><span class="page" id="nb-jeux">jouer →</span></a></li>
+        <li><a href="video/video.html"><span class="num" aria-hidden="true">5</span><span class="titre">Vidéos méthode</span><span class="desc">Une méthode par vidéo, pas à pas avec Prof Pi</span><span class="points" aria-hidden="true"></span><span class="page" id="nb-videos">regarder →</span></a></li>
       </ol>
     </nav>
   </main>
@@ -221,13 +222,18 @@
           var n = new DOMParser().parseFromString(t, 'text/html').querySelectorAll('.jeu-card').length;
           if (n > 0) document.getElementById('nb-jeux').textContent = n + ' jeux →';
         }).catch(function () {});
+        fetch('video/video.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+          if (!t) return;
+          var n = new DOMParser().parseFromString(t, 'text/html').querySelectorAll('.video-card').length;
+          if (n > 0) document.getElementById('nb-videos').textContent = n + ' vidéos →';
+        }).catch(function () {});
       }
 
       /* Effet machine à écrire */
-      var phrases = ['des cours.', 'des activités.', 'des jeux.', 'des cartes mentales.', 'des fiches.', 'des QCM.', 'de quoi réviser.', 'des aide-mémoires.'];
+      var phrases = ['des cours.', 'des activités.', 'des jeux.', 'des vidéos.', 'des cartes mentales.', 'des fiches.', 'des QCM.', 'de quoi réviser.', 'des aide-mémoires.'];
       var zone = document.getElementById('tape');
       if (calme) {
-        zone.textContent = 'des cours, des activités, des jeux, des cartes mentales, des fiches, des QCM et des aide-mémoires.';
+        zone.textContent = 'des cours, des activités, des jeux, des vidéos, des cartes mentales, des fiches, des QCM et des aide-mémoires.';
       } else {
         var i = 0, j = 0, efface = false;
         (function taper() {
