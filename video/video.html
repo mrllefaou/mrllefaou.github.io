@@ -33,6 +33,11 @@
 
     /* ===== Page des vidéos : filtres par classe et rayons par notion ===== */
     .page-videos main, .page-videos .topbar-inner { max-width: 1180px; }
+    .notions li.groupe { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #6B6A63; margin: .7rem 0 .2rem .3rem; list-style: none; }
+    .notions li.groupe:first-child { margin-top: 0; }
+    .video-card .filieres { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .35rem; }
+    .video-card .fil { font-size: .68rem; font-weight: 800; letter-spacing: .02em; padding: .08rem .45rem; border-radius: 999px;
+      background: color-mix(in srgb, var(--c) 14%, white); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 35%, white); }
     .page-videos [hidden] { display: none !important; }
 
     .filtres { margin: 1.25rem 0 0; padding: 1rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1.25rem;
@@ -177,10 +182,13 @@
       <div class="classes" role="group" aria-label="Classe">
         <button type="button" class="classe" data-classe="toutes" aria-pressed="true">Toutes</button>
         <button type="button" class="classe" data-classe="3e" aria-pressed="false">3e</button>
+        <button type="button" class="classe" data-classe="Tle-STI2D" aria-pressed="false">Tle STI2D</button>
+        <button type="button" class="classe" data-classe="Tle-STMG" aria-pressed="false">Tle STMG</button>
+        <button type="button" class="classe" data-classe="Tle-MC" aria-pressed="false">Tle Maths complémentaires</button>
       </div>
       <div class="recherche">
         <label for="recherche-video">Rechercher une méthode</label>
-        <input id="recherche-video" type="search" placeholder="ex. image, Thalès, puissances…" autocomplete="off">
+        <input id="recherche-video" type="search" placeholder="ex. Thalès, dérivée, binomiale…" autocomplete="off">
       </div>
       <button type="button" class="bouton-defile" id="ouvrir-defile">▶ Mode défilement</button>
       <p class="compteur" aria-live="polite"></p>
@@ -190,25 +198,40 @@
       <nav class="notions" aria-label="Chapitres">
         <p class="notions-titre">Chapitres</p>
         <ul>
-          <li><a href="#rayon-c1" data-notion="c1" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">1. Les fonctions</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c2" data-notion="c2" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">2. Thalès et triangles semblables</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c3" data-notion="c3" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">3. Calcul littéral</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c4" data-notion="c4" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">4. Trigonométrie</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c5" data-notion="c5" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">5. Statistiques et pourcentages</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c6" data-notion="c6" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">6. Géométrie dans l&#x27;espace</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c7" data-notion="c7" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">7. Équations et inéquations</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c8" data-notion="c8" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">8. Probabilités</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c9" data-notion="c9" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">9. Fonctions linéaires et affines</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c10" data-notion="c10" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">10. Transformations</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c11" data-notion="c11" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">11. Puissances</span><span class="nb"></span></a></li>
-          <li><a href="#rayon-c12" data-notion="c12" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">12. Réciproque de Thalès</span><span class="nb"></span></a></li>
+          <li class="groupe" data-groupe="c">3e</li>
+          <li data-groupe="c"><a href="#rayon-c1" data-notion="c1" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">1. Les fonctions</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c2" data-notion="c2" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">2. Thalès et triangles semblables</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c3" data-notion="c3" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">3. Calcul littéral</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c4" data-notion="c4" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">4. Trigonométrie</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c5" data-notion="c5" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">5. Statistiques et pourcentages</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c6" data-notion="c6" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">6. Géométrie dans l&#x27;espace</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c7" data-notion="c7" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">7. Équations et inéquations</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c8" data-notion="c8" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">8. Probabilités</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c9" data-notion="c9" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">9. Fonctions linéaires et affines</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c10" data-notion="c10" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">10. Transformations</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c11" data-notion="c11" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">11. Puissances</span><span class="nb"></span></a></li>
+          <li data-groupe="c"><a href="#rayon-c12" data-notion="c12" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">12. Réciproque de Thalès</span><span class="nb"></span></a></li>
+          <li class="groupe" data-groupe="t">Terminale</li>
+          <li data-groupe="t"><a href="#rayon-t1" data-notion="t1" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">T1. Pourcentages et évolutions</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t2" data-notion="t2" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">T2. Suites</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t3" data-notion="t3" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">T3. Dérivation</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t4" data-notion="t4" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">T4. Convexité</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t5" data-notion="t5" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">T5. Limites et continuité</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t6" data-notion="t6" style="--c:#DC2626"><span class="pastille" aria-hidden="true"></span><span class="nom">T6. Fonctions exponentielles</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t7" data-notion="t7" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">T7. Logarithmes</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t8" data-notion="t8" style="--c:#7C3AED"><span class="pastille" aria-hidden="true"></span><span class="nom">T8. Primitives et équations différentielles</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t9" data-notion="t9" style="--c:#EA580C"><span class="pastille" aria-hidden="true"></span><span class="nom">T9. Intégration</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t10" data-notion="t10" style="--c:#0891B2"><span class="pastille" aria-hidden="true"></span><span class="nom">T10. Nombres complexes</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t11" data-notion="t11" style="--c:#16A34A"><span class="pastille" aria-hidden="true"></span><span class="nom">T11. Probabilités conditionnelles</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t12" data-notion="t12" style="--c:#DB2777"><span class="pastille" aria-hidden="true"></span><span class="nom">T12. Variables aléatoires et lois</span><span class="nb"></span></a></li>
+          <li data-groupe="t"><a href="#rayon-t13" data-notion="t13" style="--c:#2563EB"><span class="pastille" aria-hidden="true"></span><span class="nom">T13. Statistiques à deux variables</span><span class="nb"></span></a></li>
         </ul>
       </nav>
 
       <div class="rayons">
       <section class="rayon" id="rayon-c1" data-notion="c1" aria-labelledby="titre-c1" style="--c:#2563EB">
         <div class="rayon-tete">
-          <h2 id="titre-c1"><span class="pastille" aria-hidden="true"></span>1. Les fonctions</h2>
+          <h2 id="titre-c1"><span class="pastille" aria-hidden="true"></span>3e · 1. Les fonctions</h2>
           <p class="rayon-info">8 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -277,7 +300,7 @@
 
       <section class="rayon" id="rayon-c2" data-notion="c2" aria-labelledby="titre-c2" style="--c:#7C3AED">
         <div class="rayon-tete">
-          <h2 id="titre-c2"><span class="pastille" aria-hidden="true"></span>2. Thalès et triangles semblables</h2>
+          <h2 id="titre-c2"><span class="pastille" aria-hidden="true"></span>3e · 2. Thalès et triangles semblables</h2>
           <p class="rayon-info">5 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -325,7 +348,7 @@
 
       <section class="rayon" id="rayon-c3" data-notion="c3" aria-labelledby="titre-c3" style="--c:#EA580C">
         <div class="rayon-tete">
-          <h2 id="titre-c3"><span class="pastille" aria-hidden="true"></span>3. Calcul littéral</h2>
+          <h2 id="titre-c3"><span class="pastille" aria-hidden="true"></span>3e · 3. Calcul littéral</h2>
           <p class="rayon-info">9 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -401,7 +424,7 @@
 
       <section class="rayon" id="rayon-c4" data-notion="c4" aria-labelledby="titre-c4" style="--c:#0891B2">
         <div class="rayon-tete">
-          <h2 id="titre-c4"><span class="pastille" aria-hidden="true"></span>4. Trigonométrie</h2>
+          <h2 id="titre-c4"><span class="pastille" aria-hidden="true"></span>3e · 4. Trigonométrie</h2>
           <p class="rayon-info">6 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -456,7 +479,7 @@
 
       <section class="rayon" id="rayon-c5" data-notion="c5" aria-labelledby="titre-c5" style="--c:#16A34A">
         <div class="rayon-tete">
-          <h2 id="titre-c5"><span class="pastille" aria-hidden="true"></span>5. Statistiques et pourcentages</h2>
+          <h2 id="titre-c5"><span class="pastille" aria-hidden="true"></span>3e · 5. Statistiques et pourcentages</h2>
           <p class="rayon-info">10 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -539,7 +562,7 @@
 
       <section class="rayon" id="rayon-c6" data-notion="c6" aria-labelledby="titre-c6" style="--c:#DB2777">
         <div class="rayon-tete">
-          <h2 id="titre-c6"><span class="pastille" aria-hidden="true"></span>6. Géométrie dans l&#x27;espace</h2>
+          <h2 id="titre-c6"><span class="pastille" aria-hidden="true"></span>3e · 6. Géométrie dans l&#x27;espace</h2>
           <p class="rayon-info">8 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -608,7 +631,7 @@
 
       <section class="rayon" id="rayon-c7" data-notion="c7" aria-labelledby="titre-c7" style="--c:#2563EB">
         <div class="rayon-tete">
-          <h2 id="titre-c7"><span class="pastille" aria-hidden="true"></span>7. Équations et inéquations</h2>
+          <h2 id="titre-c7"><span class="pastille" aria-hidden="true"></span>3e · 7. Équations et inéquations</h2>
           <p class="rayon-info">6 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -663,7 +686,7 @@
 
       <section class="rayon" id="rayon-c8" data-notion="c8" aria-labelledby="titre-c8" style="--c:#7C3AED">
         <div class="rayon-tete">
-          <h2 id="titre-c8"><span class="pastille" aria-hidden="true"></span>8. Probabilités</h2>
+          <h2 id="titre-c8"><span class="pastille" aria-hidden="true"></span>3e · 8. Probabilités</h2>
           <p class="rayon-info">6 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -718,7 +741,7 @@
 
       <section class="rayon" id="rayon-c9" data-notion="c9" aria-labelledby="titre-c9" style="--c:#EA580C">
         <div class="rayon-tete">
-          <h2 id="titre-c9"><span class="pastille" aria-hidden="true"></span>9. Fonctions linéaires et affines</h2>
+          <h2 id="titre-c9"><span class="pastille" aria-hidden="true"></span>3e · 9. Fonctions linéaires et affines</h2>
           <p class="rayon-info">6 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -773,7 +796,7 @@
 
       <section class="rayon" id="rayon-c10" data-notion="c10" aria-labelledby="titre-c10" style="--c:#0891B2">
         <div class="rayon-tete">
-          <h2 id="titre-c10"><span class="pastille" aria-hidden="true"></span>10. Transformations</h2>
+          <h2 id="titre-c10"><span class="pastille" aria-hidden="true"></span>3e · 10. Transformations</h2>
           <p class="rayon-info">5 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -821,7 +844,7 @@
 
       <section class="rayon" id="rayon-c11" data-notion="c11" aria-labelledby="titre-c11" style="--c:#16A34A">
         <div class="rayon-tete">
-          <h2 id="titre-c11"><span class="pastille" aria-hidden="true"></span>11. Puissances</h2>
+          <h2 id="titre-c11"><span class="pastille" aria-hidden="true"></span>3e · 11. Puissances</h2>
           <p class="rayon-info">9 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -897,7 +920,7 @@
 
       <section class="rayon" id="rayon-c12" data-notion="c12" aria-labelledby="titre-c12" style="--c:#DB2777">
         <div class="rayon-tete">
-          <h2 id="titre-c12"><span class="pastille" aria-hidden="true"></span>12. Réciproque de Thalès</h2>
+          <h2 id="titre-c12"><span class="pastille" aria-hidden="true"></span>3e · 12. Réciproque de Thalès</h2>
           <p class="rayon-info">3 vidéos</p>
           <div class="rayon-fleches" hidden>
             <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
@@ -924,6 +947,700 @@
               <span class="miniature"><img src="3e/12-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Démontrer que deux droites ne sont pas parallèles"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
               <span class="ch-top"><span class="ch-num">3e · 12.3</span><span class="ch-icon" aria-hidden="true">∥</span></span>
               <span class="ch-title">Démontrer que deux droites ne sont pas parallèles</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t1" data-notion="t1" aria-labelledby="titre-t1" style="--c:#16A34A">
+        <div class="rayon-tete">
+          <h2 id="titre-t1"><span class="pastille" aria-hidden="true"></span>Terminale · T1. Pourcentages et évolutions</h2>
+          <p class="rayon-info">4 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T1-1.mp4" data-video="tle/T1-1.mp4" data-id="T1.1" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T1-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un taux d&#x27;évolution"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T1.1</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Calculer un taux d&#x27;évolution</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T1-2.mp4" data-video="tle/T1-2.mp4" data-id="T1.2" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T1-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser le coefficient multiplicateur"><span class="duree">49 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T1.2</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Utiliser le coefficient multiplicateur</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T1-3.mp4" data-video="tle/T1-3.mp4" data-id="T1.3" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T1-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Enchaîner des évolutions successives"><span class="duree">52 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T1.3</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Enchaîner des évolutions successives</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T1-4.mp4" data-video="tle/T1-4.mp4" data-id="T1.4" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T1-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver l&#x27;évolution réciproque"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T1.4</span><span class="ch-icon" aria-hidden="true">%</span></span>
+              <span class="ch-title">Trouver l&#x27;évolution réciproque</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t2" data-notion="t2" aria-labelledby="titre-t2" style="--c:#7C3AED">
+        <div class="rayon-tete">
+          <h2 id="titre-t2"><span class="pastille" aria-hidden="true"></span>Terminale · T2. Suites</h2>
+          <p class="rayon-info">8 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-1.mp4" data-video="tle/T2-1.mp4" data-id="T2.1" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Reconnaître une suite arithmétique ou géométrique"><span class="duree">47 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.1</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Reconnaître une suite arithmétique ou géométrique</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-2.mp4" data-video="tle/T2-2.mp4" data-id="T2.2" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un terme avec la forme explicite"><span class="duree">50 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.2</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Calculer un terme avec la forme explicite</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-3.mp4" data-video="tle/T2-3.mp4" data-id="T2.3" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Traduire une hausse de t % par une suite géométrique"><span class="duree">53 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.3</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Traduire une hausse de t % par une suite géométrique</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-4.mp4" data-video="tle/T2-4.mp4" data-id="T2.4" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Somme de termes d&#x27;une suite arithmétique"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.4</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Somme de termes d&#x27;une suite arithmétique</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-5.mp4" data-video="tle/T2-5.mp4" data-id="T2.5" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Somme de termes d&#x27;une suite géométrique"><span class="duree">49 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.5</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Somme de termes d&#x27;une suite géométrique</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-6.mp4" data-video="tle/T2-6.mp4" data-id="T2.6" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver la limite de qⁿ"><span class="duree">44 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.6</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Trouver la limite de qⁿ</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-7.mp4" data-video="tle/T2-7.mp4" data-id="T2.7" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Chercher un seuil à la calculatrice"><span class="duree">48 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.7</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Chercher un seuil à la calculatrice</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T2-8.mp4" data-video="tle/T2-8.mp4" data-id="T2.8" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T2-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Étudier une suite arithmético-géométrique"><span class="duree">57 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T2.8</span><span class="ch-icon" aria-hidden="true">uₙ</span></span>
+              <span class="ch-title">Étudier une suite arithmético-géométrique</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t3" data-notion="t3" aria-labelledby="titre-t3" style="--c:#EA580C">
+        <div class="rayon-tete">
+          <h2 id="titre-t3"><span class="pastille" aria-hidden="true"></span>Terminale · T3. Dérivation</h2>
+          <p class="rayon-info">13 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-1.mp4" data-video="tle/T3-1.mp4" data-id="T3.1" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver avec le tableau des fonctions de référence"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.1</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver avec le tableau des fonctions de référence</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-2.mp4" data-video="tle/T3-2.mp4" data-id="T3.2" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver un polynôme"><span class="duree">41 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.2</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver un polynôme</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-3.mp4" data-video="tle/T3-3.mp4" data-id="T3.3" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver 1/x et k/x"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.3</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver 1/x et k/x</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-4.mp4" data-video="tle/T3-4.mp4" data-id="T3.4" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Écrire l&#x27;équation d&#x27;une tangente"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.4</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Écrire l&#x27;équation d&#x27;une tangente</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-5.mp4" data-video="tle/T3-5.mp4" data-id="T3.5" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Étudier le signe de f′"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.5</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Étudier le signe de f′</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-6.mp4" data-video="tle/T3-6.mp4" data-id="T3.6" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dresser le tableau de variations"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.6</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dresser le tableau de variations</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-7.mp4" data-video="tle/T3-7.mp4" data-id="T3.7" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver un produit uv"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.7</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver un produit uv</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-8.mp4" data-video="tle/T3-8.mp4" data-id="T3.8" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver un quotient u/v"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.8</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver un quotient u/v</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-9.mp4" data-video="tle/T3-9.mp4" data-id="T3.9" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-9.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver e^u"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.9</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver e^u</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-10.mp4" data-video="tle/T3-10.mp4" data-id="T3.10" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-10.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver ln(u)"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.10</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver ln(u)</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T3-11.mp4" data-video="tle/T3-11.mp4" data-id="T3.11" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-11.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver f(ax + b) et uⁿ"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.11</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver f(ax + b) et uⁿ</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T3-12.mp4" data-video="tle/T3-12.mp4" data-id="T3.12" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-12.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Dériver cos(ωt + φ) et sin(ωt + φ)"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.12</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Dériver cos(ωt + φ) et sin(ωt + φ)</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T3-13.mp4" data-video="tle/T3-13.mp4" data-id="T3.13" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T3-13.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Minimiser un coût moyen"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T3.13</span><span class="ch-icon" aria-hidden="true">f′</span></span>
+              <span class="ch-title">Minimiser un coût moyen</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t4" data-notion="t4" aria-labelledby="titre-t4" style="--c:#DB2777">
+        <div class="rayon-tete">
+          <h2 id="titre-t4"><span class="pastille" aria-hidden="true"></span>Terminale · T4. Convexité</h2>
+          <p class="rayon-info">2 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T4-1.mp4" data-video="tle/T4-1.mp4" data-id="T4.1" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T4-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Étudier la convexité avec f″"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T4.1</span><span class="ch-icon" aria-hidden="true">∪</span></span>
+              <span class="ch-title">Étudier la convexité avec f″</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T4-2.mp4" data-video="tle/T4-2.mp4" data-id="T4.2" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T4-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver un point d&#x27;inflexion"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T4.2</span><span class="ch-icon" aria-hidden="true">∪</span></span>
+              <span class="ch-title">Trouver un point d&#x27;inflexion</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t5" data-notion="t5" aria-labelledby="titre-t5" style="--c:#0891B2">
+        <div class="rayon-tete">
+          <h2 id="titre-t5"><span class="pastille" aria-hidden="true"></span>Terminale · T5. Limites et continuité</h2>
+          <p class="rayon-info">5 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T5-1.mp4" data-video="tle/T5-1.mp4" data-id="T5.1" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T5-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une limite avec les opérations"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T5.1</span><span class="ch-icon" aria-hidden="true">∞</span></span>
+              <span class="ch-title">Calculer une limite avec les opérations</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T5-2.mp4" data-video="tle/T5-2.mp4" data-id="T5.2" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T5-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Lever une forme indéterminée"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T5.2</span><span class="ch-icon" aria-hidden="true">∞</span></span>
+              <span class="ch-title">Lever une forme indéterminée</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T5-3.mp4" data-video="tle/T5-3.mp4" data-id="T5.3" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T5-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser les croissances comparées"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T5.3</span><span class="ch-icon" aria-hidden="true">∞</span></span>
+              <span class="ch-title">Utiliser les croissances comparées</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T5-4.mp4" data-video="tle/T5-4.mp4" data-id="T5.4" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T5-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Repérer une asymptote"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T5.4</span><span class="ch-icon" aria-hidden="true">∞</span></span>
+              <span class="ch-title">Repérer une asymptote</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T5-5.mp4" data-video="tle/T5-5.mp4" data-id="T5.5" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T5-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Appliquer le théorème des valeurs intermédiaires"><span class="duree">49 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T5.5</span><span class="ch-icon" aria-hidden="true">∞</span></span>
+              <span class="ch-title">Appliquer le théorème des valeurs intermédiaires</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t6" data-notion="t6" aria-labelledby="titre-t6" style="--c:#DC2626">
+        <div class="rayon-tete">
+          <h2 id="titre-t6"><span class="pastille" aria-hidden="true"></span>Terminale · T6. Fonctions exponentielles</h2>
+          <p class="rayon-info">4 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T6-1.mp4" data-video="tle/T6-1.mp4" data-id="T6.1" style="--c:#DC2626">
+              <span class="miniature"><img src="tle/T6-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Simplifier avec les propriétés de exp"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T6.1</span><span class="ch-icon" aria-hidden="true">eˣ</span></span>
+              <span class="ch-title">Simplifier avec les propriétés de exp</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T6-2.mp4" data-video="tle/T6-2.mp4" data-id="T6.2" style="--c:#DC2626">
+              <span class="miniature"><img src="tle/T6-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre une équation avec exp"><span class="duree">38 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T6.2</span><span class="ch-icon" aria-hidden="true">eˣ</span></span>
+              <span class="ch-title">Résoudre une équation avec exp</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T6-3.mp4" data-video="tle/T6-3.mp4" data-id="T6.3" style="--c:#DC2626">
+              <span class="miniature"><img src="tle/T6-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Étudier une fonction x ↦ k × aˣ"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T6.3</span><span class="ch-icon" aria-hidden="true">eˣ</span></span>
+              <span class="ch-title">Étudier une fonction x ↦ k × aˣ</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T6-4.mp4" data-video="tle/T6-4.mp4" data-id="T6.4" style="--c:#DC2626">
+              <span class="miniature"><img src="tle/T6-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un taux d&#x27;évolution moyen"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T6.4</span><span class="ch-icon" aria-hidden="true">eˣ</span></span>
+              <span class="ch-title">Calculer un taux d&#x27;évolution moyen</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t7" data-notion="t7" aria-labelledby="titre-t7" style="--c:#2563EB">
+        <div class="rayon-tete">
+          <h2 id="titre-t7"><span class="pastille" aria-hidden="true"></span>Terminale · T7. Logarithmes</h2>
+          <p class="rayon-info">4 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T7-1.mp4" data-video="tle/T7-1.mp4" data-id="T7.1" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T7-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Simplifier avec les propriétés de ln"><span class="duree">36 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T7.1</span><span class="ch-icon" aria-hidden="true">ln</span></span>
+              <span class="ch-title">Simplifier avec les propriétés de ln</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T7-2.mp4" data-video="tle/T7-2.mp4" data-id="T7.2" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T7-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre une équation ou inéquation avec ln"><span class="duree">47 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T7.2</span><span class="ch-icon" aria-hidden="true">ln</span></span>
+              <span class="ch-title">Résoudre une équation ou inéquation avec ln</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T7-3.mp4" data-video="tle/T7-3.mp4" data-id="T7.3" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T7-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser les propriétés de log"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T7.3</span><span class="ch-icon" aria-hidden="true">ln</span></span>
+              <span class="ch-title">Utiliser les propriétés de log</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T7-4.mp4" data-video="tle/T7-4.mp4" data-id="T7.4" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T7-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre aˣ = b ou un seuil avec log"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T7.4</span><span class="ch-icon" aria-hidden="true">ln</span></span>
+              <span class="ch-title">Résoudre aˣ = b ou un seuil avec log</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t8" data-notion="t8" aria-labelledby="titre-t8" style="--c:#7C3AED">
+        <div class="rayon-tete">
+          <h2 id="titre-t8"><span class="pastille" aria-hidden="true"></span>Terminale · T8. Primitives et équations différentielles</h2>
+          <p class="rayon-info">4 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T8-1.mp4" data-video="tle/T8-1.mp4" data-id="T8.1" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T8-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver une primitive avec le tableau"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T8.1</span><span class="ch-icon" aria-hidden="true">y′</span></span>
+              <span class="ch-title">Trouver une primitive avec le tableau</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T8-2.mp4" data-video="tle/T8-2.mp4" data-id="T8.2" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T8-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver la primitive qui vérifie une condition"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T8.2</span><span class="ch-icon" aria-hidden="true">y′</span></span>
+              <span class="ch-title">Trouver la primitive qui vérifie une condition</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T8-3.mp4" data-video="tle/T8-3.mp4" data-id="T8.3" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T8-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre y′ = ay"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T8.3</span><span class="ch-icon" aria-hidden="true">y′</span></span>
+              <span class="ch-title">Résoudre y′ = ay</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T8-4.mp4" data-video="tle/T8-4.mp4" data-id="T8.4" style="--c:#7C3AED">
+              <span class="miniature"><img src="tle/T8-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Résoudre y′ = ay + b"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T8.4</span><span class="ch-icon" aria-hidden="true">y′</span></span>
+              <span class="ch-title">Résoudre y′ = ay + b</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t9" data-notion="t9" aria-labelledby="titre-t9" style="--c:#EA580C">
+        <div class="rayon-tete">
+          <h2 id="titre-t9"><span class="pastille" aria-hidden="true"></span>Terminale · T9. Intégration</h2>
+          <p class="rayon-info">4 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T9-1.mp4" data-video="tle/T9-1.mp4" data-id="T9.1" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T9-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une intégrale avec une primitive"><span class="duree">30 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T9.1</span><span class="ch-icon" aria-hidden="true">∫</span></span>
+              <span class="ch-title">Calculer une intégrale avec une primitive</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T9-2.mp4" data-video="tle/T9-2.mp4" data-id="T9.2" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T9-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une aire sous une courbe"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T9.2</span><span class="ch-icon" aria-hidden="true">∫</span></span>
+              <span class="ch-title">Calculer une aire sous une courbe</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T9-3.mp4" data-video="tle/T9-3.mp4" data-id="T9.3" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T9-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une aire entre deux courbes"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T9.3</span><span class="ch-icon" aria-hidden="true">∫</span></span>
+              <span class="ch-title">Calculer une aire entre deux courbes</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-MC">
+            <a class="chapter-card video-card" href="tle/T9-4.mp4" data-video="tle/T9-4.mp4" data-id="T9.4" style="--c:#EA580C">
+              <span class="miniature"><img src="tle/T9-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une valeur moyenne"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T9.4</span><span class="ch-icon" aria-hidden="true">∫</span></span>
+              <span class="ch-title">Calculer une valeur moyenne</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t10" data-notion="t10" aria-labelledby="titre-t10" style="--c:#0891B2">
+        <div class="rayon-tete">
+          <h2 id="titre-t10"><span class="pastille" aria-hidden="true"></span>Terminale · T10. Nombres complexes</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-1.mp4" data-video="tle/T10-1.mp4" data-id="T10.1" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer en forme algébrique"><span class="duree">32 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.1</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Calculer en forme algébrique</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-2.mp4" data-video="tle/T10-2.mp4" data-id="T10.2" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un quotient avec le conjugué"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.2</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Calculer un quotient avec le conjugué</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-3.mp4" data-video="tle/T10-3.mp4" data-id="T10.3" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer un module"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.3</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Calculer un module</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-4.mp4" data-video="tle/T10-4.mp4" data-id="T10.4" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver un argument et la forme trigonométrique"><span class="duree">44 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.4</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Trouver un argument et la forme trigonométrique</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-5.mp4" data-video="tle/T10-5.mp4" data-id="T10.5" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Passer à la forme exponentielle"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.5</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Passer à la forme exponentielle</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D">
+            <a class="chapter-card video-card" href="tle/T10-6.mp4" data-video="tle/T10-6.mp4" data-id="T10.6" style="--c:#0891B2">
+              <span class="miniature"><img src="tle/T10-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Multiplier et diviser en forme exponentielle"><span class="duree">39 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T10.6</span><span class="ch-icon" aria-hidden="true">ℂ</span></span>
+              <span class="ch-title">Multiplier et diviser en forme exponentielle</span><span class="filieres"><span class="fil">STI2D</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t11" data-notion="t11" aria-labelledby="titre-t11" style="--c:#16A34A">
+        <div class="rayon-tete">
+          <h2 id="titre-t11"><span class="pastille" aria-hidden="true"></span>Terminale · T11. Probabilités conditionnelles</h2>
+          <p class="rayon-info">5 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T11-1.mp4" data-video="tle/T11-1.mp4" data-id="T11.1" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T11-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Construire un arbre pondéré"><span class="duree">42 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T11.1</span><span class="ch-icon" aria-hidden="true">🌳</span></span>
+              <span class="ch-title">Construire un arbre pondéré</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T11-2.mp4" data-video="tle/T11-2.mp4" data-id="T11.2" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T11-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer la probabilité d&#x27;un chemin"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T11.2</span><span class="ch-icon" aria-hidden="true">🌳</span></span>
+              <span class="ch-title">Calculer la probabilité d&#x27;un chemin</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T11-3.mp4" data-video="tle/T11-3.mp4" data-id="T11.3" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T11-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Appliquer les probabilités totales"><span class="duree">33 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T11.3</span><span class="ch-icon" aria-hidden="true">🌳</span></span>
+              <span class="ch-title">Appliquer les probabilités totales</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T11-4.mp4" data-video="tle/T11-4.mp4" data-id="T11.4" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T11-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Remonter l&#x27;arbre : calculer P_A(H)"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T11.4</span><span class="ch-icon" aria-hidden="true">🌳</span></span>
+              <span class="ch-title">Remonter l&#x27;arbre : calculer P_A(H)</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T11-5.mp4" data-video="tle/T11-5.mp4" data-id="T11.5" style="--c:#16A34A">
+              <span class="miniature"><img src="tle/T11-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Tester l&#x27;indépendance"><span class="duree">41 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T11.5</span><span class="ch-icon" aria-hidden="true">🌳</span></span>
+              <span class="ch-title">Tester l&#x27;indépendance</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t12" data-notion="t12" aria-labelledby="titre-t12" style="--c:#DB2777">
+        <div class="rayon-tete">
+          <h2 id="titre-t12"><span class="pastille" aria-hidden="true"></span>Terminale · T12. Variables aléatoires et lois</h2>
+          <p class="rayon-info">10 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-1.mp4" data-video="tle/T12-1.mp4" data-id="T12.1" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une espérance"><span class="duree">41 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.1</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Calculer une espérance</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-2.mp4" data-video="tle/T12-2.mp4" data-id="T12.2" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer une variance et un écart type"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.2</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Calculer une variance et un écart type</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-3.mp4" data-video="tle/T12-3.mp4" data-id="T12.3" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Reconnaître une loi binomiale"><span class="duree">37 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.3</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Reconnaître une loi binomiale</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-4.mp4" data-video="tle/T12-4.mp4" data-id="T12.4" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer P(X = k)"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.4</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Calculer P(X = k)</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-5.mp4" data-video="tle/T12-5.mp4" data-id="T12.5" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Calculer P(X ≤ k) et P(X ≥ k) à la calculatrice"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.5</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Calculer P(X ≤ k) et P(X ≥ k) à la calculatrice</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-6.mp4" data-video="tle/T12-6.mp4" data-id="T12.6" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Espérance d&#x27;une loi binomiale"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.6</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Espérance d&#x27;une loi binomiale</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-7.mp4" data-video="tle/T12-7.mp4" data-id="T12.7" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-7.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser une loi géométrique"><span class="duree">47 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.7</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Utiliser une loi géométrique</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-8.mp4" data-video="tle/T12-8.mp4" data-id="T12.8" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-8.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser une loi uniforme discrète"><span class="duree">30 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.8</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Utiliser une loi uniforme discrète</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-9.mp4" data-video="tle/T12-9.mp4" data-id="T12.9" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-9.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser une loi uniforme sur [a ; b]"><span class="duree">35 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.9</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Utiliser une loi uniforme sur [a ; b]</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T12-10.mp4" data-video="tle/T12-10.mp4" data-id="T12.10" style="--c:#DB2777">
+              <span class="miniature"><img src="tle/T12-10.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Utiliser une loi exponentielle"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T12.10</span><span class="ch-icon" aria-hidden="true">🎲</span></span>
+              <span class="ch-title">Utiliser une loi exponentielle</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rayon" id="rayon-t13" data-notion="t13" aria-labelledby="titre-t13" style="--c:#2563EB">
+        <div class="rayon-tete">
+          <h2 id="titre-t13"><span class="pastille" aria-hidden="true"></span>Terminale · T13. Statistiques à deux variables</h2>
+          <p class="rayon-info">6 vidéos</p>
+          <div class="rayon-fleches" hidden>
+            <button type="button" class="fleche" data-sens="-1" aria-label="Vidéos précédentes">‹</button>
+            <button type="button" class="fleche" data-sens="1" aria-label="Vidéos suivantes">›</button>
+          </div>
+        </div>
+        <ul class="chapter-grid rail fiches">
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T13-1.mp4" data-video="tle/T13-1.mp4" data-id="T13.1" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-1.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Placer un nuage et calculer le point moyen"><span class="duree">34 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.1</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Placer un nuage et calculer le point moyen</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T13-2.mp4" data-video="tle/T13-2.mp4" data-id="T13.2" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-2.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Obtenir la droite d&#x27;ajustement à la calculatrice"><span class="duree">43 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.2</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Obtenir la droite d&#x27;ajustement à la calculatrice</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STI2D Tle-STMG Tle-MC">
+            <a class="chapter-card video-card" href="tle/T13-3.mp4" data-video="tle/T13-3.mp4" data-id="T13.3" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-3.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Faire une estimation avec un ajustement"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.3</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Faire une estimation avec un ajustement</span><span class="filieres"><span class="fil">STI2D</span><span class="fil">STMG</span><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-STMG">
+            <a class="chapter-card video-card" href="tle/T13-4.mp4" data-video="tle/T13-4.mp4" data-id="T13.4" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-4.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Trouver la droite passant par deux points"><span class="duree">44 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.4</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Trouver la droite passant par deux points</span><span class="filieres"><span class="fil">STMG</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T13-5.mp4" data-video="tle/T13-5.mp4" data-id="T13.5" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-5.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Interpréter le coefficient de corrélation"><span class="duree">40 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.5</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Interpréter le coefficient de corrélation</span><span class="filieres"><span class="fil">MC</span></span>
+            </a>
+          </li>
+          <li data-classes="Tle-MC">
+            <a class="chapter-card video-card" href="tle/T13-6.mp4" data-video="tle/T13-6.mp4" data-id="T13.6" style="--c:#2563EB">
+              <span class="miniature"><img src="tle/T13-6.webp" width="360" height="640" loading="lazy" alt="Prof Pi présente : Ajuster après un changement de variable"><span class="duree">45 s</span><span class="play" aria-hidden="true">▶</span></span>
+              <span class="ch-top"><span class="ch-num">Tle · T13.6</span><span class="ch-icon" aria-hidden="true">📈</span></span>
+              <span class="ch-title">Ajuster après un changement de variable</span><span class="filieres"><span class="fil">MC</span></span>
             </a>
           </li>
         </ul>
@@ -959,10 +1676,11 @@
       var liens = [].slice.call(document.querySelectorAll('.notions a'));
       var compteur = document.querySelector('.compteur');
       var aucun = document.querySelector('.aucun');
-      var noms = { '3e': '3e' };
+      var noms = { '3e': '3e', 'Tle-STI2D': 'Terminale STI2D', 'Tle-STMG': 'Terminale STMG', 'Tle-MC': 'Terminale maths complémentaires' };
       var classe = 'toutes';
       try {
-        var p = new URLSearchParams(location.search).get('classe') || localStorage.getItem(CLE);
+        var h = location.hash.slice(1);
+        var p = (noms[h] ? h : null) || new URLSearchParams(location.search).get('classe') || localStorage.getItem(CLE);
         if (p && noms[p]) classe = p;
       } catch (e) {}
 
@@ -992,6 +1710,9 @@
           if (lien) { lien.querySelector('.nb').textContent = n; lien.parentNode.hidden = n === 0; }
           total += n;
           majFleches(r);
+        });
+        [].forEach.call(document.querySelectorAll('.notions li.groupe'), function (g) {
+          g.hidden = !document.querySelector('.notions li[data-groupe="' + g.dataset.groupe + '"]:not(.groupe):not([hidden])');
         });
         aucun.hidden = total > 0;
         compteur.textContent = total + (total > 1 ? ' vidéos' : ' vidéo') + (classe === 'toutes' ? '' : ' en ' + noms[classe]);
@@ -1149,8 +1870,8 @@
 
       appliquer();
 
-      /* Lien direct vers une vidéo : video.html#v1.2 */
-      var m = /^#v([\d.]+)$/.exec(location.hash);
+      /* Lien direct vers une vidéo : video.html#v1.2 ou #vT3.4 ; filtre : video.html#Tle-STMG */
+      var m = /^#v(T?[\d.]+)$/.exec(location.hash);
       var a0 = m ? document.querySelector('.video-card[data-id="' + m[1] + '"]') : null;
       if (a0) { lire(a0, false); a0.scrollIntoView({ block: 'center' }); }
       else if (!petit.matches && visibles()[0]) {
