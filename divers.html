@@ -115,6 +115,13 @@
     .regles li { margin: 0; padding: .8rem .9rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
     .regles li strong { display: block; margin-bottom: .2rem; }
 
+    #ages { scroll-margin-top: 4.5rem; }
+    .tableau-defile { overflow-x: auto; margin: .8rem 0; }
+    .tableau-ages { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .tableau-ages th, .tableau-ages td { padding: .55rem .7rem; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .tableau-ages thead th { background: var(--primary-soft); }
+    .tableau-ages tbody th { white-space: nowrap; }
+    .tableau-ages td:nth-child(2) { font-weight: 700; white-space: nowrap; }
     /* ----- Listes de ressources ----- */
     .ressources { list-style: none; padding: 0 !important; margin: .6rem 0 0; display: grid; gap: .6rem; }
     .ressources li { margin: 0; display: grid; grid-template-columns: 2.3rem 1fr; gap: .2rem .7rem; align-items: start;
@@ -165,7 +172,8 @@
       <section class="card">
         <h2>Pourquoi un « tuteur » et pas un « faiseur de devoirs » ?</h2>
         <p>Si tu demandes à une IA « résous l'exercice 12 », elle te donne la réponse… et tu n'as rien appris. Le jour du contrôle, l'IA n'est pas là.</p>
-        <p>L'idée de ce tutoriel : créer <strong>ton propre agent</strong>, réglé une fois pour toutes pour fonctionner comme un bon prof particulier. Il applique la <strong>méthode socratique</strong> (du nom du philosophe grec Socrate) : au lieu de donner la réponse, il te pose des questions, une à la fois, pour que tu trouves toi-même.</p>
+        <p class="note"><strong class="title">L'idée</strong>Transformer l'IA en <strong>assistant prof-tuteur</strong> : un « prof particulier » disponible à la maison, qui t'aide à <strong>comprendre</strong> et à <strong>t'entraîner</strong>, mais qui ne fait jamais le travail à ta place.</p>
+        <p>Pour cela, tu vas créer <strong>ton propre agent</strong>, réglé une fois pour toutes. Il applique la <strong>méthode socratique</strong> (du nom du philosophe grec Socrate) : au lieu de donner la réponse, il te pose des questions, une à la fois, pour que tu trouves toi-même.</p>
         <ul class="regles">
           <li><strong>❓ Il questionne</strong>Il te demande ce que tu as déjà compris et ce que tu as essayé.</li>
           <li><strong>🪜 Il donne des indices</strong>Du plus léger au plus précis, seulement si tu bloques.</li>
@@ -209,40 +217,15 @@ Pour commencer, dis-moi bonjour et demande-moi sur quoi je veux travailler aujou
 
       <section class="card">
         <h2><span class="num">2</span>Créer ton agent, pas à pas</h2>
-        <p>Choisis ton IA ci-dessous. Le principe est le même partout : <strong>créer un agent</strong> (il porte un nom différent selon le site), <strong>coller le prompt</strong> dans le champ des instructions, <strong>enregistrer</strong>. Ensuite, chaque nouvelle conversation avec cet agent suit tes règles, sans avoir à les recopier.</p>
-        <p class="legende-ecran">Les illustrations sont des schémas simplifiés : l'écran réel peut être un peu différent, et les menus changent parfois de nom.</p>
+        <p>Choisis ton IA ci-dessous. Le principe est le même partout : <strong>créer un agent</strong> (il porte un nom différent selon le site : Gem, GPT, projet, compétence…), <strong>coller le prompt</strong> dans le champ des instructions, <strong>enregistrer</strong>. Ensuite, chaque conversation avec cet agent suit tes règles, sans avoir à les recopier.</p>
+        <p>Avant de choisir, vérifie l'<a href="#ages">âge minimum</a> de chaque service (tableau plus bas).</p>
+        <p class="legende-ecran">Les illustrations sont des schémas simplifiés : l'écran réel peut être un peu différent, et les menus changent souvent de nom.</p>
 
         <details class="ia" open>
-          <summary><span class="logo-ia" style="background:#f97316">Le</span>Le Chat (Mistral AI) · « Agents »<span class="age">IA française</span></summary>
+          <summary><span class="logo-ia" style="background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)">G</span>Gemini (Google) · « Gems »<span class="age">15 ans et +</span></summary>
           <div class="contenu">
             <ol class="steps">
-              <li>Va sur <a href="https://chat.mistral.ai" target="_blank" rel="noopener">chat.mistral.ai</a> et connecte-toi (compte gratuit).</li>
-              <li>Dans la barre de gauche, clique sur <strong>Agents</strong>, puis sur <strong>Créer un agent</strong>.</li>
-              <li>Donne-lui un nom, par exemple <em>Mon tuteur</em>.</li>
-              <li>Colle le prompt dans le champ <strong>Instructions</strong>. Si tu vois un réglage <em>Température</em>, mets une valeur basse (0,2 à 0,4) : les réponses seront plus régulières.</li>
-              <li>Clique sur <strong>Enregistrer</strong>. Pour t'en servir, ouvre une conversation et choisis ton agent (ou tape <kbd>@</kbd> suivi de son nom).</li>
-            </ol>
-            <div class="ecran" aria-hidden="true">
-              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">chat.mistral.ai/agents/new</span></div>
-              <div class="ecran-corps">
-                <div class="ecran-cote"><span>＋ Nouvelle discussion</span><span class="vise">🤖 Agents</span><span>Bibliothèques</span><span>Historique</span></div>
-                <div class="ecran-main">
-                  <span class="champ-titre">Nom</span><span class="champ">Mon tuteur</span>
-                  <span class="champ-titre">Instructions</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en seconde…</span>
-                  <span class="bouton" style="background:#f97316">Enregistrer</span>
-                  <span class="note-main" style="right:1rem;top:3.6rem">colle le prompt ici ↓</span>
-                </div>
-              </div>
-            </div>
-            <p class="legende-ecran">Schéma : créer un agent dans Le Chat.</p>
-          </div>
-        </details>
-
-        <details class="ia">
-          <summary><span class="logo-ia" style="background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)">G</span>Gemini (Google) · « Gems »</summary>
-          <div class="contenu">
-            <ol class="steps">
-              <li>Va sur <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> et connecte-toi avec un compte Google.</li>
+              <li>Va sur <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> et connecte-toi avec ton compte Google.</li>
               <li>Ouvre <strong>Gems</strong> (dans le menu de gauche ou dans les paramètres), puis clique sur <strong>Nouveau Gem</strong>.</li>
               <li>Donne un nom à ton Gem et colle le prompt dans le champ <strong>Instructions</strong>.</li>
               <li>Teste-le dans l'aperçu à droite (par exemple « Je n'arrive pas à factoriser x² − 9 »). Vérifie qu'il pose une question au lieu de donner la réponse.</li>
@@ -261,6 +244,73 @@ Pour commencer, dis-moi bonjour et demande-moi sur quoi je veux travailler aujou
               </div>
             </div>
             <p class="legende-ecran">Schéma : créer un Gem dans Gemini.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:#10a37f">GPT</span>ChatGPT (OpenAI) · « Projets » ou « GPT »<span class="age">13 ans et + avec accord parental</span></summary>
+          <div class="contenu">
+            <p><strong>Le plus simple : un projet</strong> (disponible aussi avec un compte gratuit).</p>
+            <ol class="steps">
+              <li>Va sur <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> et connecte-toi.</li>
+              <li>Dans la barre de gauche, clique sur <strong>Nouveau projet</strong> et appelle-le <em>Mon tuteur</em>.</li>
+              <li>Ouvre les paramètres du projet (icône ⋯ ou roue dentée), puis <strong>Instructions</strong>, et colle le prompt.</li>
+              <li>Toutes les conversations lancées <strong>dans ce projet</strong> suivent tes règles. Tu peux y ajouter des fichiers (un cours, un aide-mémoire).</li>
+            </ol>
+            <p><strong>Autre possibilité : créer un GPT</strong> (selon ton offre) : <strong>GPT</strong> dans le menu de gauche, puis <strong>Créer</strong>, onglet <strong>Configurer</strong>, et colle le prompt dans <strong>Instructions</strong>. OpenAI propose un <a href="https://openai.com/fr-FR/academy/custom-gpts/" target="_blank" rel="noopener">tutoriel officiel sur les GPT</a>.</p>
+            <div class="ecran" aria-hidden="true">
+              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">chatgpt.com/project/…</span></div>
+              <div class="ecran-corps">
+                <div class="ecran-cote"><span>＋ Nouveau chat</span><span class="vise">📁 Nouveau projet</span><span>GPT</span><span>Discussions</span></div>
+                <div class="ecran-main">
+                  <span class="champ-titre">Mon tuteur · Instructions</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en 3e…</span>
+                  <span class="champ-titre">Fichiers du projet</span><span class="champ">📄 cours-fonctions.pdf</span>
+                  <span class="bouton" style="background:#10a37f">Enregistrer</span>
+                </div>
+              </div>
+            </div>
+            <p class="legende-ecran">Schéma : les instructions d'un projet dans ChatGPT.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:linear-gradient(135deg,#0078d4,#7c3aed,#e11d77)">Co</span>Copilot (Microsoft) · « Agents »<span class="age">13 ans et +</span></summary>
+          <div class="contenu">
+            <p>La création d'agents est réservée aux comptes <strong>Microsoft 365</strong> (compte scolaire de l'établissement s'il y a accès, ou abonnement payant). Avec un simple compte gratuit, utilise la <strong>méthode universelle</strong> plus bas.</p>
+            <ol class="steps">
+              <li>Ouvre l'application <strong>Copilot</strong> (ou <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a>) et connecte-toi.</li>
+              <li>Dans le menu de gauche, clique sur <strong>Agents</strong>, puis sur <strong>Nouvel agent</strong>.</li>
+              <li>Passe dans l'onglet <strong>Configurer</strong>, donne un nom à l'agent et colle le prompt dans <strong>Instructions</strong>.</li>
+              <li>Clique sur <strong>Créer</strong>. Ton agent apparaît dans la liste des agents.</li>
+            </ol>
+            <p>Microsoft explique la démarche dans son <a href="https://support.microsoft.com/fr-fr/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" target="_blank" rel="noopener">tutoriel officiel « Créer votre propre agent »</a>.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:#f97316">M</span>Mistral AI (Vibe, ex-« Le Chat ») · « Compétences »<span class="age">13 ans et + avec accord parental</span></summary>
+          <div class="contenu">
+            <p>L'assistant français de Mistral AI s'appelle maintenant <strong>Vibe</strong> (c'était « Le Chat »). L'adresse ne change pas.</p>
+            <ol class="steps">
+              <li>Va sur <a href="https://chat.mistral.ai" target="_blank" rel="noopener">chat.mistral.ai</a> et connecte-toi.</li>
+              <li>Dans la barre de gauche, ouvre <strong>Contexte</strong> puis <strong>Skills</strong> (compétences), et clique sur <strong>New Skill</strong>.</li>
+              <li>Donne un titre (<em>mon-tuteur</em>) et une description (« Tuteur socratique pour mes révisions »), puis colle le prompt dans le champ <strong>SKILL.md</strong>.</li>
+              <li>Clique sur <strong>Create Skill</strong>. Pour t'en servir, tape <kbd>/</kbd> dans une conversation et choisis <em>mon-tuteur</em>.</li>
+            </ol>
+            <p>Plus simple encore : colle le prompt dans les <strong>instructions personnalisées</strong> (paramètres). Attention, elles s'appliquent alors à <strong>toutes</strong> tes conversations.</p>
+            <div class="ecran" aria-hidden="true">
+              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">chat.mistral.ai</span></div>
+              <div class="ecran-corps">
+                <div class="ecran-cote"><span>＋ Nouvelle tâche</span><span>Contexte</span><span class="vise">🧩 Skills</span><span>Historique</span></div>
+                <div class="ecran-main">
+                  <span class="champ-titre">Titre</span><span class="champ">mon-tuteur</span>
+                  <span class="champ-titre">SKILL.md</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en seconde…</span>
+                  <span class="bouton" style="background:#f97316">Create Skill</span>
+                  <span class="note-main" style="right:1rem;top:3.6rem">colle le prompt ici ↓</span>
+                </div>
+              </div>
+            </div>
+            <p class="legende-ecran">Schéma : créer une compétence (Skill) dans Vibe.</p>
           </div>
         </details>
 
@@ -291,15 +341,15 @@ Pour commencer, dis-moi bonjour et demande-moi sur quoi je veux travailler aujou
         </details>
 
         <details class="ia">
-          <summary><span class="logo-ia" style="background:#111827">K</span>Kimi, ChatGPT, Le Chat sans agent… · la méthode universelle</summary>
+          <summary><span class="logo-ia" style="background:#111827">K</span>Kimi et les autres · la méthode universelle</summary>
           <div class="contenu">
-            <p>Si ton IA n'a pas de fonction « agent » (ou si tu n'as pas de compte), ça marche quand même :</p>
+            <p>Si ton IA n'a pas de fonction « agent » (ou si tu n'y as pas accès), ça marche quand même :</p>
             <ol class="steps">
-              <li>Ouvre une <strong>nouvelle conversation</strong> (par exemple sur <a href="https://www.kimi.com" target="_blank" rel="noopener">kimi.com</a>).</li>
+              <li>Ouvre une <strong>nouvelle conversation</strong> (par exemple sur <a href="https://www.kimi.com" target="_blank" rel="noopener">kimi.com</a>, ou sur Copilot avec un compte gratuit).</li>
               <li><strong>Colle le prompt</strong> comme premier message et envoie-le.</li>
               <li>Pose ensuite ta question dans le message suivant.</li>
             </ol>
-            <p>Seule différence : il faut recoller le prompt à chaque nouvelle conversation. Garde-le dans une note de ton téléphone pour l'avoir sous la main. Certaines IA proposent aussi des <strong>instructions personnalisées</strong> ou des <strong>projets</strong> dans leurs paramètres : c'est le même principe qu'un agent.</p>
+            <p>Seule différence : il faut recoller le prompt à chaque nouvelle conversation. Garde-le dans une note de ton téléphone pour l'avoir sous la main.</p>
           </div>
         </details>
       </section>
@@ -319,13 +369,59 @@ Pour commencer, dis-moi bonjour et demande-moi sur quoi je veux travailler aujou
       </section>
 
       <section class="card">
-        <h2>Les bonnes règles d'utilisation</h2>
+        <h2><span class="num">4</span>Bonus : NotebookLM, l'IA qui travaille sur TES documents</h2>
+        <p><a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> (Google) fonctionne autrement que les autres : tu lui donnes tes <strong>sources</strong> (PDF d'un cours, aide-mémoire du site, tes notes, une vidéo YouTube, une page web), et il ne s'appuie <strong>que sur ces documents</strong> pour répondre. Chaque réponse indique d'où vient l'information, ce qui permet de vérifier dans le cours.</p>
+        <p>À partir de tes sources, il fabrique des <strong>outils pour réviser</strong> :</p>
+        <ul class="regles">
+          <li><strong>🃏 Fiches de révision</strong>Des cartes question / réponse pour mémoriser.</li>
+          <li><strong>📝 Quiz</strong>Des questions pour te tester sur le chapitre.</li>
+          <li><strong>🎧 Résumé audio</strong>Une discussion façon podcast à écouter dans le bus.</li>
+          <li><strong>🗺️ Carte mentale</strong>Les notions du chapitre et leurs liens, en un coup d'œil.</li>
+        </ul>
+        <p>Comment faire : va sur notebooklm.google.com, crée un <strong>nouveau notebook</strong>, ajoute tes sources, puis choisis un outil dans le panneau <strong>Studio</strong>. Tu peux aussi lui demander, dans la zone de discussion : « Pose-moi des questions sur ce cours, une à la fois, sans donner la réponse. »</p>
+        <p class="note"><strong class="title">Bon à savoir</strong>Même avec tes propres documents, NotebookLM peut mal résumer ou se tromper : relis toujours le cours. N'y dépose pas de documents personnels (bulletin, photo d'identité…).</p>
+      </section>
+
+      <section class="card" id="ages">
+        <h2>🎂 Âge minimum : qui a le droit d'utiliser quoi ?</h2>
+        <p>Chaque service fixe un âge minimum dans ses conditions d'utilisation. Voici ce qu'elles indiquent pour la France (vérifié en décembre 2026, cela peut changer) :</p>
+        <div class="tableau-defile">
+          <table class="tableau-ages">
+            <thead><tr><th scope="col">IA</th><th scope="col">Âge minimum</th><th scope="col">Pour les mineurs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ChatGPT</th><td>13 ans</td><td>Accord d'un parent obligatoire entre 13 et 17 ans. Contrôle parental disponible.</td></tr>
+              <tr><th scope="row">Gemini, NotebookLM</th><td>15 ans en France (compte Google personnel)</td><td>Avant 15 ans, uniquement avec un compte supervisé par un parent (Family Link). Avec un compte scolaire Google, l'établissement décide.</td></tr>
+              <tr><th scope="row">Copilot</th><td>13 ans</td><td>L'âge peut être plus élevé selon le pays. Contrôle parental possible.</td></tr>
+              <tr><th scope="row">Mistral AI (Vibe)</th><td>13 ans</td><td>Accord d'un parent ou du représentant légal obligatoire pour créer un compte.</td></tr>
+              <tr><th scope="row">Kimi</th><td>18 ans (ou l'âge de consentement du pays)</td><td>Utilisation par un mineur seulement avec l'accord d'un parent.</td></tr>
+              <tr><th scope="row">Claude</th><td>18 ans</td><td>Interdit aux mineurs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Sources : conditions d'utilisation et pages d'aide d'OpenAI, Google (<a href="https://support.google.com/accounts/answer/1350409?hl=fr" target="_blank" rel="noopener">âge requis pour les comptes Google</a>), Microsoft, Mistral AI, Moonshot AI (Kimi) et Anthropic.</p>
+      </section>
+
+      <section class="card">
+        <h2>🌍 L'IA consomme de l'énergie et de l'eau</h2>
+        <p>Chaque question posée à une IA fait travailler des ordinateurs très puissants dans des <strong>centres de données</strong>, qui consomment de l'électricité et de l'eau (pour les refroidir). Quelques ordres de grandeur publiés par les entreprises elles-mêmes, en 2025 :</p>
         <ul>
+          <li><strong>Google</strong> estime qu'une question « moyenne » à Gemini consomme environ <strong>0,24 Wh</strong> d'électricité (à peu près 9 secondes de télévision) et <strong>0,26 mL d'eau</strong> (environ 5 gouttes).</li>
+          <li><strong>Mistral AI</strong>, avec une méthode plus complète, estime qu'une réponse d'environ 300 mots représente environ <strong>50 mL d'eau</strong> et <strong>1,1 g de CO₂</strong>, sans compter l'entraînement du modèle, qui a demandé des centaines de milliers de m³ d'eau.</li>
+        </ul>
+        <p>Une question, c'est peu. Mais des milliards de questions chaque jour, plus les images et les vidéos générées (bien plus gourmandes), c'est beaucoup : les centres de données font partie des consommateurs d'électricité qui augmentent le plus vite dans le monde.</p>
+        <p class="note"><strong class="title">Les bons gestes</strong>Réfléchis avant de demander, pose une question claire plutôt que vingt messages au hasard, n'utilise pas l'IA pour ce qu'une calculatrice, ton cours ou un moteur de recherche fait très bien, et évite de générer des images « pour rire ».</p>
+      </section>
+
+      <section class="card">
+        <h2>⚖️ Un outil… dont il faut savoir se passer</h2>
+        <p>L'IA peut beaucoup t'aider à <strong>progresser</strong>, à condition de rester un <strong>entraînement</strong>, pas une béquille. Ce qui te fait progresser, c'est <strong>ta</strong> réflexion : chercher, se tromper, recommencer. Au contrôle, au brevet, au bac, tu seras seul avec ta tête et ton stylo.</p>
+        <ul>
+          <li><strong>Cherche d'abord seul</strong>, au moins 10 minutes, avant d'ouvrir ton tuteur.</li>
+          <li><strong>Utilise-le pour t'entraîner</strong> : comprendre une méthode, refaire un exercice du même type, te faire interroger.</li>
+          <li><strong>Ne l'utilise pas tout le temps.</strong> Si tu ne sais plus faire un exercice sans lui, c'est le signal qu'il faut lever le pied.</li>
           <li><strong>L'IA se trompe parfois</strong>, même en maths, et toujours avec assurance. Vérifie avec ton cours, refais les calculs, demande à ton prof en cas de doute.</li>
-          <li><strong>Âge minimum.</strong> Chaque service a ses conditions (Claude : 18 ans). Si tu es mineur, regarde les conditions du site et parles-en à tes parents.</li>
           <li><strong>Données personnelles.</strong> Ne donne ni ton nom complet, ni ton adresse, ni des photos de toi ou d'autres personnes. Pour un exercice, recopie l'énoncé plutôt que de photographier toute ta copie.</li>
           <li><strong>Honnêteté.</strong> Un devoir rendu doit être ton travail. Utiliser l'IA pour comprendre, oui ; recopier sa réponse, non. En cas de doute, demande ce qui est autorisé.</li>
-          <li><strong>Garde la main.</strong> Commence toujours par chercher seul quelques minutes : c'est en bloquant un peu que l'on apprend le plus.</li>
         </ul>
       </section>
     </div>
