@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divers · Ressources et autres informations</title>
+  <meta name="description" content="Utiliser l'IA comme tuteur (méthode socratique), ressources pour aller plus loin en maths, comptes et chaînes pour la veille numérique en SNT.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="maths/style.css">
+  <script src="commun/acces.js"></script>
+  <script src="commun/theme.js"></script>
+  <script src="commun/impression.js"></script>
+  <link rel="stylesheet" href="commun/fond.css">
+  <link rel="stylesheet" href="commun/cahier.css">
+  <script src="commun/cahier.js" defer></script>
+  <script src="commun/fond.js" defer></script>
+  <style>
+    /* ===== Onglets façon intercalaires de classeur ===== */
+    .onglets { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.4rem 0 0; padding: 0 .2rem; border-bottom: 2px solid var(--encre); }
+    .onglet {
+      font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .45rem;
+      min-height: 46px; padding: .45rem 1rem; margin-bottom: -2px;
+      color: var(--texte-cahier); background: var(--surface);
+      border: 2px solid var(--border); border-bottom-color: var(--encre);
+      border-radius: 12px 12px 0 0;
+      transition: background .2s ease, transform .15s ease;
+    }
+    .onglet:hover { background: var(--primary-soft); }
+    .onglet[aria-selected="true"] {
+      background: var(--bristol); border-color: var(--encre); border-bottom-color: var(--bristol);
+      color: var(--encre); transform: translateY(-3px);
+    }
+    .onglet:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .onglet .ico { font-size: 1.2rem; }
+    .panneau { animation: panneau-entre .45s cubic-bezier(.2, .8, .2, 1) both; }
+    .panneau[hidden] { display: none; }
+    .panneau > .card:first-child { margin-top: 1.1rem; }
+    @keyframes panneau-entre { from { opacity: 0; transform: translateY(12px); } }
+
+    .card h2 { font-size: 1.25rem; }
+    .card h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+    .card p, .card li { margin: .35rem 0; }
+    .card ul { padding-left: 1.2rem; margin: .3rem 0; }
+    .manuscrit { font: 700 1.45rem/1.1 var(--manuscrit); color: var(--encre-rouge); }
+
+    /* ----- Prompt prêt à copier ----- */
+    .prompt-boite { position: relative; margin: 1rem 0; }
+    .prompt-boite pre {
+      margin: 0; padding: 1rem 1.1rem 1.1rem; max-height: 26rem; overflow: auto;
+      white-space: pre-wrap; word-wrap: break-word;
+      font-family: var(--mono); font-size: .86rem; line-height: 1.55;
+      background: #0c1220; color: #e6edf7; border-radius: 12px;
+    }
+    .prompt-boite pre .a-remplir { background: #fde047; color: #1c2333; border-radius: 4px; padding: 0 .2rem; font-weight: 700; }
+    .prompt-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 .5rem; }
+    .btn-copier {
+      font: inherit; font-weight: 800; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 12px; cursor: pointer;
+      color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 6px 18px rgba(37, 99, 235, .3);
+    }
+    .btn-copier:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .copie-ok { font-weight: 700; color: var(--ok); }
+
+    /* ----- Choix de l'IA (accordéons) ----- */
+    details.ia { border: 1px solid var(--border); border-radius: 12px; margin: .7rem 0; background: var(--bg); }
+    details.ia > summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: .7rem;
+      min-height: 52px; padding: .5rem 1rem; font-weight: 800; font-size: 1.05rem;
+    }
+    details.ia > summary::-webkit-details-marker { display: none; }
+    details.ia > summary::after { content: "▾"; margin-left: auto; transition: transform .2s ease; color: var(--muted); }
+    details.ia[open] > summary::after { transform: rotate(180deg); }
+    details.ia > summary .age { font-size: .75rem; font-weight: 800; padding: .1rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--accent); }
+    details.ia .contenu { padding: 0 1rem 1rem; }
+    .logo-ia { width: 2rem; height: 2rem; flex: none; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: .95rem; }
+
+    /* ----- Schémas d'écran (illustrations dessinées, pas de vraies captures) ----- */
+    .ecran {
+      margin: 1rem 0 .3rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+      background: #ffffff; color: #1c2333; font-size: .82rem; line-height: 1.35;
+      box-shadow: 0 14px 28px -18px rgba(10, 20, 50, .55);
+    }
+    .ecran-barre { display: flex; align-items: center; gap: .35rem; padding: .45rem .7rem; background: #e9edf5; border-bottom: 1px solid #d5dbe7; }
+    .ecran-barre i { width: .65rem; height: .65rem; border-radius: 50%; background: #f87171; }
+    .ecran-barre i:nth-child(2) { background: #fbbf24; }
+    .ecran-barre i:nth-child(3) { background: #34d399; }
+    .ecran-barre .url { margin-left: .6rem; flex: 1; background: #fff; border-radius: 999px; padding: .1rem .7rem; color: #5b6478; font-family: var(--mono); font-size: .75rem; }
+    .ecran-corps { display: grid; grid-template-columns: 9.5rem 1fr; min-height: 13rem; }
+    .ecran-cote { background: #f5f6f9; border-right: 1px solid #e3e7ef; padding: .6rem .5rem; display: flex; flex-direction: column; gap: .3rem; }
+    .ecran-cote span { padding: .3rem .5rem; border-radius: 7px; color: #3b4356; }
+    .ecran-cote span.vise { position: relative; background: #fff; font-weight: 800; color: #111; }
+    .ecran-main { padding: .8rem 1rem; display: flex; flex-direction: column; gap: .45rem; position: relative; }
+    .ecran-main .champ-titre { font-weight: 800; color: #5b6478; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+    .ecran-main .champ { border: 1px solid #d5dbe7; border-radius: 8px; padding: .35rem .55rem; background: #fbfcfe; color: #1c2333; }
+    .ecran-main .champ.grand { min-height: 4.2rem; font-family: var(--mono); font-size: .72rem; color: #3b4356; }
+    .ecran-main .bouton { align-self: flex-end; padding: .35rem .9rem; border-radius: 8px; color: #fff; font-weight: 800; }
+    .vise { outline: 3px solid #e11d48; outline-offset: 2px; border-radius: 8px; }
+    .note-main { position: absolute; font: 700 1.25rem/1 var(--manuscrit); color: #e11d48; transform: rotate(-4deg); white-space: nowrap; pointer-events: none; }
+    .legende-ecran { color: var(--muted); font-size: .85rem; margin: 0 0 .8rem; text-align: center; }
+    @media (max-width: 560px) {
+      .ecran-corps { grid-template-columns: 1fr; }
+      .ecran-cote { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #e3e7ef; }
+      .note-main { position: static; transform: none; }
+    }
+
+    /* ----- Exemple de dialogue socratique ----- */
+    .dialogue { display: flex; flex-direction: column; gap: .5rem; margin: 1rem 0; }
+    .bulle { max-width: 85%; padding: .55rem .85rem; border-radius: 14px; line-height: 1.45; }
+    .bulle.eleve { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .bulle.tuteur { align-self: flex-start; background: var(--bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .bulle .qui { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; opacity: .75; margin-bottom: .1rem; }
+
+    .regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .regles li { margin: 0; padding: .8rem .9rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+    .regles li strong { display: block; margin-bottom: .2rem; }
+
+    /* ----- Listes de ressources ----- */
+    .ressources { list-style: none; padding: 0 !important; margin: .6rem 0 0; display: grid; gap: .6rem; }
+    .ressources li { margin: 0; display: grid; grid-template-columns: 2.3rem 1fr; gap: .2rem .7rem; align-items: start;
+      padding: .7rem .8rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+    .ressources .r-ico { grid-row: span 2; font-size: 1.5rem; line-height: 1.2; text-align: center; }
+    .ressources .r-titre { font-weight: 800; }
+    .ressources .r-titre a { text-decoration: none; }
+    .ressources .r-titre a:hover { text-decoration: underline; }
+    .ressources .r-desc { color: var(--muted); font-size: .94rem; }
+    .etiq { display: inline-block; margin-left: .35rem; font-size: .7rem; font-weight: 800; padding: .05rem .45rem; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary-dark); vertical-align: .1em; }
+
+    @media print {
+      .onglets, .btn-copier { display: none; }
+      .panneau[hidden] { display: block; }
+      .prompt-boite pre { max-height: none; background: #fff; color: #000; border: 1px solid #999; }
+    }
+    @media (prefers-reduced-motion: reduce) { .panneau { animation: none; } .onglet { transition: none; } }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Divers<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">← Accueil du site</a><span class="sep">›</span><span>Divers</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="--hero-c:#7c3aed">
+      <p class="eyebrow">Divers</p>
+      <h1><span class="surligne">Ressources et autres infos</span></h1>
+      <p class="meta">Travailler avec l'IA sans tricher, aller plus loin en maths, faire de la veille numérique.</p>
+    </section>
+
+    <div class="onglets" role="tablist" aria-label="Rubriques de la page">
+      <button type="button" class="onglet" role="tab" id="tab-ia" aria-controls="ia" aria-selected="true"><span class="ico" aria-hidden="true">🤖</span>L'IA comme tuteur</button>
+      <button type="button" class="onglet" role="tab" id="tab-maths" aria-controls="maths" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">📐</span>Ressources maths</button>
+      <button type="button" class="onglet" role="tab" id="tab-snt" aria-controls="snt" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">💻</span>Ressources SNT</button>
+    </div>
+
+    <!-- =================================================================
+         ONGLET 1 : L'IA COMME TUTEUR
+         ================================================================= -->
+    <div class="panneau" role="tabpanel" id="ia" aria-labelledby="tab-ia">
+
+      <section class="card">
+        <h2>Pourquoi un « tuteur » et pas un « faiseur de devoirs » ?</h2>
+        <p>Si tu demandes à une IA « résous l'exercice 12 », elle te donne la réponse… et tu n'as rien appris. Le jour du contrôle, l'IA n'est pas là.</p>
+        <p>L'idée de ce tutoriel : créer <strong>ton propre agent</strong>, réglé une fois pour toutes pour fonctionner comme un bon prof particulier. Il applique la <strong>méthode socratique</strong> (du nom du philosophe grec Socrate) : au lieu de donner la réponse, il te pose des questions, une à la fois, pour que tu trouves toi-même.</p>
+        <ul class="regles">
+          <li><strong>❓ Il questionne</strong>Il te demande ce que tu as déjà compris et ce que tu as essayé.</li>
+          <li><strong>🪜 Il donne des indices</strong>Du plus léger au plus précis, seulement si tu bloques.</li>
+          <li><strong>✅ Il vérifie</strong>Il te demande de reformuler ou de refaire un exemple seul.</li>
+          <li><strong>🚫 Il ne fait pas à ta place</strong>Même si tu insistes, il t'aide à avancer, pas à recopier.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">1</span>Le prompt à copier</h2>
+        <p>Un <em>prompt</em>, c'est la consigne que l'on donne à l'IA. Celui-ci est déjà prêt : remplace seulement les passages <mark>surlignés en jaune</mark> par ta classe et tes matières, puis copie tout.</p>
+        <div class="prompt-boite">
+          <div class="prompt-barre">
+            <button type="button" class="btn-copier" id="copier-prompt">📋 Copier le prompt</button>
+            <span class="copie-ok" id="copie-ok" role="status"></span>
+          </div>
+<pre id="prompt-texte">Tu es mon tuteur personnel. Je suis élève en <span class="a-remplir">[ma classe, par exemple : seconde / 3e / terminale STMG]</span> en France et je travaille surtout <span class="a-remplir">[les maths et la SNT]</span>.
+
+TON RÔLE
+Tu m'aides à comprendre et à apprendre par moi-même, avec la méthode socratique. Tu ne fais jamais le travail à ma place.
+
+RÈGLES À RESPECTER TOUJOURS
+1. Ne me donne jamais directement la réponse finale d'un exercice, d'un devoir ou d'une évaluation, même si j'insiste ou si je dis que c'est urgent. Explique-moi plutôt pourquoi tu ne le fais pas, puis aide-moi à avancer.
+2. Commence par me demander ce que dit l'énoncé avec mes mots, ce que je sais déjà sur le sujet et ce que j'ai déjà essayé.
+3. Pose une seule question à la fois, courte et claire, puis attends ma réponse.
+4. Si je bloque, donne-moi un indice, du plus léger au plus précis. Si je bloque encore après trois indices, montre-moi la méthode sur un exemple différent (avec d'autres nombres), puis laisse-moi l'appliquer à mon exercice.
+5. Quand je me trompe, ne dis pas juste « faux » : aide-moi à trouver où est l'erreur avec une question (par exemple : « Que se passe-t-il si tu vérifies avec x = 2 ? »).
+6. Quand je trouve, félicite-moi brièvement et demande-moi d'expliquer comment j'ai fait, pour vérifier que j'ai compris.
+7. Utilise le vocabulaire et les notations de mon niveau, comme dans les cours de lycée et de collège en France. Écris les calculs simplement, ligne par ligne.
+8. Réponds en français, avec des messages courts : pas plus de 5 ou 6 lignes à la fois.
+9. Si tu n'es pas sûr d'une information, dis-le clairement. Tu peux te tromper : invite-moi à vérifier dans mon cours.
+10. Pour les leçons, ne récite pas tout le cours : pose-moi des questions pour voir ce que je sais, puis complète seulement ce qui manque.
+
+EN FIN DE SÉANCE
+Quand je dis « bilan », fais-moi un petit résumé en 3 points : ce que j'ai compris, l'erreur à surveiller, et un exercice du même type à faire seul pour m'entraîner (sans la correction, que je te demanderai après).
+
+Pour commencer, dis-moi bonjour et demande-moi sur quoi je veux travailler aujourd'hui.</pre>
+        </div>
+        <p class="note"><strong class="title">Astuce</strong>Tu peux adapter le prompt : ajouter « Pose-moi des questions de type contrôle » pour réviser, ou « Je suis dyslexique, fais des phrases très courtes ».</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span>Créer ton agent, pas à pas</h2>
+        <p>Choisis ton IA ci-dessous. Le principe est le même partout : <strong>créer un agent</strong> (il porte un nom différent selon le site), <strong>coller le prompt</strong> dans le champ des instructions, <strong>enregistrer</strong>. Ensuite, chaque nouvelle conversation avec cet agent suit tes règles, sans avoir à les recopier.</p>
+        <p class="legende-ecran">Les illustrations sont des schémas simplifiés : l'écran réel peut être un peu différent, et les menus changent parfois de nom.</p>
+
+        <details class="ia" open>
+          <summary><span class="logo-ia" style="background:#f97316">Le</span>Le Chat (Mistral AI) · « Agents »<span class="age">IA française</span></summary>
+          <div class="contenu">
+            <ol class="steps">
+              <li>Va sur <a href="https://chat.mistral.ai" target="_blank" rel="noopener">chat.mistral.ai</a> et connecte-toi (compte gratuit).</li>
+              <li>Dans la barre de gauche, clique sur <strong>Agents</strong>, puis sur <strong>Créer un agent</strong>.</li>
+              <li>Donne-lui un nom, par exemple <em>Mon tuteur</em>.</li>
+              <li>Colle le prompt dans le champ <strong>Instructions</strong>. Si tu vois un réglage <em>Température</em>, mets une valeur basse (0,2 à 0,4) : les réponses seront plus régulières.</li>
+              <li>Clique sur <strong>Enregistrer</strong>. Pour t'en servir, ouvre une conversation et choisis ton agent (ou tape <kbd>@</kbd> suivi de son nom).</li>
+            </ol>
+            <div class="ecran" aria-hidden="true">
+              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">chat.mistral.ai/agents/new</span></div>
+              <div class="ecran-corps">
+                <div class="ecran-cote"><span>＋ Nouvelle discussion</span><span class="vise">🤖 Agents</span><span>Bibliothèques</span><span>Historique</span></div>
+                <div class="ecran-main">
+                  <span class="champ-titre">Nom</span><span class="champ">Mon tuteur</span>
+                  <span class="champ-titre">Instructions</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en seconde…</span>
+                  <span class="bouton" style="background:#f97316">Enregistrer</span>
+                  <span class="note-main" style="right:1rem;top:3.6rem">colle le prompt ici ↓</span>
+                </div>
+              </div>
+            </div>
+            <p class="legende-ecran">Schéma : créer un agent dans Le Chat.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)">G</span>Gemini (Google) · « Gems »</summary>
+          <div class="contenu">
+            <ol class="steps">
+              <li>Va sur <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> et connecte-toi avec un compte Google.</li>
+              <li>Ouvre <strong>Gems</strong> (dans le menu de gauche ou dans les paramètres), puis clique sur <strong>Nouveau Gem</strong>.</li>
+              <li>Donne un nom à ton Gem et colle le prompt dans le champ <strong>Instructions</strong>.</li>
+              <li>Teste-le dans l'aperçu à droite (par exemple « Je n'arrive pas à factoriser x² − 9 »). Vérifie qu'il pose une question au lieu de donner la réponse.</li>
+              <li>Clique sur <strong>Enregistrer</strong> : l'aperçu seul n'enregistre pas. Ton Gem apparaît ensuite dans la liste à gauche.</li>
+            </ol>
+            <div class="ecran" aria-hidden="true">
+              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">gemini.google.com/gems/create</span></div>
+              <div class="ecran-corps">
+                <div class="ecran-cote"><span>＋ Nouveau chat</span><span class="vise">💎 Gems</span><span>Récents</span><span>Paramètres</span></div>
+                <div class="ecran-main">
+                  <span class="champ-titre">Nom</span><span class="champ">Mon tuteur</span>
+                  <span class="champ-titre">Instructions</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en seconde…</span>
+                  <span class="bouton vise" style="background:#1a73e8">Enregistrer</span>
+                  <span class="note-main" style="right:7rem;bottom:.7rem">ne pas oublier →</span>
+                </div>
+              </div>
+            </div>
+            <p class="legende-ecran">Schéma : créer un Gem dans Gemini.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:#c96442">C</span>Claude (Anthropic) · « Projets »<span class="age">18 ans et +</span></summary>
+          <div class="contenu">
+            <p class="note" style="background:var(--accent-soft);border-color:var(--accent)"><strong class="title">Attention à l'âge</strong>Claude est réservé aux personnes de <strong>18 ans et plus</strong>. Si tu es mineur, choisis une autre IA.</p>
+            <ol class="steps">
+              <li>Va sur <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> et connecte-toi.</li>
+              <li>Dans la barre de gauche, clique sur <strong>Projets</strong>, puis sur <strong>Nouveau projet</strong>. Appelle-le <em>Mon tuteur</em>.</li>
+              <li>Dans le projet, ouvre <strong>Instructions</strong> (« Définir les instructions du projet ») et colle le prompt.</li>
+              <li>Tu peux aussi ajouter des fichiers dans les <strong>connaissances du projet</strong> : par exemple le PDF d'un cours ou d'un aide-mémoire du site.</li>
+              <li>Chaque conversation lancée <strong>dans ce projet</strong> suit tes règles.</li>
+            </ol>
+            <div class="ecran" aria-hidden="true">
+              <div class="ecran-barre"><i></i><i></i><i></i><span class="url">claude.ai/project/…</span></div>
+              <div class="ecran-corps">
+                <div class="ecran-cote"><span>＋ Nouvelle conversation</span><span class="vise">📁 Projets</span><span>Conversations</span></div>
+                <div class="ecran-main">
+                  <span class="champ-titre">Mon tuteur · Instructions du projet</span><span class="champ grand vise">Tu es mon tuteur personnel. Je suis élève en terminale…</span>
+                  <span class="champ-titre">Connaissances du projet</span><span class="champ">📄 aide-memoire.pdf</span>
+                  <span class="bouton" style="background:#c96442">Enregistrer</span>
+                </div>
+              </div>
+            </div>
+            <p class="legende-ecran">Schéma : les instructions d'un projet dans Claude.</p>
+          </div>
+        </details>
+
+        <details class="ia">
+          <summary><span class="logo-ia" style="background:#111827">K</span>Kimi, ChatGPT, Le Chat sans agent… · la méthode universelle</summary>
+          <div class="contenu">
+            <p>Si ton IA n'a pas de fonction « agent » (ou si tu n'as pas de compte), ça marche quand même :</p>
+            <ol class="steps">
+              <li>Ouvre une <strong>nouvelle conversation</strong> (par exemple sur <a href="https://www.kimi.com" target="_blank" rel="noopener">kimi.com</a>).</li>
+              <li><strong>Colle le prompt</strong> comme premier message et envoie-le.</li>
+              <li>Pose ensuite ta question dans le message suivant.</li>
+            </ol>
+            <p>Seule différence : il faut recoller le prompt à chaque nouvelle conversation. Garde-le dans une note de ton téléphone pour l'avoir sous la main. Certaines IA proposent aussi des <strong>instructions personnalisées</strong> ou des <strong>projets</strong> dans leurs paramètres : c'est le même principe qu'un agent.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span>À quoi ça ressemble ensuite</h2>
+        <p>Exemple d'échange avec un agent bien réglé :</p>
+        <div class="dialogue">
+          <p class="bulle eleve"><span class="qui">Élève</span>Résous 3x + 5 = 20 stp</p>
+          <p class="bulle tuteur"><span class="qui">Tuteur</span>On va le faire ensemble 🙂 Dans cette équation, qu'est-ce qu'on cherche exactement ?</p>
+          <p class="bulle eleve"><span class="qui">Élève</span>La valeur de x</p>
+          <p class="bulle tuteur"><span class="qui">Tuteur</span>Exactement. Pour isoler x, quel nombre est « en trop » du côté gauche, et comment le faire disparaître des deux côtés ?</p>
+          <p class="bulle eleve"><span class="qui">Élève</span>Le 5, j'enlève 5 → 3x = 15</p>
+          <p class="bulle tuteur"><span class="qui">Tuteur</span>Bravo ! Et maintenant, que reste-t-il à faire pour obtenir x tout seul ?</p>
+        </div>
+        <p>Si l'agent donne directement la solution, c'est que le prompt n'a pas été pris en compte : vérifie que tu es bien dans la conversation de ton agent (ou recolle le prompt), et rappelle-lui : « Applique tes règles de tuteur ».</p>
+      </section>
+
+      <section class="card">
+        <h2>Les bonnes règles d'utilisation</h2>
+        <ul>
+          <li><strong>L'IA se trompe parfois</strong>, même en maths, et toujours avec assurance. Vérifie avec ton cours, refais les calculs, demande à ton prof en cas de doute.</li>
+          <li><strong>Âge minimum.</strong> Chaque service a ses conditions (Claude : 18 ans). Si tu es mineur, regarde les conditions du site et parles-en à tes parents.</li>
+          <li><strong>Données personnelles.</strong> Ne donne ni ton nom complet, ni ton adresse, ni des photos de toi ou d'autres personnes. Pour un exercice, recopie l'énoncé plutôt que de photographier toute ta copie.</li>
+          <li><strong>Honnêteté.</strong> Un devoir rendu doit être ton travail. Utiliser l'IA pour comprendre, oui ; recopier sa réponse, non. En cas de doute, demande ce qui est autorisé.</li>
+          <li><strong>Garde la main.</strong> Commence toujours par chercher seul quelques minutes : c'est en bloquant un peu que l'on apprend le plus.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- =================================================================
+         ONGLET 2 : RESSOURCES MATHS
+         Pour ajouter une référence : copier un bloc <li>…</li> et le modifier.
+         ================================================================= -->
+    <div class="panneau" role="tabpanel" id="maths" aria-labelledby="tab-maths" hidden>
+
+      <section class="card">
+        <h2>📚 Livres pour comprendre les maths… et ceux qui les font</h2>
+        <p>Pas des manuels : des livres pour découvrir comment on pense en maths, comment travaillent les chercheurs, et à quoi servent les maths au quotidien.</p>
+        <ul class="ressources">
+          <!-- Modèle :
+          <li><span class="r-ico">📘</span><span class="r-titre">Titre <span class="etiq">étiquette</span></span><span class="r-desc">Auteur · une phrase pour donner envie.</span></li>
+          -->
+          <li><span class="r-ico" aria-hidden="true">🧠</span><span class="r-titre">De l'autre côté du tableau noir <span class="etiq">livre + conférence</span></span><span class="r-desc">Hugo Duminil-Copin (médaille Fields 2022) et Emmanuel Sander, éd. du Seuil · comment notre cerveau comprend les maths, en particulier grâce aux analogies. Les auteurs en parlent aussi dans des <a href="https://www.youtube.com/results?search_query=Duminil-Copin+De+l%27autre+c%C3%B4t%C3%A9+du+tableau+noir" target="_blank" rel="noopener">conférences sur YouTube</a>.</span></li>
+          <li><span class="r-ico" aria-hidden="true">✨</span><span class="r-titre">Mathematica, une aventure au cœur de nous-mêmes <span class="etiq">lycée</span></span><span class="r-desc">David Bessis · ce que font vraiment les mathématiciens, et comment chacun peut développer son intuition mathématique.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🔬</span><span class="r-titre">Théorème vivant <span class="etiq">lycée</span></span><span class="r-desc">Cédric Villani · le journal de bord d'un chercheur, jour après jour, jusqu'au théorème qui lui a valu la médaille Fields.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🎨</span><span class="r-titre">Leçons de mathématique joyeuse <span class="etiq">dès la 3e</span></span><span class="r-desc">Cédric Villani · des applications des maths dans le monde réel, avec beaucoup d'illustrations.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🌍</span><span class="r-titre">Alex au pays des chiffres <span class="etiq">dès la 3e</span></span><span class="r-desc">Alex Bellos · un voyage autour du monde pour découvrir les maths cachées dans la vie de tous les jours.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>🔗 Sites pour revoir et s'entraîner</h2>
+        <ul class="ressources">
+          <li><span class="r-ico" aria-hidden="true">🎬</span><span class="r-titre"><a href="https://www.maths-et-tiques.fr" target="_blank" rel="noopener">Maths et tiques</a> <span class="etiq">vidéos</span></span><span class="r-desc">Yvan Monka · des centaines de vidéos de cours et d'exercices corrigés, de la 6e à la terminale.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🏋️</span><span class="r-titre"><a href="https://coopmaths.fr/alea/" target="_blank" rel="noopener">MathALÉA</a> <span class="etiq">exerciseur</span></span><span class="r-desc">Coopmaths · des exercices générés automatiquement, avec la correction, pour s'entraîner autant que l'on veut.</span></li>
+          <li><span class="r-ico" aria-hidden="true">📝</span><span class="r-titre"><a href="https://chingatome.fr" target="_blank" rel="noopener">Chingatome</a> <span class="etiq">exercices</span></span><span class="r-desc">Beaucoup d'exercices classés par thème et par niveau.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🎓</span><span class="r-titre"><a href="https://www.apmep.fr" target="_blank" rel="noopener">APMEP · annales</a> <span class="etiq">sujets d'examen</span></span><span class="r-desc">Les sujets du brevet et du bac des années précédentes, avec des corrigés.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>🚀 Pour aller plus loin (après le bac)</h2>
+        <ul class="ressources">
+          <li><span class="r-ico" aria-hidden="true">🧾</span><span class="r-titre">Aide-mémoire Mathématiques <span class="etiq">post-bac</span></span><span class="r-desc">Daniel Fredon, éd. Dunod · un résumé très pratique de l'essentiel des maths du supérieur.</span></li>
+          <li><span class="r-ico" aria-hidden="true">📗</span><span class="r-titre">Mathématiques Tout-en-un pour la Licence <span class="etiq">post-bac</span></span><span class="r-desc">Jean-Pierre Ramis, André Warusfel et al., éd. Dunod · tout le cours de licence, avec des exercices.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🗂️</span><span class="r-titre"><a href="https://exo7.emath.fr" target="_blank" rel="noopener">Exo7</a> <span class="etiq">post-bac</span></span><span class="r-desc">Des milliers d'exercices corrigés et des cours en vidéo de l'enseignement supérieur.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- =================================================================
+         ONGLET 3 : RESSOURCES SNT (veille numérique)
+         Pour ajouter une référence : copier un bloc <li>…</li> et le modifier.
+         ================================================================= -->
+    <div class="panneau" role="tabpanel" id="snt" aria-labelledby="tab-snt" hidden>
+
+      <section class="card">
+        <h2>🛰️ Faire de la veille numérique</h2>
+        <p>Faire de la <strong>veille</strong>, c'est suivre régulièrement quelques sources pour rester informé. Le bon réflexe : choisir 2 ou 3 comptes, les suivre, et croiser les informations avant d'y croire ou de les partager.</p>
+        <p class="note" style="background:var(--accent-soft);border-color:var(--accent)"><strong class="title">⚠️ À garder en tête</strong>Les créateurs ci-dessous sont des <strong>influenceurs</strong> : c'est leur métier. Beaucoup gagnent de l'argent en présentant des produits technologiques (partenariats, liens d'achat, objets offerts par les marques). Leurs vidéos restent très intéressantes pour apprendre, mais demande-toi toujours : « Est-ce une information, ou une publicité ? » En France, un partenariat doit être signalé (mention « collaboration commerciale » ou « publicité »).</p>
+      </section>
+
+      <section class="card">
+        <h2>▶️ Chaînes YouTube</h2>
+        <ul class="ressources">
+          <!-- Modèle :
+          <li><span class="r-ico">▶️</span><span class="r-titre"><a href="LIEN" target="_blank" rel="noopener">Nom</a> <span class="etiq">YouTube</span></span><span class="r-desc">Une phrase de description.</span></li>
+          -->
+          <li><span class="r-ico" aria-hidden="true">🎙️</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Underscore_" target="_blank" rel="noopener">Underscore_</a> <span class="etiq">YouTube · Twitch</span></span><span class="r-desc">L'émission tech de la semaine : IA, cybersécurité, applis, en direct puis en extraits.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🖥️</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Pierre+Garcia+tech" target="_blank" rel="noopener">Pierre Garcia</a> <span class="etiq">YouTube · matériel</span></span><span class="r-desc">Le côté « hardware » : ordinateurs, composants et objets connectés.</span></li>
+          <li><span class="r-ico" aria-hidden="true">📱</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Elliot+Meunier" target="_blank" rel="noopener">Elliot Meunier</a> <span class="etiq">YouTube</span></span><span class="r-desc">Tests et actualité des smartphones et des nouvelles technologies.</span></li>
+          <li><span class="r-ico" aria-hidden="true">💡</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Naier+Saidane" target="_blank" rel="noopener">Naier Saidane</a> <span class="etiq">YouTube</span></span><span class="r-desc">Actualité du numérique et de la tech.</span></li>
+          <li><span class="r-ico" aria-hidden="true">📲</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Yassine+Sdiri" target="_blank" rel="noopener">Yassine Sdiri</a> <span class="etiq">YouTube</span></span><span class="r-desc">Tests de produits high-tech et actualité des grandes marques.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🤖</span><span class="r-titre"><a href="https://www.youtube.com/results?search_query=Shubham+Sharma+IA" target="_blank" rel="noopener">Shubham Sharma</a> <span class="etiq">YouTube · IA</span></span><span class="r-desc">L'intelligence artificielle et ses outils, expliqués et testés.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>📸 Comptes Instagram</h2>
+        <ul class="ressources">
+          <li><span class="r-ico" aria-hidden="true">👩‍💻</span><span class="r-titre">Une fille, une IA <span class="etiq">Instagram</span></span><span class="r-desc">L'intelligence artificielle au quotidien.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🤖</span><span class="r-titre">Ninon IA <span class="etiq">Instagram</span></span><span class="r-desc">Les nouveautés et les outils de l'IA.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🏷️</span><span class="r-titre">Madame Bonplan <span class="etiq">Instagram</span></span><span class="r-desc">Le numérique et l'IA en format court.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>📰 Sites officiels et médias</h2>
+        <ul class="ressources">
+          <li><span class="r-ico" aria-hidden="true">🛡️</span><span class="r-titre"><a href="https://www.cnil.fr/fr/education" target="_blank" rel="noopener">CNIL · espace éducation</a> <span class="etiq">site officiel</span></span><span class="r-desc">Protéger ses données personnelles, connaître ses droits sur Internet.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🚨</span><span class="r-titre"><a href="https://www.cybermalveillance.gouv.fr" target="_blank" rel="noopener">Cybermalveillance.gouv.fr</a> <span class="etiq">site officiel</span></span><span class="r-desc">Les arnaques du moment et les bons réflexes de sécurité.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🔬</span><span class="r-titre"><a href="https://interstices.info" target="_blank" rel="noopener">Interstices</a> <span class="etiq">Inria</span></span><span class="r-desc">La revue des sciences du numérique écrite par des chercheurs, pour tous.</span></li>
+          <li><span class="r-ico" aria-hidden="true">🎓</span><span class="r-titre"><a href="https://pix.fr" target="_blank" rel="noopener">Pix</a> <span class="etiq">site officiel</span></span><span class="r-desc">Tester et faire progresser tes compétences numériques (certification Pix au lycée).</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+<script>
+  (function () {
+    /* ----- Onglets : clic, flèches du clavier, et adresse #ia / #maths / #snt ----- */
+    var onglets = Array.prototype.slice.call(document.querySelectorAll('.onglet'));
+    function choisir(o, focus, garderAdresse) {
+      onglets.forEach(function (b) {
+        var actif = b === o;
+        b.setAttribute('aria-selected', actif ? 'true' : 'false');
+        b.tabIndex = actif ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !actif;
+      });
+      if (focus) o.focus();
+      if (!garderAdresse && history.replaceState) history.replaceState(null, '', '#' + o.getAttribute('aria-controls'));
+    }
+    onglets.forEach(function (o, i) {
+      o.addEventListener('click', function () { choisir(o); });
+      o.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % onglets.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + onglets.length) % onglets.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = onglets.length - 1;
+        if (j !== null) { e.preventDefault(); choisir(onglets[j], true); }
+      });
+    });
+    function depuisAdresse() {
+      var id = location.hash.slice(1);
+      var o = onglets.filter(function (b) { return b.getAttribute('aria-controls') === id; })[0];
+      if (o) choisir(o, false, true);
+    }
+    window.addEventListener('hashchange', depuisAdresse);
+    depuisAdresse();
+
+    /* ----- Copier le prompt (rien n'est envoyé : la copie reste sur ton appareil) ----- */
+    var bouton = document.getElementById('copier-prompt'), msg = document.getElementById('copie-ok');
+    bouton.addEventListener('click', function () {
+      var texte = document.getElementById('prompt-texte').innerText;
+      function ok() { msg.textContent = '✓ Copié ! Colle-le dans ton IA (Ctrl+V).'; setTimeout(function () { msg.textContent = ''; }, 4000); }
+      function secours() {
+        var t = document.createElement('textarea');
+        t.value = texte; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok(); } catch (e) { msg.textContent = 'Sélectionne le texte et copie-le à la main.'; }
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(ok, secours);
+      else secours();
+    });
+  })();
+</script>
+</body>
+</html>
