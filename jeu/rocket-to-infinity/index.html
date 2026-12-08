@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Rocket to Infinity — Mission Asymptote</title>
+<link rel="icon" href="../../favicon.ico">
+<script src="../../commun/acces.js"></script>
+<link rel="stylesheet" href="../../commun/katex/katex.min.css">
+<script src="../../commun/katex/katex.min.js"></script>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{--bg:#0f3a66;--bg2:#123f6e;--pan:#0b2f55;--ink:#eaf4ff;--ink2:#9cc6f0;--or:#ff9a3c;--or1:#ffb36b;--good:#7dffb0;--bad:#ff7b6b;--btnTxt:#0b2f55;
+--mono:"Space Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",Menlo,monospace;--head:"Barlow Condensed","Arial Narrow","Roboto Condensed","Liberation Sans Narrow",Arial,sans-serif;--body:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+body.pal-clair{--bg:#f1ede1;--bg2:#f8f5ec;--pan:#ffffff;--ink:#1d3b66;--ink2:#4f6a96;--or:#b84c0e;--or1:#b84c0e;--good:#1f7a45;--bad:#b8352a;--btnTxt:#ffffff}
+body.pal-nuit{--bg:#060b1c;--bg2:#0a1430;--pan:#04081a;--ink:#a6f2ff;--ink2:#6f9cc4;--or:#ff8a2a;--or1:#ffb347;--good:#7dffb0;--bad:#ff7b6b;--btnTxt:#04081a}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);font-size:16px;transition:background-color .6s}
+body.pal-clair{background-image:linear-gradient(rgba(29,79,145,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(29,79,145,.08) 1px,transparent 1px)}
+button{font-family:inherit;color:inherit;cursor:pointer}
+a{color:var(--or1)}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:.2em 0;letter-spacing:.02em}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
+.top a{color:var(--ink);text-decoration:none;font-weight:700;border:2px solid var(--ink);padding:4px 10px;font-family:var(--mono);font-size:14px;background:var(--pan)}
+.top a:hover{background:var(--or);color:var(--btnTxt)}
+.top .ttl{font-family:var(--head);font-size:22px;font-weight:700;letter-spacing:.04em}
+#app{max-width:1360px;margin:0 auto 18px;padding:0 10px}
+#hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--ink);background:var(--pan);padding:6px 10px;margin-bottom:10px;font-family:var(--mono);font-size:14px}
+#hud .sec{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:.03em}
+#hud .sp{flex:1}
+#hud .hb{border:1.5px solid var(--ink2);padding:2px 8px;white-space:nowrap}
+#hud button{border:1.5px solid var(--ink);background:transparent;min-height:38px;min-width:42px;font-size:17px}
+#hud button.off{opacity:.35}
+#main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:12px;align-items:start}
+@media (max-width:900px){#main{grid-template-columns:1fr}}
+#stage{position:relative;border:2px solid var(--ink);background:var(--bg2)}
+#cv{display:block;width:100%;height:auto;aspect-ratio:960/600;touch-action:manipulation}
+#crew{position:absolute;right:10px;top:10px;width:92px;border:2px solid var(--ink);background:#123f6e}
+#crew .cap{font:700 10px var(--mono);text-align:center;padding:2px;border-top:1.5px solid #eaf4ff;color:#eaf4ff}
+@media (max-width:560px){#crew{width:64px}}
+.pt-svg{display:block;width:100%;height:auto}
+.emo-joie .pt-bob{animation:bounce .5s ease-in-out 3}
+.emo-sourire .pt-bob{animation:nod 1s ease-in-out 2}
+.emo-colere .pt-bob{animation:shake .12s linear 6}
+.emo-triste .pt-bob{animation:slump 1.2s ease forwards}
+.emo-surprise .pt-bob{animation:pop .35s ease}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+@keyframes nod{50%{transform:translateY(3px)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes slump{to{transform:translateY(5px)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+body.reduit .pt-bob{animation:none!important}
+#dlg{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:10px;align-items:flex-start;background:var(--pan);border:2px solid var(--ink);padding:8px;z-index:5}
+#dlg .pp{width:96px;flex:none;border:1.5px solid var(--ink)}
+#dlg .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#dlg .btns{display:flex;gap:8px;justify-content:flex-end}
+#dlg .who{font:700 14px var(--mono);color:var(--or1)}
+#dlg .txt{font-size:17px;line-height:1.45;min-height:3em}
+@media (max-width:560px){#dlg .pp{width:64px}#dlg .txt{font-size:15px}}
+.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;font:700 15px var(--mono);min-height:44px}
+.btn:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--or);border-color:var(--or);color:var(--btnTxt)}
+.btn.main:hover{filter:brightness(1.1);background:var(--or);color:var(--btnTxt)}
+.btn.sel{background:var(--or);color:var(--btnTxt);border-color:var(--or)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{padding:4px 10px;min-height:36px;font-size:13px}
+#panel{border:2px solid var(--ink);background:var(--pan);padding:14px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+#panel .ph{display:flex;gap:10px;align-items:center}
+#panel .ph .mini{width:56px;flex:none;border:1.5px solid var(--ink)}
+#panel .ph .meta{font:12px var(--mono);color:var(--ink2);line-height:1.5}
+#panel .ph .meta b{color:var(--ink);font-size:14px}
+.stem{font-size:16px;line-height:1.45}
+.formula{font-size:22px;padding:10px 12px;border:1.5px dashed var(--ink2);text-align:center;overflow-x:auto}
+.formula .katex{font-size:1.15em}
+.steps{font:12px var(--mono);color:var(--ink2)}
+.askl{font-size:20px;text-align:center;overflow-x:auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices .btn{text-align:center}
+.choices .btn small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.qcm{display:flex;flex-direction:column;gap:8px}
+.qcm .btn{text-align:left;font-family:var(--body);font-weight:600;font-size:16px;line-height:1.35}
+.qcm .btn .k{font:700 12px var(--mono);opacity:.7;margin-right:6px}
+.realin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.realin input{flex:1;min-width:120px;font:700 20px var(--mono);padding:8px;border:2px solid var(--ink);background:var(--bg2);color:var(--ink)}
+.lrrow{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:6px;align-items:center}
+.lrrow .lab{font-size:17px;overflow-x:auto}
+.fb{border:1.5px solid var(--bad);padding:8px;display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.45}
+.fb.ok{border-color:var(--good)}
+.fb .mini{width:48px;flex:none}
+.rappel{border:1.5px solid var(--ink2);padding:8px;font-size:14.5px;line-height:1.5;background:var(--bg2)}
+.rappel b{color:var(--or1)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.window{height:8px;border:1.5px solid var(--ink)}
+.window>div{height:100%;background:var(--or);transition:width .2s linear}
+.wl{font:11px var(--mono);color:var(--ink2);display:flex;justify-content:space-between}
+.sonde{font:13px var(--mono);border:1.5px solid var(--ink2);padding:6px 8px}
+.sonde table{border-collapse:collapse;width:100%}
+.sonde td{border:1px solid var(--ink2);padding:3px 6px;text-align:center}
+.code{font:700 18px var(--mono);letter-spacing:.06em;border:2px dashed var(--or1);padding:6px 10px;display:inline-block;user-select:all;word-break:break-all}
+.ov{position:fixed;inset:0;background:rgba(4,10,28,.78);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px}
+.card{background:var(--pan);border:2px solid var(--ink);max-width:980px;width:100%;padding:18px 20px;color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px}
+.card h1{font-size:46px;line-height:1}
+.card h2{font-size:24px}
+.card .sub{font:13px var(--mono);color:var(--ink2);letter-spacing:.12em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.card h1{font-size:34px}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.box{border:1.5px solid var(--ink2);padding:10px 12px;margin:10px 0}
+.box h3{margin:0 0 6px;font-size:18px}
+.box ul{margin:0;padding-left:20px;line-height:1.55}
+.lab{font:700 13px var(--mono);color:var(--ink2);margin:12px 0 6px;letter-spacing:.08em}
+.mention{font-size:13px;color:var(--ink2);line-height:1.5}
+.looks{display:flex;gap:10px}
+.looks button{width:90px;border:2px solid var(--ink2);background:none;padding:0}
+.looks button.sel{border-color:var(--or);outline:3px solid var(--or)}
+.paints{display:flex;gap:8px;flex-wrap:wrap}
+.paints button{width:44px;height:44px;border:2px solid var(--ink2);position:relative}
+.paints button.sel{outline:3px solid var(--or);outline-offset:2px}
+.paints button:disabled{opacity:.35;cursor:default}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.chk input{width:20px;height:20px}
+.score td{padding:3px 10px;border-bottom:1px solid var(--ink2);font-family:var(--mono);font-size:14px}
+.score td:last-child{text-align:right}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--pan);border:2px solid var(--or);padding:8px 14px;z-index:80;font:700 14px var(--mono)}
+.katex{font-size:1.05em}
+.katex-display{margin:.3em 0}
+</style>
+</head>
+<body class="pal-bleu">
+<div class="top"><a href="../jeu.html">← Retour aux jeux</a><span class="ttl">Rocket to Infinity</span></div>
+<div id="app">
+  <div id="hud">
+    <span class="sec" id="hSec">—</span>
+    <span class="hb" id="hLan">Lancement —</span>
+    <span class="hb" id="hVies" title="Fusées de réserve">🚀 —</span>
+    <span class="hb" id="hFuel" title="Carburant">⛽ 0</span>
+    <span class="hb" id="hMed" title="Médailles de vol">🏅 0</span>
+    <span class="sp"></span>
+    <button id="bMus" title="Musique" aria-label="Musique">🎵</button>
+    <button id="bSon" title="Tout le son" aria-label="Tout le son">🔊</button>
+    <button id="bPause" title="Pause" aria-label="Pause">⏸</button>
+  </div>
+  <div id="main">
+    <div id="stage">
+      <canvas id="cv" width="960" height="600" aria-label="Trajectoire de la fusée sur un plan d'ingénieur"></canvas>
+      <div id="crew"></div>
+      <div id="dlg" hidden>
+        <div class="pp" id="dlgP"></div>
+        <div class="body">
+          <div class="btns"><button class="btn sm" id="dlgNext">Suite ▶</button><button class="btn sm" id="dlgSkip">Passer ⏭</button></div>
+          <div class="who" id="dlgWho"></div>
+          <div class="txt" id="dlgTxt"></div>
+        </div>
+      </div>
+    </div>
+    <div id="panel" aria-live="polite"></div>
+  </div>
+</div>
+<div class="ov" id="ovHome" hidden></div>
+<div class="ov" id="ovPause" hidden></div>
+<div class="ov" id="ovEnd" hidden></div>
+<div class="ov" id="ovModal" hidden></div>
+<script>
+/* ===== math.js : rationnels, hasard, mise en forme, saisie ===== */
+var M = (function () {
+  'use strict';
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    var f = function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    f.int = function (lo, hi) { return lo + Math.floor(f() * (hi - lo + 1)); };
+    f.pick = function (arr) { return arr[Math.floor(f() * arr.length)]; };
+    f.sign = function () { return f() < 0.5 ? -1 : 1; };
+    f.shuffle = function (arr) { var b = arr.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(f() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    f.nz = function (lo, hi) { var v; do { v = f.int(lo, hi); } while (v === 0); return v; };
+    return f;
+  }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function Q(n, d) {
+    if (d === undefined) d = 1;
+    if (d < 0) { n = -n; d = -d; }
+    var g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function qv(q) { return q.n / q.d; }
+  function qeq(a, b) { return a.n === b.n && a.d === b.d; }
+  function qkey(q) { return 'r:' + q.n + '/' + q.d; }
+  function qtex(q) {
+    if (q.d === 1) return String(q.n);
+    return (q.n < 0 ? '-' : '') + '\\dfrac{' + Math.abs(q.n) + '}{' + q.d + '}';
+  }
+  function qtxt(q) { return q.d === 1 ? fmtN(q.n) : fmtN(q.n) + '/' + q.d; }
+  function fmtN(x) { return String(x).replace('-', '−').replace('.', ','); }
+  // résultats de limite
+  var PINF = { t: 'pinf' }, MINF = { t: 'minf' }, NONE = { t: 'none' };
+  function R(n, d) { return { t: 'real', v: Q(n, d) }; }
+  function key(r) { return r.t === 'real' ? qkey(r.v) : r.t; }
+  function rtex(r) {
+    if (r.t === 'pinf') return '+\\infty';
+    if (r.t === 'minf') return '-\\infty';
+    if (r.t === 'none') return '\\text{pas de limite}';
+    return qtex(r.v);
+  }
+  function rtxt(r) {
+    if (r.t === 'pinf') return '+∞';
+    if (r.t === 'minf') return '−∞';
+    if (r.t === 'none') return 'pas de limite';
+    return qtxt(r.v);
+  }
+  function inf(s) { return s > 0 ? PINF : MINF; }
+  // monômes et polynômes : terms = [[coef, puissance]] ; coef entier ou Q
+  function cq(c) { return typeof c === 'number' ? Q(c, 1) : c; }
+  function monoTex(c, p, v, first) {
+    c = cq(c); v = v || 'x';
+    var neg = c.n < 0, a = Q(Math.abs(c.n), c.d), s = '';
+    var body;
+    var cs = (a.n === 1 && a.d === 1 && p !== 0) ? '' : (a.d === 1 ? String(a.n) : '\\frac{' + a.n + '}{' + a.d + '}');
+    if (p === 0) body = a.d === 1 ? String(a.n) : '\\frac{' + a.n + '}{' + a.d + '}';
+    else if (p === 1) body = cs + v;
+    else body = cs + v + '^{' + p + '}';
+    if (first) s = (neg ? '-' : '') + body;
+    else s = (neg ? ' - ' : ' + ') + body;
+    return s;
+  }
+  function polyTex(terms, v) {
+    var s = '', first = true;
+    terms.forEach(function (t) { if (cq(t[0]).n === 0) return; s += monoTex(t[0], t[1], v, first); first = false; });
+    return s || '0';
+  }
+  function polyF(terms) {
+    return function (x) { var s = 0; terms.forEach(function (t) { s += qv(cq(t[0])) * Math.pow(x, t[1]); }); return s; };
+  }
+  function deg(terms) { var d = -1; terms.forEach(function (t) { if (cq(t[0]).n !== 0 && t[1] > d) d = t[1]; }); return d; }
+  function lead(terms) { var d = deg(terms), c = null; terms.forEach(function (t) { if (t[1] === d && cq(t[0]).n !== 0) c = cq(t[0]); }); return c; }
+  // limite d'un polynôme en +∞ (s=1) ou −∞ (s=-1)
+  function polyLim(terms, s) {
+    var d = deg(terms), c = lead(terms);
+    if (d <= 0) return { t: 'real', v: c || Q(0) };
+    var sg = (c.n > 0 ? 1 : -1) * (s < 0 && d % 2 === 1 ? -1 : 1);
+    return inf(sg);
+  }
+  // quotient de polynômes en ±∞
+  function ratLim(N, D, s) {
+    var dn = deg(N), dd = deg(D), a = lead(N), b = lead(D);
+    if (dn < dd) return R(0);
+    if (dn === dd) return { t: 'real', v: Q(a.n * b.d, a.d * b.n) };
+    var sg = (qv(a) / qv(b) > 0 ? 1 : -1) * (s < 0 && (dn - dd) % 2 === 1 ? -1 : 1);
+    return inf(sg);
+  }
+  // saisie d'un réel : renvoie {q: Q exact ou null, x: valeur approchée, dec: nb de décimales} ou null
+  function parseReal(str) {
+    if (str == null) return null;
+    var s = String(str).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+    if (!s) return null;
+    s = s.replace(/^\((.*)\)$/, '$1');
+    var m = s.match(/^(-?)\(?(\d+)\)?\/\(?(-?\d+)\)?$/);
+    if (m) {
+      var d = parseInt(m[3], 10);
+      if (d === 0) return null;
+      var n = parseInt(m[2], 10) * (m[1] === '-' ? -1 : 1);
+      return { q: Q(n, d), x: n / d, dec: 0 };
+    }
+    m = s.match(/^(-?)(\d*)\.?(\d*)$/);
+    if (m && (m[2] || m[3])) {
+      var ip = m[2] || '0', fp = m[3] || '';
+      var den = Math.pow(10, fp.length), num = parseInt(ip + fp, 10) * (m[1] === '-' ? -1 : 1);
+      if (fp.length > 9) return { q: null, x: num / den, dec: fp.length };
+      return { q: Q(num, den), x: num / den, dec: fp.length };
+    }
+    return null;
+  }
+  // échappe le texte hors formules
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  return { rng: rng, gcd: gcd, Q: Q, qv: qv, qeq: qeq, qkey: qkey, qtex: qtex, qtxt: qtxt, fmtN: fmtN,
+    PINF: PINF, MINF: MINF, NONE: NONE, R: R, key: key, rtex: rtex, rtxt: rtxt, inf: inf,
+    monoTex: monoTex, polyTex: polyTex, polyF: polyF, deg: deg, lead: lead, polyLim: polyLim, ratLim: ratLim,
+    parseReal: parseReal, esc: esc, cq: cq };
+})();
+if (typeof module !== 'undefined') module.exports = M;
+
+/* ===== gen.js : générateurs de lancements ===== */
+var GEN = (function () {
+  'use strict';
+  var Mm = (typeof M !== 'undefined') ? M : require('./math.js');
+  var Q = Mm.Q, R = Mm.R, PINF = Mm.PINF, MINF = Mm.MINF, NONE = Mm.NONE, key = Mm.key, rtex = Mm.rtex;
+  var polyTex = Mm.polyTex, polyF = Mm.polyF;
+
+  function pt(s) { return s > 0 ? '+\\infty' : '-\\infty'; }
+  function ptw(s) { return s > 0 ? '+∞' : '−∞'; }
+  function limTex(p, fx) { return '\\lim\\limits_{x \\to ' + p + '} ' + (fx || 'f(x)'); }
+  function limN(fx) { return '\\lim\\limits_{n \\to +\\infty} ' + (fx || 'u_n'); }
+  function side(a, sg) { return a + '^{' + (sg > 0 ? '+' : '-') + '}'; }
+  function sgnTxt(s) { return s > 0 ? '+' : '-'; }
+  function opp(r) { return r.t === 'pinf' ? MINF : r.t === 'minf' ? PINF : null; }
+  function T() { var o = {}; for (var i = 0; i < arguments.length; i += 2) { var r = arguments[i]; if (r) { var k = typeof r === 'string' ? r : key(r); if (!(k in o)) o[k] = arguments[i + 1]; } } return o; }
+  function step(lbl, ans, traps, extra) { var s = { type: 'lim', label: lbl, ans: ans, traps: traps || {} }; for (var k in extra || {}) s[k] = extra[k]; delete s.traps[key(ans)]; return s; }
+  function qcm(prompt, opts, r) { return { type: 'qcm', prompt: prompt, opts: r ? r.shuffle(opts) : opts }; }
+  function ok(t, msg) { return { t: t, ok: true, msg: msg || '' }; }
+  function no(t, msg) { return { t: t, ok: false, msg: msg || '' }; }
+  function lineup(o) { o.tmax = o.tmax || 60; return o; }
+  function texSign(n) { return n < 0 ? '-' : '+'; }
+  function absTex(n) { return String(Math.abs(n)); }
+  function rangeNZ(r, lo, hi) { return r.nz(lo, hi); }
+  function frac(a, b) { return '\\dfrac{' + a + '}{' + b + '}'; }
+  function fx(t) { return 'f(x) = ' + t; }
+  function un(t) { return 'u_n = ' + t; }
+
+  var RAP = {
+    ref: 'Limites de référence : $\\lim\\limits_{x\\to+\\infty} x^n = +\\infty$ ; en $-\\infty$, $x^n \\to +\\infty$ si $n$ est pair, $-\\infty$ si $n$ est impair ; $\\lim\\limits_{x\\to\\pm\\infty} \\dfrac{1}{x^n} = 0$ ; $\\lim\\limits_{x\\to+\\infty} \\sqrt{x} = +\\infty$.',
+    ops: 'Opérations : $(+\\infty) + (+\\infty) = +\\infty$ ; $\\ell \\times (\\pm\\infty) = \\pm\\infty$ selon le signe de $\\ell \\neq 0$ ; $\\dfrac{\\ell}{\\pm\\infty} = 0$. Formes indéterminées : $\\infty - \\infty$, $0 \\times \\infty$, $\\dfrac{\\infty}{\\infty}$, $\\dfrac{0}{0}$.',
+    poly: 'En $\\pm\\infty$, un polynôme a la même limite que son terme de plus haut degré (le « moteur principal »). Factoriser par ce terme lève la forme indéterminée $\\infty - \\infty$.',
+    rat: 'En $\\pm\\infty$, un quotient de polynômes a la même limite que le quotient de leurs termes de plus haut degré. Si la limite est un réel $\\ell$, la droite $y = \\ell$ est asymptote horizontale.',
+    wall: 'Près d\'une valeur interdite $a$ : un numérateur qui tend vers un réel non nul, divisé par un dénominateur qui tend vers $0^+$ (ou $0^-$), donne $\\pm\\infty$ (règle des signes). La droite $x = a$ est alors asymptote verticale.',
+    exp: 'Exponentielle et logarithme : $\\lim\\limits_{x\\to+\\infty} e^x = +\\infty$, $\\lim\\limits_{x\\to-\\infty} e^x = 0$ ; $\\lim\\limits_{x\\to+\\infty} \\ln x = +\\infty$, $\\lim\\limits_{x\\to0^+} \\ln x = -\\infty$.',
+    cc: 'Croissances comparées : $\\lim\\limits_{x\\to+\\infty} \\dfrac{e^x}{x^n} = +\\infty$, $\\lim\\limits_{x\\to+\\infty} x^n e^{-x} = 0$, $\\lim\\limits_{x\\to+\\infty} \\dfrac{\\ln x}{x} = 0$, $\\lim\\limits_{x\\to0^+} x\\ln x = 0$. L\'exponentielle l\'emporte sur les puissances, qui l\'emportent sur le logarithme.',
+    comp: 'Composée : si $u(x) \\to b$ et $g(X) \\to c$ quand $X \\to b$, alors $g(u(x)) \\to c$. On calcule l\'étage intérieur, puis l\'étage extérieur.',
+    cos: '$\\cos x$ oscille entre $-1$ et $1$ sans se stabiliser : pas de limite en $+\\infty$. Gendarmes : si $g(x) \\le f(x) \\le h(x)$ et si $g$ et $h$ ont la même limite $\\ell$, alors $f$ tend vers $\\ell$.',
+    suite: 'Suites : $q^n \\to +\\infty$ si $q > 1$, $q^n \\to 0$ si $-1 < q < 1$. Pour un quotient en $n$, on garde les termes de plus haut degré, comme pour les fonctions.',
+    graph: 'Lecture graphique : la courbe se rapproche d\'une droite horizontale $y = \\ell$ quand $x \\to \\pm\\infty$ (limite $\\ell$) ; elle monte ou descend sans fin le long d\'une droite verticale $x = a$ (limite infinie en $a$).'
+  };
+
+  /* ---------- Secteur 1 : références et opérations ---------- */
+  function g_ref(L, r) {
+    var kind = r.pick(L === 0 ? ['pow', 'inv', 'pow', 'sqrt'] : ['pow', 'inv', 'sqrt', 'isqrt']);
+    var s = (L === 0 && kind !== 'pow') ? 1 : (kind === 'sqrt' || kind === 'isqrt') ? 1 : r.sign();
+    var q = { notion: 'Limites de référence', rappel: RAP.ref, host: 'solene' };
+    if (kind === 'pow') {
+      var n = r.int(1, L === 0 ? 2 : 3), k = L === 0 ? r.pick([1, 2, 3, -1]) : r.nz(-4, 5);
+      if (L === 0) s = (n === 2 ? r.sign() : 1);
+      if (n === 1 && Math.abs(k) === 1) n = 2;
+      var terms = [[k, n]];
+      var ans = Mm.polyLim(terms, s);
+      q.tex = fx(polyTex(terms));
+      q.f = polyF(terms); q.plot = { kind: 'inf', s: s, x0: 0.2 };
+      q.steps = [step(limTex(pt(s)), ans, T(opp(ans), (s < 0 && n % 2 === 1) ? 'Signe : en $-\\infty$, une puissance impaire de $x$ est négative ($(-\\infty)^{' + n + '} = -\\infty$), puis on tient compte du coefficient.' : 'Signe : regarde le signe du coefficient ' + k + ' et, en $-\\infty$, la parité de la puissance.', R(0), 'La fusée ne retombe pas vers 0 : $x^{' + n + '}$ devient de plus en plus grand.', NONE, 'Les puissances de $x$ ont toujours une limite en $\\pm\\infty$.'))];
+      q.corr = '$' + q.tex + '$. En $' + pt(s) + '$, $x^{' + n + '} \\to ' + ((s < 0 && n % 2) ? '-\\infty' : '+\\infty') + '$, et on multiplie par $' + k + '$ ' + (k > 0 ? '(positif)' : '(négatif : on change de signe)') + '. Donc $' + limTex(pt(s)) + ' = ' + rtex(ans) + '$.';
+    } else if (kind === 'inv') {
+      var n2 = r.int(1, L === 0 ? 1 : 3), k2 = r.nz(-5, 5), c = r.nz(-4, 6);
+      var t = (c + ' ' + (k2 < 0 ? '-' : '+') + ' ' + frac(Math.abs(k2), n2 === 1 ? 'x' : 'x^{' + n2 + '}'));
+      q.tex = fx(t); q.f = function (x) { return c + k2 / Math.pow(x, n2); };
+      q.plot = { kind: 'inf', s: s, x0: 0.6 };
+      var a2 = R(c);
+      q.steps = [step(limTex(pt(s)), a2, T(R(0), 'La fraction $\\frac{' + Math.abs(k2) + '}{x' + (n2 > 1 ? '^{' + n2 + '}' : '') + '}$ tend vers 0, mais il reste la constante $' + c + '$.', PINF, 'Diviser par un nombre de plus en plus grand donne un résultat qui tend vers 0, pas vers l\'infini.', MINF, 'Diviser par un nombre de plus en plus grand donne un résultat qui tend vers 0, pas vers l\'infini.', R(c + k2), 'Tu as remplacé $x$ par 1 ? Ici $x$ devient immense : la fraction tend vers 0.', NONE, 'La fusée se stabilise : il y a bien une limite.'))];
+      q.asym = { y: c };
+      q.corr = '$\\lim\\limits_{x\\to' + pt(s) + '} \\dfrac{' + Math.abs(k2) + '}{x' + (n2 > 1 ? '^{' + n2 + '}' : '') + '} = 0$, donc par somme $' + limTex(pt(s)) + ' = ' + c + '$. La droite $y = ' + c + '$ est asymptote horizontale : c\'est l\'orbite de la fusée.';
+    } else if (kind === 'sqrt') {
+      var k3 = L === 0 ? r.pick([1, 2, 3]) : r.nz(-4, 4), c3 = r.int(-5, 5);
+      var t3 = (k3 === 1 ? '' : k3 === -1 ? '-' : k3) + '\\sqrt{x}' + (c3 ? (c3 > 0 ? ' + ' : ' - ') + Math.abs(c3) : '');
+      q.tex = fx(t3); q.f = function (x) { return k3 * Math.sqrt(x) + c3; }; q.plot = { kind: 'inf', s: 1, x0: 0 };
+      var a3 = Mm.inf(k3);
+      q.steps = [step(limTex('+\\infty'), a3, T(opp(a3), 'Signe : $\\sqrt{x} \\to +\\infty$, puis on multiplie par ' + k3 + '.', R(c3), 'La racine carrée grandit sans limite (lentement, mais sans limite) : elle n\'est pas bornée.', R(0), '$\\sqrt{x}$ ne tend pas vers 0 en $+\\infty$.'))];
+      q.corr = '$\\lim\\limits_{x\\to+\\infty} \\sqrt{x} = +\\infty$, donc $' + k3 + '\\sqrt{x} \\to ' + rtex(a3) + '$ et, en ajoutant $' + c3 + '$, $' + limTex('+\\infty') + ' = ' + rtex(a3) + '$.';
+    } else {
+      var k4 = r.nz(-6, 6), c4 = r.nz(-5, 5);
+      q.tex = fx(c4 + (k4 < 0 ? ' - ' : ' + ') + frac(Math.abs(k4), '\\sqrt{x}'));
+      q.f = function (x) { return c4 + k4 / Math.sqrt(x); }; q.plot = { kind: 'inf', s: 1, x0: 0.3 }; q.asym = { y: c4 };
+      q.steps = [step(limTex('+\\infty'), R(c4), T(R(0), 'La fraction tend vers 0, il reste la constante $' + c4 + '$.', PINF, '$\\sqrt{x} \\to +\\infty$, donc son inverse tend vers 0.', MINF, '$\\sqrt{x} \\to +\\infty$, donc son inverse tend vers 0.'))];
+      q.corr = '$\\sqrt{x} \\to +\\infty$ donc $\\dfrac{' + Math.abs(k4) + '}{\\sqrt{x}} \\to 0$ et $' + limTex('+\\infty') + ' = ' + c4 + '$ (asymptote $y = ' + c4 + '$).';
+    }
+    return q;
+  }
+  function g_sum(L, r) {
+    var s = L === 0 ? 1 : r.sign(), sig = r.sign();
+    var n = r.int(2, 3), m = r.int(1, n - 1), c = r.int(-6, 6);
+    var a = sig * (s < 0 && n % 2 ? -1 : 1) * r.int(1, L === 0 ? 3 : 5);
+    var b = sig * (s < 0 && m % 2 ? -1 : 1) * r.int(1, L === 0 ? 4 : 7);
+    var terms = [[a, n], [b, m], [c, 0]];
+    var ans = Mm.inf(sig);
+    var q = { notion: 'Opérations (somme)', rappel: RAP.ops, host: 'solene', tex: fx(polyTex(terms)), f: polyF(terms), plot: { kind: 'inf', s: s, x0: 0.2 } };
+    var st = [];
+    if (L === 0) st.push(qcm('Chaque moteur pousse dans quel sens en $' + pt(s) + '$ ? Quelle forme obtient-on ?', [
+      ok('« $' + rtex(ans) + ' + (' + rtex(ans) + ')$ » : pas de forme indéterminée'),
+      no('« $\\infty - \\infty$ » : forme indéterminée', 'Les deux termes en $x$ tendent vers ' + ptw(sig) + ' : ils poussent dans le même sens.'),
+      no('« $0 \\times \\infty$ » : forme indéterminée', 'Il n\'y a pas de produit ici, seulement une somme.')], r));
+    st.push(step(limTex(pt(s)), ans, T(opp(ans), 'Regarde le signe de chaque terme en $' + pt(s) + '$ : ils tendent tous les deux vers ' + ptw(sig) + '.', R(0), 'Les deux termes poussent dans le même sens : rien ne se compense.', R(c), 'La constante ne compte presque pas : les termes en $x$ grandissent sans limite.', NONE, 'Somme de deux limites infinies de même signe : la limite existe.')));
+    q.steps = st;
+    q.corr = 'En $' + pt(s) + '$ : $' + Mm.monoTex(a, n, 'x', true) + ' \\to ' + rtex(ans) + '$ et $' + Mm.monoTex(b, m, 'x', true) + ' \\to ' + rtex(ans) + '$. Par somme (pas de forme indéterminée), $' + limTex(pt(s)) + ' = ' + rtex(ans) + '$.';
+    return q;
+  }
+  function g_prod(L, r) {
+    var q = { notion: 'Opérations (produit, quotient)', rappel: RAP.ops, host: 'marius' };
+    var kind = r.pick(['infreal', 'realreal', 'quot']);
+    if (kind === 'infreal') {
+      var n = r.int(1, 2), a = r.pick([1, -1, 2, -2]), c = r.nz(-4, 4), k = r.nz(-3, 3);
+      var A = polyTex([[a, n], [k > 0 ? 1 : -1, 0]]);
+      var sg = (a > 0 ? 1 : -1) * (c > 0 ? 1 : -1);
+      var ans = Mm.inf(sg);
+      q.tex = fx('\\left(' + A + '\\right)\\left(' + c + (k < 0 ? ' - ' : ' + ') + frac(Math.abs(k), 'x') + '\\right)');
+      q.f = function (x) { return (a * Math.pow(x, n) + (k > 0 ? 1 : -1)) * (c + k / x); };
+      q.plot = { kind: 'inf', s: 1, x0: 0.5 };
+      q.steps = [step(limTex('+\\infty'), ans, T(opp(ans), 'Règle des signes : le premier facteur tend vers ' + (a > 0 ? '+∞' : '−∞') + ', le second vers ' + c + '.', R(c), 'Le premier facteur devient immense : le produit n\'est pas borné.', R(0), 'Le second facteur tend vers ' + c + ', pas vers 0 : pas de forme « 0 × ∞ ».'))];
+      q.corr = '$' + A + ' \\to ' + (a > 0 ? '+\\infty' : '-\\infty') + '$ et $' + c + (k < 0 ? ' - ' : ' + ') + '\\frac{' + Math.abs(k) + '}{x} \\to ' + c + '$. Par produit (règle des signes) : $' + limTex('+\\infty') + ' = ' + rtex(ans) + '$.';
+    } else if (kind === 'realreal') {
+      var c1 = r.nz(-4, 5), c2 = r.nz(-4, 5), k1 = r.nz(-3, 3), k2 = r.nz(-3, 3);
+      q.tex = fx('\\left(' + c1 + (k1 < 0 ? ' - ' : ' + ') + frac(Math.abs(k1), 'x') + '\\right)\\left(' + c2 + (k2 < 0 ? ' - ' : ' + ') + frac(Math.abs(k2), 'x^2') + '\\right)');
+      q.f = function (x) { return (c1 + k1 / x) * (c2 + k2 / (x * x)); };
+      q.plot = { kind: 'inf', s: 1, x0: 0.6 }; q.asym = { y: c1 * c2 };
+      var a2 = R(c1 * c2);
+      q.steps = [step(limTex('+\\infty'), a2, T(R(c1 + c2), 'C\'est un produit : on multiplie les limites des deux facteurs.', R(0), 'Les fractions tendent vers 0, mais il reste les constantes.', PINF, 'Chaque facteur tend vers un réel : le produit aussi.', MINF, 'Chaque facteur tend vers un réel : le produit aussi.'))];
+      q.corr = 'Les deux facteurs tendent vers $' + c1 + '$ et $' + c2 + '$. Par produit, $' + limTex('+\\infty') + ' = ' + c1 + ' \\times ' + (c2 < 0 ? '(' + c2 + ')' : c2) + ' = ' + (c1 * c2) + '$.';
+    } else {
+      var c5 = r.nz(-6, 6), d5 = r.pick([1, 2, 3, 4, -2]), k5 = r.nz(-3, 3), j5 = r.nz(-3, 3);
+      q.tex = fx(frac(c5 + (k5 < 0 ? ' - ' : ' + ') + frac(Math.abs(k5), 'x'), d5 + (j5 < 0 ? ' - ' : ' + ') + frac(Math.abs(j5), 'x')));
+      q.f = function (x) { return (c5 + k5 / x) / (d5 + j5 / x); };
+      var x0 = Math.abs(j5 / d5) + 1;
+      q.plot = { kind: 'inf', s: 1, x0: x0 };
+      var a5 = R(c5, d5); q.asym = { y: c5 / d5 };
+      q.steps = [step(limTex('+\\infty'), a5, T(R(d5, c5), 'Quotient inversé : numérateur sur dénominateur.', R(0), 'Le numérateur tend vers ' + c5 + ', pas vers 0.', PINF, 'Le dénominateur tend vers ' + d5 + ', pas vers 0 : le quotient reste fini.', MINF, 'Le dénominateur tend vers ' + d5 + ', pas vers 0 : le quotient reste fini.'), { frac: true })];
+      q.corr = 'Numérateur $\\to ' + c5 + '$, dénominateur $\\to ' + d5 + ' \\neq 0$. Par quotient, $' + limTex('+\\infty') + ' = ' + Mm.qtex(Q(c5, d5)) + '$.';
+    }
+    return q;
+  }
+
+  /* ---------- Secteur 2 : polynômes, ∞ − ∞ ---------- */
+  function polyFI(L, r, s) {
+    var n = L === 0 ? 2 : r.int(2, L === 2 ? 4 : 3), m = r.int(1, n - 1);
+    var a = r.nz(-4, 5); if (L === 0) a = r.pick([1, 2, 3, -1, -2]);
+    var sa = (a > 0 ? 1 : -1) * (s < 0 && n % 2 ? -1 : 1);
+    var b = -sa * (s < 0 && m % 2 ? -1 : 1) * r.int(2, L === 0 ? 6 : 9);
+    var c = r.int(-7, 7);
+    return { n: n, m: m, a: a, b: b, c: c, terms: [[a, n], [b, m], [c, 0]] };
+  }
+  function g_poly(L, r, forceS) {
+    var s = forceS || (L === 0 ? 1 : (L === 1 ? r.sign() : r.sign()));
+    var P = polyFI(L, r, s), terms = P.terms;
+    var ans = Mm.polyLim(terms, s);
+    var low = Mm.inf((P.b > 0 ? 1 : -1) * (s < 0 && P.m % 2 ? -1 : 1));
+    var q = { notion: 'Forme indéterminée ∞ − ∞ (polynômes)', rappel: RAP.poly, host: 'marius', tex: fx(polyTex(terms)), f: polyF(terms), plot: { kind: 'inf', s: s, x0: 0.2 } };
+    var st = [];
+    var tA = Mm.monoTex(P.a, P.n, 'x', true), tB = Mm.monoTex(P.b, P.m, 'x', true);
+    if (L === 0) st.push(qcm('Marius : « Quel est le moteur principal en $' + pt(s) + '$ ? »', [ok('$' + tA + '$'), no('$' + tB + '$', 'Le moteur principal est le terme de plus haut degré : c\'est lui qui grandit le plus vite.'), no('$' + P.c + '$', 'Une constante ne grandit pas : ce n\'est jamais le moteur principal en $\\pm\\infty$.')], r));
+    else if (L === 1) st.push(qcm('Les deux termes en $x$ tendent vers des infinis de signes contraires. Quelle forme obtient-on ?', [ok('« $\\infty - \\infty$ » : forme indéterminée'), no('« $\\infty - \\infty = 0$ »', '$\\infty - \\infty$ n\'est pas un calcul : c\'est une forme indéterminée, il faut transformer l\'écriture.'), no('Pas de forme indéterminée', 'Les deux termes en $x$ poussent en sens contraires : c\'est la forme « $\\infty - \\infty$ ».')], r));
+    var tr = {};
+    tr[key(R(0))] = '$\\infty - \\infty$ n\'est pas égal à 0 : c\'est une forme indéterminée. Garde le moteur principal, le terme de plus haut degré.';
+    if (key(low) !== key(ans)) tr[key(low)] = 'Tu as suivi le mauvais moteur : en $\\pm\\infty$, c\'est le terme de plus haut degré ($' + tA + '$) qui l\'emporte.';
+    var o = opp(ans); if (!tr[key(o)]) tr[key(o)] = 'Signe : ' + (s < 0 ? 'en $-\\infty$, $x^{' + P.n + '}$ est ' + (P.n % 2 ? 'négatif (puissance impaire)' : 'positif (puissance paire)') + ', puis le coefficient $' + P.a + '$.' : 'regarde le signe du coefficient $' + P.a + '$.');
+    tr.none = 'Un polynôme a toujours une limite en $\\pm\\infty$.';
+    st.push(step(limTex(pt(s)), ans, tr));
+    q.steps = st;
+    q.corr = 'En $' + pt(s) + '$ : forme indéterminée « $\\infty - \\infty$ ». On factorise par le terme de plus haut degré : $f(x) = ' + tA + '\\left(1 + \\dfrac{' + polyTex([[P.b, P.m], [P.c, 0]]) + '}{' + tA + '}\\right)$ ; la parenthèse tend vers 1. Donc $' + limTex(pt(s)) + ' = \\lim\\limits_{x\\to' + pt(s) + '} ' + tA + ' = ' + rtex(ans) + '$.';
+    return q;
+  }
+
+  /* ---------- Secteur 3 : quotients, ∞/∞, asymptotes horizontales ---------- */
+  function ratData(L, r, s, kind) {
+    var N, D;
+    var dn, dd;
+    if (kind === 'eq') { dn = dd = (L === 0 ? 1 : r.int(1, 2)); }
+    else if (kind === 'lt') { dd = r.int(2, 3); dn = r.int(0, dd - 1); if (dn === 0) dn = 1; }
+    else { dn = r.int(2, 3); dd = dn - r.int(1, dn - 1); }
+    var a = r.nz(-5, 6), b = r.nz(-6, 6), c = r.nz(-4, 5), d = r.nz(-7, 7);
+    if (L === 0) { a = r.int(1, 6); c = r.int(1, 4); }
+    if (a === c) a += (a > 0 ? 1 : -1);
+    N = dn === 1 ? [[a, 1], [b, 0]] : [[a, dn], [r.int(-4, 4), dn - 1], [b, 0]];
+    D = dd === 1 ? [[c, 1], [d, 0]] : [[c, dd], [r.int(-3, 3), 1], [d, 0]];
+    if (dd === 2) { D = [[c, 2], [0, 1], [Math.abs(d) * (c > 0 ? 1 : -1), 0]]; }
+    if (dd === 3) { D = [[c, 3], [Math.abs(d) * (c > 0 ? 1 : -1), 1], [0, 0]]; }
+    return { N: N, D: D, a: a, c: c, b: b, d: d, dn: dn, dd: dd };
+  }
+  function maxRoot(D) { var f = polyF(D), m = 0; for (var x = -60; x <= 60; x += 0.05) { if (Math.abs(f(x)) < 0.3) m = Math.max(m, Math.abs(x)); } return m; }
+  function g_rat(L, r, forceKind) {
+    var kind = forceKind || (L === 0 ? 'eq' : L === 1 ? r.pick(['eq', 'eq', 'lt']) : r.pick(['eq', 'lt', 'gt']));
+    var s = L === 0 ? 1 : r.sign();
+    var Dt = ratData(L, r, s, kind);
+    var ans = Mm.ratLim(Dt.N, Dt.D, s);
+    var Nf = polyF(Dt.N), Df = polyF(Dt.D);
+    var tN = polyTex(Dt.N), tD = polyTex(Dt.D);
+    var dN = Mm.monoTex(Dt.a, Dt.dn, 'x', true), dD = Mm.monoTex(Dt.c, Dt.dd, 'x', true);
+    var q = { notion: 'Forme ∞/∞ (quotients)', rappel: RAP.rat, host: 'solene', tex: fx(frac(tN, tD)), f: function (x) { return Nf(x) / Df(x); }, plot: { kind: 'inf', s: s, x0: maxRoot(Dt.D) + 1.5 } };
+    if (ans.t === 'real') q.asym = { y: Mm.qv(ans.v) };
+    var st = [];
+    if (L === 0) {
+      var good = Q(Dt.a, Dt.c);
+      var opts = [ok('$' + Mm.qtex(good) + '$')];
+      var bad1 = Q(Dt.b, Dt.d), bad2 = Q(Dt.c, Dt.a);
+      if (!Mm.qeq(bad1, good)) opts.push(no('$' + Mm.qtex(bad1) + '$', 'Tu as pris les termes constants : en $+\\infty$, ce sont les termes en $x$ qui comptent.'));
+      if (!Mm.qeq(bad2, good) && !Mm.qeq(bad2, bad1)) opts.push(no('$' + Mm.qtex(bad2) + '$', 'Quotient inversé : le terme du numérateur va en haut.'));
+      if (!Mm.qeq(good, Q(1)) && !Mm.qeq(bad1, Q(1)) && !Mm.qeq(bad2, Q(1))) opts.push(no('$1$', 'Les deux moteurs grandissent, mais leur rapport n\'est pas forcément 1 : simplifie $\\frac{' + dN + '}{' + dD + '}$.'));
+      st.push(qcm('On garde les moteurs principaux : $\\dfrac{' + dN + '}{' + dD + '}$ se simplifie en…', opts, r));
+    } else if (L === 1) {
+      st.push(qcm('Numérateur et dénominateur tendent vers l\'infini. Quelle forme ?', [ok('« $\\dfrac{\\infty}{\\infty}$ » : forme indéterminée'), no('« $\\dfrac{\\infty}{\\infty} = 1$ »', '$\\frac{\\infty}{\\infty}$ n\'est pas un calcul : c\'est une forme indéterminée.'), no('« $\\infty \\times 0$ »', 'Il s\'agit d\'un quotient de deux infinis.')], r));
+    }
+    var tr = {};
+    tr[key(R(1))] = '$\\frac{\\infty}{\\infty}$ n\'est pas égal à 1 : c\'est une forme indéterminée. Garde les termes de plus haut degré.';
+    if (Dt.dn === Dt.dd) {
+      tr[key(R(Dt.b, Dt.d))] = 'Tu as pris les termes constants : en $\\pm\\infty$, ce sont les termes de plus haut degré qui comptent.';
+      tr[key(R(Dt.c, Dt.a))] = 'Rapport inversé : terme du numérateur sur terme du dénominateur.';
+      tr[key(R(0))] = 'Degrés égaux : la limite est le rapport des coefficients, pas 0.';
+      tr.pinf = tr.minf = 'Degrés égaux : les moteurs se compensent, la fusée se met en orbite.';
+    } else if (Dt.dn < Dt.dd) {
+      tr[key(R(Dt.a, Dt.c))] = 'Les degrés ne sont pas égaux : le dénominateur grandit plus vite, le quotient tend vers 0.';
+      tr.pinf = tr.minf = 'Le dénominateur a un degré plus grand : il l\'emporte, le quotient tend vers 0.';
+    } else {
+      tr[key(R(Dt.a, Dt.c))] = 'Le numérateur a un degré plus grand : le quotient n\'est pas borné.';
+      tr[key(R(0))] = 'Le numérateur l\'emporte (degré plus grand) : la limite est infinie.';
+      var o = opp(ans); tr[key(o)] = 'Signe : simplifie $\\frac{' + dN + '}{' + dD + '}$ puis regarde son signe en $' + pt(s) + '$.';
+    }
+    tr.none = 'La fusée a bien un comportement limite ici.';
+    st.push(step(limTex(pt(s)), ans, tr, { frac: true }));
+    q.steps = st;
+    var simp = Dt.dn === Dt.dd ? Mm.qtex(Q(Dt.a, Dt.c)) : Dt.dn < Dt.dd ? frac(Mm.qtex(Q(Dt.a, Dt.c)), 'x' + (Dt.dd - Dt.dn > 1 ? '^{' + (Dt.dd - Dt.dn) + '}' : '')) : Mm.monoTex(Q(Dt.a, Dt.c), Dt.dn - Dt.dd, 'x', true);
+    q.corr = 'Forme indéterminée « $\\frac{\\infty}{\\infty}$ ». En $' + pt(s) + '$, le quotient a la même limite que le quotient des termes de plus haut degré : $\\dfrac{' + dN + '}{' + dD + '} = ' + simp + '$. Donc $' + limTex(pt(s)) + ' = ' + rtex(ans) + '$.' + (ans.t === 'real' ? ' La droite $y = ' + Mm.qtex(ans.v) + '$ est asymptote horizontale (orbite).' : '');
+    return q;
+  }
+  function g_asymH(L, r) {
+    var q = g_rat(Math.min(L, 1), r, 'eq');
+    var ell = q.steps[q.steps.length - 1].ans.v, Dt = q;
+    var lt = Mm.qtex(ell);
+    var opts = [ok('$y = ' + lt + '$'), no('$x = ' + lt + '$', '$x = ' + lt + '$ est une droite verticale (un mur). Une orbite est horizontale : $y = \\dots$'), no('$y = 0$', 'La limite en $\\pm\\infty$ n\'est pas 0 : degrés égaux.')];
+    var inv = Q(ell.d, ell.n);
+    if (!Mm.qeq(inv, ell) && ell.n !== 0) opts.push(no('$y = ' + Mm.qtex(inv) + '$', 'Rapport inversé.'));
+    q.steps = [qcm('Solène : « Sur quelle droite la fusée va-t-elle se mettre en orbite ? » (asymptote horizontale de la courbe)', opts, r)];
+    q.notion = 'Asymptote horizontale';
+    q.corr += ' Asymptote horizontale : $y = ' + lt + '$.';
+    return q;
+  }
+
+  /* ---------- Secteur 4 : valeurs interdites ---------- */
+  function wallData(L, r) {
+    var a = r.nz(-4, 5), kind;
+    if (L === 0) kind = r.pick(['k', 'k', 'lin']);
+    else if (L === 1) kind = r.pick(['lin', 'lin', 'rev', 'sq']);
+    else kind = r.pick(['lin', 'quad', 'quad', 'rev']);
+    var p = r.nz(-3, 4), qq = r.int(-6, 6), k = r.nz(-6, 6), c = r.int(-3, 3);
+    if (kind === 'lin' || kind === 'rev' || kind === 'quad') { while (p * a + qq === 0) qq++; }
+    var D = { kind: kind, a: a, p: p, q: qq, k: k, c: c };
+    if (kind === 'k') { D.tex = (c ? c + (k < 0 ? ' - ' : ' + ') + frac(Math.abs(k), 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a))) : frac(k, 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a)))); D.f = function (x) { return c + k / (x - a); }; D.N = k; D.den = 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a)); D.ds = function (sg) { return sg; }; }
+    if (kind === 'lin') { D.tex = frac(polyTex([[p, 1], [qq, 0]]), 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a))); D.f = function (x) { return (p * x + qq) / (x - a); }; D.N = p * a + qq; D.den = 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a)); D.ds = function (sg) { return sg; }; }
+    if (kind === 'rev') { D.tex = frac(polyTex([[p, 1], [qq, 0]]), a + ' - x'); D.f = function (x) { return (p * x + qq) / (a - x); }; D.N = p * a + qq; D.den = a + ' - x'; D.ds = function (sg) { return -sg; }; }
+    if (kind === 'sq') { D.tex = frac(k, '(x ' + (a > 0 ? '- ' + a : '+ ' + (-a)) + ')^2'); D.f = function (x) { return k / ((x - a) * (x - a)); }; D.N = k; D.den = '(x ' + (a > 0 ? '- ' + a : '+ ' + (-a)) + ')^2'; D.ds = function () { return 1; }; }
+    if (kind === 'quad') { a = Math.abs(a) || 2; D.a = a; while (p * a + qq === 0) qq++; D.tex = frac(polyTex([[p, 1], [qq, 0]]), 'x^2 - ' + (a * a)); D.f = function (x) { return (p * x + qq) / (x * x - a * a); }; D.N = p * a + qq; D.den = 'x^2 - ' + (a * a); D.ds = function (sg) { return sg; }; D.note = 'x^2 - ' + (a * a) + ' = (x - ' + a + ')(x + ' + a + ')'; }
+    return D;
+  }
+  function wallTraps(D, sg, ans) {
+    var tr = {}, o = opp(ans);
+    tr[key(o)] = 'Signe : quand $x \\to ' + side(D.a, sg) + '$, $' + D.den + ' \\to 0^{' + (D.ds(sg) > 0 ? '+' : '-') + '}$, et le numérateur tend vers $' + D.N + '$. Applique la règle des signes.';
+    tr[key(R(0))] = 'On divise un nombre non nul (' + D.N + ') par un nombre qui devient minuscule : le résultat devient immense, il ne tend pas vers 0.';
+    tr[key(R(D.N))] = 'Le numérateur tend vers ' + D.N + ', mais on le divise par un nombre qui tend vers 0.';
+    tr.none = 'D\'un seul côté du mur, la limite existe : elle est infinie.';
+    return tr;
+  }
+  function g_sign(L, r) {
+    var D = wallData(L, r), sg = r.sign();
+    var ds = D.ds(sg);
+    var q = { notion: 'Signe de 0⁺ / 0⁻', rappel: RAP.wall, host: sg < 0 ? 'sinistra' : 'dextra', tex: fx(D.tex), f: D.f, plot: { kind: 'at', a: D.a, side: sg } };
+    var good = ds > 0 ? '0^{+}' : '0^{-}', bad = ds > 0 ? '0^{-}' : '0^{+}';
+    q.steps = [qcm('Quand $x \\to ' + side(D.a, sg) + '$ (on approche le mur par la ' + (sg < 0 ? 'gauche' : 'droite') + '), le dénominateur $' + D.den + '$ tend vers…', [ok('$' + good + '$'), no('$' + bad + '$', D.kind === 'sq' ? 'Un carré est toujours positif.' : 'Essaie une valeur proche : $x = ' + Mm.fmtN(D.a + sg * 0.1) + '$ donne $' + D.den + '$ ' + (ds > 0 ? 'positif' : 'négatif') + '.')], r)];
+    q.corr = 'Pour $x$ ' + (sg < 0 ? 'un peu plus petit' : 'un peu plus grand') + ' que $' + D.a + '$ (par exemple $' + Mm.fmtN(D.a + sg * 0.1) + '$), $' + D.den + '$ est ' + (ds > 0 ? 'positif' : 'négatif') + ' et proche de 0 : il tend vers $' + good + '$.';
+    return q;
+  }
+  function g_side(L, r) {
+    var D = wallData(L, r), sg = r.sign();
+    var ds = D.ds(sg), ans = Mm.inf((D.N > 0 ? 1 : -1) * ds);
+    var q = { notion: 'Limite à gauche / à droite d\'une valeur interdite', rappel: RAP.wall, host: sg < 0 ? 'sinistra' : 'dextra', tex: fx(D.tex), f: D.f, plot: { kind: 'at', a: D.a, side: sg } };
+    var st = [];
+    if (L === 0) st.push(qcm('Quand $x \\to ' + side(D.a, sg) + '$, le dénominateur $' + D.den + '$ tend vers…', [ok('$0^{' + (ds > 0 ? '+' : '-') + '}$'), no('$0^{' + (ds > 0 ? '-' : '+') + '}$', D.kind === 'sq' ? 'Un carré est toujours positif.' : 'Essaie une valeur proche : $x = ' + Mm.fmtN(D.a + sg * 0.1) + '$.')], r));
+    st.push(step(limTex(side(D.a, sg)), ans, wallTraps(D, sg, ans)));
+    q.steps = st;
+    q.corr = (D.note ? '$' + D.note + '$. ' : '') + 'Quand $x \\to ' + side(D.a, sg) + '$ : le numérateur tend vers $' + D.N + '$ et $' + D.den + ' \\to 0^{' + (ds > 0 ? '+' : '-') + '}$. Par quotient (règle des signes), $' + limTex(side(D.a, sg)) + ' = ' + rtex(ans) + '$. La droite $x = ' + D.a + '$ est asymptote verticale (le mur).';
+    return q;
+  }
+  function g_lr(L, r) {
+    var D = wallData(Math.max(L, 1), r);
+    var aL = Mm.inf((D.N > 0 ? 1 : -1) * D.ds(-1)), aR = Mm.inf((D.N > 0 ? 1 : -1) * D.ds(1));
+    var q = { notion: 'Limite à gauche / à droite d\'une valeur interdite', rappel: RAP.wall, host: 'sinistra', tex: fx(D.tex), f: D.f, plot: { kind: 'at', a: D.a, side: 0 } };
+    var trL = wallTraps(D, -1, aL), trR = wallTraps(D, 1, aR);
+    q.steps = [{ type: 'lr', labels: [limTex(side(D.a, -1)), limTex(side(D.a, 1))], ans: [aL, aR], traps: [trL, trR] }];
+    q.corr = (D.note ? '$' + D.note + '$. ' : '') + 'Le numérateur tend vers $' + D.N + '$. À gauche ($x < ' + D.a + '$), $' + D.den + ' \\to 0^{' + (D.ds(-1) > 0 ? '+' : '-') + '}$ donc $' + limTex(side(D.a, -1)) + ' = ' + rtex(aL) + '$. À droite, $' + D.den + ' \\to 0^{' + (D.ds(1) > 0 ? '+' : '-') + '}$ donc $' + limTex(side(D.a, 1)) + ' = ' + rtex(aR) + '$. Asymptote verticale : $x = ' + D.a + '$.';
+    return q;
+  }
+  function g_two(L, r) {
+    var a = r.nz(-4, 5), k = r.nz(-5, 5), sq = r.pick([true, false]);
+    var den = 'x ' + (a > 0 ? '- ' + a : '+ ' + (-a));
+    var q = { notion: 'Limite en une valeur interdite (des deux côtés)', rappel: RAP.wall, host: 'dextra' };
+    var ans;
+    if (sq) { q.tex = fx(frac(k, '(' + den + ')^2')); q.f = function (x) { return k / ((x - a) * (x - a)); }; ans = Mm.inf(k); }
+    else { q.tex = fx(frac(k, den)); q.f = function (x) { return k / (x - a); }; ans = NONE; }
+    q.plot = { kind: 'at', a: a, side: 0 };
+    var tr = {};
+    if (sq) { tr[key(opp(ans))] = 'Le carré est positif des deux côtés : le signe vient seulement de $' + k + '$.'; tr.none = 'Ici les deux côtés donnent la même limite : un carré est toujours positif.'; tr[key(R(0))] = 'Diviser $' + k + '$ par un nombre minuscule donne un résultat immense.'; }
+    else { tr.pinf = 'Vrai d\'un côté seulement ! Regarde de l\'autre côté du mur : le signe change.'; tr.minf = tr.pinf; tr[key(R(0))] = 'Diviser $' + k + '$ par un nombre minuscule donne un résultat immense.'; }
+    q.steps = [step(limTex(String(a)), ans, tr)];
+    q.corr = sq ? '$(' + den + ')^2 \\to 0^+$ des deux côtés, donc $\\dfrac{' + k + '}{(' + den + ')^2} \\to ' + rtex(ans) + '$ à gauche comme à droite : $' + limTex(String(a)) + ' = ' + rtex(ans) + '$.' : 'À gauche, $' + den + ' \\to 0^-$ ; à droite, $' + den + ' \\to 0^+$. Les limites à gauche ($' + rtex(Mm.inf(-k)) + '$) et à droite ($' + rtex(Mm.inf(k)) + '$) sont différentes : $f$ n\'a pas de limite en $' + a + '$.';
+    return q;
+  }
+  function g_asymV(L, r) {
+    var D = wallData(Math.min(L, 1), r);
+    var q = { notion: 'Asymptote verticale', rappel: RAP.wall, host: 'dextra', tex: fx(D.tex), f: D.f, plot: { kind: 'at', a: D.a, side: 0 } };
+    var opts = [ok('$x = ' + D.a + '$'), no('$y = ' + D.a + '$', '$y = ' + D.a + '$ est une droite horizontale. Le mur est vertical : $x = \\dots$'), no('$x = ' + (-D.a) + '$', 'La valeur interdite annule le dénominateur : résous $' + D.den + ' = 0$.')];
+    if (D.N !== D.a && D.N !== -D.a) opts.push(no('$y = ' + D.N + '$', 'Ce n\'est pas la limite du numérateur qui donne le mur, c\'est la valeur interdite.'));
+    q.steps = [qcm('Où se dresse le mur de force ? (asymptote verticale)', opts, r)];
+    q.corr = 'Le dénominateur s\'annule pour $x = ' + D.a + '$ (valeur interdite) et la limite y est infinie : la droite $x = ' + D.a + '$ est asymptote verticale.';
+    return q;
+  }
+
+  /* ---------- Secteur 5 : exp, ln, croissances comparées, composées, cos ---------- */
+  var EXPREF = [
+    function (r) { var c = r.nz(-5, 5), k = r.nz(-4, 4); return { tex: fx(c + (k < 0 ? ' - ' : ' + ') + (Math.abs(k) === 1 ? '' : Math.abs(k)) + 'e^{-x}'), f: function (x) { return c + k * Math.exp(-x); }, s: 1, ans: R(c), asy: c, x0: 0, tr: T(R(c + k), 'En $+\\infty$, $e^{-x}$ ne tend pas vers 1 mais vers 0.', PINF, '$e^{-x} = \\frac{1}{e^x}$ tend vers 0 en $+\\infty$.', MINF, '$e^{-x} = \\frac{1}{e^x}$ tend vers 0 en $+\\infty$.'), corr: '$\\lim\\limits_{x\\to+\\infty} e^{-x} = 0$ (car $e^{-x} = \\frac{1}{e^x}$), donc $' + limTex('+\\infty') + ' = ' + c + '$.' }; },
+    function (r) { var c = r.nz(-5, 5), k = r.nz(-4, 4); return { tex: fx((k === 1 ? '' : k === -1 ? '-' : k) + 'e^{x}' + (c > 0 ? ' + ' : ' - ') + Math.abs(c)), f: function (x) { return k * Math.exp(x) + c; }, s: -1, ans: R(c), asy: c, x0: 0, tr: T(MINF, 'En $-\\infty$, $e^x$ tend vers 0 (la courbe de l\'exponentielle se colle à l\'axe), pas vers $-\\infty$.', R(c + k), '$e^x$ ne tend pas vers 1 en $-\\infty$ mais vers 0.', PINF, 'En $-\\infty$, $e^x$ tend vers 0.'), corr: '$\\lim\\limits_{x\\to-\\infty} e^x = 0$, donc $' + limTex('-\\infty') + ' = ' + c + '$.' }; },
+    function (r) { var k = r.nz(-3, 3), c = r.int(-4, 4); return { tex: fx((k === 1 ? '' : k === -1 ? '-' : k) + '\\ln x' + (c ? (c > 0 ? ' + ' : ' - ') + Math.abs(c) : '')), f: function (x) { return k * Math.log(x) + c; }, at0: true, ans: Mm.inf(-k), tr: T(Mm.inf(k), 'En $0^+$, $\\ln x \\to -\\infty$ (la courbe de $\\ln$ plonge le long de l\'axe des ordonnées).', R(c), '$\\ln x$ n\'est pas défini en 0 et ne tend pas vers 0 : il plonge vers $-\\infty$.', R(0), '$\\ln 1 = 0$, mais en $0^+$, $\\ln x \\to -\\infty$.'), corr: '$\\lim\\limits_{x\\to0^+} \\ln x = -\\infty$, on multiplie par $' + k + '$ : $' + limTex('0^{+}') + ' = ' + rtex(Mm.inf(-k)) + '$. L\'axe des ordonnées ($x = 0$) est asymptote verticale.' }; },
+    function (r) { var k = r.int(1, 3), c = r.int(1, 5); return { tex: fx('x^2 + ' + (k === 1 ? '' : k) + 'e^{x} - ' + c), f: function (x) { return x * x + k * Math.exp(x) - c; }, s: 1, ans: PINF, x0: 0, tr: T(R(-c), 'Les deux moteurs ($x^2$ et $e^x$) tendent vers $+\\infty$.', MINF, 'Les deux moteurs tendent vers $+\\infty$ : somme $+\\infty$.'), corr: '$x^2 \\to +\\infty$ et $e^x \\to +\\infty$ : par somme, $' + limTex('+\\infty') + ' = +\\infty$.' }; },
+    function (r) { var c = r.int(1, 6); return { tex: fx(c + ' - \\ln x'), f: function (x) { return c - Math.log(x); }, s: 1, ans: MINF, x0: 0.5, tr: T(R(c), '$\\ln x$ grandit lentement, mais sans limite : il n\'est pas borné.', PINF, 'Attention au signe moins devant $\\ln x$.'), corr: '$\\lim\\limits_{x\\to+\\infty} \\ln x = +\\infty$, donc $' + c + ' - \\ln x \\to -\\infty$.' }; }
+  ];
+  function g_expref(L, r) {
+    var e = r.pick(EXPREF)(r);
+    var q = { notion: 'Limites de exp et ln', rappel: RAP.exp, host: e.at0 ? 'lucas' : 'amara', tex: e.tex, f: e.f };
+    if (e.at0) { q.plot = { kind: 'at', a: 0, side: 1, domR: true }; q.steps = [step(limTex('0^{+}'), e.ans, e.tr)]; }
+    else { q.plot = { kind: 'inf', s: e.s, x0: e.x0 || 0 }; q.steps = [step(limTex(pt(e.s)), e.ans, e.tr)]; if (e.asy !== undefined) q.asym = { y: e.asy }; }
+    q.corr = e.corr;
+    return q;
+  }
+  function ccList(L, r) {
+    var n = r.int(2, 5);
+    var A = [
+      { tex: frac('e^{x}', 'x'), f: function (x) { return Math.exp(x) / x; }, s: 1, ans: PINF, win: 'e^x', lose: 'x', x0: 0.4, corr: 'Croissances comparées : $\\lim\\limits_{x\\to+\\infty} \\dfrac{e^x}{x} = +\\infty$ (l\'exponentielle l\'emporte).' },
+      { tex: 'x e^{-x}', f: function (x) { return x * Math.exp(-x); }, s: 1, ans: R(0), win: 'e^x', lose: 'x', x0: 0, corr: '$x e^{-x} = \\dfrac{x}{e^x}$ : forme « $\\frac{\\infty}{\\infty}$ ». Croissances comparées : $\\lim\\limits_{x\\to+\\infty} x e^{-x} = 0$.' },
+      { tex: frac('\\ln x', 'x'), f: function (x) { return Math.log(x) / x; }, s: 1, ans: R(0), win: 'x', lose: '\\ln x', x0: 1, corr: 'Croissances comparées : $\\lim\\limits_{x\\to+\\infty} \\dfrac{\\ln x}{x} = 0$ ($x$ l\'emporte sur $\\ln x$).' }
+    ];
+    var B = [
+      { tex: frac('e^{x}', 'x^{' + n + '}'), f: function (x) { return Math.exp(x) / Math.pow(x, n); }, s: 1, ans: PINF, win: 'e^x', lose: 'x^{' + n + '}', x0: 0.6, corr: 'Croissances comparées : $\\lim\\limits_{x\\to+\\infty} \\dfrac{e^x}{x^{' + n + '}} = +\\infty$.' },
+      { tex: 'x^{' + n + '} e^{-x}', f: function (x) { return Math.pow(x, n) * Math.exp(-x); }, s: 1, ans: R(0), win: 'e^x', lose: 'x^{' + n + '}', x0: 0, corr: '$x^{' + n + '}e^{-x} = \\dfrac{x^{' + n + '}}{e^x}$ : croissances comparées, la limite en $+\\infty$ est $0$.' },
+      { tex: 'x \\ln x', f: function (x) { return x * Math.log(x); }, at0: true, ans: R(0), win: 'x', lose: '\\ln x', corr: 'Forme « $0 \\times (-\\infty)$ ». Croissances comparées : $\\lim\\limits_{x\\to0^+} x\\ln x = 0$.' },
+      { tex: 'x e^{x}', f: function (x) { return x * Math.exp(x); }, s: -1, ans: R(0), win: 'e^x', lose: 'x', x0: 0, corr: 'Forme « $(-\\infty) \\times 0$ » en $-\\infty$. Croissances comparées : $\\lim\\limits_{x\\to-\\infty} x e^x = 0$.' },
+      { tex: frac('\\ln x', 'x^2'), f: function (x) { return Math.log(x) / (x * x); }, s: 1, ans: R(0), win: 'x^2', lose: '\\ln x', x0: 1, corr: 'Croissances comparées : $\\dfrac{\\ln x}{x^2} = \\dfrac{\\ln x}{x} \\times \\dfrac{1}{x} \\to 0 \\times 0 = 0$.' }
+    ];
+    var C = [
+      { tex: 'e^{x} - x^{' + n + '}', f: function (x) { return Math.exp(x) - Math.pow(x, n); }, s: 1, ans: PINF, win: 'e^x', lose: 'x^{' + n + '}', x0: 0, corr: 'Forme « $\\infty - \\infty$ ». On factorise par $e^x$ : $f(x) = e^x\\left(1 - \\dfrac{x^{' + n + '}}{e^x}\\right)$. Par croissances comparées, $\\dfrac{x^{' + n + '}}{e^x} \\to 0$, la parenthèse tend vers 1, donc $f(x) \\to +\\infty$.' },
+      { tex: 'x - \\ln x', f: function (x) { return x - Math.log(x); }, s: 1, ans: PINF, win: 'x', lose: '\\ln x', x0: 1, corr: 'Forme « $\\infty - \\infty$ ». On factorise par $x$ : $f(x) = x\\left(1 - \\dfrac{\\ln x}{x}\\right)$ ; $\\dfrac{\\ln x}{x} \\to 0$ donc la parenthèse tend vers 1 et $f(x) \\to +\\infty$.' },
+      { tex: '\\ln x - x', f: function (x) { return Math.log(x) - x; }, s: 1, ans: MINF, win: 'x', lose: '\\ln x', x0: 1, corr: 'Forme « $\\infty - \\infty$ ». $f(x) = x\\left(\\dfrac{\\ln x}{x} - 1\\right)$ ; la parenthèse tend vers $-1$, donc $f(x) \\to -\\infty$.' },
+      { tex: 'x^2 \\ln x', f: function (x) { return x * x * Math.log(x); }, at0: true, ans: R(0), win: 'x^2', lose: '\\ln x', corr: '$x^2 \\ln x = x \\times (x \\ln x)$ ; par croissances comparées $x\\ln x \\to 0$ et $x \\to 0$ : la limite en $0^+$ est $0$.' },
+      { tex: frac('e^{x} + 1', 'x^2 + 1'), f: function (x) { return (Math.exp(x) + 1) / (x * x + 1); }, s: 1, ans: PINF, win: 'e^x', lose: 'x^2', x0: 0, corr: 'On factorise : $\\dfrac{e^x(1 + e^{-x})}{x^2(1 + \\frac{1}{x^2})} = \\dfrac{e^x}{x^2} \\times \\dfrac{1 + e^{-x}}{1 + \\frac{1}{x^2}}$. Le premier facteur tend vers $+\\infty$ (croissances comparées), le second vers 1 : limite $+\\infty$.' }
+    ];
+    return r.pick(L === 0 ? A : L === 1 ? B : C);
+  }
+  function g_cc(L, r) {
+    var c = ccList(L, r);
+    var pnt = c.at0 ? '0^{+}' : pt(c.s);
+    var q = { notion: 'Croissances comparées', rappel: RAP.cc, host: 'amara', tex: fx(c.tex), f: c.f };
+    q.plot = c.at0 ? { kind: 'at', a: 0, side: 1, domR: true } : { kind: 'inf', s: c.s, x0: c.x0 };
+    if (c.ans.t === 'real' && !c.at0) q.asym = { y: 0 };
+    var st = [];
+    if (L <= 1) st.push(qcm('Amara : « Duel de moteurs ! Lequel l\'emporte ' + (c.at0 ? 'quand on compare leurs vitesses' : 'en $' + pnt + '$') + ' ? »', [ok('$' + c.win + '$'), no('$' + c.lose + '$', 'Croissances comparées : l\'exponentielle l\'emporte sur les puissances de $x$, et les puissances de $x$ l\'emportent sur $\\ln x$.'), no('Ils s\'annulent', 'Les deux moteurs ne vont pas à la même vitesse : l\'un l\'emporte toujours.')], r));
+    var tr = {};
+    var inv = c.ans.t === 'real' ? PINF : R(0);
+    tr[key(inv)] = 'Croissances comparées inversées : ici c\'est $' + c.win + '$ qui l\'emporte.';
+    tr[key(R(1))] = 'Une forme indéterminée ne vaut pas 1 : il faut savoir quel moteur l\'emporte.';
+    if (c.ans.t !== 'real') { var o = opp(c.ans); if (!tr[key(o)]) tr[key(o)] = 'Le moteur qui l\'emporte, $' + c.win + '$, impose son signe.'; }
+    else { tr.minf = tr.minf || 'Le moteur qui l\'emporte écrase l\'autre : la limite est finie.'; }
+    tr.none = 'La fusée a bien un comportement limite.';
+    st.push(step(limTex(pnt), c.ans, tr));
+    q.steps = st; q.corr = c.corr;
+    return q;
+  }
+  function g_comp(L, r) {
+    var list = [
+      { tex: 'e^{\\frac{1}{x}}', f: function (x) { return Math.exp(1 / x); }, pnt: '+\\infty', s: 1, inner: '\\dfrac{1}{x}', innerLim: '0', ans: R(1), x0: 0.6, asy: 1, tr: T(R(0), '$e^0 = 1$, pas 0.', PINF, 'L\'étage intérieur $\\frac{1}{x}$ tend vers 0, pas vers l\'infini.', R(Math.E), 'L\'étage intérieur tend vers 0, et $e^0 = 1$.'), corr: '$\\lim\\limits_{x\\to+\\infty} \\dfrac{1}{x} = 0$ et $\\lim\\limits_{X\\to0} e^X = e^0 = 1$. Par composée, $' + limTex('+\\infty') + ' = 1$.', L: 0 },
+      { tex: 'e^{-x^2}', f: function (x) { return Math.exp(-x * x); }, pnt: '+\\infty', s: 1, inner: '-x^2', innerLim: '-\\infty', ans: R(0), x0: 0, asy: 0, tr: T(MINF, 'L\'exponentielle est toujours positive : en $-\\infty$, $e^X \\to 0$.', PINF, 'L\'étage intérieur $-x^2$ tend vers $-\\infty$.'), corr: '$-x^2 \\to -\\infty$ et $\\lim\\limits_{X\\to-\\infty} e^X = 0$. Par composée, la limite est $0$.', L: 0 },
+      { tex: '\\ln\\left(x^2 + 1\\right)', f: function (x) { return Math.log(x * x + 1); }, pnt: '-\\infty', s: -1, inner: 'x^2 + 1', innerLim: '+\\infty', ans: PINF, x0: 0, tr: T(MINF, '$x^2 + 1 \\to +\\infty$ même en $-\\infty$ (carré), et $\\ln X \\to +\\infty$.', R(0), '$\\ln$ d\'un nombre immense est grand (lentement, mais sans limite).'), corr: '$x^2 + 1 \\to +\\infty$ et $\\lim\\limits_{X\\to+\\infty} \\ln X = +\\infty$. Par composée, la limite est $+\\infty$.', L: 1 },
+      { tex: '\\ln\\left(1 + \\dfrac{1}{x}\\right)', f: function (x) { return Math.log(1 + 1 / x); }, pnt: '+\\infty', s: 1, inner: '1 + \\dfrac{1}{x}', innerLim: '1', ans: R(0), x0: 0.3, asy: 0, tr: T(R(1), '$\\ln 1 = 0$, pas 1.', MINF, 'L\'étage intérieur tend vers 1, pas vers 0.'), corr: '$1 + \\frac{1}{x} \\to 1$ et $\\ln 1 = 0$. Par composée, la limite est $0$.', L: 1 },
+      { tex: 'e^{\\frac{1}{x}}', f: function (x) { return Math.exp(1 / x); }, pnt: '0^{-}', at0: -1, inner: '\\dfrac{1}{x}', innerLim: '-\\infty', ans: R(0), tr: T(PINF, 'Quand $x \\to 0^-$, $\\frac{1}{x} \\to -\\infty$ (et non $+\\infty$).', R(1), 'L\'étage intérieur ne tend pas vers 0 ici : $\\frac{1}{x} \\to -\\infty$.'), corr: 'Quand $x \\to 0^-$, $\\dfrac{1}{x} \\to -\\infty$, et $\\lim\\limits_{X\\to-\\infty} e^X = 0$. Par composée, $' + limTex('0^{-}') + ' = 0$.', L: 2 },
+      { tex: 'e^{\\frac{1}{x}}', f: function (x) { return Math.exp(1 / x); }, pnt: '0^{+}', at0: 1, inner: '\\dfrac{1}{x}', innerLim: '+\\infty', ans: PINF, tr: T(R(1), 'Quand $x \\to 0^+$, $\\frac{1}{x} \\to +\\infty$, pas 0.', R(0), 'Quand $x \\to 0^+$, $\\frac{1}{x} \\to +\\infty$.'), corr: 'Quand $x \\to 0^+$, $\\dfrac{1}{x} \\to +\\infty$ et $e^X \\to +\\infty$. Par composée, $' + limTex('0^{+}') + ' = +\\infty$.', L: 2 },
+      { tex: '\\ln\\left(\\dfrac{2x + 1}{x}\\right)', f: function (x) { return Math.log((2 * x + 1) / x); }, pnt: '+\\infty', s: 1, inner: '\\dfrac{2x + 1}{x}', innerLim: '2', ansTxt: '\\ln 2', ans: null, L: 3 }
+    ];
+    var pool = list.filter(function (o) { return o.L <= L && o.ans; });
+    var c = r.pick(pool);
+    var q = { notion: 'Fonctions composées', rappel: RAP.comp, host: 'lucas', tex: fx(c.tex), f: c.f };
+    q.plot = c.at0 ? { kind: 'at', a: 0, side: c.at0 } : { kind: 'inf', s: c.s, x0: c.x0 };
+    if (c.asy !== undefined) q.asym = { y: c.asy };
+    var st = [];
+    if (L <= 1) {
+      var innerOpts = ['0', '1', '+\\infty', '-\\infty'];
+      st.push(qcm('Lucas : « Étage 1 ! Quand $x \\to ' + c.pnt + '$, l\'étage intérieur $' + c.inner + '$ tend vers… »', innerOpts.map(function (o) { return o === c.innerLim ? ok('$' + o + '$') : no('$' + o + '$', 'Calcule seulement l\'étage intérieur $' + c.inner + '$ quand $x \\to ' + c.pnt + '$.'); }), r));
+    }
+    st.push(step(limTex(c.pnt), c.ans, c.tr));
+    q.steps = st; q.corr = c.corr;
+    return q;
+  }
+  function g_cos(L, r) {
+    var q = { notion: 'Fonction cosinus, gendarmes', rappel: RAP.cos, host: 'amara' };
+    if (L < 2) {
+      var c = r.int(-3, 3), k = r.pick([1, 2, -1]);
+      q.tex = fx((c ? c + (k < 0 ? ' - ' : ' + ') : (k < 0 ? '-' : '')) + (Math.abs(k) === 1 ? '' : Math.abs(k)) + '\\cos x');
+      q.f = function (x) { return c + k * Math.cos(x); };
+      q.plot = { kind: 'osc', s: 1 };
+      var tr = {}; tr[key(R(c))] = 'La fusée oscille autour de ' + c + ' sans jamais s\'y stabiliser : $\\cos x$ ne se rapproche d\'aucune valeur.'; tr[key(R(0))] = '$\\cos x$ ne tend pas vers 0 : il repasse sans cesse par $-1$ et $1$.'; tr[key(R(c + k))] = '$\\cos 0 = 1$, mais ici $x$ devient immense : $\\cos x$ oscille.'; tr.pinf = tr.minf = '$\\cos x$ reste entre $-1$ et $1$ : la fusée ne s\'échappe pas, elle oscille.';
+      q.steps = [step(limTex('+\\infty'), NONE, tr)];
+      q.corr = '$\\cos x$ prend sans cesse toutes les valeurs entre $-1$ et $1$ : il n\'a pas de limite en $+\\infty$, et $f$ non plus (elle oscille entre $' + (c - Math.abs(k)) + '$ et $' + (c + Math.abs(k)) + '$).';
+    } else {
+      var v = r.pick([0, 1, 2]);
+      var tex, f, lo, hi, gd, bad;
+      if (v === 0) { tex = frac('\\cos x', 'x'); f = function (x) { return Math.cos(x) / x; }; gd = '-\\dfrac{1}{x} \\le \\dfrac{\\cos x}{x} \\le \\dfrac{1}{x}'; bad = ['-1 \\le \\dfrac{\\cos x}{x} \\le 1', '0 \\le \\dfrac{\\cos x}{x} \\le \\dfrac{1}{x}']; }
+      else if (v === 1) { tex = frac('3 + \\cos x', 'x^2'); f = function (x) { return (3 + Math.cos(x)) / (x * x); }; gd = '\\dfrac{2}{x^2} \\le \\dfrac{3 + \\cos x}{x^2} \\le \\dfrac{4}{x^2}'; bad = ['\\dfrac{3}{x^2} \\le \\dfrac{3 + \\cos x}{x^2} \\le \\dfrac{4}{x^2}', '2 \\le \\dfrac{3 + \\cos x}{x^2} \\le 4']; }
+      else { tex = '2 + ' + frac('\\sin x', 'x'); f = function (x) { return 2 + Math.sin(x) / x; }; gd = '2 - \\dfrac{1}{x} \\le 2 + \\dfrac{\\sin x}{x} \\le 2 + \\dfrac{1}{x}'; bad = ['1 \\le 2 + \\dfrac{\\sin x}{x} \\le 3', '2 \\le 2 + \\dfrac{\\sin x}{x} \\le 2 + \\dfrac{1}{x}']; }
+      var ell = v === 2 ? 2 : 0;
+      q.tex = fx(tex); q.f = f; q.plot = { kind: 'osc', s: 1, damp: true }; q.asym = { y: ell };
+      q.notion = 'Théorème des gendarmes';
+      q.steps = [qcm('Amara : « Deux trajectoires d\'escorte encadrent la fusée. Quel encadrement est juste pour $x > 0$ ? »', [ok('$' + gd + '$'), no('$' + bad[0] + '$', 'Cet encadrement est vrai, mais les deux escortes n\'ont pas la même limite : il ne permet pas de conclure.'), no('$' + bad[1] + '$', 'Faux : $\\cos x$ (ou $\\sin x$) peut être négatif ou plus petit que ce que tu écris.')], r),
+        step(limTex('+\\infty'), R(ell), T(NONE, 'La fusée oscille, mais de moins en moins : les escortes l\'obligent à se stabiliser.', PINF, 'Les deux escortes tendent vers ' + ell + '.', R(ell === 0 ? 1 : 0), 'Les deux escortes tendent vers ' + ell + '.'))];
+      q.corr = 'Pour $x > 0$ : $' + gd + '$. Les deux encadrants tendent vers $' + ell + '$ en $+\\infty$. D\'après le théorème des gendarmes, $' + limTex('+\\infty') + ' = ' + ell + '$.';
+    }
+    return q;
+  }
+
+  /* ---------- Suites ---------- */
+  function g_suite(L, r, cls) {
+    var q = { notion: 'Limites de suites', rappel: RAP.suite, host: 'lucas' };
+    var pool = [];
+    pool.push(function () { var qq = r.pick(L === 0 ? [2, 3] : [1.5, 2, 1.2]), k = r.pick([1, 2, 5]); q.tex = un((k === 1 ? '' : k + ' \\times ') + Mm.fmtN(qq) + '^{n}'); q.u = function (n) { return k * Math.pow(qq, n); }; return { ans: PINF, tr: T(R(0), 'La raison ' + Mm.fmtN(qq) + ' est plus grande que 1 : $q^n$ grandit sans fin.', R(k), 'La raison est plus grande que 1 : $q^n \\to +\\infty$.'), corr: '$' + Mm.fmtN(qq) + ' > 1$ donc $' + Mm.fmtN(qq) + '^n \\to +\\infty$ ; on multiplie par $' + k + ' > 0$ : $' + limN() + ' = +\\infty$.' }; });
+    pool.push(function () { var qq = r.pick([0.5, 0.8, 0.9, 0.3]), c = r.int(-3, 5), k = r.nz(-4, 4); q.tex = un(c + (k < 0 ? ' - ' : ' + ') + (Math.abs(k) === 1 ? '' : Math.abs(k) + ' \\times ') + Mm.fmtN(qq) + '^{n}'); q.u = function (n) { return c + k * Math.pow(qq, n); }; return { ans: R(c), asy: c, tr: T(R(c + k), '$' + Mm.fmtN(qq) + '^n$ ne reste pas égal à 1 : comme $0 < ' + Mm.fmtN(qq) + ' < 1$, il tend vers 0.', MINF, '$0 < ' + Mm.fmtN(qq) + ' < 1$ : $q^n \\to 0$.', PINF, '$0 < ' + Mm.fmtN(qq) + ' < 1$ : $q^n \\to 0$.', R(0), 'Le terme en $q^n$ tend vers 0, mais il reste la constante ' + c + '.'), corr: '$-1 < ' + Mm.fmtN(qq) + ' < 1$ donc $' + Mm.fmtN(qq) + '^n \\to 0$. Par somme, $' + limN() + ' = ' + c + '$.' }; });
+    if (L >= 1) {
+      pool.push(function () { var a = r.int(1, 6), b = r.int(-5, 5), c = r.int(1, 4), d = r.int(1, 6); q.tex = un(frac(polyTex([[a, 1], [b, 0]], 'n'), polyTex([[c, 1], [d, 0]], 'n'))); q.u = function (n) { return (a * n + b) / (c * n + d); }; var ans = R(a, c); return { ans: ans, asy: a / c, tr: T(R(b, d), 'Tu as pris les termes constants : en $+\\infty$, ce sont les termes en $n$ qui comptent.', R(c, a), 'Rapport inversé.', R(1), '« $\\frac{\\infty}{\\infty}$ » n\'est pas égal à 1.', PINF, 'Degrés égaux : la suite converge.'), corr: 'Forme « $\\frac{\\infty}{\\infty}$ ». On garde les termes de plus haut degré : $\\dfrac{' + a + 'n}{' + c + 'n} = ' + Mm.qtex(ans.v) + '$. Donc $' + limN() + ' = ' + Mm.qtex(ans.v) + '$.', frac: true }; });
+      pool.push(function () { q.tex = un('2 + (-1)^{n}'); q.u = function (n) { return 2 + (n % 2 ? -1 : 1); }; return { ans: NONE, tr: T(R(2), 'La suite saute entre 1 et 3 : elle ne se rapproche pas de 2.', R(1), 'Les termes de rang pair valent 3 : la suite ne se stabilise pas.', R(3), 'Les termes de rang impair valent 1 : la suite ne se stabilise pas.'), corr: '$(-1)^n$ vaut alternativement $1$ et $-1$ : $u_n$ vaut alternativement $3$ et $1$. La suite n\'a pas de limite.' }; });
+    }
+    if (L === 2) {
+      pool.push(function () { var a = r.int(1, 5), c = r.int(1, 4), b = r.int(-6, 6); q.tex = un(frac(polyTex([[a, 2], [b, 1], [1, 0]], 'n'), polyTex([[c, 2], [3, 0]], 'n'))); q.u = function (n) { return (a * n * n + b * n + 1) / (c * n * n + 3); }; var ans = R(a, c); return { ans: ans, asy: a / c, tr: T(R(1, 3), 'Termes constants : ce ne sont pas eux qui comptent en $+\\infty$.', R(c, a), 'Rapport inversé.', R(1), '« $\\frac{\\infty}{\\infty}$ » n\'est pas égal à 1.'), corr: 'On garde les termes de plus haut degré : $\\dfrac{' + a + 'n^2}{' + c + 'n^2} = ' + Mm.qtex(ans.v) + '$.', frac: true }; });
+      if (cls === 'mc') pool.push(function () { var P = r.pick([[1, 2, 3, 6], [4, 5, 2, 10], [3, 4, 1, 4], [9, 10, 1, 10]]); var a = P[0] / P[1], b = P[2], ell = P[3], u0 = r.int(0, 3); q.tex = 'u_0 = ' + u0 + ' \\text{ et } u_{n+1} = ' + (P[1] === 2 ? '\\dfrac{1}{2}' : Mm.fmtN(a)) + 'u_n + ' + b; q.u = function (n) { var u = u0; for (var i = 0; i < n; i++) u = a * u + b; return u; }; q.hint = 'On pose $v_n = u_n - ' + ell + '$ : $(v_n)$ est géométrique de raison ' + Mm.fmtN(a) + '.'; return { ans: R(ell), asy: ell, tr: T(PINF, 'La suite auxiliaire $v_n$ est géométrique de raison ' + Mm.fmtN(a) + ' : elle tend vers 0.', R(u0), '$u_0$ est le point de départ, pas la limite.', R(b), 'Cherche le point fixe : $\\ell = ' + Mm.fmtN(a) + '\\ell + ' + b + '$.'), corr: '$v_n = u_n - ' + ell + '$ vérifie $v_{n+1} = ' + Mm.fmtN(a) + ' v_n$ : géométrique de raison $' + Mm.fmtN(a) + '$, avec $-1 < ' + Mm.fmtN(a) + ' < 1$, donc $v_n \\to 0$ et $u_n = v_n + ' + ell + ' \\to ' + ell + '$.' }; });
+    }
+    var g = r.pick(pool)();
+    q.plot = { kind: 'seq' };
+    if (g.asy !== undefined) q.asym = { y: g.asy };
+    q.steps = [step(limN(), g.ans, g.tr, g.frac ? { frac: true } : null)];
+    if (q.hint) q.steps[0].hint = q.hint;
+    q.corr = g.corr;
+    q.isSeq = true;
+    return q;
+  }
+
+  /* ---------- Défis d'Achille ---------- */
+  function defiPoly(L, r) {
+    var s = L === 0 ? 1 : r.sign();
+    var P = polyFI(Math.max(L, 1), r, s), terms = P.terms, ans = Mm.polyLim(terms, s);
+    var tA = Mm.monoTex(P.a, P.n, 'x', true), tB = Mm.monoTex(P.b, P.m, 'x', true);
+    var kinds = ['ok', 'zero', 'low']; if (s < 0 && P.n % 2 === 1) kinds.push('parity');
+    var kd = r.pick(kinds), said, why;
+    var low = Mm.inf((P.b > 0 ? 1 : -1) * (s < 0 && P.m % 2 ? -1 : 1));
+    if (key(low) === key(ans) && kd === 'low') kd = 'zero';
+    if (kd === 'ok') { said = rtex(ans); why = 'c\'est la limite du terme de plus haut degré $' + tA + '$'; }
+    if (kd === 'zero') { said = '0'; why = 'les deux termes en $x$ se compensent : $\\infty - \\infty = 0$'; }
+    if (kd === 'low') { said = rtex(low); why = 'le terme $' + tB + '$ l\'emporte'; }
+    if (kd === 'parity') { said = rtex(opp(ans)); why = 'c\'est la limite de $' + tA + '$, et $x^{' + P.n + '} \\to +\\infty$'; }
+    var opts = [{ t: 'Achille a raison', ok: kd === 'ok' }, { t: 'Il écrit « $\\infty - \\infty = 0$ »', ok: kd === 'zero' }, { t: 'Il ne garde pas le terme de plus haut degré', ok: kd === 'low' }, { t: 'Il se trompe sur le signe de $(-\\infty)^n$', ok: kd === 'parity' }];
+    if (!(s < 0 && P.n % 2 === 1)) opts.pop();
+    var q = { defi: true, notion: 'Défi : forme ∞ − ∞', rappel: RAP.poly, host: 'achille', tex: fx(polyTex(terms)), f: polyF(terms), plot: { kind: 'inf', s: s, x0: 0.2 } };
+    q.steps = [{ type: 'qcm', defi: true, prompt: 'Achille : « $' + limTex(pt(s)) + ' = ' + said + '$, car ' + why + '. » Qu\'en penses-tu ?', opts: opts.map(function (o) { return { t: o.t, ok: o.ok, msg: o.ok ? '' : 'Relis le raisonnement d\'Achille : compare-le à la règle du terme de plus haut degré.' }; }) }];
+    q.corr = 'La bonne limite est $' + rtex(ans) + '$ : forme « $\\infty - \\infty$ », on garde le terme de plus haut degré $' + tA + '$. ' + (kd === 'ok' ? 'Achille avait raison.' : 'Achille avait répondu $' + said + '$.');
+    return q;
+  }
+  function defiWall(L, r) {
+    var D = wallData(Math.max(L, 1), r), sg = r.sign();
+    var ans = Mm.inf((D.N > 0 ? 1 : -1) * D.ds(sg));
+    var kd = r.pick(['ok', 'sign', 'zero', 'eq']), said, why, asy = 'x = ' + D.a;
+    var ds = D.ds(sg);
+    if (D.kind === 'sq' && kd === 'sign') kd = 'zero';
+    if (kd === 'ok') { said = rtex(ans); why = '$' + D.den + ' \\to 0^{' + (ds > 0 ? '+' : '-') + '}$ et le numérateur tend vers $' + D.N + '$'; }
+    if (kd === 'sign') { said = rtex(opp(ans)); why = '$' + D.den + ' \\to 0^{' + (ds > 0 ? '-' : '+') + '}$ et le numérateur tend vers $' + D.N + '$'; }
+    if (kd === 'zero') { said = '0'; why = 'un nombre divisé par 0, ça fait 0'; }
+    if (kd === 'eq') { said = rtex(ans); why = '$' + D.den + ' \\to 0^{' + (ds > 0 ? '+' : '-') + '}$ ; donc la droite $y = ' + D.a + '$ est asymptote'; asy = 'y = ' + D.a; }
+    var q = { defi: true, notion: 'Défi : valeur interdite', rappel: RAP.wall, host: 'achille', tex: fx(D.tex), f: D.f, plot: { kind: 'at', a: D.a, side: sg } };
+    q.steps = [{ type: 'qcm', defi: true, prompt: 'Achille : « $' + limTex(side(D.a, sg)) + ' = ' + said + '$, car ' + why + '. » Qu\'en penses-tu ?', opts: [
+      { t: 'Achille a raison', ok: kd === 'ok' }, { t: 'Il se trompe sur le signe de $0^+$ / $0^-$', ok: kd === 'sign' }, { t: 'Il croit qu\'un nombre divisé par presque 0 donne 0', ok: kd === 'zero' }, { t: 'Il confond asymptote verticale $x = a$ et horizontale $y = a$', ok: kd === 'eq' }].map(function (o) { return { t: o.t, ok: o.ok, msg: o.ok ? '' : 'Reprends chaque étape d\'Achille : signe du dénominateur, quotient, équation du mur.' }; }) }];
+    q.corr = 'Quand $x \\to ' + side(D.a, sg) + '$, $' + D.den + ' \\to 0^{' + (ds > 0 ? '+' : '-') + '}$ et le numérateur tend vers $' + D.N + '$ : la limite est $' + rtex(ans) + '$ et l\'asymptote verticale est $x = ' + D.a + '$.';
+    return q;
+  }
+  function defiGraph(L, r) {
+    var G = graphData(Math.max(L, 1), r, 'hom');
+    var kd = r.pick(['ok', 'eq', 'edge', 'side']), said, why;
+    var ell = G.ell;
+    if (kd === 'ok') { said = 'la limite en $+\\infty$ est $' + Mm.fmtN(ell) + '$ et l\'asymptote horizontale a pour équation $y = ' + Mm.fmtN(ell) + '$'; }
+    if (kd === 'eq') { said = 'la limite en $+\\infty$ est $' + Mm.fmtN(ell) + '$ et l\'asymptote horizontale a pour équation $x = ' + Mm.fmtN(ell) + '$'; }
+    if (kd === 'edge') { var v = Math.round(G.f(G.xmax) * 10) / 10; if (v === ell) v = ell + (G.k > 0 ? 0.3 : -0.3); said = 'la limite en $+\\infty$ est $' + Mm.fmtN(v) + '$, c\'est la valeur au bord droit du radar'; }
+    if (kd === 'side') { said = 'en $' + G.c + '^{+}$, la courbe ' + (G.k > 0 ? 'plonge vers $-\\infty$' : 'monte vers $+\\infty$'); }
+    var q = { defi: true, notion: 'Défi : lecture graphique', rappel: RAP.graph, host: 'achille', tex: '', f: G.f, plot: G.plot, graph: true };
+    q.steps = [{ type: 'qcm', defi: true, prompt: 'Achille lit le radar : « ' + said + '. » Qu\'en penses-tu ?', opts: [
+      { t: 'Achille a raison', ok: kd === 'ok' }, { t: 'Il confond $x = \\dots$ et $y = \\dots$', ok: kd === 'eq' }, { t: 'Il lit une valeur au bord du radar au lieu de la tendance', ok: kd === 'edge' }, { t: 'Il confond la gauche et la droite du mur', ok: kd === 'side' }].map(function (o) { return { t: o.t, ok: o.ok, msg: o.ok ? '' : 'Regarde de nouveau le radar.' }; }) }];
+    q.corr = 'Sur le radar : en $\\pm\\infty$ la courbe se rapproche de $y = ' + Mm.fmtN(ell) + '$ ; en $' + G.c + '^{+}$ elle ' + (G.k > 0 ? 'monte vers $+\\infty$' : 'plonge vers $-\\infty$') + ' le long du mur $x = ' + G.c + '$.';
+    return q;
+  }
+
+  /* ---------- STMG : lecture graphique ---------- */
+  function graphData(L, r, fam) {
+    var G = { fam: fam };
+    if (fam === 'hom') {
+      var ell = L === 2 ? r.pick([-1.5, 0.5, 2.5, -2, 1, 3]) : r.nz(-3, 3), c = r.nz(-3, 3), k = r.nz(-3, 3);
+      while (c === ell || c === -ell) c = r.nz(-3, 3);
+      G.ell = ell; G.c = c; G.k = k; G.f = function (x) { return ell + k / (x - c); };
+      G.xmin = -10; G.xmax = 10; G.ymin = -8; G.ymax = 8;
+      G.plot = { kind: 'graph', xmin: -10, xmax: 10, ymin: -8, ymax: 8, va: [c], ha: [ell] };
+    } else if (fam === 'exp') {
+      var ell2 = L === 2 ? r.pick([0.5, -1.5, 2, 1]) : r.int(-2, 3), b = r.pick([2, 3, -2, -3]);
+      G.ell = ell2; G.f = function (x) { return ell2 + b * Math.exp(-0.7 * x); }; G.b = b;
+      G.plot = { kind: 'graph', xmin: -4, xmax: 12, ymin: -8, ymax: 8, va: [], ha: [ell2] };
+      G.left = Mm.inf(b);
+    } else {
+      var a = r.pick([1, -1]) * r.pick([0.2, 0.3, 0.5]), deg3 = r.pick([true, false]);
+      G.f = deg3 ? function (x) { return a * (x * x * x - 4 * x); } : function (x) { return a * (x * x - 6) + 1; };
+      G.deg3 = deg3; G.a = a;
+      G.plot = { kind: 'graph', xmin: -6, xmax: 6, ymin: -8, ymax: 8, va: [], ha: [] };
+      G.right = Mm.inf(a); G.leftL = deg3 ? Mm.inf(-a) : Mm.inf(a);
+    }
+    G.plot.dotted = L === 0;
+    return G;
+  }
+  function stmgNumTraps(ell, G) {
+    var tr = {}; tr.pinf = tr.minf = 'La courbe se stabilise près d\'une droite horizontale : la limite est un nombre.';
+    tr.none = 'La courbe se rapproche bien d\'une droite : il y a une limite.';
+    if (ell !== 0) tr[key(R(0))] = 'La courbe ne se rapproche pas de l\'axe des abscisses, mais de la droite horizontale en pointillés.';
+    if (G && G.c !== undefined && G.c !== ell) tr[key(R(G.c))] = '$x = ' + G.c + '$ est le mur vertical ; en $\\pm\\infty$, regarde la hauteur à laquelle la courbe se stabilise ($y = \\dots$).';
+    return tr;
+  }
+  function ellR(ell) { return ell % 1 === 0 ? R(ell) : R(Math.round(ell * 2), 2); }
+  function g_gInf(L, r, fam) {
+    fam = fam || r.pick(['hom', 'exp', 'poly']);
+    var G = graphData(L, r, fam), q = { notion: 'Lecture graphique : limite en ±∞', rappel: RAP.graph, host: 'solene', tex: '', f: G.f, plot: G.plot, graph: true };
+    var s, ans, tr;
+    if (fam === 'hom') { s = r.sign(); ans = ellR(G.ell); tr = stmgNumTraps(G.ell, G); }
+    else if (fam === 'exp') { s = r.pick([1, 1, -1]); if (s > 0) { ans = ellR(G.ell); tr = stmgNumTraps(G.ell); } else { ans = G.left; tr = T(opp(G.left), 'Regarde vers la gauche : la courbe ' + (G.left.t === 'pinf' ? 'monte' : 'descend') + ' sans fin.', ellR(G.ell), 'La droite horizontale ne concerne que le côté droit ($+\\infty$).'); } }
+    else { s = r.sign(); ans = s > 0 ? G.right : G.leftL; tr = T(opp(ans), 'Suis la courbe vers la ' + (s > 0 ? 'droite' : 'gauche') + ' : elle ' + (ans.t === 'pinf' ? 'monte' : 'descend') + ' sans fin.', R(0), 'La courbe ne se stabilise pas : elle part vers l\'infini.'); }
+    q.steps = [step(limTex(pt(s)), ans, tr, { frac: true })];
+    q.corr = 'D\'après le graphique, quand $x \\to ' + pt(s) + '$, ' + (ans.t === 'real' ? 'la courbe se rapproche de la droite $y = ' + Mm.fmtN(Mm.qv(ans.v)) + '$ : la limite est $' + Mm.fmtN(Mm.qv(ans.v)) + '$ (asymptote horizontale).' : 'la courbe ' + (ans.t === 'pinf' ? 'monte' : 'descend') + ' sans fin : la limite est $' + rtex(ans) + '$.');
+    return q;
+  }
+  function g_gAt(L, r) {
+    var G = graphData(L, r, 'hom'), q = { notion: 'Lecture graphique : limite en une valeur interdite', rappel: RAP.graph, host: 'sinistra', tex: '', f: G.f, plot: G.plot, graph: true };
+    var aL = Mm.inf(-G.k), aR = Mm.inf(G.k);
+    if (L === 2) {
+      q.steps = [{ type: 'lr', labels: [limTex(side(G.c, -1)), limTex(side(G.c, 1))], ans: [aL, aR], traps: [T(aR, 'À gauche du mur (x un peu plus petit que ' + G.c + ') : regarde où part la courbe.', ellR(G.ell), 'Près du mur, la courbe part vers l\'infini.'), T(aL, 'À droite du mur : regarde où part la courbe.', ellR(G.ell), 'Près du mur, la courbe part vers l\'infini.')] }];
+    } else {
+      var sg = r.sign(), ans = sg < 0 ? aL : aR;
+      q.host = sg < 0 ? 'sinistra' : 'dextra';
+      q.steps = [step(limTex(side(G.c, sg)), ans, T(opp(ans), 'Tu as regardé de l\'autre côté du mur : ' + (sg < 0 ? 'à gauche' : 'à droite') + ' de $x = ' + G.c + '$.', ellR(G.ell), 'Près du mur, la courbe part vers l\'infini.', NONE, 'D\'un seul côté du mur, la courbe a une limite (infinie).'))];
+    }
+    q.corr = 'D\'après le graphique : à gauche de $x = ' + G.c + '$ la courbe ' + (aL.t === 'pinf' ? 'monte vers $+\\infty$' : 'descend vers $-\\infty$') + ', à droite elle ' + (aR.t === 'pinf' ? 'monte vers $+\\infty$' : 'descend vers $-\\infty$') + '. La droite $x = ' + G.c + '$ est asymptote verticale.';
+    return q;
+  }
+  function g_gAsym(L, r) {
+    var G = graphData(L, r, 'hom'), q = { notion: 'Lecture graphique : asymptotes', rappel: RAP.graph, host: 'dextra', tex: '', f: G.f, plot: G.plot, graph: true };
+    var ell = Mm.fmtN(G.ell), c = G.c, opts;
+    if (L === 2) {
+      opts = [ok('$x = ' + c + '$ et $y = ' + ell + '$'), no('$x = ' + ell + '$ et $y = ' + c + '$', 'Mur vertical : $x = \\dots$ ; orbite horizontale : $y = \\dots$.'), no('$y = ' + ell + '$ seulement', 'Il y a aussi un mur vertical.'), no('$x = ' + c + '$ seulement', 'Il y a aussi une orbite horizontale.')];
+      q.steps = [qcm('Quelles sont les asymptotes de la courbe ?', opts, r)];
+    } else {
+      var hz = r.pick([true, false]);
+      if (hz) { opts = [ok('$y = ' + ell + '$'), no('$x = ' + ell + '$', 'Une orbite est horizontale : son équation est $y = \\dots$.'), no('$y = ' + c + '$', 'Regarde la hauteur à laquelle la courbe se stabilise, pas la position du mur.')]; if (G.ell !== 0) opts.push(no('$y = 0$', 'La courbe ne se rapproche pas de l\'axe des abscisses.')); q.steps = [qcm('Équation de l\'asymptote horizontale (l\'orbite) ?', opts, r)]; }
+      else { opts = [ok('$x = ' + c + '$'), no('$y = ' + c + '$', 'Le mur est vertical : son équation est $x = \\dots$.'), no('$x = ' + ell + '$', 'Regarde où se dresse le mur sur l\'axe des abscisses.')]; if (c !== 0) opts.push(no('$x = 0$', 'Le mur n\'est pas l\'axe des ordonnées.')); q.steps = [qcm('Équation de l\'asymptote verticale (le mur) ?', opts, r)]; }
+    }
+    q.corr = 'Asymptote horizontale : $y = ' + ell + '$ (la courbe s\'en rapproche en $\\pm\\infty$). Asymptote verticale : $x = ' + c + '$ (la courbe part vers l\'infini le long de cette droite).';
+    return q;
+  }
+  function g_gSeq(L, r) {
+    var q = { notion: 'Lecture graphique : limite d\'une suite', rappel: RAP.suite, host: 'lucas', tex: '', graph: true, isSeq: true };
+    var kind = r.pick(['conv', 'conv', 'div']), ans;
+    if (kind === 'conv') { var ell = L === 2 ? r.pick([2.5, -1.5, 4]) : r.int(1, 6), b = r.pick([-5, -4, 4, 5]), qq = r.pick([0.7, 0.8, 0.6]); q.u = function (n) { return ell + b * Math.pow(qq, n); }; ans = ellR(ell); q.asym = { y: ell }; q.plot = { kind: 'gseq', n: 20, ymin: Math.min(ell + b, ell) - 2, ymax: Math.max(ell + b, ell) + 2, ha: [ell], dotted: L === 0 }; }
+    else { var k = r.pick([0.5, 1]), qq2 = r.pick([1.2, 1.3]); q.u = function (n) { return k * Math.pow(qq2, n); }; ans = PINF; q.plot = { kind: 'gseq', n: 16, ymin: 0, ymax: k * Math.pow(qq2, 16) * 1.05, ha: [] }; }
+    var tr = ans.t === 'real' ? stmgNumTraps(Mm.qv(ans.v)) : T(R(0), 'Les points montent de plus en plus vite : pas de stabilisation.', MINF, 'Les points montent.');
+    q.steps = [step(limN(), ans, tr, { frac: true })];
+    q.corr = 'D\'après le nuage de points, ' + (ans.t === 'real' ? 'les termes se rapprochent de $' + Mm.fmtN(Mm.qv(ans.v)) + '$ : la suite converge vers $' + Mm.fmtN(Mm.qv(ans.v)) + '$.' : 'les termes deviennent aussi grands que l\'on veut : la suite tend vers $+\\infty$.');
+    return q;
+  }
+
+  /* ---------- plans ---------- */
+  var SECTEURS = [
+    { id: 1, nom: 'Pas de tir', sous: 'Base de l\'Horizon, Terre', host: 'solene', pal: 'clair' },
+    { id: 2, nom: 'Couloir des nuages', sous: 'Stratosphère', host: 'marius', pal: 'bleu' },
+    { id: 3, nom: 'Orbite lunaire', sous: 'Autour de la Lune', host: 'solene', pal: 'bleu' },
+    { id: 4, nom: 'Ceinture des Murs', sous: 'Astéroïdes et murs de force', host: 'sinistra', pal: 'bleu' },
+    { id: 5, nom: 'Nébuleuse d\'Euler', sous: 'Exponentielle et logarithme', host: 'amara', pal: 'nuit' },
+    { id: 6, nom: 'Horizon de l\'Indéterminé', sous: 'Les confins', host: 'inde', pal: 'nuit' }
+  ];
+  function plan(cls, L, longue, suites) {
+    var P;
+    if (cls === 'stmg') {
+      P = longue ? [['gInfPoly', 'gInfPoly', 'gInfHom'], ['gInfHom', 'gInfExp', 'gAsym', 'defiGraph'], ['gInfHom', 'gAsym', 'gInfExp'], ['gAt', 'gAt', 'gAsym', 'defiGraph'], ['gInfExp', 'gInfHom', 'gAt'], ['gAt', 'gAsym', 'gInfExp']]
+        : [['gInfPoly', 'gInfHom', 'gAsym'], ['gAt', 'gAt', 'gAsym', 'defiGraph'], ['gInfExp', 'gAt', 'gInfHom']];
+      if (suites) { if (longue) { P[0].push('gSeq'); P[4].push('gSeq'); } else P[2].push('gSeq'); }
+    } else {
+      var s5 = L === 0 ? ['expref', 'cc', 'comp'] : L === 1 ? ['expref', 'cc', 'cos'] : ['cc', 'comp', 'cos'];
+      var s6 = L === 0 ? ['rat', 'side', 'cc'] : ['rat', 'lr', 'cc'];
+      P = longue ? [['ref', 'sum', 'prod'], ['poly', 'poly', 'polyM', 'defiPoly'], ['rat', 'rat', 'asymH'], [L === 0 ? 'side' : 'sign', 'side', L === 0 ? 'asymV' : 'lr', L === 0 ? 'lr' : 'two', 'defiWall'], s5, s6]
+        : [['ref', 'poly', 'rat'], ['side', L === 0 ? 'asymV' : 'lr', L === 0 ? 'lr' : 'two', 'defiWall'], [L === 0 ? 'cc' : 'cc', L === 2 ? 'cos' : 'comp', 'rat']];
+      if (longue && L === 0) P[3] = ['side', 'side', 'asymV', 'defiWall'];
+      if (suites) { if (longue) { P[0].push('suite'); P[4].push('suite'); } else P[2].push('suite'); }
+    }
+    var ids = longue ? [1, 2, 3, 4, 5, 6] : [1, 4, 6];
+    return ids.map(function (id, i) { return { sec: SECTEURS[id - 1], items: P[i] }; });
+  }
+  var MAP = {
+    ref: g_ref, sum: g_sum, prod: g_prod, poly: function (L, r) { return g_poly(L, r); }, polyM: function (L, r) { return g_poly(L, r, L === 0 ? 1 : -1); },
+    rat: function (L, r) { return g_rat(L, r); }, asymH: g_asymH, sign: g_sign, side: g_side, lr: g_lr, two: g_two, asymV: g_asymV,
+    expref: g_expref, cc: g_cc, comp: g_comp, cos: g_cos, suite: g_suite, defiPoly: defiPoly, defiWall: defiWall, defiGraph: defiGraph,
+    gInfPoly: function (L, r) { return g_gInf(L, r, 'poly'); }, gInfHom: function (L, r) { return g_gInf(L, r, 'hom'); }, gInfExp: function (L, r) { return g_gInf(L, r, 'exp'); },
+    gAt: g_gAt, gAsym: g_gAsym, gSeq: g_gSeq
+  };
+  function make(k, L, r, cls) {
+    var q = MAP[k](L, r, cls);
+    q.k = k;
+    var base = { ref: 40, sum: 50, prod: 55, poly: 60, polyM: 60, rat: 70, asymH: 45, sign: 35, side: 55, lr: 70, two: 50, asymV: 40, expref: 50, cc: 65, comp: 60, cos: 70, suite: 55 };
+    q.tmax = Math.round((base[k] || 50) * [1.4, 1.1, 0.85][L] * (q.steps.length > 1 ? 1.4 : 1));
+    if (q.defi) q.tmax = 60;
+    return q;
+  }
+  function notions(cls, suites) {
+    if (cls === 'stmg') return ['Lire une limite en $+\\infty$ et en $-\\infty$ sur un graphique', 'Lire une limite à gauche / à droite d\'une valeur interdite', 'Asymptotes horizontales $y = \\ell$ et verticales $x = a$'].concat(suites ? ['Lire la limite d\'une suite sur un nuage de points'] : []);
+    var L = ['Limites de référence et opérations (somme, produit, quotient)', 'Formes indéterminées $\\infty - \\infty$ et $\\frac{\\infty}{\\infty}$ : terme dominant', 'Limites à gauche et à droite d\'une valeur interdite ($0^+$ / $0^-$)', 'Asymptotes horizontales et verticales', 'Exponentielle, logarithme, croissances comparées', 'Fonctions composées simples', '$\\cos x$ (pas de limite) et théorème des gendarmes'];
+    if (suites) L.push(cls === 'mc' ? 'Limites de suites ($q^n$, quotients, suite arithmético-géométrique)' : 'Limites de suites ($q^n$, quotients)');
+    return L;
+  }
+  return { plan: plan, make: make, MAP: MAP, SECTEURS: SECTEURS, notions: notions, RAP: RAP };
+})();
+if (typeof module !== 'undefined') module.exports = GEN;
+
+/* ===== portraits.js : personnages « plan habité » (contour blanc, couleurs franches) ===== */
+var PORTRAIT = (function () {
+  'use strict';
+  var W = '#eaf4ff';
+  var CH = {
+    edenA: { nom: 'Eden', skin: '#c98463', suit: '#e8742a', hair: '#3a2618', hairStyle: 'short', patch: '#ffb36b' },
+    edenB: { nom: 'Eden', skin: '#e0ac69', suit: '#2a9d8f', hair: '#8a3b1f', hairStyle: 'pony', glasses: '#ffb36b', patch: '#ffb36b' },
+    solene: { nom: 'Solène Borne', skin: '#f0c4a0', suit: '#2f6fb0', hair: '#d6dbe3', hairStyle: 'bun', glasses: W, headset: '#ffb36b', collar: 'v' },
+    marius: { nom: 'Marius Dominant', skin: '#b97a56', suit: '#6b8e23', hair: '#f2f2f2', hairStyle: 'bald', mustache: '#f2f2f2', cap: '#c0392b', older: true },
+    achille: { nom: 'Achille Vélox', skin: '#8d5524', suit: '#c0392b', hair: '#1b1b1b', hairStyle: 'quiff', badge: 'ZS', collar: 'v' },
+    sinistra: { nom: 'Sinistra', skin: '#e0ac69', suit: '#6c4ab6', hair: '#2b1a10', hairStyle: 'curlL', streak: '#c9a0ff' },
+    dextra: { nom: 'Dextra', skin: '#e0ac69', suit: '#2e8b57', hair: '#2b1a10', hairStyle: 'curlR', streak: '#8fe3b0' },
+    amara: { nom: 'Dr Amara Euler', skin: '#6b3e26', suit: '#f4f4f4', hair: '#1a120c', hairStyle: 'locs', goggles: '#4fd1e8', coat: true },
+    lucas: { nom: 'Pr Lucas Néper', skin: '#f1c27d', suit: '#d4a017', hair: '#6b4423', hairStyle: 'side', beard: '#6b4423', glasses: W, round: true },
+    amiral: { nom: 'Amiral Asymptote', skin: '#f0c4a0', suit: '#1f2f5c', hair: '#f3d36b', hairStyle: 'side', monocle: true, bicorne: true, older: true },
+    tendo: { nom: 'Tendo', robot: true },
+    inde: { nom: 'Indé', nebula: true }
+  };
+  function eyes(e, cx1, cx2, y, col, glasses) {
+    var s = '';
+    if (e === 'joie') s += '<path d="M' + (cx1 - 6) + ' ' + (y + 2) + ' q6 -8 12 0 M' + (cx2 - 6) + ' ' + (y + 2) + ' q6 -8 12 0" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+    else if (e === 'surprise') s += '<circle cx="' + cx1 + '" cy="' + y + '" r="4.5" fill="' + col + '"/><circle cx="' + cx2 + '" cy="' + y + '" r="4.5" fill="' + col + '"/><circle cx="' + (cx1 + 1.5) + '" cy="' + (y - 1.5) + '" r="1.4" fill="#123f6e"/><circle cx="' + (cx2 + 1.5) + '" cy="' + (y - 1.5) + '" r="1.4" fill="#123f6e"/>';
+    else if (e === 'triste') s += '<path d="M' + (cx1 - 5) + ' ' + y + ' q5 4 10 0 M' + (cx2 - 5) + ' ' + y + ' q5 4 10 0" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+    else s += '<ellipse cx="' + cx1 + '" cy="' + y + '" rx="3" ry="3.6" fill="' + col + '"/><ellipse cx="' + cx2 + '" cy="' + y + '" rx="3" ry="3.6" fill="' + col + '"/>';
+    var b = '';
+    if (e === 'colere') b = '<path d="M' + (cx1 - 8) + ' ' + (y - 11) + ' l13 5 M' + (cx2 + 8) + ' ' + (y - 11) + ' l-13 5" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
+    else if (e === 'triste') b = '<path d="M' + (cx1 - 7) + ' ' + (y - 6) + ' l12 -5 M' + (cx2 + 7) + ' ' + (y - 6) + ' l-12 -5" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+    else if (e === 'surprise') b = '<path d="M' + (cx1 - 7) + ' ' + (y - 13) + ' q7 -5 14 0 M' + (cx2 - 7) + ' ' + (y - 13) + ' q7 -5 14 0" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round"/>';
+    else b = '<path d="M' + (cx1 - 7) + ' ' + (y - 10) + ' q7 -3 13 0 M' + (cx2 - 6) + ' ' + (y - 10) + ' q6 -3 13 0" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round"/>';
+    if (glasses) b += '<circle cx="' + cx1 + '" cy="' + y + '" r="9" fill="none" stroke="' + glasses + '" stroke-width="2"/><circle cx="' + cx2 + '" cy="' + y + '" r="9" fill="none" stroke="' + glasses + '" stroke-width="2"/><path d="M' + (cx1 + 9) + ' ' + y + 'H' + (cx2 - 9) + '" stroke="' + glasses + '" stroke-width="2"/>';
+    return s + b;
+  }
+  function mouth(e, cx, y, col) {
+    if (e === 'joie') return '<path d="M' + (cx - 12) + ' ' + y + ' Q' + cx + ' ' + (y + 16) + ' ' + (cx + 12) + ' ' + y + 'Z" fill="#7a2230" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round"/>';
+    if (e === 'sourire') return '<path d="M' + (cx - 11) + ' ' + y + ' Q' + cx + ' ' + (y + 10) + ' ' + (cx + 11) + ' ' + y + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+    if (e === 'colere') return '<rect x="' + (cx - 10) + '" y="' + (y - 2) + '" width="20" height="8" rx="2" fill="#fff" stroke="' + col + '" stroke-width="2"/><path d="M' + (cx - 3) + ' ' + (y - 2) + 'v8M' + (cx + 4) + ' ' + (y - 2) + 'v8" stroke="' + col + '" stroke-width="1.2"/>';
+    if (e === 'triste') return '<path d="M' + (cx - 10) + ' ' + (y + 6) + ' Q' + cx + ' ' + (y - 3) + ' ' + (cx + 10) + ' ' + (y + 6) + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+    if (e === 'surprise') return '<ellipse cx="' + cx + '" cy="' + (y + 3) + '" rx="6" ry="7.5" fill="#7a2230" stroke="' + col + '" stroke-width="2.2"/>';
+    return '<path d="M' + (cx - 9) + ' ' + (y + 2) + ' Q' + cx + ' ' + (y + 5) + ' ' + (cx + 9) + ' ' + (y + 2) + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+  }
+  function extras(e) {
+    if (e === 'joie') return '<g stroke="#ffb36b" stroke-width="2.4" stroke-linecap="round"><path d="M154 40 l7 -10 M165 54 l11 -4 M149 28 l2 -12"/></g><path d="M36 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd166"/>';
+    if (e === 'colere') return '<path d="M140 50 l6 6 m0 -6 l-6 6 M146 50 l6 -6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" fill="none"/>';
+    if (e === 'triste') return '<path d="M124 92 q-4 8 0 12 q4 -4 0 -12z" fill="#7fd6ff" stroke="#eaf4ff" stroke-width="1"/><g stroke="#9cc6f0" stroke-width="2"><path d="M44 24v14M54 20v12M64 26v10"/></g>';
+    if (e === 'surprise') return '<g stroke="#ffd166" stroke-width="2.6" stroke-linecap="round"><path d="M100 10v10M78 16l5 8M122 16l-5 8"/></g>';
+    return '';
+  }
+  function human(c, e) {
+    var o = '';
+    // fond, buste
+    o += '<path d="M38 192 Q42 140 100 132 Q158 140 162 192Z" fill="' + c.suit + '" stroke="' + W + '" stroke-width="2.5"/>';
+    if (c.coat) o += '<path d="M80 140 L100 176 L120 140" fill="#2f6fb0" stroke="' + W + '" stroke-width="2"/><path d="M58 150 L74 190 M142 150 L126 190" stroke="' + W + '" stroke-width="2"/>';
+    else if (c.collar === 'v') o += '<path d="M82 138 L100 164 L118 138" fill="none" stroke="' + W + '" stroke-width="2.5"/>';
+    else o += '<path d="M58 150 Q100 172 142 150" fill="none" stroke="' + W + '" stroke-width="2.5"/>';
+    if (c.patch) o += '<rect x="122" y="158" width="20" height="13" rx="2" fill="' + c.patch + '" stroke="' + W + '" stroke-width="1.5"/>';
+    if (c.badge) o += '<circle cx="132" cy="162" r="10" fill="#f3d36b" stroke="' + W + '" stroke-width="1.5"/><text x="132" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="#1b1b1b" font-family="Arial">' + c.badge + '</text>';
+    if (c.bicorne) o += '<path d="M60 150 L80 146 M120 146 L140 150" stroke="#f3d36b" stroke-width="4"/>';
+    // cheveux arrière
+    if (c.hairStyle === 'pony') o += '<path d="M128 66 Q150 80 140 130 Q132 112 124 96Z" fill="' + c.hair + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (c.hairStyle === 'locs') o += '<path d="M64 64 Q52 110 64 136 M72 70 Q64 112 74 140 M136 64 Q148 110 136 136 M128 70 Q136 112 126 140" fill="none" stroke="' + c.hair + '" stroke-width="9" stroke-linecap="round"/>';
+    if (c.hairStyle === 'bun') o += '<circle cx="100" cy="30" r="16" fill="' + c.hair + '" stroke="' + W + '" stroke-width="2.2"/>';
+    // cou, tête
+    o += '<path d="M88 114 V138 H112 V114" fill="' + c.skin + '" stroke="' + W + '" stroke-width="2.2"/>';
+    o += '<path d="M66 76 Q66 40 100 38 Q134 40 134 76 Q134 114 100 122 Q66 114 66 76Z" fill="' + c.skin + '" stroke="' + W + '" stroke-width="2.5"/>';
+    o += '<path d="M64 80 q-8 0 -6 10 q2 8 9 6 M136 80 q8 0 6 10 q-2 8 -9 6" fill="' + c.skin + '" stroke="' + W + '" stroke-width="2"/>';
+    if (c.older) o += '<path d="M74 98 q4 4 8 4 M126 98 q-4 4 -8 4" fill="none" stroke="' + W + '" stroke-opacity=".6" stroke-width="1.5"/>';
+    // cheveux avant
+    var h = c.hair, hs = c.hairStyle;
+    if (hs === 'short') o += '<path d="M62 72 Q64 30 104 30 Q140 34 138 74 Q126 52 100 50 Q80 56 62 72Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (hs === 'pony') o += '<path d="M62 76 Q62 32 102 32 Q138 34 138 76 Q120 46 96 52 Q76 58 62 76Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (hs === 'bun') o += '<path d="M64 80 Q62 38 100 36 Q138 38 136 80 Q128 54 100 52 Q72 54 64 80Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (hs === 'bald') o += '<path d="M64 84 Q62 66 70 60 L72 80Z M136 84 Q138 66 130 60 L128 80Z" fill="' + h + '" stroke="' + W + '" stroke-width="2"/>';
+    if (hs === 'quiff') o += '<path d="M64 74 Q60 34 96 26 Q118 16 140 34 Q128 34 132 46 Q136 60 136 74 Q124 50 100 52 Q78 54 64 74Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (hs === 'curlL' || hs === 'curlR') {
+      var m = hs === 'curlL' ? 1 : -1, cx = 100;
+      o += '<g transform="translate(' + cx + ' 0) scale(' + m + ' 1) translate(' + (-cx) + ' 0)"><path d="M60 84 Q50 40 92 30 Q130 24 142 60 Q146 78 138 90 Q132 60 112 52 Q98 64 74 60 Q66 70 60 84Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/><path d="M96 34 Q110 44 112 56" fill="none" stroke="' + c.streak + '" stroke-width="5" stroke-linecap="round"/></g>';
+    }
+    if (hs === 'locs') o += '<path d="M64 74 Q62 34 100 32 Q138 34 136 74 Q124 46 100 48 Q76 46 64 74Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (hs === 'side') o += '<path d="M64 74 Q62 34 100 32 Q138 34 136 74 Q132 52 120 46 Q96 50 70 58Z" fill="' + h + '" stroke="' + W + '" stroke-width="2.2"/>';
+    if (c.goggles) o += '<rect x="70" y="40" width="60" height="14" rx="7" fill="' + c.goggles + '" stroke="' + W + '" stroke-width="2"/><circle cx="86" cy="47" r="5" fill="#123f6e"/><circle cx="114" cy="47" r="5" fill="#123f6e"/>';
+    if (c.cap) o += '<path d="M64 62 Q64 34 100 34 Q136 34 136 62Z" fill="' + c.cap + '" stroke="' + W + '" stroke-width="2.2"/><path d="M56 62 H112" stroke="' + W + '" stroke-width="3"/><circle cx="100" cy="47" r="5" fill="#ffb36b"/>';
+    if (c.bicorne) o += '<path d="M44 44 Q100 -4 156 44 Q100 30 44 44Z" fill="#1b1b2e" stroke="' + W + '" stroke-width="2.2"/><circle cx="100" cy="30" r="6" fill="#f3d36b"/>';
+    // visage
+    o += eyes(e, 86, 114, 80, '#123f6e', c.glasses);
+    o += '<path d="M100 84 v10 h-4" fill="none" stroke="#123f6e" stroke-opacity=".5" stroke-width="1.8"/>';
+    if (c.mustache) o += '<path d="M84 104 Q92 96 100 102 Q108 96 116 104 Q108 108 100 105 Q92 108 84 104Z" fill="' + c.mustache + '" stroke="' + W + '" stroke-width="1.2"/>';
+    if (c.beard) o += '<path d="M70 96 Q72 124 100 126 Q128 124 130 96 Q124 116 100 116 Q76 116 70 96Z" fill="' + c.beard + '" stroke="' + W + '" stroke-width="1.6"/>';
+    o += mouth(e, 100, c.beard ? 104 : 102, '#123f6e');
+    if (c.monocle) o += '<circle cx="114" cy="80" r="9" fill="none" stroke="#f3d36b" stroke-width="2.4"/><path d="M123 82 q6 20 -2 40" fill="none" stroke="#f3d36b" stroke-width="1.2"/>';
+    if (c.headset) o += '<path d="M64 82 Q54 82 56 98 Q68 114 86 108" fill="none" stroke="' + c.headset + '" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="108" r="3.5" fill="' + c.headset + '"/>';
+    return o;
+  }
+  function robot(e) {
+    var o = '<path d="M100 8 V30" stroke="' + W + '" stroke-width="2.5"/><circle cx="100" cy="8" r="6" fill="#ff9a3c" stroke="' + W + '" stroke-width="2"/>';
+    o += '<path d="M40 110 L20 130 M160 110 L180 130" stroke="' + W + '" stroke-width="3"/><path d="M14 126 l12 8 M186 126 l-12 8" stroke="#ff9a3c" stroke-width="4" stroke-linecap="round"/>';
+    o += '<circle cx="100" cy="100" r="68" fill="#dfe7f3" stroke="' + W + '" stroke-width="2.5"/><path d="M40 120 Q100 150 160 120" fill="none" stroke="#9cc6f0" stroke-width="2"/>';
+    o += '<rect x="56" y="62" width="88" height="56" rx="14" fill="#0b2f55" stroke="' + W + '" stroke-width="2.5"/>';
+    var c = '#4fd1e8', s = '';
+    if (e === 'joie') s = '<path d="M70 92 q8 -12 16 0 M114 92 q8 -12 16 0" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round"/><path d="M84 104 q16 10 32 0" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
+    else if (e === 'colere') s = '<path d="M70 82 l16 6 M130 82 l-16 6" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/><rect x="74" y="90" width="12" height="8" fill="#ff6b6b"/><rect x="114" y="90" width="12" height="8" fill="#ff6b6b"/><path d="M86 108 h28" stroke="#ff6b6b" stroke-width="3"/>';
+    else if (e === 'triste') s = '<path d="M72 92 q6 6 12 0 M116 92 q6 6 12 0" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round"/><path d="M86 110 q14 -8 28 0" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
+    else if (e === 'surprise') s = '<circle cx="80" cy="88" r="8" fill="none" stroke="' + c + '" stroke-width="3.5"/><circle cx="120" cy="88" r="8" fill="none" stroke="' + c + '" stroke-width="3.5"/><circle cx="100" cy="108" r="5" fill="none" stroke="' + c + '" stroke-width="3"/>';
+    else s = '<rect x="72" y="82" width="14" height="14" rx="3" fill="' + c + '"/><rect x="114" y="82" width="14" height="14" rx="3" fill="' + c + '"/>' + (e === 'sourire' ? '<path d="M88 106 q12 6 24 0" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>' : '<path d="M88 108 h24" stroke="' + c + '" stroke-width="3"/>');
+    return o + s + '<text x="100" y="152" font-size="13" font-family="monospace" text-anchor="middle" fill="#123f6e" font-weight="700">→ ℓ</text>';
+  }
+  function nebula(e) {
+    var o = '<defs><radialGradient id="nebG" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ff8ad8"/><stop offset=".6" stop-color="#8a5cff"/><stop offset="1" stop-color="#3a2a8a" stop-opacity="0"/></radialGradient></defs>';
+    o += '<path d="M30 110 Q20 50 80 40 Q110 10 150 44 Q190 70 168 120 Q180 170 120 168 Q70 186 44 150 Q14 140 30 110Z" fill="url(#nebG)" stroke="' + W + '" stroke-width="2" stroke-dasharray="6 5"/>';
+    var c = '#fff';
+    var eye = function (x) { return e === 'joie' ? '<path d="M' + (x - 10) + ' 96 q10 -14 20 0" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round"/>' : '<path d="M' + x + ' 96 m-10 0 a10 10 0 1 1 10 10 a6 6 0 1 1 -6 -6" fill="none" stroke="' + c + '" stroke-width="3"/>'; };
+    o += eye(78) + eye(122);
+    o += e === 'triste' ? '<path d="M84 134 q16 -10 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' : e === 'colere' ? '<path d="M84 128 l8 6 8 -6 8 6 8 -6" fill="none" stroke="#fff" stroke-width="3"/>' : '<path d="M80 126 q20 18 40 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+    o += '<text x="40" y="44" font-size="16" fill="#ffd166" font-family="monospace" font-weight="700">0/0</text><text x="144" y="176" font-size="15" fill="#ffd166" font-family="monospace" font-weight="700">∞−∞</text>';
+    return o;
+  }
+  var EMOS = ['neutre', 'sourire', 'joie', 'colere', 'triste', 'surprise'];
+  function svg(id, emo, look) {
+    if (id === 'eden') id = look === 'B' ? 'edenB' : 'edenA';
+    var c = CH[id] || CH.solene; emo = EMOS.indexOf(emo) >= 0 ? emo : 'neutre';
+    var inner = c.robot ? robot(emo) : c.nebula ? nebula(emo) : human(c, emo);
+    return '<svg viewBox="0 0 200 192" class="pt-svg emo-' + emo + '" role="img" aria-label="' + c.nom + ' (' + emo + ')"><rect width="200" height="192" fill="#123f6e"/><path d="M0 24H200M0 72H200M0 120H200M0 168H200M24 0V192M72 0V192M120 0V192M168 0V192" stroke="#ffffff" stroke-opacity=".07"/><g class="pt-bob">' + inner + '</g>' + extras(emo) + '</svg>';
+  }
+  function nom(id, look) { if (id === 'eden') return 'Eden'; return (CH[id] || {}).nom || ''; }
+  return { svg: svg, nom: nom, EMOS: EMOS, CH: CH };
+})();
+
+/* ===== scene.js : scène canvas « plan d'ingénieur » ===== */
+var SCENE = (function () {
+  'use strict';
+  var W = 960, H = 600;
+  var PALS = {
+    clair: { bg: '#f1ede1', bg2: '#f8f5ec', ink: '#1d3b66', ink2: '#4f6a96', grid: 'rgba(29,79,145,0.09)', grid2: 'rgba(29,79,145,0.2)', or1: '#b84c0e', or2: '#e06a1f', good: '#1f7a45', bad: '#b8352a', panel: '#ffffff', glow: 0 },
+    bleu: { bg: '#0f3a66', bg2: '#123f6e', ink: '#eaf4ff', ink2: '#9cc6f0', grid: 'rgba(255,255,255,0.07)', grid2: 'rgba(255,255,255,0.16)', or1: '#ffb36b', or2: '#ff9a3c', good: '#7dffb0', bad: '#ff7b6b', panel: '#0b2f55', glow: 0 },
+    nuit: { bg: '#060b1c', bg2: '#0a1430', ink: '#a6f2ff', ink2: '#6f9cc4', grid: 'rgba(159,240,255,0.06)', grid2: 'rgba(159,240,255,0.14)', or1: '#ffb347', or2: '#ff8a2a', good: '#7dffb0', bad: '#ff7b6b', panel: '#04081a', glow: 1 }
+  };
+  var cv, ctx, pal = PALS.clair, sec = 1, q = null, map = null, st = { phase: 'idle' }, raf = 0, last = 0, T = 0;
+  var reduced = false, fuel = [], parts = [], onFuel = null, stamp = null, cine = null, paint = '#ff9a3c';
+  var PA = { x: 74, y: 34, w: 846, h: 470 };
+  function init(canvas) {
+    cv = canvas; ctx = cv.getContext('2d');
+    resize(); window.addEventListener('resize', resize);
+    cv.addEventListener('pointerdown', onClick);
+    raf = requestAnimationFrame(loop);
+  }
+  function resize() {
+    var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.max(320, r.width || 960);
+    cv.width = Math.round(w * d); cv.height = Math.round(w * H / W * d);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  }
+  function setReduced(b) { reduced = !!b; }
+  function setPaint(c) { paint = c || '#ff9a3c'; }
+  function setSector(s) { sec = s.id; pal = PALS[s.pal] || PALS.bleu; }
+  function setPal(name) { pal = PALS[name]; }
+  /* ----- correspondances ----- */
+  function yMapper(Y1) {
+    var cy = PA.y + PA.h / 2, hh = PA.h / 2 - 8, LIM = 1e7;
+    var g = function (v) { var a = Math.abs(v); return 0.62 * (1 - Math.exp(-a / Y1)) + 0.38 * Math.min(1, Math.log(1 + a) / Math.log(1 + LIM)); };
+    return { Y: function (v) { if (!isFinite(v)) v = v > 0 ? LIM : -LIM; return cy - Math.sign(v) * g(v) * hh; }, Y1: Y1, cy: cy, hh: hh };
+  }
+  function build(qq) {
+    var p = qq.plot, m = { kind: p.kind, pts: [], ticksX: [], ticksY: [] };
+    var ell = qq.asym ? qq.asym.y : null;
+    var Y1 = Math.max(4, ell !== null ? Math.ceil(Math.abs(ell) * 1.6) + 1 : 4);
+    if (p.kind === 'graph' || p.kind === 'gseq') {
+      var xmin = p.kind === 'gseq' ? -1 : p.xmin, xmax = p.kind === 'gseq' ? p.n + 1 : p.xmax, ymin = p.ymin, ymax = p.ymax;
+      m.X = function (x) { return PA.x + (x - xmin) / (xmax - xmin) * PA.w; };
+      m.Y = function (y) { if (!isFinite(y)) y = y > 0 ? 1e6 : -1e6; return PA.y + PA.h - (y - ymin) / (ymax - ymin) * PA.h; };
+      m.lin = { xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax };
+      if (p.kind === 'graph') {
+        var segs = [], cur = [];
+        var va = p.va || [];
+        for (var i = 0; i <= 900; i++) {
+          var x = xmin + (xmax - xmin) * i / 900, brk = false;
+          va.forEach(function (a) { if (Math.abs(x - a) < (xmax - xmin) / 1800) brk = true; });
+          var y = qq.f(x);
+          if (brk || !isFinite(y)) { if (cur.length) segs.push(cur); cur = []; continue; }
+          if (cur.length && va.some(function (a) { return (cur[cur.length - 1].x - a) * (x - a) < 0; })) { segs.push(cur); cur = []; }
+          cur.push({ x: x, y: y, X: m.X(x), Y: Math.max(PA.y - 40, Math.min(PA.y + PA.h + 40, m.Y(y))) });
+        }
+        if (cur.length) segs.push(cur);
+        m.segs = segs;
+      } else {
+        m.dots = []; for (var n = 0; n <= p.n; n++) { var u = qq.u(n); m.dots.push({ x: n, y: u, X: m.X(n), Y: m.Y(u) }); }
+      }
+      m.va = p.va || []; m.ha = p.ha || []; m.dotted = !!p.dotted;
+      return m;
+    }
+    var Ym = yMapper(Y1); m.Y = Ym.Y; m.Ym = Ym;
+    if (p.kind === 'inf') {
+      var s = p.s, t0 = Math.max(p.x0 || 0, 0.001), LOGM = Math.log(1 + 1e6);
+      m.X = function (t) { return PA.x + 24 + (PA.w - 40) * Math.log(1 + Math.abs(t)) / LOGM; };
+      m.s = s;
+      var t = t0;
+      for (var k = 0; k <= 360; k++) {
+        t = k === 0 ? t0 : t0 + (Math.pow(10, 6 * k / 360) - 1) * (1e6 - t0) / (1e6 - 1);
+        var v = qq.f(s * t);
+        if (!isFinite(v) && Math.abs(v) !== Infinity) continue;
+        m.pts.push({ x: s * t, y: v, X: m.X(t), Y: m.Y(v) });
+      }
+      [1, 10, 100, 1000, 1e4, 1e6].forEach(function (tt) { if (tt >= t0 * 0.99) m.ticksX.push({ X: m.X(tt), lab: (s < 0 ? '−' : '') + fmtBig(tt) }); });
+    } else if (p.kind === 'at') {
+      var a = p.a, lo = p.domR ? a - 0.6 : a - 3, hi = a + (p.domR ? 4 : 3);
+      m.X = function (x) { return PA.x + (x - lo) / (hi - lo) * PA.w; };
+      m.a = a; m.side = p.side; m.domR = p.domR; m.lo = lo; m.hi = hi;
+      var branch = function (sg) {
+        var arr = [], far = sg < 0 ? a - lo : hi - a;
+        for (var j = 0; j <= 260; j++) {
+          var d = far * Math.pow(10, -7 * j / 260);
+          var xx = a + sg * d, vv = qq.f(xx);
+          if (!isFinite(vv) && Math.abs(vv) !== Infinity) continue;
+          arr.push({ x: xx, y: vv, X: m.X(xx), Y: m.Y(vv) });
+        }
+        return arr;
+      };
+      m.left = p.domR ? [] : branch(-1); m.right = branch(1);
+      m.pts = (p.side < 0) ? m.left : m.right;
+      for (var xi = Math.ceil(lo); xi <= Math.floor(hi); xi++) m.ticksX.push({ X: m.X(xi), lab: String(xi).replace('-', '−') });
+    } else if (p.kind === 'osc') {
+      var XM = 60;
+      m.X = function (x) { return PA.x + 24 + (PA.w - 40) * x / XM; };
+      for (var k2 = 0; k2 <= 600; k2++) { var x2 = 0.3 + XM * k2 / 600, v2 = qq.f(x2); m.pts.push({ x: x2, y: v2, X: m.X(x2), Y: m.Y(v2) }); }
+      [10, 20, 30, 40, 50].forEach(function (tt) { m.ticksX.push({ X: m.X(tt), lab: String(tt) }); });
+      if (p.damp) { m.esc = []; for (var k3 = 1; k3 <= 300; k3++) { var x3 = 0.6 + XM * k3 / 300; m.esc.push(x3); } }
+    } else if (p.kind === 'seq') {
+      var N = 40;
+      m.X = function (n) { return PA.x + 24 + (PA.w - 50) * n / N; };
+      for (var n2 = 0; n2 <= N; n2++) { var u2 = qq.u(n2); m.pts.push({ x: n2, y: u2, X: m.X(n2), Y: m.Y(u2) }); }
+      [0, 10, 20, 30, 40].forEach(function (tt) { m.ticksX.push({ X: m.X(tt), lab: String(tt) }); });
+    }
+    var yt = [];
+    var step = Y1 <= 5 ? 1 : Y1 <= 10 ? 2 : 5;
+    for (var yv = -Y1; yv <= Y1; yv += step) yt.push(yv);
+    [10, 1000, 1e6].forEach(function (b) { if (b > Y1 * 1.5) { yt.push(b); yt.push(-b); } });
+    var lastP = null, lastN = null;
+    m.ticksY = [];
+    yt.sort(function (a, b) { return a - b; }).forEach(function (v) { var Yv = m.Y(v); if (v > 0) { if (lastP !== null && Math.abs(Yv - lastP) < 16) return; lastP = Yv; } else if (v < 0) { if (lastN !== null && Math.abs(Yv - lastN) < 16) return; lastN = Yv; } m.ticksY.push({ Y: Yv, lab: fmtBig(v) }); });
+    m.ell = ell;
+    return m;
+  }
+  function fmtBig(v) {
+    var a = Math.abs(v), s = v < 0 ? '−' : '';
+    if (a >= 1e6) return s + '10⁶'; if (a >= 1e4) return s + '10⁴';
+    if (a >= 1000) return s + '1 000';
+    return s + String(Math.round(a * 100) / 100).replace('.', ',');
+  }
+  function fmtTel(v) {
+    if (!isFinite(v)) return v > 0 ? 'très grand' : 'très négatif';
+    var a = Math.abs(v);
+    if (a >= 1e6) { var e = Math.floor(Math.log10(a)); return (v < 0 ? '−' : '') + (a / Math.pow(10, e)).toFixed(1).replace('.', ',') + ' × 10^' + e; }
+    if (a >= 100) return (v < 0 ? '−' : '') + Math.round(a).toLocaleString('fr-FR');
+    if (a > 0 && a < 1e-3) return (v < 0 ? '−' : '') + a.toExponential(1).replace('.', ',').replace('e', ' × 10^');
+    return (Math.round(v * 1000) / 1000).toString().replace('.', ',').replace('-', '−');
+  }
+  /* ----- API de jeu ----- */
+  function setQ(qq) {
+    q = qq; map = build(qq); stamp = null; parts = []; fuel = [];
+    st = { phase: q.graph ? 'radar' : 'wait', p: 0, ghost: null };
+    var p0 = startPt();
+    st.rx = p0.X; st.ry = p0.Y; st.ang = -Math.PI / 2;
+  }
+  function startPt() {
+    if (!map) return { X: PA.x + 40, Y: PA.y + PA.h - 40 };
+    if (map.kind === 'graph') return { X: PA.x + PA.w / 2, Y: PA.y + PA.h + 30 };
+    if (map.kind === 'gseq') return map.dots[0];
+    var a = map.pts[0] || { X: PA.x + 40, Y: PA.y + PA.h / 2 };
+    return a;
+  }
+  function pathFor() {
+    if (map.kind === 'graph') {
+      var dir = st.dir || 1, segs = map.segs.slice();
+      var target = st.target, best = null;
+      if (target && target.a !== undefined) {
+        segs.forEach(function (sg) { var near = sg.filter(function (pp) { return target.side < 0 ? pp.x < target.a : pp.x > target.a; }); if (near.length > (best ? best.length : 0)) best = near; });
+        if (!best) best = segs[0];
+        return target.side < 0 ? best : best.slice().reverse();
+      }
+      var all = []; segs.forEach(function (sg) { if (dir > 0) { if (sg[sg.length - 1].x > map.lin.xmax - 1) all = sg; } else { if (sg[0].x < map.lin.xmin + 1) all = sg.slice().reverse(); } });
+      if (!all.length) all = dir > 0 ? segs[segs.length - 1] : segs[0].slice().reverse();
+      return all;
+    }
+    if (map.kind === 'gseq') return map.dots;
+    return map.pts;
+  }
+  function arcPath(pts) {
+    var out = [], L = 0;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], Y = Math.max(PA.y - 60, Math.min(PA.y + PA.h + 60, p.Y));
+      if (i) L += Math.hypot(p.X - pts[i - 1].X, Y - Math.max(PA.y - 60, Math.min(PA.y + PA.h + 60, pts[i - 1].Y)));
+      out.push({ X: p.X, Y: Y, x: p.x, y: p.y, L: L });
+    }
+    out.total = L || 1; return out;
+  }
+  function at(path, u) {
+    var Lt = u * path.total, i = 1;
+    while (i < path.length - 1 && path[i].L < Lt) i++;
+    var a = path[i - 1], b = path[i] || a, f = (b.L - a.L) ? (Lt - a.L) / (b.L - a.L) : 0;
+    return { X: a.X + (b.X - a.X) * f, Y: a.Y + (b.Y - a.Y) * f, x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, ang: Math.atan2(b.Y - a.Y, b.X - a.X) };
+  }
+  function fly(opts) {
+    opts = opts || {};
+    return new Promise(function (res) {
+      if (q.graph) { st.dir = opts.dir || 1; st.target = opts.target || null; }
+      var pts = pathFor();
+      var sides = (map.kind === 'at' && map.side === 0 && !opts.crash) ? [map.left, map.right] : [pts];
+      if (map.kind === 'at' && map.side === 0 && opts.crash) sides = [map.right];
+      st.paths = sides.map(arcPath); st.pi = 0;
+      st.phase = opts.crash ? 'crash' : 'fly'; st.p = 0; st.dur = reduced ? 1.6 : (map.kind === 'seq' || map.kind === 'gseq' ? 3.4 : 3.8);
+      st.done = res; st.crashAt = 0.58; st.ghost = opts.ghost || null; st.trail = [];
+      st.outcome = opts.outcome || null; stamp = null;
+      if (opts.crash) st.ghostPath = ghostPath(opts.ghost);
+    });
+  }
+  function ghostPath(g) {
+    if (!g) return null;
+    var s0 = startPt(), x1 = PA.x + PA.w - 10, pts = [];
+    var yT;
+    if (g.t === 'pinf') yT = PA.y - 30; else if (g.t === 'minf') yT = PA.y + PA.h + 30; else if (g.t === 'real' && map.Y) yT = map.Y(g.v.n / g.v.d); else yT = s0.Y;
+    if (map.kind === 'at') { x1 = map.X(map.a) - (map.side < 0 || map.side === 0 ? 6 : -6); if (map.side > 0) x1 = map.X(map.a) + 6; }
+    for (var i = 0; i <= 60; i++) {
+      var u = i / 60, X = s0.X + (x1 - s0.X) * u, Y;
+      if (g.t === 'none') Y = s0.Y + Math.sin(u * 18) * 40 * (1 - u * 0.3);
+      else if (g.t === 'real') Y = yT + (s0.Y - yT) * Math.exp(-5 * u);
+      else Y = s0.Y + (yT - s0.Y) * Math.pow(u, 2.2);
+      pts.push({ X: X, Y: Y });
+    }
+    return pts;
+  }
+  function abort() { stamp = { txt: 'LANCEMENT ANNULÉ', col: pal.bad, t: T, sub: 'compte à rebours interrompu' }; shake(4); }
+  function shake(a) { st.shake = { a: a, t: T }; }
+  function outcomeStamp(o) { stamp = { txt: o.txt, col: o.col || pal.good, sub: o.sub || '', t: T }; }
+  function spawnFuel(n, cb) {
+    return new Promise(function (res) {
+      var path = st.paths ? st.paths[st.paths.length - 1] : null;
+      fuel = [];
+      for (var i = 0; i < n; i++) {
+        var pp = path ? at(path, 0.25 + 0.6 * (i + 0.5) / n) : { X: PA.x + 100 + i * 60, Y: PA.y + 100 };
+        var X = Math.max(PA.x + 20, Math.min(PA.x + PA.w - 20, pp.X)), Y = Math.max(PA.y + 26, Math.min(PA.y + PA.h - 26, pp.Y + (i % 2 ? -34 : 34)));
+        fuel.push({ X: X, Y: Y, t: T + i * 0.08, got: false });
+      }
+      onFuel = cb;
+      var t0 = T;
+      var chk = setInterval(function () {
+        if (fuel.every(function (f) { return f.got; }) || T - t0 > 2.4) {
+          clearInterval(chk);
+          fuel.forEach(function (f) { if (!f.got) { f.got = true; f.gt = T; if (onFuel) onFuel(f); } });
+          setTimeout(function () { fuel = []; res(); }, 450);
+        }
+      }, 60);
+    });
+  }
+  function onClick(e) {
+    if (!fuel.length) return;
+    var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+    fuel.forEach(function (f) { if (!f.got && Math.hypot(f.X - x, f.Y - y) < 30) { f.got = true; f.gt = T; if (onFuel) onFuel(f); } });
+  }
+  /* ----- boucle ----- */
+  function loop(ts) {
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; T += dt;
+    try { update(dt); draw(); } catch (err) { if (window.console) console.error(err); }
+    raf = requestAnimationFrame(loop);
+  }
+  function update(dt) {
+    if (st.phase === 'fly' || st.phase === 'crash') {
+      st.p += dt / st.dur;
+      var path = st.paths[st.pi];
+      var u = Math.min(1, st.p), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      if (map.kind === 'inf' || map.kind === 'at') e = u;
+      if (st.phase === 'crash' && u >= st.crashAt) {
+        var pc = at(path, st.crashAt);
+        boom(pc.X, pc.Y);
+        st.phase = 'debris'; st.cap = { X: pc.X, Y: pc.Y, t: T }; st.dtEnd = T + 2.6;
+        return;
+      }
+      var pp = at(path, e);
+      st.rx = pp.X; st.ry = pp.Y; st.ang = pp.ang; st.tel = pp;
+      st.trail.push({ X: pp.X, Y: pp.Y }); if (st.trail.length > 400) st.trail.shift();
+      if (!reduced && Math.random() < 0.8) parts.push({ X: pp.X - Math.cos(pp.ang) * 26, Y: pp.Y - Math.sin(pp.ang) * 26, vx: -Math.cos(pp.ang) * 40 + (Math.random() - 0.5) * 30, vy: -Math.sin(pp.ang) * 40 + (Math.random() - 0.5) * 30, l: 0.6, c: pal.or2 });
+      if (u >= 1) {
+        if (st.pi < st.paths.length - 1) { st.pi++; st.p = 0; st.trail = []; return; }
+        st.phase = 'after'; if (st.outcome) outcomeStamp(st.outcome);
+        var d = st.done; st.done = null; setTimeout(function () { if (d) d(); }, reduced ? 200 : 700);
+      }
+    }
+    if (st.phase === 'debris' && T > st.dtEnd) { st.phase = 'after'; var d2 = st.done; st.done = null; if (d2) d2(); }
+    for (var i = parts.length - 1; i >= 0; i--) { var p = parts[i]; p.X += p.vx * dt; p.Y += p.vy * dt; p.vy += (p.g || 0) * dt; p.l -= dt; if (p.l <= 0) parts.splice(i, 1); }
+  }
+  function boom(X, Y) {
+    var n = reduced ? 20 : 70;
+    for (var i = 0; i < n; i++) { var a = Math.random() * 6.28, v = 60 + Math.random() * 220; parts.push({ X: X, Y: Y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 120, l: 0.8 + Math.random() * 0.8, c: i % 3 ? pal.or2 : pal.ink, big: i % 5 === 0 }); }
+    shake(10);
+    stamp = { txt: 'DÉSASSEMBLAGE IMPRÉVU', col: pal.bad, sub: 'capsule éjectée · équipage sain et sauf', t: T };
+  }
+  /* ----- dessin ----- */
+  function L(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  function font(sz, w) { ctx.font = (w || '') + ' ' + sz + 'px "Space Mono","DejaVu Sans Mono",Consolas,monospace'; }
+  function bgGrid() {
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (var x = 0; x <= W; x += 24) { ctx.strokeStyle = x % 120 === 0 ? pal.grid2 : pal.grid; L(x + 0.5, 0, x + 0.5, H); }
+    for (var y = 0; y <= H; y += 24) { ctx.strokeStyle = y % 120 === 0 ? pal.grid2 : pal.grid; L(0, y + 0.5, W, y + 0.5); }
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 2; ctx.strokeRect(6, 6, W - 12, H - 12);
+  }
+  function glow(on) { if (pal.glow && on && !reduced) { ctx.shadowColor = pal.ink; ctx.shadowBlur = 8; } else { ctx.shadowBlur = 0; } }
+  function decor(id, tt) {
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5;
+    var i;
+    if (id === 1) {
+      ctx.beginPath(); ctx.ellipse(220, 760, 520, 230, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+      ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.ellipse(220, 776, 500, 220, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeRect(720, 470, 140, 70); L(720, 470, 790, 430); L(790, 430, 860, 470); for (i = 0; i < 5; i++) L(740 + i * 24, 540, 740 + i * 24, 490);
+      for (i = 0; i < 3; i++) { var cx = 300 + i * 190, cy = 90 + (i % 2) * 30 + Math.sin(tt * 0.2 + i) * 4; cloud(cx + (tt * 6) % 60, cy, 1 + i * 0.1); }
+      ctx.beginPath(); ctx.arc(860, 80, 34, 0, 6.3); ctx.stroke(); for (i = 0; i < 12; i++) { var a = i * 0.52; L(860 + Math.cos(a) * 42, 80 + Math.sin(a) * 42, 860 + Math.cos(a) * 52, 80 + Math.sin(a) * 52); }
+    } else if (id === 2) {
+      for (i = 0; i < 7; i++) cloud(((i * 170 + tt * 14) % 1100) - 80, 80 + (i % 3) * 140 + (i % 2) * 40, 1.2 - (i % 3) * 0.2);
+      ctx.setLineDash([2, 10]); for (i = 0; i < 5; i++) L(0, 140 + i * 90, W, 140 + i * 90); ctx.setLineDash([]);
+    } else if (id === 3) {
+      ctx.beginPath(); ctx.arc(820, 110, 70, 0, 6.3); ctx.stroke();
+      [[800, 90, 12], [848, 132, 18], [826, 74, 6], [790, 140, 8]].forEach(function (c) { ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, 6.3); ctx.stroke(); });
+      ctx.beginPath(); ctx.arc(120, 520, 46, 0, 6.3); ctx.stroke(); ctx.beginPath(); ctx.ellipse(120, 520, 70, 16, -0.3, 0, 6.3); ctx.stroke();
+      stars(tt);
+    } else if (id === 4) {
+      stars(tt);
+      for (i = 0; i < 9; i++) { var ax = ((i * 137 + tt * (8 + i)) % 1040) - 40, ay = 60 + (i * 83) % 460; rock(ax, ay, 10 + (i % 4) * 7, tt * 0.3 + i); }
+    } else if (id === 5) {
+      stars(tt);
+      for (var k = 0; k < 3; k++) { ctx.beginPath(); for (var a2 = 0; a2 < 12; a2 += 0.08) { var rr = 6 * Math.exp(0.22 * a2), X = 760 + rr * Math.cos(a2 + k * 2.1 + tt * 0.05), Y = 170 + 0.6 * rr * Math.sin(a2 + k * 2.1 + tt * 0.05); if (a2 === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); } ctx.stroke(); }
+      font(22, 'bold'); ctx.fillStyle = pal.ink; ctx.globalAlpha = 0.25; ctx.fillText('e', 300, 120); ctx.fillText('ln', 520, 520); ctx.fillText('e', 880, 470);
+    } else if (id === 6) {
+      stars(tt);
+      for (i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(760, 150, 30 + i * 22, 8 + i * 6, -0.2, 0, 6.3); ctx.stroke(); }
+      ctx.fillStyle = pal.bg; ctx.beginPath(); ctx.arc(760, 150, 26, 0, 6.3); ctx.fill(); ctx.stroke();
+      phare(880, 520, false);
+    }
+    ctx.restore();
+  }
+  function cloud(x, y, s) { ctx.beginPath(); ctx.moveTo(x - 50 * s, y); ctx.bezierCurveTo(x - 50 * s, y - 24 * s, x - 18 * s, y - 30 * s, x - 8 * s, y - 16 * s); ctx.bezierCurveTo(x, y - 40 * s, x + 40 * s, y - 34 * s, x + 38 * s, y - 12 * s); ctx.bezierCurveTo(x + 60 * s, y - 12 * s, x + 60 * s, y, x + 50 * s, y); ctx.closePath(); ctx.stroke(); }
+  function stars(tt) { ctx.save(); for (var i = 0; i < 40; i++) { var x = (i * 97) % W, y = (i * 61) % (H - 60) + 20, s = 2 + (i % 3); ctx.globalAlpha = 0.25 + 0.25 * Math.sin(tt * 1.5 + i); L(x - s, y, x + s, y); L(x, y - s, x, y + s); } ctx.restore(); }
+  function rock(x, y, r, a) { ctx.beginPath(); for (var i = 0; i < 8; i++) { var aa = a + i * 0.785, rr = r * (0.75 + 0.25 * Math.sin(i * 2.3)); var X = x + Math.cos(aa) * rr, Y = y + Math.sin(aa) * rr; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); } ctx.closePath(); ctx.stroke(); }
+  function phare(x, y, lit) {
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x - 18, y); ctx.lineTo(x - 10, y - 110); ctx.lineTo(x + 10, y - 110); ctx.lineTo(x + 18, y); ctx.closePath(); ctx.stroke();
+    for (var i = 1; i < 4; i++) L(x - 18 + i * 2, y - i * 27, x + 18 - i * 2, y - i * 27);
+    ctx.strokeRect(x - 12, y - 132, 24, 22); ctx.beginPath(); ctx.moveTo(x - 14, y - 132); ctx.lineTo(x, y - 146); ctx.lineTo(x + 14, y - 132); ctx.stroke();
+    if (lit) { ctx.fillStyle = pal.or2; ctx.globalAlpha = 0.9; ctx.fillRect(x - 10, y - 130, 20, 18); ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.moveTo(x, y - 121); ctx.lineTo(x - 520, y - 300); ctx.lineTo(x - 520, y - 180); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  function axes() {
+    if (!map) return;
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.fillStyle = pal.ink2; ctx.lineWidth = 2; font(12);
+    if (map.lin) {
+      var lin = map.lin, X0 = map.X(0), Y0 = map.Y(0);
+      ctx.strokeStyle = pal.grid2; ctx.lineWidth = 1;
+      var stx = (lin.xmax - lin.xmin) > 12 ? 2 : 1, sty = (lin.ymax - lin.ymin) > 12 ? 2 : 1;
+      if (map.kind === 'gseq') { stx = 2; sty = Math.max(1, Math.ceil((lin.ymax - lin.ymin) / 10)); }
+      for (var gx = Math.ceil(lin.xmin / stx) * stx; gx <= lin.xmax; gx += stx) L(map.X(gx), PA.y, map.X(gx), PA.y + PA.h);
+      for (var gy = Math.ceil(lin.ymin / sty) * sty; gy <= lin.ymax; gy += sty) L(PA.x, map.Y(gy), PA.x + PA.w, map.Y(gy));
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+      L(PA.x, Y0, PA.x + PA.w, Y0); L(X0, PA.y, X0, PA.y + PA.h);
+      for (gx = Math.ceil(lin.xmin / stx) * stx; gx <= lin.xmax; gx += stx) { if (gx === 0) continue; L(map.X(gx), Y0 - 4, map.X(gx), Y0 + 4); ctx.fillText(String(gx).replace('-', '−'), map.X(gx) - 6, Y0 + 18); }
+      for (gy = Math.ceil(lin.ymin / sty) * sty; gy <= lin.ymax; gy += sty) { if (gy === 0) continue; L(X0 - 4, map.Y(gy), X0 + 4, map.Y(gy)); ctx.fillText(String(gy).replace('-', '−'), X0 + 8, map.Y(gy) + 4); }
+      ctx.fillText(map.kind === 'gseq' ? 'n' : 'x', PA.x + PA.w - 14, Y0 - 8); ctx.fillText(map.kind === 'gseq' ? 'uₙ' : 'y', X0 + 8, PA.y + 12);
+      ctx.restore(); return;
+    }
+    var Y0 = map.Y(0), Xa = PA.x;
+    L(PA.x, Y0, PA.x + PA.w, Y0); L(Xa, PA.y + PA.h, Xa, PA.y);
+    ctx.beginPath(); ctx.moveTo(PA.x + PA.w, Y0); ctx.lineTo(PA.x + PA.w - 12, Y0 - 6); ctx.lineTo(PA.x + PA.w - 12, Y0 + 6); ctx.fillStyle = pal.ink; ctx.fill();
+    ctx.fillStyle = pal.ink2;
+    map.ticksX.forEach(function (t) { L(t.X, Y0 - 5, t.X, Y0 + 5); ctx.fillText(t.lab, t.X - 10, Y0 + 20); });
+    map.ticksY.forEach(function (t) { if (t.lab === '0') return; L(Xa - 5, t.Y, Xa + 5, t.Y); ctx.fillText(t.lab, Xa - 8 - ctx.measureText(t.lab).width, t.Y + 4); });
+    // rupture d'échelle
+    var lab = map.kind === 'inf' ? (map.s > 0 ? 'x → +∞   (échelle compressée)' : 'x → −∞   (échelle compressée)') : map.kind === 'seq' ? 'n' : map.kind === 'osc' ? 'x' : 'x';
+    ctx.fillText(lab, PA.x + PA.w - ctx.measureText(lab).width - 4, Y0 - 10);
+    if (map.kind === 'at') {
+      var Xw = map.X(map.a);
+      if (map.domR) { ctx.save(); ctx.globalAlpha = 0.3; ctx.strokeStyle = pal.ink2; for (var hx = PA.x; hx < Xw; hx += 10) L(hx, PA.y, hx + 30, PA.y + 60); ctx.restore(); }
+    }
+    ctx.restore();
+  }
+  function asymptotes(reveal) {
+    if (!map) return;
+    ctx.save(); ctx.lineWidth = 2;
+    if (map.lin) {
+      if (map.dotted || reveal) {
+        ctx.setLineDash([10, 8]); ctx.strokeStyle = pal.or1;
+        (map.ha || []).forEach(function (h) { L(PA.x, map.Y(h), PA.x + PA.w, map.Y(h)); });
+        (map.va || []).forEach(function (v) { L(map.X(v), PA.y, map.X(v), PA.y + PA.h); });
+      }
+      ctx.restore(); return;
+    }
+    if (reveal && map.ell !== null && map.kind !== 'at') {
+      var Yl = map.Y(map.ell);
+      ctx.setLineDash([10, 8]); ctx.strokeStyle = pal.or1; glow(1); L(PA.x, Yl, PA.x + PA.w, Yl); glow(0);
+      font(13, 'bold'); ctx.fillStyle = pal.or1; ctx.fillText('y = ' + String(Math.round(map.ell * 1000) / 1000).replace('.', ',').replace('-', '−') + ' · ORBITE', PA.x + PA.w - 230, Yl - 10);
+    }
+    if (map.kind === 'at') {
+      var Xw = map.X(map.a);
+      ctx.setLineDash([]); ctx.strokeStyle = pal.or1; ctx.globalAlpha = reveal ? 1 : 0.55;
+      for (var y = PA.y; y < PA.y + PA.h; y += 18) { L(Xw, y, Xw, y + 10); L(Xw - 5, y + 4, Xw + 5, y + 4 + Math.sin(T * 4 + y) * 3); }
+      font(13, 'bold'); ctx.fillStyle = pal.or1; ctx.fillText('MUR  x = ' + String(map.a).replace('-', '−'), Xw + 8, PA.y + 16);
+    }
+    ctx.restore();
+  }
+  function curve(path, col, w, dash) {
+    if (!path || path.length < 2) return;
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.lineJoin = 'round';
+    ctx.beginPath();
+    var started = false;
+    path.forEach(function (p) { var Y = Math.max(PA.y - 60, Math.min(PA.y + PA.h + 60, p.Y)); if (!started) { ctx.moveTo(p.X, Y); started = true; } else ctx.lineTo(p.X, Y); });
+    ctx.stroke(); ctx.restore();
+  }
+  function rocket(X, Y, ang, sc) {
+    sc = sc || 1;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(ang); ctx.scale(sc, sc);
+    ctx.lineWidth = 2; ctx.strokeStyle = '#eaf4ff';
+    ctx.fillStyle = '#f2f6fb';
+    ctx.beginPath(); ctx.moveTo(-26, -8); ctx.lineTo(10, -8); ctx.quadraticCurveTo(26, -8, 34, 0); ctx.quadraticCurveTo(26, 8, 10, 8); ctx.lineTo(-26, 8); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = pal === PALS.clair ? '#1d3b66' : '#0b2f55'; ctx.stroke();
+    ctx.fillStyle = paint; ctx.fillRect(-14, -8, 6, 16); ctx.beginPath(); ctx.moveTo(18, -6); ctx.quadraticCurveTo(30, -4, 34, 0); ctx.quadraticCurveTo(30, 4, 18, 6); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-26, -8); ctx.lineTo(-36, -18); ctx.lineTo(-16, -8); ctx.closePath(); ctx.moveTo(-26, 8); ctx.lineTo(-36, 18); ctx.lineTo(-16, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#4fd1e8'; ctx.beginPath(); ctx.arc(8, 0, 4, 0, 6.3); ctx.fill(); ctx.stroke();
+    if (st.phase === 'fly' || st.phase === 'crash' || (cine && cine.flame)) { ctx.fillStyle = pal.or2; ctx.beginPath(); ctx.moveTo(-27, -5); ctx.lineTo(-46 - Math.random() * 10, 0); ctx.lineTo(-27, 5); ctx.fill(); ctx.fillStyle = '#ffe08a'; ctx.beginPath(); ctx.moveTo(-27, -3); ctx.lineTo(-36 - Math.random() * 6, 0); ctx.lineTo(-27, 3); ctx.fill(); }
+    ctx.restore();
+  }
+  function capsule(X, Y) {
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.5; ctx.fillStyle = paint;
+    ctx.beginPath(); ctx.arc(X, Y - 46, 26, Math.PI, 0); ctx.closePath(); ctx.stroke();
+    L(X - 26, Y - 46, X - 7, Y - 6); L(X + 26, Y - 46, X + 7, Y - 6); L(X, Y - 72, X, Y - 6);
+    ctx.beginPath(); ctx.moveTo(X - 9, Y + 8); ctx.lineTo(X - 6, Y - 6); ctx.lineTo(X + 6, Y - 6); ctx.lineTo(X + 9, Y + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  function fuelIcon(f) {
+    var a = f.got ? Math.max(0, 1 - (T - f.gt) * 3) : Math.min(1, (T - f.t) * 4);
+    if (a <= 0) return;
+    var Y = f.Y - (f.got ? (T - f.gt) * 80 : Math.sin(T * 4 + f.X) * 3);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(f.X, Y);
+    ctx.fillStyle = pal.or2; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-10, -14, 20, 28, 4) : ctx.rect(-10, -14, 20, 28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.bg; ctx.fillRect(-6, -19, 12, 5); ctx.strokeRect(-6, -19, 12, 5);
+    ctx.strokeStyle = pal.bg; ctx.lineWidth = 2.5; L(-2, -6, 3, 0); L(3, 0, -3, 2); L(-3, 2, 2, 9);
+    if (!f.got) { ctx.strokeStyle = pal.or1; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 22 + Math.sin(T * 5) * 2, 0, 6.3); ctx.stroke(); }
+    ctx.restore();
+  }
+  function telemetry() {
+    if (!st.tel || !(st.phase === 'fly' || st.phase === 'after' || st.phase === 'crash')) return;
+    var p = st.tel, x0 = 640, y0 = 404;
+    if (map.kind === 'at' && map.X(map.a) > 560) x0 = 96;
+    ctx.save(); ctx.fillStyle = pal.panel; ctx.globalAlpha = 0.92; ctx.fillRect(x0, y0, 266, 84); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, 266, 84);
+    font(11); ctx.fillStyle = pal.ink2; ctx.fillText('TÉLÉMÉTRIE', x0 + 12, y0 + 20);
+    font(15); ctx.fillStyle = pal.ink;
+    var xl = (map.kind === 'seq' || map.kind === 'gseq') ? 'n = ' + Math.round(p.x) : 'x = ' + fmtTel(p.x);
+    ctx.fillText(xl, x0 + 12, y0 + 44);
+    font(15, 'bold'); ctx.fillStyle = pal.or1; ctx.fillText(((map.kind === 'seq' || map.kind === 'gseq') ? 'uₙ = ' : 'f(x) = ') + fmtTel(p.y), x0 + 12, y0 + 68);
+    ctx.restore();
+  }
+  function cartouche() {
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.fillStyle = pal.bg2; ctx.lineWidth = 1.5;
+    var x = W - 220, y = H - 64; ctx.fillRect(x, y, 206, 52); ctx.strokeRect(x, y, 206, 52); L(x, y + 18, x + 206, y + 18); L(x + 110, y, x + 110, y + 52);
+    font(9); ctx.fillStyle = pal.ink2; ctx.fillText('PLAN N° RTI-0' + sec, x + 6, y + 13); ctx.fillText('ÉCHELLE', x + 116, y + 13);
+    font(11, 'bold'); ctx.fillStyle = pal.ink; ctx.fillText('SECTEUR ' + sec, x + 6, y + 38);
+    ctx.fillText(map ? (map.lin ? 'linéaire' : map.kind === 'inf' ? 'log x' : map.kind === 'at' ? 'près du mur' : 'linéaire') : '—', x + 116, y + 38);
+    ctx.restore();
+  }
+  function waitHint() {
+    if (!map || map.lin) return;
+    var p = startPt();
+    ctx.save(); ctx.strokeStyle = pal.ink2; ctx.setLineDash([3, 9]); ctx.lineWidth = 2; ctx.globalAlpha = 0.5 + 0.3 * Math.sin(T * 2);
+    ctx.beginPath(); ctx.moveTo(p.X, p.Y);
+    var tx = map.kind === 'at' ? map.X(map.a) : PA.x + PA.w - 40;
+    ctx.bezierCurveTo(p.X + 120, p.Y - 80, tx - 200, PA.y + PA.h / 2 + 60, tx, PA.y + PA.h / 2);
+    ctx.stroke(); ctx.setLineDash([]); font(30, 'bold'); ctx.fillStyle = pal.ink2; ctx.fillText('?', tx - 30, PA.y + PA.h / 2 - 20);
+    font(12); ctx.fillText('trajectoire à prévoir', Math.max(PA.x + 12, tx - 200), PA.y + PA.h / 2 + 30);
+    ctx.restore();
+  }
+  function draw() {
+    if (!ctx) return;
+    ctx.save();
+    if (st.shake && T - st.shake.t < 0.4 && !reduced) { var a = st.shake.a * (1 - (T - st.shake.t) / 0.4); ctx.translate((Math.random() - 0.5) * a, (Math.random() - 0.5) * a); }
+    bgGrid();
+    if (cine) { drawCine(); ctx.restore(); return; }
+    decor(sec, T);
+    axes();
+    var showTrue = map && (map.lin && st.phase === 'radar') || st.phase === 'fly' || st.phase === 'after' || st.phase === 'crash' || st.phase === 'debris';
+    asymptotes(st.phase === 'after' || st.phase === 'debris' || (map && map.lin && map.dotted));
+    if (map && map.lin && map.kind === 'graph') { ctx.save(); ctx.beginPath(); ctx.rect(PA.x, PA.y, PA.w, PA.h); ctx.clip(); map.segs.forEach(function (sg) { curve(sg, pal.ink, 3); }); if (st.trail && st.trail.length) curve(st.trail, pal.or2, 4); ctx.restore(); }
+    if (map && map.kind === 'gseq') { ctx.save(); ctx.fillStyle = pal.ink; map.dots.forEach(function (d) { ctx.beginPath(); ctx.arc(d.X, d.Y, 4.5, 0, 6.3); ctx.fill(); }); ctx.restore(); }
+    if (map && map.esc && (st.phase === 'after' || st.phase === 'fly')) { ctx.save(); ctx.globalAlpha = 0.6; var up = map.esc.map(function (x) { var e = q.asym.y + (q.tex.indexOf('3 + \\cos') >= 0 ? 4 / (x * x) : 1 / x); return { X: map.X(x), Y: map.Y(e) }; }), dn = map.esc.map(function (x) { var e = q.asym.y + (q.tex.indexOf('3 + \\cos') >= 0 ? 2 / (x * x) : -1 / x); return { X: map.X(x), Y: map.Y(e) }; }); curve(up, pal.good, 2, [6, 6]); curve(dn, pal.good, 2, [6, 6]); ctx.restore(); }
+    if (st.phase === 'wait') waitHint();
+    if (st.ghostPath) curve(st.ghostPath, pal.or2, 3, [12, 8]);
+    if (showTrue && st.paths && !map.lin) {
+      for (var i = 0; i <= st.pi && i < st.paths.length; i++) {
+        var pth = st.paths[i];
+        if (st.phase === 'after') curve(pth, pal.or2, 3.5);
+        else { var cut = i < st.pi ? 1 : (st.phase === 'debris' ? st.crashAt : Math.min(1, st.p)); var sub = pth.filter(function (p) { return p.L <= cut * pth.total; }); curve(sub, pal.or2, 3.5); }
+      }
+    }
+    parts.forEach(function (p) { ctx.globalAlpha = Math.max(0, Math.min(1, p.l)); ctx.fillStyle = p.c; ctx.fillRect(p.X - (p.big ? 3 : 1.5), p.Y - (p.big ? 3 : 1.5), p.big ? 6 : 3, p.big ? 6 : 3); });
+    ctx.globalAlpha = 1;
+    if (st.phase === 'debris' && st.cap) { var cy = st.cap.Y + (T - st.cap.t) * 40; capsule(st.cap.X + Math.sin((T - st.cap.t) * 2) * 8, cy); }
+    else if (st.phase !== 'after' || (map && !map.lin)) { if (st.phase !== 'debris') rocket(st.rx, st.ry, st.ang, 1); }
+    fuel.forEach(fuelIcon);
+    telemetry();
+    cartouche();
+    if (stamp) drawStamp();
+    ctx.restore();
+  }
+  function drawStamp() {
+    var age = T - stamp.t; if (age > 3.2 && stamp.txt === 'LANCEMENT ANNULÉ') return;
+    ctx.save(); ctx.translate(W / 2, 118); ctx.rotate(-0.05);
+    var s = Math.min(1, age * 5); ctx.scale(0.6 + 0.4 * s, 0.6 + 0.4 * s); ctx.globalAlpha = Math.min(1, age * 5);
+    font(26, 'bold'); var w = ctx.measureText(stamp.txt).width + 40;
+    ctx.fillStyle = pal.panel; ctx.globalAlpha *= 0.9; ctx.fillRect(-w / 2, -34, w, stamp.sub ? 74 : 54); ctx.globalAlpha = Math.min(1, age * 5);
+    ctx.strokeStyle = stamp.col; ctx.lineWidth = 3; ctx.strokeRect(-w / 2, -34, w, stamp.sub ? 74 : 54);
+    ctx.fillStyle = stamp.col; ctx.textAlign = 'center'; ctx.fillText(stamp.txt, 0, 0);
+    if (stamp.sub) { font(13); ctx.fillText(stamp.sub, 0, 26); }
+    ctx.restore();
+  }
+  /* ----- cinématiques ----- */
+  function startCine(kind) { cine = { kind: kind, t0: T, flame: false }; fuel = []; parts = []; stamp = null; return cine; }
+  function stopCine() { cine = null; }
+  function cineT() { return cine ? T - cine.t0 : 0; }
+  function pad(x, y) {
+    ctx.save(); ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+    ctx.strokeRect(x - 70, y, 140, 14);
+    for (var i = 0; i < 6; i++) { L(x - 60, y - i * 30, x - 40, y - i * 30 - 30); L(x - 40, y - i * 30, x - 60, y - i * 30 - 30); }
+    L(x - 60, y, x - 60, y - 180); L(x - 40, y, x - 40, y - 180); L(x - 40, y - 120, x - 14, y - 120);
+    ctx.restore();
+  }
+  function drawCine() {
+    var k = cine.kind, t = T - cine.t0;
+    if (k === 'intro') {
+      pal = PALS.clair;
+      decor(1, T);
+      var ry = 380 - 60;
+      pad(480, 380);
+      if (t < 30) rocket(480, ry, -Math.PI / 2, 2.2);
+      else { cine.flame = true; var up = (t - 30); rocket(480 + up * 20, ry - up * up * 50, -Math.PI / 2 + up * 0.12, 2.2); }
+      if (t > 8 && t < 30) { // Indé passe
+        var nx = -200 + (t - 8) * 70; ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#8a5cff'; for (var i = 0; i < 8; i++) { ctx.beginPath(); ctx.arc(nx + Math.sin(i * 1.7) * 60, 150 + Math.cos(i * 2.3) * 30, 34 + (i % 3) * 8, 0, 6.3); ctx.fill(); } ctx.restore();
+        if (t > 11) { font(18, 'bold'); ctx.fillStyle = pal.bad; ['0/0', '∞ − ∞', '∞/∞', '0 × ∞'].forEach(function (s, j) { if (Math.sin(T * 9 + j) > 0) ctx.fillText(s, 140 + j * 190, 300 + (j % 2) * 40); }); }
+      }
+      font(14, 'bold'); ctx.fillStyle = pal.ink2; ctx.fillText('BASE DE L\'HORIZON · VEILLE DU GRAND LANCEMENT', 40, 40);
+    } else if (k === 'fin') {
+      pal = PALS.nuit; decor(6, T); phare(860, 400, t > 3);
+      if (t > 3) { // aurore
+        ctx.save(); for (var a = 0; a < 3; a++) { ctx.globalAlpha = 0.18; ctx.strokeStyle = ['#7dffb0', '#c9a0ff', '#4fd1e8'][a]; ctx.lineWidth = 14; ctx.beginPath(); for (var x = 0; x <= W; x += 20) { var y = 90 + a * 26 + Math.sin(x / 90 + T + a) * 18; if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); } ctx.restore();
+      }
+      if (t > 6) fireworks(t - 6);
+      rocket(300 + Math.sin(T) * 6, 260, -0.2, 1.8);
+      if (t > 14) { // canot de l'Amiral sur une trajectoire asymptotique
+        var u = (t - 14) * 90, cx = -60 + u, cy = 120 + 200 * (1 - Math.exp(-u / 220));
+        ctx.save(); ctx.strokeStyle = pal.ink2; ctx.setLineDash([4, 8]); ctx.beginPath(); for (var xx = 0; xx < u; xx += 10) { var yy = 120 + 200 * (1 - Math.exp(-xx / 220)); if (xx) ctx.lineTo(-60 + xx, yy); else ctx.moveTo(-60, yy); } ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = 2; ctx.fillStyle = '#1f2f5c'; ctx.beginPath(); ctx.moveTo(cx - 30, cy); ctx.quadraticCurveTo(cx, cy + 16, cx + 30, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1b1b2e'; ctx.beginPath(); ctx.ellipse(cx, cy - 20, 18, 6, 0, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f3d36b'; ctx.beginPath(); ctx.arc(cx, cy - 12, 6, 0, 6.3); ctx.fill();
+        ctx.restore();
+      }
+    } else if (k === 'perdu') {
+      pal = PALS.bleu; decor(1, T); pad(480, 380);
+      var cyy = Math.min(360, 60 + t * 40); capsule(480 + Math.sin(t) * 10, cyy);
+      ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    }
+  }
+  function fireworks(t) {
+    ctx.save();
+    for (var i = 0; i < (reduced ? 2 : 6); i++) {
+      var tt = (t + i * 0.7) % 2.4, cx = 120 + i * 140, cy = 110 + (i % 3) * 50;
+      if (tt < 1.6) { var r = tt * 70; ctx.globalAlpha = 1 - tt / 1.6; ctx.strokeStyle = ['#ffb347', '#7dffb0', '#4fd1e8', '#ff8ad8'][i % 4]; for (var k = 0; k < 14; k++) { var a = k * 0.449; L(cx + Math.cos(a) * r * 0.6, cy + Math.sin(a) * r * 0.6, cx + Math.cos(a) * r, cy + Math.sin(a) * r); } }
+    }
+    ctx.restore();
+  }
+  return { init: init, setSector: setSector, setPal: setPal, setQ: setQ, fly: fly, abort: abort, spawnFuel: spawnFuel, outcomeStamp: outcomeStamp, startCine: startCine, stopCine: stopCine, cineT: cineT, setReduced: setReduced, setPaint: setPaint, resize: resize, PALS: PALS, state: function () { return st; }, clearStamp: function () { stamp = null; } };
+})();
+
+/* ===== audio.js : musique et bruitages synthétisés (Web Audio) ===== */
+var AUDIO = (function () {
+  'use strict';
+  var ac = null, master, musBus, sfxBus, comp, musOn = true, sfxOn = true, timer = 0, song = null, step = 0, nextT = 0, light = false;
+  function ensure() {
+    if (ac) return ac;
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    ac = new C();
+    master = ac.createGain(); master.gain.value = 0.9;
+    var lim = ac.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.15;
+    master.connect(lim); lim.connect(ac.destination);
+    musBus = ac.createGain(); musBus.gain.value = 0.55; musBus.connect(master);
+    comp = ac.createDynamicsCompressor(); comp.threshold.value = -26; comp.ratio.value = 8;
+    sfxBus = ac.createGain(); sfxBus.gain.value = 0.32; sfxBus.connect(comp); comp.connect(master);
+    return ac;
+  }
+  function resume() { if (ensure() && ac.state === 'suspended') ac.resume(); }
+  function setMusic(b) { musOn = b; if (musBus) musBus.gain.setTargetAtTime(b ? 0.55 : 0, ac.currentTime, 0.1); }
+  function setSfx(b) { sfxOn = b; if (sfxBus) sfxBus.gain.setTargetAtTime(b ? 0.32 : 0, ac.currentTime, 0.05); }
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function tone(type, f, t, d, g, bus, f2, filt) {
+    var o = ac.createOscillator(), gn = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(g, t + Math.min(0.03, d / 4)); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    var last = o;
+    if (filt) { var fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = filt; o.connect(fl); last = fl; }
+    last.connect(gn); gn.connect(bus || musBus); o.start(t); o.stop(t + d + 0.05);
+  }
+  function noise(t, d, g, bus, hp, lp) {
+    var len = Math.max(1, Math.floor(ac.sampleRate * d)), b = ac.createBuffer(1, len, ac.sampleRate), x = b.getChannelData(0);
+    for (var i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+    var s = ac.createBufferSource(); s.buffer = b;
+    var f = ac.createBiquadFilter(); f.type = hp ? 'highpass' : 'lowpass'; f.frequency.value = hp || lp || 1000;
+    var gn = ac.createGain(); gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(gn); gn.connect(bus || musBus); s.start(t);
+  }
+  // morceaux : tempo, gamme (accords en demi-tons depuis la tonique), instruments
+  var SONGS = {
+    s1: { bpm: 96, root: 57, prog: [[0, 4, 7], [5, 9, 12], [9, 12, 16], [7, 11, 14]], arp: 'sine', bass: 'triangle', drums: 'soft', lead: [12, 16, 19, 16, 14, 12, 9, 7] },
+    s2: { bpm: 108, root: 55, prog: [[0, 3, 7], [8, 12, 15], [3, 7, 10], [10, 14, 17]], arp: 'square', bass: 'sawtooth', drums: 'pulse', lead: [12, 15, 19, 15, 17, 15, 12, 10] },
+    s3: { bpm: 88, root: 53, prog: [[0, 4, 11], [2, 6, 9], [7, 11, 14], [4, 7, 11]], arp: 'sine', bass: 'sine', drums: 'none', lead: [16, 18, 23, 21, 19, 18, 16, 14] },
+    s4: { bpm: 122, root: 52, prog: [[0, 3, 7], [0, 3, 8], [-2, 2, 5], [-4, 0, 3]], arp: 'sawtooth', bass: 'sawtooth', drums: 'tense', lead: [12, 11, 12, 15, 12, 11, 8, 7] },
+    s5: { bpm: 100, root: 50, prog: [[0, 3, 7], [-4, 0, 3], [-7, -3, 0], [-2, 2, 5]], arp: 'triangle', bass: 'sawtooth', drums: 'epic', lead: [15, 14, 12, 10, 12, 14, 15, 19] },
+    s6: { bpm: 128, root: 52, prog: [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]], arp: 'square', bass: 'sawtooth', drums: 'epic', lead: [19, 17, 15, 14, 15, 17, 19, 22] },
+    intro: { bpm: 92, root: 57, prog: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], arp: 'sine', bass: 'triangle', drums: 'soft', lead: [12, 14, 16, 19, 16, 14, 12, 7] },
+    fin: { bpm: 120, root: 60, prog: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], arp: 'square', bass: 'triangle', drums: 'pulse', lead: [12, 16, 19, 24, 19, 16, 19, 24] },
+    perdu: { bpm: 70, root: 50, prog: [[0, 3, 7], [-4, 0, 3], [-2, 2, 5], [-5, -1, 2]], arp: 'sine', bass: 'sine', drums: 'none', lead: [15, 14, 12, 10, 8, 7, 5, 3] }
+  };
+  function play(name) {
+    if (!ensure()) return;
+    resume();
+    if (song && song.name === name) return;
+    song = SONGS[name]; if (!song) return; song.name = name; step = 0; nextT = ac.currentTime + 0.1;
+    if (!timer) timer = setInterval(sched, 50);
+  }
+  function stop() { song = null; }
+  function setLight(b) { light = b; }
+  function sched() {
+    if (!ac || !song) return;
+    var spb = 60 / song.bpm / 2; // croches
+    while (nextT < ac.currentTime + 0.25) {
+      var bar = Math.floor(step / 8) % song.prog.length, b8 = step % 8, ch = song.prog[bar], r = song.root, t = nextT;
+      if (b8 === 0) ch.forEach(function (n) { tone('sine', mtof(r + 12 + n), t, spb * 8, 0.035, musBus, null, 1800); tone('triangle', mtof(r + 12 + n) * 1.003, t, spb * 8, 0.02, musBus, null, 1200); });
+      if (b8 % 2 === 0) tone(song.bass, mtof(r - 12 + ch[0] + (b8 === 6 ? 7 : 0)), t, spb * 1.8, 0.07, musBus, null, 500);
+      if (!light) tone(song.arp, mtof(r + 24 + ch[b8 % 3] + (b8 > 3 ? 12 : 0)), t, spb * 0.9, song.arp === 'square' || song.arp === 'sawtooth' ? 0.018 : 0.03, musBus, null, 2600);
+      if (!light && (step % 32) >= 16 && b8 % 2 === 0) tone('triangle', mtof(r + 12 + song.lead[(step / 2) % 8 | 0]), t, spb * 2, 0.04, musBus, null, 3000);
+      var d = song.drums;
+      if (d !== 'none') {
+        if (b8 === 0 || (d !== 'soft' && b8 === 4) || (d === 'epic' && b8 === 6)) tone('sine', 110, t, 0.25, 0.22, musBus, 40);
+        if (d !== 'soft' && (b8 === 2 || b8 === 6)) noise(t, 0.12, 0.08, musBus, 1800);
+        if (b8 % 1 === 0 && d !== 'soft' && !light) noise(t, 0.03, 0.025, musBus, 7000);
+        if (d === 'tense' && b8 % 2 === 1) tone('square', mtof(r + 24), t, 0.05, 0.012, musBus);
+        if (d === 'soft' && b8 === 4) noise(t, 0.06, 0.03, musBus, 5000);
+      }
+      nextT += spb; step++;
+    }
+  }
+  function sfx(n) {
+    if (!ensure() || !sfxOn) return; resume();
+    var t = ac.currentTime;
+    if (n === 'ok') { tone('triangle', 660, t, 0.12, 0.3, sfxBus); tone('triangle', 990, t + 0.1, 0.2, 0.3, sfxBus); }
+    else if (n === 'bad') { tone('square', 220, t, 0.18, 0.15, sfxBus, 160); tone('square', 180, t + 0.15, 0.25, 0.12, sfxBus, 120); }
+    else if (n === 'count') tone('sine', 880, t, 0.12, 0.25, sfxBus);
+    else if (n === 'launch') { noise(t, 2.6, 0.5, sfxBus, null, 600); tone('sawtooth', 60, t, 2.5, 0.15, sfxBus, 140, 400); }
+    else if (n === 'boom') { noise(t, 1.4, 0.9, sfxBus, null, 500); tone('sine', 90, t, 0.8, 0.5, sfxBus, 30); }
+    else if (n === 'fuel') { tone('sine', 1320, t, 0.08, 0.2, sfxBus); tone('sine', 1760, t + 0.06, 0.1, 0.18, sfxBus); }
+    else if (n === 'orbit') { [0, 4, 7, 12].forEach(function (k, i) { tone('sine', mtof(72 + k), t + i * 0.09, 0.4, 0.2, sfxBus); }); }
+    else if (n === 'click') tone('sine', 1200, t, 0.03, 0.1, sfxBus);
+    else if (n === 'medal') { [0, 4, 7, 12, 16].forEach(function (k, i) { tone('triangle', mtof(76 + k), t + i * 0.08, 0.5, 0.22, sfxBus); }); }
+    else if (n === 'abort') { tone('sawtooth', 440, t, 0.4, 0.12, sfxBus, 220, 1500); }
+  }
+  return { play: play, stop: stop, sfx: sfx, setMusic: setMusic, setSfx: setSfx, resume: resume, setLight: setLight };
+})();
+
+/* ===== texts.js : dialogues et répliques ===== */
+var TXT = {
+  intro: [
+    ['solene', 'neutre', 'Base de l\'Horizon, veille du Grand Lancement. Demain, on allume le Phare de l\'Infini, tout au bout de l\'espace.'],
+    ['inde', 'joie', 'Hihi ! Moi, c\'est Indé, la petite nébuleuse. 0/0 ! ∞ − ∞ ! Je brouille tous vos calculateurs !'],
+    ['marius', 'colere', 'Les écrans n\'affichent plus que les formules des trajectoires. Plus de pilote automatique !'],
+    ['solene', 'sourire', 'Alors on fera comme autrefois : on prévoit chaque trajectoire à la main, AVANT de lancer.'],
+    ['tendo', 'joie', 'Bip ! Tendo, sonde de bord. Je tends vers la bonne réponse… et je t\'aide quand tu te trompes.'],
+    ['eden', 'joie', 'Prédire la limite, puis lancer. Compris : cap sur l\'infini !']
+  ],
+  fin: [
+    ['solene', 'joie', 'Le Phare de l\'Infini est allumé ! Toutes les trajectoires étaient justes.'],
+    ['inde', 'sourire', 'Oh… je ne suis plus indéterminée. Je deviens… une aurore ! C\'est joli, non ?'],
+    ['achille', 'sourire', 'Bien joué, Eden. La prochaine fois, je te rattrape… à la limite.'],
+    ['amiral', 'surprise', 'Toujours plus près du rivage… et jamais arrivé. Ah, les asymptotes !'],
+    ['marius', 'joie', 'Plus jamais je ne ferai confiance à un pilote automatique. Bravo, l\'équipage !'],
+    ['eden', 'joie', 'Mission Asymptote : accomplie !']
+  ],
+  perdu: [
+    ['tendo', 'triste', 'Bip… plus aucune fusée de réserve. La capsule est rentrée, l\'équipage va bien.'],
+    ['solene', 'triste', 'On a appris de chaque lancement. On relit les corrections ce soir.'],
+    ['marius', 'sourire', 'Et demain, on reconstruit. Un plan, ça se recommence.'],
+    ['solene', 'sourire', 'Demain, on relance, Eden.']
+  ],
+  secteurs: {
+    1: [['solene', 'neutre', 'Secteur 1, le pas de tir. On commence par les limites de référence et les opérations.'], ['marius', 'sourire', 'Chaque terme est un moteur. Regarde dans quel sens il pousse quand x devient immense !']],
+    2: [['marius', 'neutre', 'Couloir des nuages ! Ici, deux moteurs tirent en sens contraires : la forme ∞ − ∞.'], ['solene', 'neutre', 'Forme indéterminée : on ne conclut pas trop vite. On garde le moteur principal.']],
+    3: [['solene', 'sourire', 'Orbite lunaire. Un quotient peut se stabiliser : la fusée tourne alors sur une droite horizontale.'], ['tendo', 'neutre', 'Bip. Rappel : ∞/∞ ne vaut pas 1. Jamais.']],
+    4: [['sinistra', 'sourire', 'Bienvenue dans la Ceinture des Murs. Moi, j\'arrive toujours par la gauche…'], ['dextra', 'sourire', '… et moi par la droite. Le signe de 0⁺ ou de 0⁻ décide si tu montes ou si tu plonges !']],
+    5: [['amara', 'joie', 'Nébuleuse d\'Euler ! Ici, l\'exponentielle l\'emporte sur toutes les puissances.'], ['lucas', 'sourire', 'Et le logarithme est le plus lent de tous. Pour les composées, on calcule étage par étage.']],
+    6: [['inde', 'joie', 'Hihi ! Ici, tout est indéterminé ! 0/0 ! ∞/∞ ! ∞ − ∞ !'], ['solene', 'neutre', 'Dernier secteur, Eden. Le Phare de l\'Infini est juste derrière cet horizon.']]
+  },
+  stmg: {
+    1: [['solene', 'neutre', 'Les calculateurs sont brouillés, mais le radar du vol d\'essai fonctionne : on lit la courbe.'], ['tendo', 'sourire', 'Bip ! Une limite en +∞, c\'est ce que fait la courbe tout à droite. En −∞, tout à gauche.']],
+    2: [['marius', 'neutre', 'Couloir des nuages. Une courbe peut se coller à une droite horizontale : c\'est une orbite.'], ['solene', 'neutre', 'Orbite horizontale : y = … Mur vertical : x = …']]
+  },
+  ok: ['Trajectoire conforme. Allumage !', 'Prédiction validée, on lance !', 'C\'est exactement ce que dit le plan.', 'Calcul propre. Moteurs !', 'Bien vu, le moteur principal ne t\'a pas échappé.', 'Parfait. Le compte à rebours démarre.', 'Le plan est juste : feu vert.', 'Trajectoire validée par le contrôle au sol.', 'Excellent réflexe.', 'Rien à redire. Allumage !', 'Tu as lu la formule comme un plan d\'ingénieur.', 'Feu vert du contrôle !', 'Vérifié deux fois : c\'est juste.', 'On décolle !'],
+  bad: ['Lancement annulé. On reprend le calcul.', 'Le contrôle bloque le compte à rebours.', 'Hmm, la trajectoire prévue ne colle pas.', 'Stop ! On vérifie avant de brûler du carburant.', 'Pas encore. Relis la formule.', 'Le plan n\'est pas cohérent. Réessaie.', 'On n\'allume pas les moteurs sur une prédiction fausse.', 'Petit écart de calcul. On recommence.'],
+  boom: ['Désassemblage imprévu ! La capsule est éjectée, tout le monde va bien.', 'Boum. Le parachute s\'ouvre. On regarde la correction.', 'La fusée n\'a pas suivi la trajectoire prévue… la capsule redescend en douceur.'],
+  presque: 'Valeur approchée ! Donne la valeur exacte (une fraction comme 2/3, ou un entier). Ce n\'est pas compté comme une erreur.',
+  defiOk: ['Bien vu ! Achille vérifiera mieux la prochaine fois.', 'Exactement. Tu as l\'œil d\'un ingénieur.', 'Correct : son raisonnement est passé au crible.'],
+  defiBad: ['Pas tout à fait. Relis chaque étape d\'Achille.', 'Hmm, ce n\'est pas ça. Où est l\'étape fausse ?']
+};
+
+/* ===== game.js : boucle de jeu ===== */
+(function () {
+  'use strict';
+  var VERSION = 'Version 1 · 08/12/2026';
+  var NIV = [{ nom: 'Cadet·te', coef: 1, vies: 3, d: 'rappel affiché, étapes guidées, nombres simples' }, { nom: 'Pilote', coef: 1.5, vies: 2, d: 'rappel après une erreur, formes indéterminées' }, { nom: 'Commandant·e', coef: 2.5, vies: 1, d: 'rappel après deux erreurs, sans étapes guidées' }];
+  var CLS = { stmg: 'Tle STMG', sti: 'Tle STI2D', mc: 'Tle Maths complémentaires' };
+  var PAINTS = [{ c: '#ff9a3c', n: 'Orange balise', m: 0 }, { c: '#e74c3c', n: 'Rouge alerte', m: 1 }, { c: '#2ec4b6', n: 'Turquoise', m: 3 }, { c: '#f3d36b', n: 'Or', m: 5 }, { c: '#9b6bff', n: 'Nébuleuse', m: 8 }, { c: '#eaf4ff', n: 'Blanc lunaire', m: 12 }];
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = { get: function (k, d) { try { var v = localStorage.getItem('rocketInfinity_' + k); return v === null ? d : v; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('rocketInfinity_' + k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem('rocketInfinity_' + k); } catch (e) { } } };
+  var TEST = /#test/.test(location.hash);
+  var FAST = false;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, FAST ? Math.min(ms, 30) : ms); }); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tex(t, disp) { try { return katex.renderToString(t, { throwOnError: false, displayMode: !!disp }); } catch (e) { return esc(t); } }
+  function TX(s) {
+    var parts = String(s).split('$'), out = '';
+    for (var i = 0; i < parts.length; i++) out += i % 2 ? tex(parts[i]) : esc(parts[i]);
+    return out;
+  }
+  /* ---------- état ---------- */
+  var cfg = { cls: LS.get('classe', 'sti'), L: +LS.get('niveau', '0'), longue: LS.get('duree', 'longue') === 'longue', look: LS.get('look', 'A'), suites: LS.get('options', 's') .indexOf('s') >= 0, reduit: LS.get('effets', '0') === '1' };
+  var hangar = (function () { try { return JSON.parse(LS.get('hangar', '{"m":0,"p":0}')); } catch (e) { return { m: 0, p: 0 }; } })();
+  var G = null, music = LS.get('son', '11');
+  var pool = {};
+  function draw(name) { var arr = TXT[name]; if (!pool[name] || !pool[name].length) { pool[name] = arr.slice(); } var i = Math.floor(Math.random() * pool[name].length); return pool[name].splice(i, 1)[0]; }
+  function setPal(p) { document.body.classList.remove('pal-clair', 'pal-bleu', 'pal-nuit'); document.body.classList.add('pal-' + p); }
+  /* ---------- HUD ---------- */
+  function hud() {
+    if (!G) return;
+    var s = G.plan[G.si];
+    $('hSec').textContent = 'Secteur ' + s.sec.id + ' · ' + s.sec.nom;
+    $('hLan').textContent = 'Lancement ' + Math.min(G.li + 1, s.items.length) + '/' + s.items.length;
+    $('hVies').textContent = (G.vies > 0 ? '🚀'.repeat(G.vies) : '—') + (NIV[cfg.L].vies > G.vies ? ' ' + '·'.repeat(NIV[cfg.L].vies - G.vies) : '');
+    $('hFuel').textContent = '⛽ ' + G.fuel;
+    $('hMed').textContent = '🏅 ' + G.med;
+  }
+  function crew(emo) { $('crew').innerHTML = PORTRAIT.svg('eden', emo || 'neutre', cfg.look) + '<div class="cap">EDEN</div>'; }
+  function soundBtns() { $('bMus').classList.toggle('off', music[0] !== '1'); $('bSon').classList.toggle('off', music[1] !== '1'); AUDIO.setMusic(music[0] === '1' && music[1] === '1'); AUDIO.setSfx(music[1] === '1'); }
+  $('bMus').onclick = function () { music = (music[0] === '1' ? '0' : '1') + music[1]; LS.set('son', music); AUDIO.resume(); soundBtns(); };
+  $('bSon').onclick = function () { music = music[0] + (music[1] === '1' ? '0' : '1'); LS.set('son', music); AUDIO.resume(); soundBtns(); };
+  $('bPause').onclick = function () { if (G && !G.over) pause(); };
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+  /* ---------- dialogues ---------- */
+  var dlgSkip = false;
+  function dialog(lines) {
+    return new Promise(function (res) {
+      var i = 0, tmr = 0; dlgSkip = false;
+      $('dlg').hidden = false;
+      function show() {
+        if (i >= lines.length || dlgSkip) { clearTimeout(tmr); $('dlg').hidden = true; res(); return; }
+        var l = lines[i];
+        $('dlgP').innerHTML = PORTRAIT.svg(l[0], l[1], cfg.look);
+        $('dlgWho').textContent = PORTRAIT.nom(l[0], cfg.look);
+        $('dlgTxt').textContent = l[2];
+        clearTimeout(tmr); tmr = setTimeout(next, FAST ? 20 : Math.max(4000, Math.min(6500, 1800 + l[2].length * 45)));
+      }
+      function next() { i++; show(); }
+      $('dlgNext').onclick = function () { AUDIO.sfx('click'); next(); };
+      $('dlgSkip').onclick = function () { dlgSkip = true; show(); };
+      show();
+    });
+  }
+  /* ---------- codes de reprise ---------- */
+  var B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  var FIELDS = [['v', 2], ['cls', 2], ['L', 2], ['lg', 1], ['look', 1], ['su', 1], ['si', 3], ['vies', 2], ['gain', 10], ['fuel', 10], ['med', 3], ['good', 9], ['bad', 9], ['seed', 16], ['rep', 4], ['paint', 3]];
+  function crc8(bits) { var c = 0; for (var i = 0; i < bits.length; i++) { var b = bits.charCodeAt(i) - 48; var m = ((c >> 7) & 1) ^ b; c = ((c << 1) & 255) ^ (m ? 0x07 : 0); } return c; }
+  function encode(o) {
+    var bits = '';
+    FIELDS.forEach(function (f) { var v = Math.max(0, Math.min((1 << f[1]) - 1, o[f[0]] | 0)); bits += v.toString(2).padStart(f[1], '0'); });
+    bits += crc8(bits).toString(2).padStart(8, '0');
+    while (bits.length % 5) bits += '0';
+    var s = ''; for (var i = 0; i < bits.length; i += 5) s += B32[parseInt(bits.substr(i, 5), 2)];
+    return 'RI-' + s.match(/.{1,5}/g).join('-');
+  }
+  function decode(str) {
+    var s = String(str || '').toUpperCase().replace(/^RI/, '').replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+    var n = FIELDS.reduce(function (a, f) { return a + f[1]; }, 0) + 8;
+    if (s.length !== Math.ceil(n / 5)) return null;
+    var bits = '';
+    for (var i = 0; i < s.length; i++) { var k = B32.indexOf(s[i]); if (k < 0) return null; bits += k.toString(2).padStart(5, '0'); }
+    if (/1/.test(bits.slice(n))) return null;
+    var body = bits.slice(0, n - 8), c = parseInt(bits.slice(n - 8, n), 2);
+    if (crc8(body) !== c) return null;
+    var o = {}, p = 0; FIELDS.forEach(function (f) { o[f[0]] = parseInt(body.substr(p, f[1]), 2); p += f[1]; });
+    if (o.v !== 1 || o.cls > 2 || o.L > 2 || o.si > 5 || o.vies < 1 || o.vies > 3 || o.paint > 5) return null;
+    o.cls = ['stmg', 'sti', 'mc'][o.cls];
+    if (o.si >= (o.lg ? 6 : 3)) return null;
+    return o;
+  }
+  function snapshot() { return { v: 1, cls: ['stmg', 'sti', 'mc'].indexOf(cfg.cls), L: cfg.L, lg: cfg.longue ? 1 : 0, look: cfg.look === 'B' ? 1 : 0, su: cfg.suites ? 1 : 0, si: G.si, vies: G.vies, gain: G.gain, fuel: G.fuel, med: G.med, good: G.good, bad: G.bad, seed: G.seed, rep: G.rep, paint: hangar.p }; }
+  function saveGame() { var c = encode(snapshot()); G.code = c; LS.set('sauvegarde', c); return c; }
+  /* ---------- démarrage ---------- */
+  function newGame(o) {
+    o = o || {};
+    G = { si: o.si || 0, li: 0, vies: o.vies || NIV[cfg.L].vies, gain: o.gain || 0, fuel: o.fuel !== undefined ? o.fuel : 4, med: o.med || 0, good: o.good || 0, bad: o.bad || 0, seed: o.seed !== undefined ? o.seed : Math.floor(Math.random() * 65536), rep: o.rep || 0, streak: 0, weak: {}, over: false, paused: false };
+    G.plan = GEN.plan(cfg.cls, cfg.L, cfg.longue, cfg.suites);
+    SCENE.setPaint(PAINTS[hangar.p].c);
+    $('ovHome').hidden = true; $('ovEnd').hidden = true;
+    crew('neutre');
+    sector();
+  }
+  function sector() {
+    var s = G.plan[G.si];
+    G.li = 0; G.secErr = 0;
+    SCENE.setSector(s.sec); setPal(s.sec.pal);
+    AUDIO.play('s' + s.sec.id); AUDIO.setLight(false);
+    hud();
+    var code = saveGame();
+    $('panel').innerHTML = '<div class="ph"><div class="mini">' + PORTRAIT.svg(s.sec.host, 'sourire', cfg.look) + '</div><div class="meta">SECTEUR ' + s.sec.id + '<br><b>' + esc(s.sec.nom) + '</b><br>' + esc(s.sec.sous) + '</div></div>' +
+      '<div class="stem">Le premier lancement démarre après la présentation.</div><div class="box"><h3>Code de reprise</h3><div class="code" id="codeTxt">' + code + '</div><div class="row" style="margin-top:8px"><button class="btn sm" id="bCopy">📋 Copier</button></div><div class="mention">Note-le : il permet de reprendre la partie au début de ce secteur, sur n\'importe quel navigateur.</div></div>';
+    $('bCopy').onclick = function () { copy(code); };
+    SCENE.setQ(genQ(G.si, 0));
+    var lines = (cfg.cls === 'stmg' && TXT.stmg[s.sec.id]) ? TXT.stmg[s.sec.id] : TXT.secteurs[s.sec.id];
+    dialog(lines).then(launch);
+  }
+  function copy(t) { try { navigator.clipboard.writeText(t).then(function () { toast('Code copié'); }, function () { toast('Sélectionne le code pour le copier'); }); } catch (e) { toast('Sélectionne le code pour le copier'); } }
+  /* ---------- lancement ---------- */
+  function genQ(si, li) { var r = M.rng((G.seed * 977 + si * 131 + li * 17 + 3) >>> 0); return GEN.make(G.plan[si].items[li], cfg.L, r, cfg.cls); }
+  function launch() {
+    if (G.over) return;
+    var s = G.plan[G.si];
+    if (G.li >= s.items.length) return endSector();
+    var q = genQ(G.si, G.li);
+    G.q = q; G.step = 0; G.err = 0; G.stepErr = 0; G.t = 0; G.sondeUsed = false; G.lastGuess = null;
+    SCENE.setQ(q); SCENE.clearStamp();
+    hud(); crew('neutre'); AUDIO.setLight(true);
+    render();
+  }
+  function rappelVisible() { return cfg.L === 0 || G.stepErr >= cfg.L || G.showRap; }
+  function sondeOK() { return cfg.cls !== 'stmg' && cfg.L < 2 && !G.q.defi && G.q.plot && G.q.plot.kind !== 'graph' && G.q.plot.kind !== 'gseq'; }
+  function render(fb) {
+    var q = G.q, st = q.steps[G.step], s = G.plan[G.si];
+    var host = q.host || s.sec.host;
+    var h = '<div class="ph"><div class="mini">' + PORTRAIT.svg(host, fb && !fb.ok ? 'colere' : 'neutre', cfg.look) + '</div><div class="meta">' + (q.defi ? 'DÉFI D\'ACHILLE' : 'LANCEMENT ' + (G.li + 1) + '/' + s.items.length) + ' · ' + esc(s.sec.nom.toUpperCase()) + '<br><b>' + esc(PORTRAIT.nom(host, cfg.look)) + '</b>' + (q.steps.length > 1 ? '<br>Étape ' + (G.step + 1) + '/' + q.steps.length : '') + '</div></div>';
+    if (q.graph) h += '<div class="stem">' + (q.defi ? 'Achille a lu le radar du vol d\'essai.' : 'Le radar du vol d\'essai affiche la trajectoire (à gauche). <b>Lis le graphique</b> :') + '</div>';
+    else if (q.tex) h += '<div class="stem">' + (q.defi ? 'Achille a fait son calcul :' : q.isSeq ? 'La fusée avance par impulsions, au rang n :' : 'Plan de vol :') + '</div><div class="formula">' + tex(q.tex, true) + '</div>';
+    if (st.type === 'lim') {
+      h += '<div class="stem">Prévois le comportement de la fusée :</div><div class="askl">' + tex(st.label + ' = \\;?', true) + '</div>';
+      if (st.hint) h += '<div class="rappel">' + TX(st.hint) + '</div>';
+      h += '<div class="choices">' +
+        '<button class="btn" data-a="pinf">+∞<small>Échappée</small></button><button class="btn" data-a="minf">−∞<small>Plongée</small></button>' +
+        '<button class="btn" data-a="real">ℓ = …<small>Orbite (un réel)</small></button><button class="btn" data-a="none">Pas de limite<small>Aucune stabilisation</small></button></div>' +
+        '<div class="realin" id="realBox" hidden><span>' + tex(st.label + ' =') + '</span><input id="realIn" inputmode="decimal" autocomplete="off" aria-label="Valeur de la limite" placeholder="ex. 2/3 ou −1"><button class="btn main" id="realGo">Valider</button></div>';
+    } else if (st.type === 'lr') {
+      h += '<div class="stem">Prévois le comportement de la fusée de chaque côté du mur :</div>';
+      G.lrSel = G.lrSel || [null, null];
+      [0, 1].forEach(function (k) {
+        h += '<div class="lrrow"><div class="lab">' + tex(st.labels[k]) + '</div><button class="btn sm' + (G.lrSel[k] === 'pinf' ? ' sel' : '') + '" data-lr="' + k + ':pinf">+∞</button><button class="btn sm' + (G.lrSel[k] === 'minf' ? ' sel' : '') + '" data-lr="' + k + ':minf">−∞</button></div>';
+      });
+      h += '<div class="row"><button class="btn main" id="lrGo"' + (G.lrSel[0] && G.lrSel[1] ? '' : ' disabled') + '>Valider</button></div>';
+    } else {
+      h += '<div class="stem">' + TX(st.prompt) + '</div><div class="qcm">' + st.opts.map(function (o, i) { return '<button class="btn" data-o="' + i + '"' + (o.dis ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span>' + TX(o.t) + '</button>'; }).join('') + '</div>';
+    }
+    if (fb) h += '<div class="fb' + (fb.ok ? ' ok' : '') + '"><div class="mini">' + PORTRAIT.svg('tendo', fb.ok ? 'sourire' : 'triste', cfg.look) + '</div><div>' + TX(fb.msg) + '</div></div>';
+    if (rappelVisible() && !q.defi) h += '<div class="rappel"><b>Rappel de Solène</b> — ' + TX(q.rappel) + '</div>';
+    h += '<div class="tools">' + (!rappelVisible() && !q.defi ? '<button class="btn sm" id="bRap">📖 Rappel</button>' : '') + (sondeOK() ? '<button class="btn sm" id="bSonde"' + (G.fuel < 2 || G.sondeUsed ? ' disabled' : '') + '>🛰 Sonde (−2 ⛽)</button>' : '') + '</div>';
+    if (G.sondeUsed) h += sondeHTML();
+    h += '<div><div class="wl"><span>FENÊTRE DE TIR</span><span id="wTxt"></span></div><div class="window"><div id="wBar" style="width:100%"></div></div></div>';
+    $('panel').innerHTML = h;
+    bind();
+    winTick();
+  }
+  function bind() {
+    var st = G.q.steps[G.step];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-a');
+        if (a === 'real') { $('realBox').hidden = false; $('realIn').focus(); return; }
+        answer({ t: a });
+      };
+    });
+    if ($('realGo')) { $('realGo').onclick = submitReal; $('realIn').onkeydown = function (e) { if (e.key === 'Enter') submitReal(); }; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lr]'), function (b) { b.onclick = function () { var p = b.getAttribute('data-lr').split(':'); G.lrSel[+p[0]] = p[1]; render(G.lastFb); }; });
+    if ($('lrGo')) $('lrGo').onclick = function () { answer({ lr: G.lrSel.slice() }); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-o]'), function (b) { b.onclick = function () { answer({ o: +b.getAttribute('data-o') }); }; });
+    if ($('bRap')) $('bRap').onclick = function () { G.showRap = true; render(G.lastFb); };
+    if ($('bSonde')) $('bSonde').onclick = function () { if (G.fuel < 2) return; G.fuel -= 2; G.sondeUsed = true; AUDIO.sfx('click'); hud(); render(G.lastFb); };
+  }
+  function sondeHTML() {
+    var q = G.q, p = q.plot, rows = [];
+    var fmt = function (v) { if (!isFinite(v)) return v > 0 ? 'très grand' : 'très négatif'; var a = Math.abs(v); if (a >= 1e5) return v.toExponential(2).replace('.', ',').replace('e+', ' × 10^'); return (Math.round(v * 10000) / 10000).toString().replace('.', ',').replace('-', '−'); };
+    if (q.isSeq) [10, 100, 1000].forEach(function (n) { rows.push(['n = ' + n, fmt(q.u(n))]); });
+    else if (p.kind === 'inf' || p.kind === 'osc') [10, 100, 1000].forEach(function (x) { var xx = (p.s || 1) * x; rows.push(['x = ' + String(xx).replace('-', '−'), fmt(q.f(xx))]); });
+    else if (p.kind === 'at') { var sides = p.side === 0 ? [-1, 1] : [p.side]; sides.forEach(function (sg) { [0.1, 0.01, 0.001].forEach(function (d) { var x = p.a + sg * d; rows.push(['x = ' + String(Math.round(x * 1000) / 1000).replace('.', ',').replace('-', '−'), fmt(q.f(x))]); }); }); }
+    return '<div class="sonde">🛰 Rapport de la sonde (valeurs approchées, à interpréter avec prudence) :<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table></div>';
+  }
+  var winTimer = 0;
+  function winTick() {
+    clearInterval(winTimer);
+    winTimer = setInterval(function () {
+      if (!G || G.paused || G.busy || !$('wBar')) return;
+      G.t += 0.25;
+      var f = Math.max(0, 1 - G.t / G.q.tmax);
+      $('wBar').style.width = (f * 100) + '%';
+      $('wTxt').textContent = G.t < G.q.tmax / 2 ? 'bonus +2 ⛽ possible' : 'fenêtre refermée';
+    }, 250);
+  }
+  function submitReal() {
+    var v = M.parseReal($('realIn').value);
+    if (!v) { toast('Écris un nombre : entier, fraction (2/3) ou décimal'); return; }
+    answer({ t: 'real', p: v });
+  }
+  function keyOf(a) { return a.t === 'real' ? (a.p.q ? M.qkey(a.p.q) : 'r:?') : a.t; }
+  /* ---------- réponse ---------- */
+  function answer(a) {
+    if (G.busy) return;
+    var q = G.q, st = q.steps[G.step], ok = false, msg = '';
+    if (st.type === 'lim') {
+      var exp = st.ans;
+      if (a.t === 'real' && exp.t === 'real') {
+        if (a.p.q && M.qeq(a.p.q, exp.v)) ok = true;
+        else if (a.p.dec >= 1 && Math.abs(a.p.x - M.qv(exp.v)) < 0.02 * Math.max(1, Math.abs(M.qv(exp.v)))) { G.lastFb = { ok: false, msg: TXT.presque }; render(G.lastFb); return; }
+      } else if (a.t === exp.t) ok = true;
+      if (!ok) { var k = keyOf(a); msg = st.traps[k] || generic(exp, a); G.lastGuess = a.t === 'real' && a.p.q ? { t: 'real', v: a.p.q } : { t: a.t }; }
+    } else if (st.type === 'lr') {
+      ok = a.lr[0] === st.ans[0].t && a.lr[1] === st.ans[1].t;
+      if (!ok) { var bad = a.lr[0] !== st.ans[0].t ? 0 : 1; msg = (st.traps[bad][a.lr[bad]] || generic(st.ans[bad], { t: a.lr[bad] })) + (a.lr[0] !== st.ans[0].t && a.lr[1] !== st.ans[1].t ? ' (les deux côtés sont à revoir)' : ''); G.lastGuess = { t: a.lr[1] }; }
+    } else {
+      var o = st.opts[a.o]; ok = o.ok; if (!ok) { msg = o.msg || 'Ce n\'est pas ça.'; o.dis = true; }
+    }
+    if (ok) return stepOK();
+    G.err++; G.stepErr++; G.bad++; G.secErr++; G.streak = 0;
+    AUDIO.sfx('bad'); crew(G.stepErr >= 2 ? 'triste' : 'surprise');
+    var maxErr = q.defi ? 2 : 3;
+    if (G.stepErr >= maxErr) return fail(msg);
+    SCENE.abort(); AUDIO.sfx('abort');
+    G.lastFb = { ok: false, msg: (q.defi ? draw('defiBad') : draw('bad')) + ' ' + msg };
+    if (st.type === 'lr') G.lrSel = [null, null];
+    render(G.lastFb);
+  }
+  function generic(exp, a) {
+    if (exp.t === 'real') return a.t === 'real' ? 'La fusée se stabilise bien, mais pas à cette hauteur. Refais le calcul.' : 'La fusée se stabilise : la limite est un nombre réel.';
+    if (exp.t === 'none') return 'Regarde bien : la fusée ne se stabilise jamais.';
+    return a.t === 'real' ? 'La fusée ne se stabilise pas : la limite est infinie.' : 'Vérifie le signe.';
+  }
+  function stepOK() {
+    var q = G.q;
+    G.good++; AUDIO.sfx('ok');
+    G.lastFb = null; G.lrSel = null; G.showRap = false;
+    if (G.step < q.steps.length - 1) {
+      G.step++; G.stepErr = 0; crew('sourire');
+      render({ ok: true, msg: 'Étape validée. Suite du plan de vol…' });
+      return;
+    }
+    success();
+  }
+  async function success() {
+    var q = G.q; G.busy = true;
+    crew('joie');
+    var nerr = G.err, reward;
+    if (q.defi) reward = nerr === 0 ? 4 : 2; else reward = nerr === 0 ? 5 : nerr === 1 ? 3 : 2;
+    var fast = G.t < q.tmax / 2; if (fast) reward += 2;
+    if (nerr === 0) G.streak++; else G.streak = 0;
+    if (G.streak >= 3) reward += 1;
+    $('panel').innerHTML = '<div class="fb ok"><div class="mini">' + PORTRAIT.svg(q.host || 'solene', 'joie', cfg.look) + '</div><div>' + esc(q.defi ? draw('defiOk') : draw('ok')) + (fast ? ' <b>Fenêtre de tir respectée : +2 ⛽.</b>' : '') + (G.streak >= 3 ? ' <b>Série de ' + G.streak + ' : +1 ⛽.</b>' : '') + '</div></div>' + (q.defi ? '<div class="rappel">' + TX(q.corr) + '</div>' : '');
+    var out = outcome(q);
+    if (!FAST) { for (var c = 3; c >= 1; c--) { AUDIO.sfx('count'); await wait(380); } }
+    AUDIO.sfx('launch'); AUDIO.setLight(false);
+    var flyOpts = { outcome: out };
+    if (q.graph) { var st = q.steps[q.steps.length - 1]; flyOpts.dir = /-\\infty/.test(st.label || '') ? -1 : 1; var m = (st.label || st.labels && st.labels[1] || '').match(/x \\to (-?\d+)\^\{([+-])\}/); if (m) flyOpts.target = { a: +m[1], side: m[2] === '+' ? 1 : -1 }; }
+    if (!FAST) await SCENE.fly(flyOpts); else SCENE.outcomeStamp(out);
+    AUDIO.sfx(out.snd || 'orbit');
+    var got = 0;
+    await SCENE.spawnFuel(FAST ? 0 : Math.min(9, reward), function () { got++; AUDIO.sfx('fuel'); G.fuel++; hud(); });
+    G.fuel += reward - got; G.gain += reward; hud();
+    await wait(400);
+    G.busy = false; G.li++; launch();
+  }
+  function outcome(q) {
+    var st = q.steps[q.steps.length - 1], a = st.ans;
+    if (st.type === 'qcm') { if (q.asym && q.plot.kind !== 'at') return { txt: 'ORBITE STABLE', sub: 'asymptote horizontale', snd: 'orbit' }; if (q.plot.kind === 'at') return { txt: 'MUR FRANCHI', sub: 'trou de ver activé', snd: 'orbit' }; return { txt: 'TRAJECTOIRE CONFORME', sub: '', snd: 'orbit' }; }
+    if (st.type === 'lr') return { txt: 'MUR FRANCHI DES DEUX CÔTÉS', sub: 'à gauche ' + M.rtxt(a[0]) + ' · à droite ' + M.rtxt(a[1]), snd: 'orbit' };
+    if (a.t === 'real') return { txt: 'ORBITE STABLE', sub: 'limite ' + M.rtxt(a), snd: 'orbit' };
+    if (a.t === 'none') return { txt: 'OSCILLATION PERPÉTUELLE', sub: 'pas de limite', snd: 'orbit' };
+    if (q.plot && q.plot.kind === 'at') return { txt: 'MUR LONGÉ : ' + M.rtxt(a), sub: 'trou de ver franchi', snd: 'orbit' };
+    return { txt: a.t === 'pinf' ? 'ÉCHAPPÉE : +∞' : 'PLONGÉE : −∞', sub: a.t === 'pinf' ? 'vitesse de libération atteinte' : 'puits de gravité', snd: 'orbit' };
+  }
+  async function fail(msg) {
+    var q = G.q; G.busy = true;
+    G.weak[q.notion] = (G.weak[q.notion] || 0) + 1;
+    $('panel').innerHTML = '<div class="fb"><div class="mini">' + PORTRAIT.svg('tendo', 'triste', cfg.look) + '</div><div>' + TX(msg) + '</div></div>';
+    if (q.defi) { await wait(600); }
+    else {
+      AUDIO.setLight(false); AUDIO.sfx('launch');
+      if (!FAST) { await SCENE.fly({ crash: true, ghost: G.lastGuess }); }
+      AUDIO.sfx('boom'); G.vies--; hud(); crew('triste');
+    }
+    await correction(q, msg);
+    G.busy = false;
+    if (G.vies <= 0) return defeat();
+    G.li++; launch();
+  }
+  function correction(q, msg) {
+    return new Promise(function (res) {
+      var ov = $('ovModal');
+      ov.innerHTML = '<div class="card" role="dialog" aria-label="Correction"><div class="sub">' + (q.defi ? 'DÉFI MANQUÉ · AUCUNE FUSÉE PERDUE' : 'DÉSASSEMBLAGE IMPRÉVU · −1 FUSÉE') + '</div><h2>Correction de Solène</h2>' +
+        (q.tex ? '<div class="formula">' + tex(q.tex, true) + '</div>' : '') +
+        '<div class="box" style="font-size:16px;line-height:1.6">' + TX(q.corr) + '</div><div class="rappel"><b>À retenir</b> — ' + TX(q.rappel) + '</div>' +
+        '<div class="mention">' + esc(draw('boom')) + '</div><div class="row" style="margin-top:12px"><button class="btn main" id="bCompris">Compris ▶</button></div></div>';
+      ov.hidden = false; G.modal = true;
+      $('bCompris').focus();
+      $('bCompris').onclick = function () { ov.hidden = true; G.modal = false; res(); };
+    });
+  }
+  async function endSector() {
+    var s = G.plan[G.si];
+    G.busy = true;
+    if (G.secErr === 0) { G.med++; hangar.m = (hangar.m || 0) + 1; LS.set('hangar', JSON.stringify(hangar)); AUDIO.sfx('medal'); toast('🏅 Médaille de vol : secteur sans erreur !'); hud(); }
+    G.busy = false;
+    if (G.si >= G.plan.length - 1) return victory();
+    G.si++;
+    await dialog([['solene', 'joie', 'Secteur ' + s.sec.id + ' terminé. ' + (G.secErr === 0 ? 'Sans une seule erreur : médaille de vol !' : 'On continue vers le secteur suivant.')]]);
+    sector();
+  }
+  /* ---------- fin de partie ---------- */
+  function score(win) {
+    var tot = G.good + G.bad, prec = tot ? G.good / tot : 0;
+    var base = G.gain * 50 + G.med * 200 + (win ? 1000 : 0) + G.vies * 200;
+    return { base: base, prec: prec, total: Math.round(base * NIV[cfg.L].coef * (0.5 + 0.5 * prec)) };
+  }
+  function recKey() { return 'record_' + cfg.cls + '_' + cfg.L + '_' + (cfg.longue ? 'longue' : 'courte') + (cfg.suites ? '_s' : ''); }
+  async function victory() { G.over = true; LS.del('sauvegarde'); await cineFin(); endScreen(true); }
+  async function defeat() { G.over = true; LS.del('sauvegarde'); await cinePerdu(); endScreen(false); }
+  function endScreen(win) {
+    setPal(win ? 'nuit' : 'bleu');
+    var sc = score(win), rk = recKey(), old = +LS.get(rk, '0'), rec = sc.total > old;
+    if (rec) LS.set(rk, String(sc.total));
+    var weak = Object.keys(G.weak);
+    var ov = $('ovEnd');
+    ov.innerHTML = '<div class="card"><div class="sub">' + (win ? 'MISSION ACCOMPLIE' : 'REPLI AU PAS DE TIR') + '</div><h1>' + (win ? 'Le Phare de l\'Infini brille !' : 'Plus de fusée de réserve') + '</h1>' +
+      '<div class="grid2"><div><table class="score">' +
+      '<tr><td>Carburant gagné ⛽ ' + G.gain + ' × 50</td><td>' + G.gain * 50 + '</td></tr>' +
+      '<tr><td>Médailles de vol 🏅 ' + G.med + ' × 200</td><td>' + G.med * 200 + '</td></tr>' +
+      '<tr><td>Fusées restantes 🚀 ' + G.vies + ' × 200</td><td>' + G.vies * 200 + '</td></tr>' +
+      '<tr><td>Victoire</td><td>' + (win ? 1000 : 0) + '</td></tr>' +
+      '<tr><td>Coefficient ' + NIV[cfg.L].nom + '</td><td>× ' + String(NIV[cfg.L].coef).replace('.', ',') + '</td></tr>' +
+      '<tr><td>Précision ' + Math.round(sc.prec * 100) + ' %</td><td>× ' + (0.5 + 0.5 * sc.prec).toFixed(2).replace('.', ',') + '</td></tr>' +
+      '<tr><td><b>Score</b></td><td><b>' + sc.total + '</b></td></tr></table>' +
+      '<p class="mention">' + (rec ? '🏆 Nouveau record pour ce réglage !' : 'Record pour ce réglage : ' + Math.max(old, sc.total)) + '<br>' + CLS[cfg.cls] + ' · ' + NIV[cfg.L].nom + ' · partie ' + (cfg.longue ? 'longue' : 'courte') + (G.rep ? ' · reprises : ' + G.rep : '') + '</p></div>' +
+      '<div><div class="box"><h3>Notions à revoir</h3>' + (weak.length ? '<ul>' + weak.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '<p>Aucune : toutes les trajectoires ont été prévues sans désassemblage.</p>') + '</div></div></div>' +
+      '<div class="row"><button class="btn main" id="bReplay">🚀 Rejouer</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>' +
+      '<p class="mention">Ambiance librement inspirée de <i>Kerbal Space Program</i>. Caméo de l\'Amiral Asymptote, personnage de Graph Wars (jeu du site librement inspiré d\'<i>Advance Wars</i>). Personnages et dialogues originaux.</p></div>';
+    ov.hidden = false;
+    $('bReplay').onclick = function () { ov.hidden = true; home(); };
+  }
+  async function cine(kind, lines, songName) {
+    $('panel').innerHTML = '<div class="stem">' + (kind === 'intro' ? 'Prologue' : kind === 'fin' ? 'Victoire' : 'Fin de mission') + '…</div>';
+    if (songName) AUDIO.play(songName);
+    SCENE.startCine(kind);
+    await dialog(lines);
+    SCENE.stopCine();
+  }
+  function cineIntro() { setPal('clair'); return cine('intro', TXT.intro, 'intro'); }
+  function cineFin() { setPal('nuit'); return cine('fin', TXT.fin, 'fin'); }
+  function cinePerdu() { setPal('bleu'); return cine('perdu', TXT.perdu, 'perdu'); }
+  /* ---------- pause ---------- */
+  function pause() {
+    G.paused = true;
+    var ov = $('ovPause');
+    ov.innerHTML = '<div class="card"><div class="sub">PAUSE</div><h2>Mission en pause</h2><p>Code de reprise (début du secteur ' + G.plan[G.si].sec.id + ') :</p><div class="code">' + esc(G.code || saveGame()) + '</div><div class="row" style="margin:8px 0"><button class="btn sm" id="pCopy">📋 Copier</button></div>' +
+      '<label class="chk"><input type="checkbox" id="pRed"' + (cfg.reduit ? ' checked' : '') + '> Effets réduits (moins d\'animations)</label>' +
+      '<div class="row" style="margin-top:12px"><button class="btn main" id="pGo">▶ Reprendre</button><button class="btn" id="pQuit">Quitter la partie</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div></div>';
+    ov.hidden = false;
+    $('pCopy').onclick = function () { copy(G.code); };
+    $('pRed').onchange = function () { cfg.reduit = this.checked; applyReduit(); };
+    $('pGo').onclick = function () { ov.hidden = true; G.paused = false; };
+    $('pQuit').onclick = function () { ov.hidden = true; G.over = true; home(); };
+  }
+  function applyReduit() { SCENE.setReduced(cfg.reduit); document.body.classList.toggle('reduit', cfg.reduit); LS.set('effets', cfg.reduit ? '1' : '0'); }
+  /* ---------- accueil ---------- */
+  function home() {
+    G = null; AUDIO.stop(); setPal('bleu');
+    SCENE.setSector(GEN.SECTEURS[0]); SCENE.setQ(GEN.make('ref', 0, M.rng(7), 'sti'));
+    $('panel').innerHTML = '<div class="stem">Choisis ta mission sur l\'écran d\'accueil.</div>';
+    var sav = LS.get('sauvegarde', ''), so = sav ? decode(sav) : null;
+    var ov = $('ovHome');
+    var h = '<div class="card"><div class="sub">JEU N°20 · LIMITES DE FONCTIONS · TERMINALE</div><h1>Rocket to Infinity</h1><h2 style="margin-top:0">Mission Asymptote</h2>' +
+      '<p>Indé, une petite nébuleuse farceuse, a brouillé les calculateurs de la Base de l\'Horizon. Pour allumer le Phare de l\'Infini, il faut <b>prévoir la limite avant chaque lancement</b> : orbite stable (un réel), échappée (+∞), plongée (−∞)… ou pas de limite.</p>' +
+      '<div class="grid2"><div>' +
+      '<div class="lab">CLASSE</div><div class="row" id="hCls">' + Object.keys(CLS).map(function (k) { return '<button class="btn' + (cfg.cls === k ? ' sel' : '') + '" data-c="' + k + '">' + CLS[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="box" id="hNot"></div>' +
+      '<div class="lab">NIVEAU</div><div class="row" id="hNiv">' + NIV.map(function (n, i) { return '<button class="btn' + (cfg.L === i ? ' sel' : '') + '" data-l="' + i + '">' + n.nom + ' ×' + String(n.coef).replace('.', ',') + ' · ' + '🚀'.repeat(n.vies) + '</button>'; }).join('') + '</div><div class="mention" id="hNivD">' + NIV[cfg.L].d + '</div>' +
+      '<div class="lab">DURÉE</div><div class="row" id="hDur"><button class="btn' + (cfg.longue ? ' sel' : '') + '" data-d="1">Longue · 6 secteurs ≈ 25–30 min</button><button class="btn' + (!cfg.longue ? ' sel' : '') + '" data-d="0">Courte · 3 secteurs &lt; 15 min</button></div>' +
+      '</div><div>' +
+      '<div class="lab">PILOTE</div><div class="looks"><button data-look="A" class="' + (cfg.look === 'A' ? 'sel' : '') + '" aria-label="Apparence A">' + PORTRAIT.svg('eden', 'sourire', 'A') + '</button><button data-look="B" class="' + (cfg.look === 'B' ? 'sel' : '') + '" aria-label="Apparence B">' + PORTRAIT.svg('eden', 'sourire', 'B') + '</button></div>' +
+      '<div class="lab">PEINTURE DE LA FUSÉE (HANGAR · ' + (hangar.m || 0) + ' 🏅)</div><div class="paints">' + PAINTS.map(function (p, i) { var lock = (hangar.m || 0) < p.m; return '<button style="background:' + p.c + '" data-p="' + i + '" class="' + (hangar.p === i ? 'sel' : '') + '"' + (lock ? ' disabled title="' + p.n + ' : ' + p.m + ' médailles"' : ' title="' + p.n + '"') + ' aria-label="' + p.n + (lock ? ' (verrouillée)' : '') + '">' + (lock ? '🔒' : '') + '</button>'; }).join('') + '</div>' +
+      '<div class="lab">OPTIONS</div><label class="chk"><input type="checkbox" id="oSu"' + (cfg.suites ? ' checked' : '') + '> Limites de suites (lancements « par impulsions »)</label><label class="chk"><input type="checkbox" id="oRed"' + (cfg.reduit ? ' checked' : '') + '> Effets réduits</label>' +
+      '<p class="mention">Pas de calculatrice : une limite se trouve en raisonnant. <span id="hSonde"></span></p>' +
+      '</div></div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn main" id="hGo">🚀 Lancer la mission</button>' + (so ? '<button class="btn" id="hRes">▶ Reprendre (secteur ' + (so.si + 1) + ')</button>' : '') + '<button class="btn" id="hCode">🔑 J\'ai un code</button><button class="btn" id="hIntro">🎬 Revoir l\'intro</button><a class="btn" href="../jeu.html">← Retour aux jeux</a></div>' +
+      '<p class="mention" id="hRec"></p>' +
+      '<p class="mention">Ambiance librement inspirée de <i>Kerbal Space Program</i>. L\'Amiral Asymptote vient de Graph Wars (jeu du site librement inspiré d\'<i>Advance Wars</i>). Personnages et dialogues originaux. ' + VERSION + '</p></div>';
+    ov.innerHTML = h; ov.hidden = false;
+    function refresh() {
+      $('hNot').innerHTML = '<h3>Notions abordées · ' + CLS[cfg.cls] + '</h3><ul>' + GEN.notions(cfg.cls, cfg.suites).map(function (n) { return '<li>' + TX(n) + '</li>'; }).join('') + '</ul>' + (cfg.cls === 'stmg' ? '<p class="mention">En STMG : lecture graphique uniquement, sur le radar du vol d\'essai.</p>' : '');
+      $('hNivD').textContent = NIV[cfg.L].d;
+      $('hSonde').textContent = (cfg.cls !== 'stmg' && cfg.L < 2) ? 'Sonde de reconnaissance disponible : trois valeurs de la fonction contre 2 ⛽.' : '';
+      var r = +LS.get(recKey(), '0'); $('hRec').textContent = r ? 'Record pour ce réglage : ' + r : '';
+      Array.prototype.forEach.call(ov.querySelectorAll('[data-c]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-c') === cfg.cls); });
+      Array.prototype.forEach.call(ov.querySelectorAll('[data-l]'), function (b) { b.classList.toggle('sel', +b.getAttribute('data-l') === cfg.L); });
+      Array.prototype.forEach.call(ov.querySelectorAll('[data-d]'), function (b) { b.classList.toggle('sel', (b.getAttribute('data-d') === '1') === cfg.longue); });
+      Array.prototype.forEach.call(ov.querySelectorAll('[data-look]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-look') === cfg.look); });
+      Array.prototype.forEach.call(ov.querySelectorAll('[data-p]'), function (b) { b.classList.toggle('sel', +b.getAttribute('data-p') === hangar.p); });
+      LS.set('classe', cfg.cls); LS.set('niveau', String(cfg.L)); LS.set('duree', cfg.longue ? 'longue' : 'courte'); LS.set('look', cfg.look); LS.set('options', cfg.suites ? 's' : '-'); LS.set('hangar', JSON.stringify(hangar));
+    }
+    ov.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-c')) cfg.cls = b.getAttribute('data-c');
+      else if (b.hasAttribute('data-l')) cfg.L = +b.getAttribute('data-l');
+      else if (b.hasAttribute('data-d')) cfg.longue = b.getAttribute('data-d') === '1';
+      else if (b.hasAttribute('data-look')) cfg.look = b.getAttribute('data-look');
+      else if (b.hasAttribute('data-p')) { hangar.p = +b.getAttribute('data-p'); SCENE.setPaint(PAINTS[hangar.p].c); }
+      else return;
+      refresh();
+    };
+    $('oSu').onchange = function () { cfg.suites = this.checked; refresh(); };
+    $('oRed').onchange = function () { cfg.reduit = this.checked; applyReduit(); };
+    $('hGo').onclick = async function () {
+      AUDIO.resume(); soundBtns(); ov.hidden = true;
+      if (LS.get('intro', '0') !== '1') { LS.set('intro', '1'); await cineIntro(); }
+      newGame();
+    };
+    if ($('hRes')) $('hRes').onclick = function () { AUDIO.resume(); soundBtns(); resume(so); };
+    $('hCode').onclick = askCode;
+    $('hIntro').onclick = async function () { AUDIO.resume(); soundBtns(); ov.hidden = true; await cineIntro(); home(); };
+    refresh();
+  }
+  function resume(o) {
+    cfg.cls = o.cls; cfg.L = o.L; cfg.longue = !!o.lg; cfg.look = o.look ? 'B' : 'A'; cfg.suites = !!o.su; hangar.p = o.paint;
+    newGame({ si: o.si, vies: o.vies, gain: o.gain, fuel: o.fuel, med: o.med, good: o.good, bad: o.bad, seed: o.seed, rep: (o.rep || 0) + 1 });
+  }
+  function askCode() {
+    var ov = $('ovModal');
+    ov.innerHTML = '<div class="card" style="max-width:560px"><h2>🔑 Reprendre avec un code</h2><p>Recopie le code noté au début d\'un secteur (RI-…).</p><div class="realin"><input id="cIn" autocomplete="off" aria-label="Code de reprise" placeholder="RI-XXXXX-XXXXX-XXXXX-XX"></div><p class="mention" id="cErr"></p><div class="row"><button class="btn main" id="cGo">Reprendre</button><button class="btn" id="cNo">Annuler</button></div></div>';
+    ov.hidden = false; $('cIn').focus();
+    var go = function () { var o = decode($('cIn').value); if (!o) { $('cErr').textContent = 'Code non reconnu : vérifie chaque caractère.'; return; } ov.hidden = true; $('ovHome').hidden = true; AUDIO.resume(); soundBtns(); resume(o); };
+    $('cGo').onclick = go; $('cIn').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    $('cNo').onclick = function () { ov.hidden = true; };
+  }
+  /* ---------- clavier ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (!G || G.busy || G.paused || G.modal || !$('ovHome').hidden) return;
+    if (e.target && e.target.tagName === 'INPUT') return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4) {
+      var st = G.q.steps[G.step];
+      if (st.type === 'qcm') { var b = document.querySelector('[data-o="' + (n - 1) + '"]'); if (b && !b.disabled) b.click(); }
+      else if (st.type === 'lim') { var bb = document.querySelectorAll('[data-a]')[n - 1]; if (bb) bb.click(); }
+    }
+  });
+  /* ---------- lancement de la page ---------- */
+  SCENE.init($('cv'));
+  applyReduit(); soundBtns(); crew('neutre');
+  var hsh = location.hash;
+  if (/#intro/.test(hsh)) { $('ovHome').hidden = true; cineIntro().then(home); }
+  else if (/#fin/.test(hsh)) { G = { plan: GEN.plan('sti', 0, true, false), si: 5, li: 0, vies: 2, gain: 60, fuel: 40, med: 3, good: 20, bad: 3, seed: 1, rep: 0, weak: {} }; victory(); }
+  else if (/#perdu/.test(hsh)) { G = { plan: GEN.plan('sti', 0, true, false), si: 2, li: 0, vies: 0, gain: 20, fuel: 10, med: 0, good: 8, bad: 9, seed: 1, rep: 0, weak: { 'Forme ∞/∞ (quotients)': 1 } }; defeat(); }
+  else home();
+  if (TEST) {
+    window.RI = {
+      fast: function (b) { FAST = b !== false; SCENE.setReduced(true); },
+      start: function (cls, L, longue, opts) { opts = opts || {}; cfg.cls = cls; cfg.L = L; cfg.longue = longue; cfg.suites = !!opts.suites; cfg.look = opts.look || 'A'; LS.set('intro', '1'); $('ovHome').hidden = true; newGame(opts.resume || {}); },
+      state: function () { return G; }, cfg: cfg,
+      force: function (k, seed) { var q = GEN.make(k, cfg.L, M.rng(seed || 5), cfg.cls); G.q = q; G.step = 0; G.err = 0; G.stepErr = 0; G.t = 0; G.sondeUsed = false; G.lastFb = null; G.lrSel = null; SCENE.setQ(q); SCENE.clearStamp(); render(); return q.k; },
+      answer: function (good) {
+        if (!G || G.busy || !$('dlg').hidden || G.modal) return false;
+        var st = G.q.steps[G.step];
+        if (st.type === 'lim') {
+          if (good) { if (st.ans.t === 'real') answer({ t: 'real', p: { q: st.ans.v, x: M.qv(st.ans.v), dec: 0 } }); else answer({ t: st.ans.t }); }
+          else answer({ t: st.ans.t === 'none' ? 'pinf' : st.ans.t === 'pinf' ? 'minf' : 'none' });
+        } else if (st.type === 'lr') { answer({ lr: good ? [st.ans[0].t, st.ans[1].t] : [st.ans[0].t === 'pinf' ? 'minf' : 'pinf', st.ans[1].t] }); }
+        else { var i = st.opts.findIndex(function (o) { return good ? o.ok : (!o.ok && !o.dis); }); if (i < 0) i = st.opts.findIndex(function (o) { return o.ok; }); answer({ o: i }); }
+        return true;
+      },
+      modalOpen: function () { return !!G && !!G.modal; }, clickModal: function () { var b = $('bCompris'); if (b) b.click(); },
+      dlgOpen: function () { return !$('dlg').hidden; }, skipDlg: function () { $('dlgSkip').click(); },
+      endOpen: function () { return !$('ovEnd').hidden; }, encode: encode, decode: decode, snapshot: function () { return G ? snapshot() : null; }
+    };
+  }
+})();
+
+</script>
+</body>
+</html>
