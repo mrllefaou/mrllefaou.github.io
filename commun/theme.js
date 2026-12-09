@@ -61,6 +61,17 @@
     }
   }
 
+
+  /* Transition « page tournée » : si on revient en arrière dans l'historique, la feuille revient */
+  window.addEventListener('pagereveal', function (e) {
+    try {
+      var nav = window.navigation, act = nav && nav.activation;
+      if (e.viewTransition && act && act.navigationType === 'traverse' && act.from && act.entry && act.entry.index < act.from.index) {
+        e.viewTransition.types.add('retour');
+      }
+    } catch (err) {}
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installer);
   else installer();
 })();

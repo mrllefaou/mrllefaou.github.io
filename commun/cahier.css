@@ -460,3 +460,35 @@ html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 25
 @media (prefers-reduced-motion: reduce) {
   body.cahier .card.lock, body.cahier .card.lock::after { animation: none; }
 }
+
+/* ----- Transition entre les pages : la feuille se tourne (navigateurs compatibles) -----
+   Ne bloque rien : les navigateurs qui ne la connaissent pas changent de page normalement. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-group(root) { animation-duration: .5s; }
+::view-transition-old(root) {
+  z-index: 2;
+  transform-origin: 0 50%;
+  animation: cahier-tourne .5s cubic-bezier(.45, .05, .55, .95) both;
+}
+::view-transition-new(root) {
+  z-index: 1;
+  animation: cahier-dessous .5s ease both;
+}
+@keyframes cahier-tourne {
+  from { transform: perspective(2400px) rotateY(0deg); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+  to   { transform: perspective(2400px) rotateY(-96deg); box-shadow: 40px 0 70px rgba(0, 0, 0, .35); }
+}
+@keyframes cahier-dessous { from { filter: brightness(.8); } to { filter: none; } }
+/* Bouton « précédent » du navigateur : la feuille revient */
+html:active-view-transition-type(retour)::view-transition-old(root) { z-index: 1; animation: cahier-assombrit .5s ease both; }
+html:active-view-transition-type(retour)::view-transition-new(root) {
+  z-index: 2;
+  transform-origin: 0 50%;
+  animation: cahier-revient .5s cubic-bezier(.45, .05, .55, .95) both;
+}
+@keyframes cahier-revient {
+  from { transform: perspective(2400px) rotateY(-96deg); box-shadow: 40px 0 70px rgba(0, 0, 0, .35); }
+  to   { transform: perspective(2400px) rotateY(0deg); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+}
+@keyframes cahier-assombrit { to { filter: brightness(.8); } }
