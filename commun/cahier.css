@@ -461,34 +461,36 @@ html:not(.theme-clair) .fiches .jeu-card::before { background: rgba(255, 255, 25
   body.cahier .card.lock, body.cahier .card.lock::after { animation: none; }
 }
 
-/* ----- Transition entre les pages : la feuille se tourne (navigateurs compatibles) -----
+/* ----- Transition entre les pages : « pile de copies » (la feuille glisse de côté, la copie du dessous apparaît) -----
    Ne bloque rien : les navigateurs qui ne la connaissent pas changent de page normalement. */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-::view-transition-group(root) { animation-duration: .5s; }
+::view-transition-group(root) { animation-duration: .9s; }
 ::view-transition-old(root) {
   z-index: 2;
-  transform-origin: 0 50%;
-  animation: cahier-tourne .5s cubic-bezier(.45, .05, .55, .95) both;
+  transform-origin: 50% 100%;
+  animation: cahier-copie-part .9s cubic-bezier(.6, .05, .35, 1) both;
 }
 ::view-transition-new(root) {
   z-index: 1;
-  animation: cahier-dessous .5s ease both;
+  animation: cahier-copie-dessous .9s ease both;
 }
-@keyframes cahier-tourne {
-  from { transform: perspective(2400px) rotateY(0deg); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
-  to   { transform: perspective(2400px) rotateY(-96deg); box-shadow: 40px 0 70px rgba(0, 0, 0, .35); }
+@keyframes cahier-copie-part {
+  0%   { transform: none; }
+  25%  { transform: translate(-2%, -1%) rotate(-1.5deg); box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+  100% { transform: translate(-115%, 4%) rotate(-9deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
 }
-@keyframes cahier-dessous { from { filter: brightness(.8); } to { filter: none; } }
-/* Bouton « précédent » du navigateur : la feuille revient */
-html:active-view-transition-type(retour)::view-transition-old(root) { z-index: 1; animation: cahier-assombrit .5s ease both; }
+@keyframes cahier-copie-dessous { from { transform: scale(.97); filter: brightness(.8); } to { transform: none; filter: none; } }
+/* Bouton « précédent » du navigateur : la copie revient se poser sur la pile */
+html:active-view-transition-type(retour)::view-transition-old(root) { z-index: 1; animation: cahier-copie-recule .9s ease both; }
 html:active-view-transition-type(retour)::view-transition-new(root) {
   z-index: 2;
-  transform-origin: 0 50%;
-  animation: cahier-revient .5s cubic-bezier(.45, .05, .55, .95) both;
+  transform-origin: 50% 100%;
+  animation: cahier-copie-revient .9s cubic-bezier(.6, .05, .35, 1) both;
 }
-@keyframes cahier-revient {
-  from { transform: perspective(2400px) rotateY(-96deg); box-shadow: 40px 0 70px rgba(0, 0, 0, .35); }
-  to   { transform: perspective(2400px) rotateY(0deg); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+@keyframes cahier-copie-revient {
+  0%   { transform: translate(-115%, 4%) rotate(-9deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+  75%  { transform: translate(-2%, -1%) rotate(-1.5deg); box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+  100% { transform: none; }
 }
-@keyframes cahier-assombrit { to { filter: brightness(.8); } }
+@keyframes cahier-copie-recule { to { transform: scale(.97); filter: brightness(.8); } }

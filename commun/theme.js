@@ -62,7 +62,7 @@
   }
 
 
-  /* Transition « page tournée » : si on revient en arrière dans l'historique, la feuille revient */
+  /* Transition « pile de copies » : si on revient en arrière dans l'historique, la copie revient sur la pile */
   window.addEventListener('pagereveal', function (e) {
     try {
       var nav = window.navigation, act = nav && nav.activation;
