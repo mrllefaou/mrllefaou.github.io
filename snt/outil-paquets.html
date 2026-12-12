@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur de paquets · Internet · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : un message découpé en paquets traverse un réseau de routeurs. Pertes, pannes, TTL et rôle de TCP.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem 1rem; margin: .6rem 0 1rem; }
+    .controls label { display: block; font-size: .84rem; color: var(--muted); }
+    .controls input[type=range] { width: 100%; }
+    .controls output { font-weight: 700; color: var(--text); }
+    .msg-in { width: 100%; font: inherit; padding: .5rem .7rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .tool-btn:disabled { opacity: .45; cursor: default; }
+    .switch { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+    #net { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    #net .lien { stroke: #cbd5e1; stroke-width: 4; }
+    #net .routeur rect { fill: #e0e7ff; stroke: #4338ca; stroke-width: 2.5; cursor: pointer; }
+    #net .routeur.panne rect { fill: #fee2e2; stroke: #dc2626; }
+    #net .routeur text, #net .hote text { font: 700 13px system-ui, sans-serif; fill: #1e1b4b; pointer-events: none; }
+    #net .routeur.panne text { fill: #991b1b; }
+    #net .hote rect { fill: #dcfce7; stroke: #15803d; stroke-width: 2.5; }
+    #net .ip { font: 600 11px ui-monospace, monospace; fill: var(--muted); }
+    #net .pq circle { stroke: #fff; stroke-width: 2; }
+    #net .pq text { font: 700 11px system-ui, sans-serif; fill: #fff; pointer-events: none; }
+    .paquets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .paquet { border: 2px solid; border-radius: 8px; font-size: .78rem; overflow: hidden; min-width: 7.5rem; background: var(--surface); }
+    .paquet .en-tete { color: #fff; padding: .15rem .4rem; font-weight: 700; display: flex; justify-content: space-between; gap: .4rem; }
+    .paquet .corps { padding: .2rem .4rem; font-family: var(--mono); font-size: .85rem; white-space: pre; }
+    .paquet.perdu { opacity: .35; text-decoration: line-through; }
+    .recu { font-family: var(--mono); font-size: 1.15rem; background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: .6rem .8rem; min-height: 2.6rem; word-break: break-all; }
+    .recu .trou { background: #fecaca; color: #991b1b; border-radius: 3px; }
+    .journal { max-height: 220px; overflow-y: auto; font-size: .86rem; background: var(--bg); border-radius: 10px; padding: .5rem .8rem; margin-top: .6rem; }
+    .journal div { padding: .1rem 0; border-bottom: 1px dotted var(--border); }
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 700px) { .lab-grid { grid-template-columns: 1fr; } }
+    .stat { font-size: .92rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="internet.html">Chapitre 1 – Internet</a><span class="sep">›</span>
+        <span>Simulateur de paquets</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
+      <p class="eyebrow">Chapitre 1 – Internet · Outil interactif</p>
+      <h1>Simulateur de paquets</h1>
+      <p class="meta">Un message découpé en paquets traverse un réseau de routeurs : que se passe-t-il avec et sans TCP ?</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-env">
+      <h2 id="t-env"><span class="num tp">1</span> Préparer l’envoi</h2>
+      <label for="msg" style="font-size:.88rem;color:var(--muted)">Message à envoyer :</label>
+      <input class="msg-in" id="msg" maxlength="80" value="Bonjour, voici mon devoir de SNT !">
+      <div class="controls">
+        <div><label for="taille">Taille d’un paquet : <output id="taille-o">5</output> caractères</label><input type="range" id="taille" min="2" max="12" value="5"></div>
+        <div><label for="perte">Risque de perte à chaque routeur : <output id="perte-o">0</output> %</label><input type="range" id="perte" min="0" max="30" value="0"></div>
+        <div><label for="ttl">TTL de départ : <output id="ttl-o">8</output></label><input type="range" id="ttl" min="2" max="10" value="8"></div>
+        <div><label for="vit">Vitesse de l’animation</label><input type="range" id="vit" min="1" max="5" value="3"></div>
+        <div class="switch"><input type="checkbox" id="tcp" checked><label for="tcp" style="font-size:1rem;color:var(--text)">Utiliser TCP (numéroter, accuser réception, renvoyer)</label></div>
+      </div>
+      <div class="paquets" id="paquets" aria-label="Paquets à envoyer"></div>
+      <p><button class="tool-btn main" id="go">Envoyer 📨</button> <button class="tool-btn" id="stop">Réinitialiser</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="t-res">
+      <h2 id="t-res"><span class="num tp">2</span> Le réseau</h2>
+      <p class="hint" style="color:var(--muted);font-size:.92rem">Clique sur un routeur pour le mettre <b>en panne</b> (ou le réparer). Chaque routeur envoie le paquet vers un voisin qui le rapproche du destinataire, en choisissant le moins encombré : deux paquets ne prennent donc pas forcément le même chemin.</p>
+      <svg id="net" viewBox="0 0 760 430" role="img" aria-label="Réseau de routeurs entre l’émetteur et le serveur"></svg>
+      <div class="lab-grid" style="margin-top:1rem">
+        <div>
+          <h3 style="margin:.2rem 0">Ce que reçoit le serveur</h3>
+          <p class="stat" id="ordre">Ordre d’arrivée : —</p>
+          <div class="recu" id="recu" aria-live="polite"></div>
+          <p class="stat" id="bilan"></p>
+        </div>
+        <div>
+          <h3 style="margin:.2rem 0">Journal</h3>
+          <div class="journal" id="journal" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num tp">3</span> À tester</h2>
+      <div class="tp-question"><span class="label">Expérience 1</span><p>Envoie le message sans perte, avec puis sans TCP. Les paquets arrivent-ils dans l’ordre ? Pourquoi le message reste-t-il lisible avec TCP ?</p></div>
+      <div class="tp-question"><span class="label">Expérience 2</span><p>Mets le risque de perte à 20 %. Compare le message reçu avec et sans TCP. Combien de paquets TCP a-t-il dû renvoyer ?</p></div>
+      <div class="tp-question"><span class="label">Expérience 3</span><p>Mets R4 en panne, puis R6 et R7 ensemble. Que se passe-t-il ? Règle ensuite le TTL à 3 : pourquoi plus aucun paquet n’arrive ?</p></div>
+    </section>
+
+    <p style="text-align:center;margin:2rem 0"><a class="btn secondary" href="internet.html">← Retour au chapitre Internet</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  var IP_E = "192.168.1.40", IP_S = "88.232.28.174";
+  var N = {
+    E: [70, 215, "Émetteur"], R1: [200, 110], R2: [200, 320], R3: [360, 70], R4: [360, 215], R5: [360, 360],
+    R6: [520, 120], R7: [520, 310], S: [680, 215, "Serveur"]
+  };
+  var L = [["E", "R1"], ["E", "R2"], ["R1", "R3"], ["R1", "R4"], ["R2", "R4"], ["R2", "R5"], ["R3", "R4"], ["R4", "R5"], ["R3", "R6"], ["R4", "R6"], ["R4", "R7"], ["R5", "R7"], ["R6", "S"], ["R7", "S"], ["R6", "R7"]];
+  var COUL = ["#2563eb", "#db2777", "#16a34a", "#ea580c", "#7c3aed", "#0891b2", "#ca8a04", "#dc2626", "#4f46e5", "#059669", "#c026d3", "#0d9488", "#b45309", "#9333ea", "#be123c", "#1d4ed8"];
+  var panne = {}, charge = {};
+  var paquets = [], enVol = [], recus = {}, ordre = [], tour = 0, renvois = 0, actif = false, raf = null;
+
+  function voisins(k) { var r = []; L.forEach(function (l) { if (l[0] === k) r.push(l[1]); else if (l[1] === k) r.push(l[0]); }); return r; }
+  function distances() {
+    var d = { S: 0 }, file = ["S"];
+    while (file.length) { var u = file.shift(); voisins(u).forEach(function (v) { if (d[v] === undefined && !panne[v]) { d[v] = d[u] + 1; file.push(v); } }); }
+    return d;
+  }
+  function prochainSaut(k) {
+    var d = distances();
+    var cands = voisins(k).filter(function (v) { return !panne[v] && d[v] !== undefined && d[v] < d[k]; });
+    if (!cands.length) return null;
+    cands.sort(function (a, b) { return (charge[a] || 0) - (charge[b] || 0) + (Math.random() - .5) * 1.5; });
+    return cands[0];
+  }
+  function log(t) { var j = $("journal"), d = document.createElement("div"); d.innerHTML = t; j.appendChild(d); j.scrollTop = j.scrollHeight; }
+
+  function decouper() {
+    var m = $("msg").value || " ", t = +$("taille").value; paquets = [];
+    for (var i = 0; i < m.length; i += t) paquets.push({ num: paquets.length + 1, data: m.slice(i, i + t) });
+    $("paquets").innerHTML = paquets.map(function (p) {
+      var c = COUL[(p.num - 1) % COUL.length];
+      return '<div class="paquet" id="pk' + p.num + '" style="border-color:' + c + '"><div class="en-tete" style="background:' + c + '"><span>n° ' + p.num + "/" + paquets.length + '</span><span>TTL ' + $("ttl").value + '</span></div><div class="corps">« ' + p.data.replace(/</g, "&lt;") + ' »</div><div class="corps" style="font-size:.7rem;color:var(--muted)">' + IP_E + " → " + IP_S + "</div></div>";
+    }).join("");
+  }
+
+  function dessiner() {
+    var s = "";
+    L.forEach(function (l) { var a = N[l[0]], b = N[l[1]]; s += '<line class="lien" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; });
+    Object.keys(N).forEach(function (k) {
+      var n = N[k];
+      if (k === "E" || k === "S") {
+        s += '<g class="hote"><rect x="' + (n[0] - 52) + '" y="' + (n[1] - 24) + '" width="104" height="48" rx="10"/><text x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle">' + (k === "E" ? "💻 " : "🖥️ ") + n[2] + '</text></g><text class="ip" x="' + n[0] + '" y="' + (n[1] + 42) + '" text-anchor="middle">' + (k === "E" ? IP_E : IP_S) + "</text>";
+      } else {
+        s += '<g class="routeur' + (panne[k] ? " panne" : "") + '" data-r="' + k + '"><rect x="' + (n[0] - 26) + '" y="' + (n[1] - 18) + '" width="52" height="36" rx="8"/><text x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle">' + (panne[k] ? "✖ " : "") + k + "</text></g>";
+      }
+    });
+    s += '<g id="vols"></g>';
+    $("net").innerHTML = s;
+    document.querySelectorAll("#net .routeur").forEach(function (g) {
+      g.addEventListener("click", function () { var r = g.dataset.r; panne[r] = !panne[r]; log(panne[r] ? "🔧 " + r + " est en panne." : "✅ " + r + " est réparé."); dessiner(); });
+    });
+  }
+
+  function lancer(p, delai) {
+    setTimeout(function () {
+      if (!actif) return;
+      var suiv = prochainSaut("E");
+      var v = { p: p, de: "E", vers: suiv, t: 0, ttl: +$("ttl").value, vit: .8 + Math.random() * .6 };
+      if (!suiv) { log("❌ Paquet " + p.num + " : aucune route vers le serveur."); finVol(v, false); return; }
+      charge[suiv] = (charge[suiv] || 0) + 1;
+      enVol.push(v);
+    }, delai);
+  }
+  function finVol(v, ok) {
+    v.fini = true;
+    if (ok) { if (!recus[v.p.num]) { recus[v.p.num] = v.p; } ordre.push(v.p.num); }
+    else { var el = $("pk" + v.p.num); if (el && !recus[v.p.num]) el.classList.add("perdu"); }
+    majRecu();
+    verifierFin();
+  }
+  var attendus = 0, termines = 0;
+  function verifierFin() {
+    termines++;
+    if (termines < attendus) return;
+    var manquants = paquets.filter(function (p) { return !recus[p.num]; });
+    if ($("tcp").checked && manquants.length) {
+      tour++;
+      if (tour > 5) { log("⛔ Trop d’échecs : TCP abandonne la connexion."); bilan(); actif = false; $("go").disabled = false; return; }
+      log("📬 Le serveur envoie ses <b>accusés de réception</b>. TCP constate qu’il manque le(s) paquet(s) " + manquants.map(function (p) { return p.num; }).join(", ") + " et les <b>renvoie</b>.");
+      renvois += manquants.length; attendus = manquants.length; termines = 0;
+      manquants.forEach(function (p, i) { var el = $("pk" + p.num); if (el) el.classList.remove("perdu"); lancer(p, 500 + i * 350 / vitesse()); });
+    } else {
+      if ($("tcp").checked) log("📬 Accusés de réception : tous les paquets sont arrivés. TCP les remet <b>dans l’ordre</b>.");
+      bilan(); actif = false; $("go").disabled = false;
+    }
+  }
+  function majRecu() {
+    $("ordre").textContent = "Ordre d’arrivée : " + (ordre.length ? ordre.join(", ") : "—");
+    var tcp = $("tcp").checked, h = "";
+    if (tcp) {
+      h = paquets.map(function (p) { return recus[p.num] ? esc(p.data) : '<span class="trou">' + "·".repeat(p.data.length) + "</span>"; }).join("");
+    } else {
+      var vus = {};
+      h = ordre.filter(function (n) { if (vus[n]) return false; vus[n] = 1; return true; }).map(function (n) { return esc(recus[n].data); }).join("");
+    }
+    $("recu").innerHTML = h;
+  }
+  function bilan() {
+    var nb = paquets.filter(function (p) { return recus[p.num]; }).length;
+    var dansOrdre = ordre.every(function (n, i) { return i === 0 || n >= ordre[i - 1]; });
+    var t = nb + " paquet(s) reçu(s) sur " + paquets.length + ". ";
+    if (!$("tcp").checked) t += nb < paquets.length ? "Sans TCP, les paquets perdus ne sont jamais renvoyés : le message est incomplet. " : "";
+    if (!$("tcp").checked && !dansOrdre) t += "Sans TCP, le serveur les colle dans l’ordre d’arrivée : le message est mélangé.";
+    if ($("tcp").checked) t += renvois ? "TCP a renvoyé " + renvois + " paquet(s)." : "Aucun renvoi nécessaire.";
+    $("bilan").textContent = t;
+  }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ /g, "&nbsp;"); }
+  function vitesse() { return [0, .35, .6, 1, 1.6, 2.6][+$("vit").value]; }
+
+  function boucle() {
+    var g = document.getElementById("vols");
+    if (g) {
+      var h = "";
+      enVol.forEach(function (v) {
+        if (v.fini) return;
+        v.t += .012 * v.vit * vitesse();
+        if (v.t >= 1) {
+          charge[v.vers] = Math.max(0, (charge[v.vers] || 1) - 1);
+          var ici = v.vers;
+          if (ici === "S") { log("✅ Paquet " + v.p.num + " arrivé au serveur (TTL restant : " + v.ttl + ")."); finVol(v, true); return; }
+          if (panne[ici]) { log("💥 Paquet " + v.p.num + " perdu : " + ici + " est en panne."); finVol(v, false); return; }
+          v.ttl--;
+          if (v.ttl <= 0) { log("⌛ Paquet " + v.p.num + " détruit par " + ici + " : TTL tombé à 0."); finVol(v, false); return; }
+          if (Math.random() * 100 < +$("perte").value) { log("📉 Paquet " + v.p.num + " perdu dans " + ici + " (encombrement)."); finVol(v, false); return; }
+          var suiv = prochainSaut(ici);
+          if (!suiv) { log("❌ Paquet " + v.p.num + " bloqué dans " + ici + " : aucune route."); finVol(v, false); return; }
+          v.de = ici; v.vers = suiv; v.t = 0; charge[suiv] = (charge[suiv] || 0) + 1;
+        }
+        var a = N[v.de], b = N[v.vers], x = a[0] + (b[0] - a[0]) * v.t, y = a[1] + (b[1] - a[1]) * v.t;
+        h += '<g class="pq"><circle cx="' + x + '" cy="' + y + '" r="11" fill="' + COUL[(v.p.num - 1) % COUL.length] + '"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + v.p.num + "</text></g>";
+      });
+      enVol = enVol.filter(function (v) { return !v.fini; });
+      g.innerHTML = h;
+    }
+    raf = requestAnimationFrame(boucle);
+  }
+
+  function reinit() {
+    actif = false; enVol = []; recus = {}; ordre = []; tour = 0; renvois = 0; charge = {};
+    $("journal").innerHTML = ""; $("recu").innerHTML = ""; $("bilan").textContent = ""; $("ordre").textContent = "Ordre d’arrivée : —";
+    $("go").disabled = false;
+    decouper(); dessiner();
+  }
+  $("go").addEventListener("click", function () {
+    reinit(); actif = true; $("go").disabled = true;
+    log("📦 Le message est découpé en <b>" + paquets.length + " paquets</b>, envoyés de " + IP_E + " vers " + IP_S + (($("tcp").checked) ? ", numérotés par TCP." : ", sans TCP."));
+    attendus = paquets.length; termines = 0;
+    paquets.forEach(function (p, i) { lancer(p, i * 350 / vitesse()); });
+  });
+  $("stop").addEventListener("click", function () { panne = {}; reinit(); });
+  [["taille", "taille-o"], ["perte", "perte-o"], ["ttl", "ttl-o"]].forEach(function (c) {
+    $(c[0]).addEventListener("input", function () { $(c[1]).textContent = this.value; if (!actif) decouper(); });
+  });
+  $("msg").addEventListener("input", function () { if (!actif) decouper(); });
+  $("tcp").addEventListener("change", function () { if (!actif) majRecu(); });
+
+  reinit(); boucle();
+})();
+</script>
+</body>
+</html>
