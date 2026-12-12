@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -89,7 +90,8 @@
         .then(function (r) {
           var html = new TextDecoder().decode(r[1]);
           var box = document.getElementById("content");
-          box.innerHTML = html; box.hidden = false;
+          /* Anciens éditeurs withcode : pas de chargement, commun/pyed.js les remplace par l'éditeur intégré */
+          box.innerHTML = html.replace(/(<iframe[^>]*?)\ssrc=("https:\/\/create\.withcode\.uk\/)/g, "$1 data-src=$2"); box.hidden = false;
           document.getElementById("lock").hidden = true;
         })
         .catch(function () {

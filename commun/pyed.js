@@ -168,13 +168,65 @@
     });
   }
 
-  function init() {
-    var blocs = document.querySelectorAll(".pyed");
-    if (!blocs.length) return;
-    css(BASE + "codemirror.css");
-    charger(BASE + "codemirror.min.js").catch(function () {}).then(function () {
-      blocs.forEach(creer);
+  /* Anciens éditeurs create.withcode.uk encore présents dans un contenu ajouté après coup
+     (devoirs déverrouillés par mot de passe) : remplacés par l'éditeur intégré, à partir de
+     la copie des programmes hébergée sur le site (python/withcode.json). Aucun appel à withcode. */
+  function trouver(racine, sel) {
+    var l = [].slice.call(racine.querySelectorAll(sel));
+    if (racine.matches && racine.matches(sel)) l.unshift(racine);
+    return l;
+  }
+  var RE_WC = /create\.withcode\.uk\/(?:embed|python|run)\/([A-Za-z0-9]+)/;
+  var tableWc = null;
+  function convertirWithcode(racine) {
+    var cadres = trouver(racine, "iframe").filter( function (f) {
+      return RE_WC.test(f.getAttribute("src") || f.getAttribute("data-src") || "");
+    });
+    if (!cadres.length) return Promise.resolve();
+    if (!tableWc) tableWc = fetch(BASE + "withcode.json").then(function (r) { return r.json(); }).catch(function () { return {}; });
+    return tableWc.then(function (codes) {
+      cadres.forEach(function (f) {
+        var ident = RE_WC.exec(f.getAttribute("src") || f.getAttribute("data-src"))[1];
+        if (!(ident in codes)) {
+          /* Programme absent de la copie : l'ancien éditeur est gardé tel quel */
+          console.warn("pyed : programme withcode inconnu", ident);
+          if (!f.getAttribute("src") && !f.closest(".wc")) f.setAttribute("src", f.getAttribute("data-src"));
+          return;
+        }
+        var cible = f.closest(".wc") || f;
+        var bloc = document.createElement("div");
+        bloc.className = "pyed"; bloc.dataset.id = ident; bloc.dataset.fichier = ident;
+        var ta = document.createElement("textarea");
+        ta.className = "pyed-src"; ta.setAttribute("aria-label", "Programme Python"); ta.value = codes[ident];
+        bloc.appendChild(ta);
+        cible.parentNode.replaceChild(bloc, cible);
+      });
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  var cmPret = null;
+  function init(racine) {
+    racine = racine && racine.querySelectorAll ? racine : document;
+    return convertirWithcode(racine).then(function () {
+      var blocs = trouver(racine, ".pyed").filter( function (b) { return !b.dataset.pyedPret; });
+      if (!blocs.length) return;
+      blocs.forEach(function (b) { b.dataset.pyedPret = "1"; });
+      if (!cmPret) { css(BASE + "codemirror.css"); cmPret = charger(BASE + "codemirror.min.js").catch(function () {}); }
+      return cmPret.then(function () { blocs.forEach(creer); });
+    });
+  }
+  window.PyEd = { init: init };
+
+  function demarrer() {
+    init(document);
+    /* Contenu inséré plus tard (sujet de devoir déchiffré) */
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType === 1 && (n.matches(".pyed, iframe") || n.querySelector(".pyed, iframe"))) init(n);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();
