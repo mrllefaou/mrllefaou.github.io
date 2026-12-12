@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tangente et nombre dérivé · Terminale · Maths</title>
+  <meta name="description" content="Maths Terminale – Outil interactif : la tangente glisse le long de la courbe, le taux d’accroissement tend vers le nombre dérivé, et on s’entraîne à trouver l’équation de la tangente.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 800px) { .lab { grid-template-columns: 1fr; } }
+    svg.fig { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); margin-top: .5rem; }
+    .controls select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); width: 100%; }
+    .slider-row { display: grid; grid-template-columns: 1.6rem 1fr 3.6rem; gap: .5rem; align-items: center; }
+    .slider-row b { font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; }
+    .slider-row output { font-family: var(--mono); text-align: right; font-weight: 700; }
+    .chk { display: flex; gap: .4rem; align-items: center; font-size: .92rem; margin-top: .4rem; }
+    .res { background: var(--primary-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: .8rem; font-size: .95rem; }
+    .res .line { margin: .2rem 0; }
+    .res .eq { font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .legend { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+    .legend span { white-space: nowrap; }
+    .legend i { display: inline-block; width: 1.3rem; height: .25rem; vertical-align: middle; margin: 0 .3rem 0 .6rem; }
+    .taux-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
+    .taux-row label { font-size: .82rem; color: var(--muted); display: block; }
+    .taux-row select, .ex input { font: inherit; padding: .3rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .formule { font-family: Georgia, serif; font-size: 1.15rem; background: var(--primary-soft); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; overflow-x: auto; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .2rem; }
+    .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .3rem; }
+    .frac > span:last-child { padding: 0 .3rem; }
+    table.tx { border-collapse: collapse; width: 100%; font-size: .93rem; margin-top: .6rem; }
+    table.tx th, table.tx td { border-bottom: 1px solid var(--border); padding: .35rem .5rem; text-align: right; font-family: var(--mono); }
+    table.tx th { font-family: inherit; color: var(--muted); font-weight: 600; }
+    table.tx tr.new td { background: #fef9c3; }
+    .etapes { counter-reset: e; list-style: none; padding: 0; }
+    .etapes li { counter-increment: e; position: relative; padding: .45rem .6rem .45rem 2.4rem; margin: .35rem 0; border-left: 3px solid var(--primary); background: var(--surface); border-radius: 0 8px 8px 0; }
+    .etapes li::before { content: counter(e); position: absolute; left: .55rem; top: .45rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--primary); color: #fff; font-size: .8rem; font-weight: 700; display: grid; place-items: center; }
+    .etapes .m { font-family: Georgia, serif; font-size: 1.05rem; }
+    .ex .exq { display: grid; grid-template-columns: 1fr auto 1.6rem; gap: .5rem; align-items: center; margin: .4rem 0; }
+    .ex input { width: 6.5rem; text-align: right; }
+    .ok { color: #15803d; font-weight: 700; } .ko { color: #dc2626; font-weight: 700; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><span>Tangente et nombre dérivé</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#dc2626,#1c2333)">
+      <p class="eyebrow">Terminale · Dérivation · Outil interactif</p>
+      <h1>Tangente et nombre dérivé</h1>
+      <p class="meta">Fais glisser le point sur la courbe : la tangente le suit, et son coefficient directeur est le nombre dérivé.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span> La tangente glissante</h2>
+      <div class="lab">
+        <div>
+          <svg class="fig" id="fig" viewBox="0 0 480 400" aria-label="Courbe, tangente et sécante"></svg>
+          <p class="legend"><span><i style="background:#2563eb"></i>courbe de f</span> <span><i style="background:#dc2626"></i>tangente</span> <span><i style="background:#16a34a"></i>sécante</span> <span><i style="background:#f59e0b"></i>courbe de f′</span></p>
+        </div>
+        <div class="controls">
+          <label for="fn">Fonction f</label>
+          <select id="fn"></select>
+          <label>Point de contact A(a ; f(a)) — tu peux aussi le faire glisser sur la courbe</label>
+          <div class="slider-row"><b>a</b><input type="range" id="a" step="0.01"><output id="a-o"></output></div>
+          <label class="chk"><input type="checkbox" id="sec"> Afficher la sécante (AM) avec M d’abscisse a + h</label>
+          <div class="slider-row" id="h-row" hidden><b>h</b><input type="range" id="h" min="-2" max="2" step="0.01" value="1"><output id="h-o"></output></div>
+          <label class="chk"><input type="checkbox" id="trace"> Tracer la courbe de f′ point par point</label>
+          <p style="margin-top:.5rem"><button class="tool-btn" id="play">▶ Faire glisser A</button></p>
+          <div class="res" id="res" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="taux">
+      <h2><span class="num">2</span> Du taux d’accroissement au nombre dérivé</h2>
+      <p>Le coefficient directeur de la sécante (AM) est le <b>taux d’accroissement</b> de f entre a et a + h. On fait tendre h vers 0 et on regarde vers quel nombre il se rapproche : c’est <b>f′(a)</b>.</p>
+      <div class="taux-row">
+        <div><label for="t-fn">Fonction</label><select id="t-fn"></select></div>
+        <div><label for="t-a">Valeur de a</label><select id="t-a"></select></div>
+        <div><button class="tool-btn" id="t-next">h → 0 : étape suivante</button> <button class="tool-btn" id="t-all">Tout afficher</button> <button class="tool-btn" id="t-raz">Recommencer</button></div>
+      </div>
+      <div class="formule" id="t-formule"></div>
+      <div class="lab">
+        <div style="overflow-x:auto"><table class="tx"><thead><tr><th>h</th><th>a + h</th><th>f(a + h)</th><th>f(a)</th><th>taux (f(a+h) − f(a)) / h</th></tr></thead><tbody id="t-body"></tbody></table>
+          <p id="t-concl" style="margin-top:.6rem"></p></div>
+        <div><svg class="fig" id="t-fig" viewBox="0 0 360 260" aria-label="Taux d’accroissement en fonction de h"></svg>
+          <p class="legend">Courbe du taux en fonction de h : il n’est pas défini pour h = 0 (rond vide), mais il s’en approche de part et d’autre.</p></div>
+      </div>
+      <details class="solution" style="margin-top:1rem" id="t-simple-box"><summary>La version simplifiée : le calcul algébrique</summary><div id="t-simple"></div></details>
+    </section>
+
+    <section class="card" id="exo">
+      <h2><span class="num">3</span> L’équation de la tangente, pas à pas</h2>
+      <p>Méthode : <b>1.</b> calculer f(a) · <b>2.</b> calculer f′(x) puis f′(a) · <b>3.</b> remplacer dans <b>y = f′(a)(x − a) + f(a)</b> · <b>4.</b> développer pour obtenir y = mx + p.</p>
+      <div class="formule" id="e-enonce"></div>
+      <div class="ex">
+        <div class="exq"><label for="e-fa">1. f(a) =</label><input id="e-fa" inputmode="decimal"><span id="e-fa-r"></span></div>
+        <div class="exq"><label for="e-da">2. f′(a) =</label><input id="e-da" inputmode="decimal"><span id="e-da-r"></span></div>
+        <div class="exq"><label for="e-m">4. Coefficient directeur m =</label><input id="e-m" inputmode="decimal"><span id="e-m-r"></span></div>
+        <div class="exq"><label for="e-p">4. Ordonnée à l’origine p =</label><input id="e-p" inputmode="decimal"><span id="e-p-r"></span></div>
+      </div>
+      <p><button class="tool-btn" id="e-ok" style="background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700">Vérifier</button> <button class="tool-btn" id="e-corr">Voir la correction</button> <button class="tool-btn" id="e-new">Nouvel exercice</button> <span id="e-score" style="float:right;font-weight:700;color:var(--muted)"></span></p>
+      <div id="e-res" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Ce qu’il faut retenir</h2>
+      <ul>
+        <li>Le <b>nombre dérivé</b> f′(a) est le <b>coefficient directeur de la tangente</b> à la courbe au point d’abscisse a.</li>
+        <li>Équation de la tangente : <b>y = f′(a)(x − a) + f(a)</b>.</li>
+        <li>Quand h se rapproche de 0, le coefficient directeur de la sécante, <b>(f(a + h) − f(a)) / h</b>, se rapproche de f′(a).</li>
+        <li>Si f′(a) &gt; 0, la tangente « monte » et f est croissante autour de a ; si f′(a) &lt; 0, elle « descend » ; si f′(a) = 0, la tangente est <b>horizontale</b> (souvent un maximum ou un minimum).</li>
+      </ul>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="maths.html">← Tous les niveaux</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { if (!isFinite(x)) return "—"; var k = Math.pow(10, d === undefined ? 2 : d); var v = Math.round(x * k) / k; if (Object.is(v, -0)) v = 0; return String(v).replace(".", ",").replace(/^-/, "−"); }
+  var F = [
+    { t: "f(x) = x²", f: function (x) { return x * x; }, d: function (x) { return 2 * x; }, dt: "f′(x) = 2x", dom: [-3, 3], vue: [-3.5, 3.5, -1.5, 9] },
+    { t: "f(x) = x³ − 3x", f: function (x) { return x * x * x - 3 * x; }, d: function (x) { return 3 * x * x - 3; }, dt: "f′(x) = 3x² − 3", dom: [-2.1, 2.1], vue: [-3, 3, -5, 5] },
+    { t: "f(x) = −x² + 4x − 1", f: function (x) { return -x * x + 4 * x - 1; }, d: function (x) { return -2 * x + 4; }, dt: "f′(x) = −2x + 4", dom: [-1, 5], vue: [-1.5, 5.5, -4, 5] },
+    { t: "f(x) = eˣ", f: Math.exp, d: Math.exp, dt: "f′(x) = eˣ", dom: [-3, 2], vue: [-3.5, 2.5, -1, 8] },
+    { t: "f(x) = ln(x)", f: Math.log, d: function (x) { return 1 / x; }, dt: "f′(x) = 1/x", pos: true, dom: [0.2, 6], vue: [-0.5, 6.5, -2.5, 3] },
+    { t: "f(x) = 1/x (x > 0)", f: function (x) { return 1 / x; }, d: function (x) { return -1 / (x * x); }, dt: "f′(x) = −1/x²", pos: true, dom: [0.3, 5], vue: [-0.5, 5.5, -2, 4] },
+    { t: "f(x) = √x", f: Math.sqrt, d: function (x) { return 1 / (2 * Math.sqrt(x)); }, dt: "f′(x) = 1/(2√x)", pos: true, dom: [0.05, 6], vue: [-0.5, 6.5, -1, 3] },
+    { t: "f(x) = sin(x)", f: Math.sin, d: Math.cos, dt: "f′(x) = cos(x)", dom: [-3.1, 6.3], vue: [-3.5, 6.8, -2, 2] },
+    { t: "f(x) = x·e^(−x)", f: function (x) { return x * Math.exp(-x); }, d: function (x) { return (1 - x) * Math.exp(-x); }, dt: "f′(x) = (1 − x)e^(−x)", dom: [-0.5, 5], vue: [-1, 5.5, -1, 1] }
+  ];
+  $("fn").innerHTML = F.map(function (f, i) { return '<option value="' + i + '">' + f.t + "</option>"; }).join("");
+  var fo, traces = [], W = 480, H = 400, pad = 10;
+  function X(x) { return pad + (x - fo.vue[0]) / (fo.vue[1] - fo.vue[0]) * (W - 2 * pad); }
+  function Y(y) { return H - pad - (y - fo.vue[2]) / (fo.vue[3] - fo.vue[2]) * (H - 2 * pad); }
+  function invX(px) { return fo.vue[0] + (px - pad) / (W - 2 * pad) * (fo.vue[1] - fo.vue[0]); }
+
+  function choisir() {
+    fo = F[+$("fn").value]; traces = [];
+    var a = $("a"); a.min = fo.dom[0]; a.max = fo.dom[1]; a.value = Math.round((fo.dom[0] + (fo.dom[1] - fo.dom[0]) * .6) * 100) / 100;
+    dessiner();
+  }
+  function ligne(x1, y1, x2, y2, att) { return '<line x1="' + X(x1) + '" y1="' + Y(y1) + '" x2="' + X(x2) + '" y2="' + Y(y2) + '" ' + att + "/>"; }
+  function dessiner() {
+    var a = +$("a").value, h = +$("h").value, s = "";
+    $("a-o").textContent = fr(a); $("h-o").textContent = fr(h);
+    var v = fo.vue;
+    for (var gx = Math.ceil(v[0]); gx <= v[1]; gx++) s += ligne(gx, v[2], gx, v[3], 'stroke="#eef2f7"') + (gx ? '<text x="' + (X(gx) + 2) + '" y="' + (Y(0) + 13) + '" font-size="11" fill="#64748b">' + gx + "</text>" : "");
+    for (var gy = Math.ceil(v[2]); gy <= v[3]; gy++) s += ligne(v[0], gy, v[1], gy, 'stroke="#eef2f7"') + (gy ? '<text x="' + (X(0) + 3) + '" y="' + (Y(gy) - 2) + '" font-size="11" fill="#64748b">' + gy + "</text>" : "");
+    s += ligne(v[0], 0, v[1], 0, 'stroke="#334155" stroke-width="1.5"') + ligne(0, v[2], 0, v[3], 'stroke="#334155" stroke-width="1.5"');
+    function courbe(g, col, w, dash) {
+      var pts = [], seg = [];
+      for (var i = 0; i <= 400; i++) {
+        var x = v[0] + (v[1] - v[0]) * i / 400;
+        if (fo.pos && x <= 0.01) continue;
+        var y = g(x);
+        if (!isFinite(y) || y > v[3] + 3 || y < v[2] - 3) { if (seg.length) pts.push(seg); seg = []; continue; }
+        seg.push(X(x).toFixed(1) + "," + Y(y).toFixed(1));
+      }
+      if (seg.length) pts.push(seg);
+      return pts.map(function (p) { return '<polyline points="' + p.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>"; }).join("");
+    }
+    if ($("trace").checked) {
+      s += traces.map(function (t) { return '<circle cx="' + X(t[0]) + '" cy="' + Y(t[1]) + '" r="2.2" fill="#f59e0b"/>'; }).join("");
+    }
+    s += courbe(fo.f, "#2563eb", 3);
+    var fa = fo.f(a), da = fo.d(a);
+    s += ligne(v[0], da * (v[0] - a) + fa, v[1], da * (v[1] - a) + fa, 'stroke="#dc2626" stroke-width="2.5"');
+    // triangle de pente : avance de 1
+    s += '<path d="M' + X(a) + " " + Y(fa) + " H" + X(a + 1) + " V" + Y(fa + da) + '" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    var secTxt = "";
+    if ($("sec").checked && Math.abs(h) > 1e-9) {
+      var b = a + h, fb = fo.f(b);
+      if (isFinite(fb) && !(fo.pos && b <= 0)) {
+        var m = (fb - fa) / h;
+        s += ligne(v[0], m * (v[0] - a) + fa, v[1], m * (v[1] - a) + fa, 'stroke="#16a34a" stroke-width="2"');
+        s += '<circle cx="' + X(b) + '" cy="' + Y(fb) + '" r="6" fill="#16a34a"/><text x="' + (X(b) + 8) + '" y="' + (Y(fb) - 8) + '" font-weight="700" fill="#15803d">M</text>';
+        secTxt = '<div class="line" style="color:#15803d">Sécante (AM) : (f(a + h) − f(a)) / h = (' + fr(fb, 3) + " − " + fr(fa, 3) + ") / " + fr(h) + " ≈ <b>" + fr(m, 3) + "</b></div>" +
+          '<div class="line" style="color:#15803d;font-size:.88rem">Écart avec f′(a) : ' + fr(Math.abs(m - da), 3) + " → rapproche h de 0 pour voir la sécante devenir la tangente.</div>";
+      } else secTxt = '<div class="line" style="color:#15803d">M est en dehors de l’ensemble de définition.</div>';
+    }
+    s += '<circle cx="' + X(a) + '" cy="' + Y(fa) + '" r="8" fill="#dc2626" stroke="#fff" stroke-width="2" style="cursor:grab"/><text x="' + (X(a) + 10) + '" y="' + (Y(fa) + 18) + '" font-weight="700" fill="#b91c1c">A</text>';
+    $("fig").innerHTML = s;
+    var p = fa - da * a;
+    var eq = "y = " + fr(da) + "x " + (p >= 0 ? "+ " + fr(p) : "− " + fr(-p));
+    $("res").innerHTML = '<div class="line">' + fo.dt + "</div>" +
+      '<div class="line">A(' + fr(a) + " ; " + fr(fa) + ") · <b>f′(" + fr(a) + ") ≈ " + fr(da, 3) + "</b></div>" +
+      '<div class="line" style="color:#b91c1c">Tangente : y = f′(a)(x − a) + f(a)</div><div class="line eq" style="color:#b91c1c">' + eq + "</div>" +
+      '<div class="line">' + (Math.abs(da) < 0.02 ? "➡️ Tangente horizontale : f′(a) = 0." : da > 0 ? "↗️ f′(a) > 0 : la tangente monte, f est croissante ici." : "↘️ f′(a) < 0 : la tangente descend, f est décroissante ici.") + "</div>" + secTxt;
+    if ($("trace").checked) traces.push([a, da]);
+  }
+  ["a", "h"].forEach(function (id) { $(id).addEventListener("input", dessiner); });
+  $("fn").addEventListener("change", choisir);
+  $("sec").addEventListener("change", function () { $("h-row").hidden = !this.checked; dessiner(); });
+  $("trace").addEventListener("change", function () { traces = []; dessiner(); });
+  // glisser A directement sur la courbe
+  var svg = $("fig"), drag = false;
+  function versA(e) {
+    var r = svg.getBoundingClientRect(), x = invX((e.clientX - r.left) * W / r.width);
+    x = Math.max(fo.dom[0], Math.min(fo.dom[1], x)); $("a").value = x; dessiner();
+  }
+  svg.addEventListener("pointerdown", function (e) { drag = true; svg.setPointerCapture(e.pointerId); versA(e); });
+  svg.addEventListener("pointermove", function (e) { if (drag) versA(e); });
+  svg.addEventListener("pointerup", function () { drag = false; });
+  var timer = null;
+  $("play").addEventListener("click", function () {
+    var b = this;
+    if (timer) { clearInterval(timer); timer = null; b.textContent = "▶ Faire glisser A"; return; }
+    $("trace").checked = true; traces = []; $("a").value = fo.dom[0]; b.textContent = "⏸ Pause";
+    timer = setInterval(function () {
+      var a = +$("a").value + (fo.dom[1] - fo.dom[0]) / 160;
+      if (a > fo.dom[1]) { clearInterval(timer); timer = null; b.textContent = "▶ Faire glisser A"; return; }
+      $("a").value = a; dessiner();
+    }, 40);
+  });
+  choisir();
+})();
+
+/* ===== Partie 2 : taux d'accroissement ; partie 3 : exercice ===== */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { if (!isFinite(x)) return "—"; var k = Math.pow(10, d === undefined ? 4 : d); var v = Math.round(x * k) / k; if (Object.is(v, -0)) v = 0; return String(v).replace(".", ",").replace(/^-/, "−"); }
+  function par(x) { return x < 0 ? "(" + fr(x) + ")" : fr(x); }
+  function frac(n, d) { return '<span class="frac"><span>' + n + "</span><span>" + d + "</span></span>"; }
+  /* polynôme en h : coefficients [c0, c1, c2, c3] -> "9 + 6h + h²" */
+  function polyH(c, v) {
+    v = v || "h"; var pw = ["", v, v + "²", v + "³"], out = "";
+    c.forEach(function (k, i) {
+      if (Math.abs(k) < 1e-12) return;
+      var abs = Math.abs(k), txt = (i && abs === 1) ? pw[i] : fr(abs) + pw[i];
+      out += out ? (k < 0 ? " − " : " + ") + txt : (k < 0 ? "−" : "") + txt;
+    });
+    return out || "0";
+  }
+  /* polynôme en x, termes du plus haut degré au plus bas ; sub : valeur substituée (texte) */
+  function polyX(c, sub) {
+    var out = "";
+    for (var i = c.length - 1; i >= 0; i--) {
+      var k = c[i]; if (Math.abs(k) < 1e-12) continue;
+      var abs = Math.abs(k), pw = i === 0 ? "" : i === 1 ? "" : (i === 2 ? "²" : "³"), txt;
+      if (i === 0) txt = fr(abs);
+      else if (sub) txt = (abs === 1 ? "" : fr(abs) + " × ") + sub + pw;
+      else txt = (abs === 1 ? "" : fr(abs)) + "x" + pw;
+      out += out ? (k < 0 ? " − " : " + ") + txt : (k < 0 ? "−" : "") + txt;
+    }
+    return out || "0";
+  }
+  /* polynômes : coefficients p[0] + p[1]x + p[2]x² + p[3]x³ */
+  function evalP(p, x) { return p.reduce(function (s, k, i) { return s + k * Math.pow(x, i); }, 0); }
+  function deriv(p) { return p.slice(1).map(function (k, i) { return k * (i + 1); }); }
+  function taylor(p, a) { /* coefficients de f(a+h) en puissances de h */
+    var c = [], q = p.slice(), fact = 1;
+    for (var i = 0; i < 4; i++) { c.push(q.length ? evalP(q, a) / fact : 0); q = deriv(q); fact *= (i + 1); }
+    return c;
+  }
+  var T = [
+    { t: "f(x) = x²", p: [0, 0, 1], as: [-3, -2, -1, 0, 1, 2, 3, 4] },
+    { t: "f(x) = x³", p: [0, 0, 0, 1], as: [-2, -1, 0, 1, 2, 3] },
+    { t: "f(x) = 2x² − 3x + 1", p: [1, -3, 2], as: [-2, -1, 0, 1, 2, 3] },
+    { t: "f(x) = x³ − 2x", p: [0, -2, 0, 1], as: [-2, -1, 0, 1, 2] },
+    { t: "f(x) = 1/x", inv: true, as: [-2, -1, 1, 2, 3, 4] }
+  ];
+  $("t-fn").innerHTML = T.map(function (f, i) { return '<option value="' + i + '">' + f.t + "</option>"; }).join("");
+  var HS = [1, -1, 0.5, -0.5, 0.1, -0.1, 0.01, -0.01, 0.001, -0.001, 0.0001, -0.0001], etape = 0, cur;
+  function f(x) { return cur.inv ? 1 / x : evalP(cur.p, x); }
+  function fp(a) { return cur.inv ? -1 / (a * a) : evalP(deriv(cur.p), a); }
+  function remplirA() { cur = T[+$("t-fn").value]; $("t-a").innerHTML = cur.as.map(function (a) { return '<option value="' + a + '"' + (a === 1 ? " selected" : "") + ">" + fr(a) + "</option>"; }).join(""); raz(); }
+  function raz() { etape = 0; maj(); }
+  function maj() {
+    cur = T[+$("t-fn").value]; var a = +$("t-a").value, fa = f(a), L = fp(a);
+    var h = etape ? HS[etape - 1] : null;
+    $("t-formule").innerHTML = "Taux d’accroissement = " + frac("f(a + h) − f(a)", "(a + h) − a") + " = " + frac("f(a + h) − f(a)", "h") +
+      (h !== null ? '<div style="margin-top:.5rem">Avec a = '  + fr(a) + " et h = " + fr(h) + " : " + frac("f(" + fr(a + h) + ") − f(" + fr(a) + ")", fr(h)) + " = " + frac(fr(f(a + h), 6) + " − " + par(fa), fr(h)) + " = <b>" + fr((f(a + h) - fa) / h, 6) + "</b></div>" : "");
+    var rows = "";
+    for (var i = 0; i < etape; i++) {
+      var hh = HS[i], b = a + hh;
+      rows += '<tr' + (i === etape - 1 ? ' class="new"' : "") + "><td>" + fr(hh) + "</td><td>" + fr(b) + "</td><td>" + fr(f(b), 6) + "</td><td>" + fr(fa, 6) + "</td><td><b>" + fr((f(b) - fa) / hh, 6) + "</b></td></tr>";
+    }
+    $("t-body").innerHTML = rows || '<tr><td colspan="5" style="text-align:center;color:var(--muted);font-family:inherit">Clique sur « h → 0 : étape suivante ».</td></tr>';
+    $("t-concl").innerHTML = etape >= 6 ? "👉 Quand h se rapproche de 0 (par valeurs positives comme négatives), le taux se rapproche de <b>" + fr(L) + "</b>. On note " + frac("f(a + h) − f(a)", "h") + " → " + fr(L) + " quand h → 0, et ce nombre est le <b>nombre dérivé f′(" + fr(a) + ") = " + fr(L) + "</b>." : "";
+    $("t-next").disabled = etape >= HS.length;
+    dessinerTaux(a, fa, L, h);
+    simplifiee(a, fa, L);
+  }
+  function dessinerTaux(a, fa, L, h) {
+    var W = 360, H = 260, pd = 28, hmin = -1.2, hmax = 1.2, vals = [];
+    function tx(x) { return (f(a + x) - fa) / x; }
+    for (var i = 0; i <= 240; i++) { var x = hmin + (hmax - hmin) * i / 240; if (Math.abs(x) < 1e-6 || (cur.inv && Math.abs(a + x) < 0.15)) continue; vals.push([x, tx(x)]); }
+    var ys = vals.map(function (v) { return v[1]; }).filter(isFinite), ymin = Math.min.apply(null, ys.concat([L])), ymax = Math.max.apply(null, ys.concat([L]));
+    if (ymax - ymin < 1) { ymin -= 0.5; ymax += 0.5; }
+    var m = (ymax - ymin) * 0.12; ymin -= m; ymax += m;
+    function X(x) { return pd + (x - hmin) / (hmax - hmin) * (W - 2 * pd); }
+    function Y(y) { return H - pd - (y - ymin) / (ymax - ymin) * (H - 2 * pd); }
+    var s = '<rect width="360" height="260" fill="#fff"/>';
+    s += '<line x1="' + X(0) + '" y1="' + pd / 2 + '" x2="' + X(0) + '" y2="' + (H - pd / 2) + '" stroke="#334155"/>';
+    var y0 = Math.min(Math.max(0, ymin), ymax);
+    s += '<line x1="' + pd / 2 + '" y1="' + Y(y0) + '" x2="' + (W - pd / 2) + '" y2="' + Y(y0) + '" stroke="#334155"/>';
+    [-1, -0.5, 0.5, 1].forEach(function (k) { s += '<text x="' + X(k) + '" y="' + (Y(y0) + 14) + '" font-size="10" text-anchor="middle" fill="#64748b">' + fr(k) + "</text>"; });
+    s += '<text x="' + (W - pd / 2) + '" y="' + (Y(y0) - 5) + '" font-size="12" text-anchor="end" font-style="italic" fill="#334155">h</text>';
+    s += '<line x1="' + pd / 2 + '" y1="' + Y(L) + '" x2="' + (W - pd / 2) + '" y2="' + Y(L) + '" stroke="#dc2626" stroke-dasharray="4 4"/>';
+    s += '<text x="' + (pd / 2 + 2) + '" y="' + (Y(L) - 5) + '" font-size="11" fill="#b91c1c">f′(a) = ' + fr(L) + "</text>";
+    var segs = [[], []]; vals.forEach(function (v) { segs[v[0] < 0 ? 0 : 1].push(X(v[0]).toFixed(1) + "," + Y(v[1]).toFixed(1)); });
+    segs.forEach(function (sg) { if (sg.length) s += '<polyline points="' + sg.join(" ") + '" fill="none" stroke="#16a34a" stroke-width="2.5"/>'; });
+    s += '<circle cx="' + X(0) + '" cy="' + Y(L) + '" r="5" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>';
+    if (h !== null && Math.abs(h) >= 0.01) s += '<circle cx="' + X(h) + '" cy="' + Y(tx(h)) + '" r="5" fill="#f59e0b"/>';
+    $("t-fig").innerHTML = s;
+  }
+  function simplifiee(a, fa, L) {
+    var A = fr(a), Ap = par(a), out = '<ol class="etapes">';
+    if (cur.inv) {
+      out += '<li class="m">f(' + A + " + h) − f(" + A + ") = " + frac("1", A + " + h") + " − " + frac("1", A) + " = " + frac(A + " − (" + A + " + h)", A + "(" + A + " + h)") + " = " + frac("−h", A + "(" + A + " + h)") + "</li>";
+      out += '<li class="m">On divise par h : ' + frac("f(" + A + " + h) − f(" + A + ")", "h") + " = " + frac("−1", A + "(" + A + " + h)") + "</li>";
+      out += '<li class="m">Quand h → 0, ' + A + " + h → " + A + " donc le taux → " + frac("−1", Ap + " × " + Ap) + " = <b>" + fr(L) + "</b></li>";
+    } else {
+      var c = taylor(cur.p, a), fx = cur.t.replace("f(x) = ", "");
+      out += '<li class="m">f(' + A + " + h) = " + fx.replace(/x/g, "(" + A + " + h)") + " = " + polyH(c) + "</li>";
+      out += '<li class="m">f(' + A + " + h) − f(" + A + ") = " + polyH(c) + " − " + par(fa) + " = " + polyH([0].concat(c.slice(1))) + "</li>";
+      out += '<li class="m">On divise par h (h ≠ 0) : ' + frac("f(" + A + " + h) − f(" + A + ")", "h") + " = " + polyH(c.slice(1)) + "</li>";
+      out += '<li class="m">Quand h → 0, tous les termes en h disparaissent : le taux → <b>' + fr(L) + "</b></li>";
+    }
+    out += '<li>Conclusion : <b>f′(' + A + ") = " + fr(L) + "</b>. C’est le coefficient directeur de la tangente au point d’abscisse " + A + ".</li></ol>";
+    $("t-simple").innerHTML = out;
+  }
+  $("t-fn").addEventListener("change", remplirA);
+  $("t-a").addEventListener("change", raz);
+  $("t-next").addEventListener("click", function () { if (etape < HS.length) { etape++; maj(); } });
+  $("t-all").addEventListener("click", function () { etape = HS.length; maj(); });
+  $("t-raz").addEventListener("click", raz);
+  remplirA();
+
+  /* ----- Exercice : équation de la tangente ----- */
+  var E, bons = 0, total = 0;
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function nouveau() {
+    var deg3 = Math.random() < 0.3, p;
+    do { p = deg3 ? [rnd(-4, 4), rnd(-3, 3), rnd(-2, 2), [1, -1][rnd(0, 1)]] : [rnd(-5, 5), rnd(-5, 5), [-3, -2, -1, 1, 2, 3][rnd(0, 5)]]; } while (!p[1] && !p[0]);
+    var a = rnd(-3, 3), fa = evalP(p, a), da = evalP(deriv(p), a);
+    E = { p: p, a: a, fa: fa, da: da, m: da, pp: fa - da * a };
+    $("e-enonce").innerHTML = "Déterminer l’équation de la tangente à la courbe de <b>f(x) = " + polyX(p) + "</b> au point d’abscisse <b>a = " + fr(a) + "</b>.";
+    ["e-fa", "e-da", "e-m", "e-p"].forEach(function (id) { $(id).value = ""; $(id + "-r").textContent = ""; });
+    $("e-res").innerHTML = "";
+  }
+  function lit(id) { var v = $(id).value.trim().replace(",", ".").replace("−", "-"); return v === "" ? NaN : +v; }
+  function corr() {
+    var p = E.p, a = E.a, A = par(a), dp = deriv(p);
+    var calc = polyX(p, A);
+    return '<ol class="etapes">' +
+      '<li class="m">f(' + fr(a) + ") = " + calc + " = <b>" + fr(E.fa) + "</b></li>" +
+      '<li class="m">f′(x) = ' + polyX(dp) + " donc f′(" + fr(a) + ") = " + polyX(dp, A) + " = <b>" + fr(E.da) + "</b></li>" +
+      '<li class="m">y = f′(a)(x − a) + f(a) = ' + fr(E.da) + (a === 0 ? "x" : "(x − " + A + ")") + " + " + par(E.fa) + "</li>" +
+      (E.da === 0 ? '<li class="m">f′(a) = 0 : la tangente est <b>horizontale</b>, d’équation <b>y = ' + fr(E.fa) + "</b></li></ol>" :
+            '<li class="m">On développe : y = ' + fr(E.da) + "x" + (E.da * a === 0 ? "" : E.da * a > 0 ? " − " + fr(E.da * a) : " + " + fr(-E.da * a)) + (E.fa >= 0 ? " + " + fr(E.fa) : " − " + fr(-E.fa)) + " soit <b>y = " + eqMP(E.m, E.pp) + "</b></li></ol>");
+  }
+  function eqMP(m, p) { var s = (m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : fr(m)) + "x"); if (!s) return fr(p); return s + (p ? (p > 0 ? " + " + fr(p) : " − " + fr(-p)) : ""); }
+  $("e-ok").addEventListener("click", function () {
+    var t = [["e-fa", E.fa], ["e-da", E.da], ["e-m", E.m], ["e-p", E.pp]], ok = 0;
+    t.forEach(function (q) { var v = lit(q[0]), b = Math.abs(v - q[1]) < 1e-9; if (b) ok++; $(q[0] + "-r").innerHTML = isNaN(v) ? "" : b ? '<span class="ok">✔</span>' : '<span class="ko">✘</span>'; });
+    total++; if (ok === 4) bons++;
+    $("e-score").textContent = bons + " / " + total;
+    $("e-res").innerHTML = ok === 4 ? '<p class="ok">✅ Bravo : la tangente a pour équation y = ' + eqMP(E.m, E.pp) + ".</p>" : '<p>' + ok + " réponse(s) juste(s) sur 4. Corrige les ✘ ou affiche la correction.</p>";
+  });
+  $("e-corr").addEventListener("click", function () { $("e-res").innerHTML = corr(); });
+  $("e-new").addEventListener("click", nouveau);
+  nouveau();
+})();
+</script>
+</body>
+</html>

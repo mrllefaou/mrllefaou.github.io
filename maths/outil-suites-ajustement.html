@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suites et ajustement affine · Terminale STMG · Maths</title>
+  <meta name="description" content="Maths Terminale STMG – Outil interactif : suites arithmétiques et géométriques, pourcentages d’évolution, seuil, et ajustement affine d’un nuage de points.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 800px) { .lab { grid-template-columns: 1fr; } }
+    svg.fig { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); margin-top: .5rem; }
+    .controls input[type=number], .controls select { font: inherit; padding: .3rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); width: 100%; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .seg { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+    .seg button, .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .3rem .75rem; cursor: pointer; font: inherit; font-size: .88rem; }
+    .seg button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tool-btn:hover { border-color: var(--primary); }
+    .res { background: var(--primary-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: .8rem; font-size: .95rem; }
+    .res .line { margin: .2rem 0; }
+    .tabwrap { overflow-x: auto; margin-top: .6rem; }
+    table.val { border-collapse: collapse; font-size: .88rem; }
+    table.val th, table.val td { border: 1px solid var(--border); padding: .2rem .45rem; text-align: right; white-space: nowrap; }
+    table.val th { background: var(--primary-soft); }
+    table.val td.seuil { background: #fde68a; font-weight: 700; color: #1c2333; }
+    pre.py { background: #0f172a; color: #e2e8f0; padding: .7rem .9rem; border-radius: 10px; overflow-x: auto; font-size: .86rem; line-height: 1.5; margin-top: .6rem; }
+    pre.py .k { color: #f472b6; } pre.py .c { color: #94a3b8; }
+    textarea.data { width: 100%; height: 9rem; font-family: var(--mono); font-size: .88rem; border: 1px solid var(--border); border-radius: 8px; padding: .4rem .5rem; background: var(--surface); color: var(--text); }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .ok-t { color: var(--ok); font-weight: 700; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><a href="terminale-stmg.html">Terminale STMG</a><span class="sep">›</span><span>Suites et ajustement</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#ea580c,#1c2333)">
+      <p class="eyebrow">Terminale STMG · Outil interactif</p>
+      <h1>Suites et ajustement affine</h1>
+      <p class="meta">Suites arithmétiques et géométriques, évolutions en pourcentage, seuil, et droite d’ajustement d’un nuage de points.</p>
+      <div class="page-tabs"><a href="#suites">Suites</a><a href="#ajustement">Ajustement affine</a></div>
+    </section>
+
+    <!-- ======== SUITES ======== -->
+    <section class="card" id="suites">
+      <h2><span class="num">1</span> Suites arithmétiques et géométriques</h2>
+      <div class="lab">
+        <div>
+          <svg class="fig" id="g-suite" viewBox="0 0 480 340" aria-label="Représentation des termes de la suite"></svg>
+          <div class="tabwrap"><table class="val" id="t-suite"></table></div>
+        </div>
+        <div class="controls">
+          <label>Type de suite</label>
+          <div class="seg" id="type"><button data-t="a" class="on">Arithmétique</button><button data-t="g">Géométrique</button><button data-t="p">Évolution en %</button></div>
+          <div class="grid2">
+            <div><label for="u0">Premier terme u₀</label><input type="number" id="u0" value="1000" step="any"></div>
+            <div><label for="raison" id="raison-l">Raison r</label><input type="number" id="raison" value="50" step="any"></div>
+            <div><label for="nmax">Nombre de termes affichés</label><input type="number" id="nmax" value="15" min="2" max="60"></div>
+            <div><label for="seuil">Seuil S (facultatif)</label><input type="number" id="seuil" value="1500" step="any"></div>
+          </div>
+          <label class="hint" style="display:flex;gap:.4rem;align-items:center;margin-top:.6rem"><input type="checkbox" id="compare"> Comparer avec l’autre type de suite (même u₀)</label>
+          <div class="res" id="r-suite" aria-live="polite"></div>
+        </div>
+      </div>
+      <h3 style="margin-top:1rem">L’algorithme de seuil</h3>
+      <pre class="py" id="py-suite"></pre>
+    </section>
+
+    <!-- ======== AJUSTEMENT ======== -->
+    <section class="card" id="ajustement">
+      <h2><span class="num">2</span> Ajustement affine d’un nuage de points</h2>
+      <div class="lab">
+        <div>
+          <svg class="fig" id="g-aj" viewBox="0 0 480 360" aria-label="Nuage de points et droites"></svg>
+          <p class="hint">Fais glisser les deux poignées violettes pour placer <b>ta</b> droite. Clique dans le repère pour ajouter un point, clique sur un point pour le retirer.</p>
+        </div>
+        <div class="controls">
+          <label for="jeu">Données</label>
+          <select id="jeu">
+            <option value="ca">Chiffre d’affaires d’une entreprise (k€)</option>
+            <option value="abonnes">Abonnés d’une chaîne vidéo (milliers)</option>
+            <option value="temp">Température et ventes de glaces</option>
+            <option value="perso">Mes propres données</option>
+          </select>
+          <label for="data">x ; y (un point par ligne)</label>
+          <textarea class="data" id="data" spellcheck="false"></textarea>
+          <label class="hint" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="mc"> Afficher la droite des moindres carrés (calculatrice)</label>
+          <div class="res" id="r-aj" aria-live="polite"></div>
+          <label for="xp">Estimation : valeur de x</label>
+          <input type="number" id="xp" step="any">
+          <div class="res" id="r-est"></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="terminale-stmg.html">← Retour à Terminale STMG</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { if (!isFinite(x)) return "—"; var k = Math.pow(10, d === undefined ? 2 : d), v = Math.round(x * k) / k; if (Object.is(v, -0)) v = 0; return v.toLocaleString("fr-FR", { maximumFractionDigits: d === undefined ? 2 : d }).replace("-", "−"); }
+  function niceStep(r) { var p = Math.pow(10, Math.floor(Math.log10(r / 5))), m = r / 5 / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+
+  /* ========== SUITES ========== */
+  var type = "a";
+  var DEF = { a: [1000, 50, "Raison r"], g: [1000, 1.05, "Raison q"], p: [1000, 5, "Évolution t (en %)"] };
+  function terme(t, u0, r, n) { return t === "a" ? u0 + n * r : u0 * Math.pow(t === "p" ? 1 + r / 100 : r, n); }
+  function dessinerSuite() {
+    var u0 = +$("u0").value, r = +$("raison").value, N = Math.max(2, Math.min(60, +$("nmax").value | 0)), S = $("seuil").value === "" ? null : +$("seuil").value;
+    var q = type === "p" ? 1 + r / 100 : r, autre = type === "a" ? "g" : "a";
+    var rAutre = type === "a" ? (u0 ? (u0 + r) / u0 : 1) : (u0 * (q - 1)); // même premier pas
+    var us = [], vs = [];
+    for (var n = 0; n <= N; n++) { us.push(terme(type, u0, r, n)); vs.push(terme(autre, u0, rAutre, n)); }
+    var cmp = $("compare").checked, all = us.concat(cmp ? vs : []).concat(S !== null ? [S] : []);
+    var ymin = Math.min(0, Math.min.apply(null, all)), ymax = Math.max.apply(null, all); if (ymax === ymin) ymax = ymin + 1;
+    ymax += (ymax - ymin) * .08;
+    var W = 480, H = 340, L = 50, B = 25, X = function (n) { return L + n / N * (W - L - 15); }, Y = function (y) { return H - B - (y - ymin) / (ymax - ymin) * (H - B - 12); };
+    var s = "", st = niceStep(ymax - ymin);
+    for (var gy = Math.ceil(ymin / st) * st; gy <= ymax; gy += st) s += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + Y(gy) + '" y2="' + Y(gy) + '" stroke="#eef2f7"/><text x="' + (L - 4) + '" y="' + (Y(gy) + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + fr(gy, 2) + "</text>";
+    var sx = Math.max(1, Math.round(N / 10));
+    for (n = 0; n <= N; n += sx) s += '<text x="' + X(n) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#64748b">' + n + "</text>";
+    s += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + Y(Math.max(ymin, 0)) + '" y2="' + Y(Math.max(ymin, 0)) + '" stroke="#334155"/>';
+    if (S !== null) s += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + Y(S) + '" y2="' + Y(S) + '" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - 12) + '" y="' + (Y(S) - 4) + '" text-anchor="end" font-size="12" fill="#b45309">S = ' + fr(S) + "</text>";
+    if (cmp) vs.forEach(function (v, n) { s += '<circle cx="' + X(n) + '" cy="' + Y(v) + '" r="3.5" fill="none" stroke="#16a34a" stroke-width="2"/>'; });
+    us.forEach(function (u, n) { s += '<circle cx="' + X(n) + '" cy="' + Y(u) + '" r="4" fill="#ea580c"/>'; });
+    $("g-suite").innerHTML = s;
+    // seuil
+    var rang = null, croissant = type === "a" ? r > 0 : (q > 1 && u0 > 0) || (q < 1 && q > 0 && u0 < 0);
+    var decroissant = type === "a" ? r < 0 : (q > 0 && q < 1 && u0 > 0) || (q > 1 && u0 < 0);
+    if (S !== null && (croissant || decroissant)) {
+      for (n = 0; n < 10000; n++) { var u = terme(type, u0, r, n); if (croissant ? u > S : u < S) { rang = n; break; } }
+    }
+    var h = "<tr><th>n</th>" + us.map(function (u, n) { return "<th>" + n + "</th>"; }).join("") + "</tr><tr><th>uₙ</th>" + us.map(function (u, n) { return "<td" + (n === rang ? ' class="seuil"' : "") + ">" + fr(u) + "</td>"; }).join("") + "</tr>";
+    if (cmp) h += "<tr><th>vₙ</th>" + vs.map(function (v) { return "<td>" + fr(v) + "</td>"; }).join("") + "</tr>";
+    $("t-suite").innerHTML = h;
+    var res = "";
+    if (type === "a") res += '<div class="line">Relation : u<sub>n+1</sub> = u<sub>n</sub> + ' + fr(r) + '</div><div class="line"><b>Forme explicite : uₙ = ' + fr(u0) + (r >= 0 ? " + " : " − ") + fr(Math.abs(r)) + " × n</b></div><div class=\"line\">On ajoute toujours la même quantité : croissance <b>linéaire</b> (points alignés).</div>";
+    else {
+      res += '<div class="line">Relation : u<sub>n+1</sub> = ' + fr(q, 4) + ' × u<sub>n</sub></div><div class="line"><b>Forme explicite : uₙ = ' + fr(u0) + " × " + fr(q, 4) + "ⁿ</b></div>";
+      if (type === "p") res += '<div class="line">Une évolution de ' + fr(r) + " % correspond au coefficient multiplicateur CM = 1 " + (r >= 0 ? "+ " : "− ") + fr(Math.abs(r)) + "/100 = " + fr(q, 4) + ".</div>";
+      res += '<div class="line">On multiplie toujours par le même nombre : croissance <b>exponentielle</b>.</div>';
+    }
+    var somme = us.reduce(function (a, b) { return a + b; }, 0);
+    res += '<div class="line">u<sub>' + N + "</sub> = " + fr(us[N]) + " · somme u₀ + … + u<sub>" + N + "</sub> = " + fr(somme) + "</div>";
+    if (S !== null) res += '<div class="line">' + (rang === null ? "La suite ne franchit jamais le seuil " + fr(S) + " dans ce sens." : "Seuil : à partir de <b>n = " + rang + "</b>, uₙ " + (croissant ? "dépasse " : "passe sous ") + fr(S) + " (u<sub>" + rang + "</sub> ≈ " + fr(terme(type, u0, r, rang)) + ").") + "</div>";
+    if (cmp) res += '<div class="line" style="color:#15803d">En vert : la suite ' + (autre === "a" ? "arithmétique" : "géométrique") + " qui a le même premier pas (u₁ identique).</div>";
+    $("r-suite").innerHTML = res;
+    var op = type === "a" ? "u = u + " + r : "u = u * " + (type === "p" ? q.toFixed(4).replace(/0+$/, "") : r);
+    $("py-suite").innerHTML = 'u = ' + u0 + '\nn = 0\n<span class="k">while</span> u ' + (decroissant ? "&gt;=" : "&lt;=") + ' ' + (S === null ? "S" : S) + ':     <span class="c"># tant que le seuil n’est pas franchi</span>\n    ' + op + '\n    n = n + 1\nprint(n)          <span class="c"># affiche ' + (rang === null ? "…" : rang) + '</span>';
+  }
+  document.querySelectorAll("#type button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#type button").forEach(function (o) { o.classList.remove("on"); }); b.classList.add("on"); type = b.dataset.t;
+      $("raison").value = DEF[type][1]; $("raison-l").textContent = DEF[type][2]; dessinerSuite();
+    });
+  });
+  ["u0", "raison", "nmax", "seuil", "compare"].forEach(function (id) { $(id).addEventListener("input", dessinerSuite); });
+  dessinerSuite();
+
+  /* ========== AJUSTEMENT ========== */
+  var JEUX = {
+    ca: "1 ; 120\n2 ; 131\n3 ; 139\n4 ; 152\n5 ; 158\n6 ; 171\n7 ; 177\n8 ; 190",
+    abonnes: "0 ; 12\n1 ; 15\n2 ; 21\n3 ; 24\n4 ; 30\n5 ; 32\n6 ; 39\n7 ; 41\n8 ; 47",
+    temp: "18 ; 52\n20 ; 60\n22 ; 71\n24 ; 75\n26 ; 88\n28 ; 95\n30 ; 104\n32 ; 109",
+    perso: "1 ; 2\n2 ; 4\n3 ; 5\n4 ; 8"
+  };
+  var pts = [], vue, poignees = null;
+  function lire() {
+    pts = $("data").value.split(/\n/).map(function (l) { var m = l.replace(/,/g, ".").split(/[;\t]| +/).filter(Boolean).map(Number); return m.length >= 2 && isFinite(m[0]) && isFinite(m[1]) ? [m[0], m[1]] : null; }).filter(Boolean);
+  }
+  function ecrire() { $("data").value = pts.map(function (p) { return fr(p[0], 3).replace(/\s/g, "") + " ; " + fr(p[1], 3).replace(/\s/g, ""); }).join("\n"); }
+  function stats() {
+    var n = pts.length, mx = 0, my = 0; pts.forEach(function (p) { mx += p[0]; my += p[1]; }); mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0; pts.forEach(function (p) { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); syy += (p[1] - my) * (p[1] - my); });
+    var a = sxx ? sxy / sxx : 0; return { n: n, mx: mx, my: my, a: a, b: my - a * mx, r: sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0 };
+  }
+  function calcVue() {
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var dx = (x1 - x0) || 1, dy = (y1 - y0) || 1;
+    vue = [x0 - dx * .15, x1 + dx * .3, y0 - dy * .3, y1 + dy * .3];
+  }
+  var W = 480, H = 360, L = 45, B = 25;
+  function X(x) { return L + (x - vue[0]) / (vue[1] - vue[0]) * (W - L - 10); }
+  function Y(y) { return H - B - (y - vue[2]) / (vue[3] - vue[2]) * (H - B - 10); }
+  function iX(px) { return vue[0] + (px - L) / (W - L - 10) * (vue[1] - vue[0]); }
+  function iY(py) { return vue[2] + (H - B - py) / (H - B - 10) * (vue[3] - vue[2]); }
+  function initPoignees() {
+    var st = stats(), xa = vue[0] + (vue[1] - vue[0]) * .15, xb = vue[0] + (vue[1] - vue[0]) * .85;
+    var pente = st.a * .6; // volontairement imparfaite
+    poignees = [[xa, st.my + pente * (xa - st.mx)], [xb, st.my + pente * (xb - st.mx)]];
+  }
+  function sce(a, b) { return pts.reduce(function (s, p) { var e = p[1] - (a * p[0] + b); return s + e * e; }, 0); }
+  function dessinerAj() {
+    if (pts.length < 2) { $("g-aj").innerHTML = ""; $("r-aj").textContent = "Il faut au moins 2 points."; return; }
+    var st = stats(), s = "";
+    var sxs = niceStep(vue[1] - vue[0]), sys = niceStep(vue[3] - vue[2]);
+    for (var gx = Math.ceil(vue[0] / sxs) * sxs; gx <= vue[1]; gx += sxs) s += '<line x1="' + X(gx) + '" x2="' + X(gx) + '" y1="10" y2="' + (H - B) + '" stroke="#eef2f7"/><text x="' + X(gx) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#64748b">' + fr(gx, 2) + "</text>";
+    for (var gy = Math.ceil(vue[2] / sys) * sys; gy <= vue[3]; gy += sys) s += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + Y(gy) + '" y2="' + Y(gy) + '" stroke="#eef2f7"/><text x="' + (L - 4) + '" y="' + (Y(gy) + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + fr(gy, 2) + "</text>";
+    s += '<rect x="' + L + '" y="10" width="' + (W - L - 10) + '" height="' + (H - B - 10) + '" fill="none" stroke="#334155"/>';
+    var P = poignees, ua = (P[1][1] - P[0][1]) / ((P[1][0] - P[0][0]) || 1e-9), ub = P[0][1] - ua * P[0][0];
+    // écarts verticaux pour la droite de l'élève
+    pts.forEach(function (p) { s += '<line x1="' + X(p[0]) + '" x2="' + X(p[0]) + '" y1="' + Y(p[1]) + '" y2="' + Y(ua * p[0] + ub) + '" stroke="#a78bfa" stroke-dasharray="3 3"/>'; });
+    s += '<line x1="' + X(vue[0]) + '" y1="' + Y(ua * vue[0] + ub) + '" x2="' + X(vue[1]) + '" y2="' + Y(ua * vue[1] + ub) + '" stroke="#7c3aed" stroke-width="2.5"/>';
+    if ($("mc").checked) s += '<line x1="' + X(vue[0]) + '" y1="' + Y(st.a * vue[0] + st.b) + '" x2="' + X(vue[1]) + '" y2="' + Y(st.a * vue[1] + st.b) + '" stroke="#dc2626" stroke-width="2.5"/>';
+    pts.forEach(function (p, i) { s += '<circle class="pt" data-i="' + i + '" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5.5" fill="#2563eb"/>'; });
+    s += '<rect x="' + (X(st.mx) - 6) + '" y="' + (Y(st.my) - 6) + '" width="12" height="12" fill="#16a34a" transform="rotate(45 ' + X(st.mx) + " " + Y(st.my) + ')"/><text x="' + (X(st.mx) + 9) + '" y="' + (Y(st.my) + 18) + '" font-size="13" font-weight="700" fill="#15803d">G</text>';
+    P.forEach(function (q) { s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="9" fill="#7c3aed" stroke="#fff" stroke-width="2" style="cursor:grab"/>'; });
+    $("g-aj").innerHTML = s;
+    var sMoi = sce(ua, ub), sMin = sce(st.a, st.b);
+    var r = '<div class="line">Point moyen <b style="color:#15803d">G(' + fr(st.mx) + " ; " + fr(st.my) + ")</b></div>" +
+      '<div class="line" style="color:#6d28d9">Ta droite : y = ' + fr(ua, 3) + "x " + (ub >= 0 ? "+ " : "− ") + fr(Math.abs(ub), 3) + "</div>" +
+      '<div class="line" style="color:#6d28d9">Somme des carrés des écarts : <b>' + fr(sMoi, 1) + "</b></div>";
+    if ($("mc").checked) r += '<div class="line" style="color:#b91c1c">Droite des moindres carrés : <b>y = ' + fr(st.a, 3) + "x " + (st.b >= 0 ? "+ " : "− ") + fr(Math.abs(st.b), 3) + "</b> (somme des carrés : " + fr(sMin, 1) + ")</div>" +
+      '<div class="line">Elle passe toujours par G. Coefficient de corrélation r ≈ ' + fr(st.r, 3) + (Math.abs(st.r) > .9 ? " : ajustement affine justifié." : " : ajustement affine peu pertinent.") + "</div>" +
+      (sMoi <= sMin * 1.02 ? '<div class="line ok-t">✅ Ta droite est presque la meilleure possible !</div>' : "");
+    else r += '<div class="line hint">Essaie de rendre la somme des carrés la plus petite possible, puis coche la case pour comparer avec la calculatrice.</div>';
+    $("r-aj").innerHTML = r;
+    var xp = $("xp").value;
+    $("r-est").innerHTML = xp === "" ? '<span class="hint">Saisis une valeur de x pour estimer y avec la droite d’ajustement.</span>' :
+      "Avec ta droite : y ≈ " + fr(ua * +xp + ub) + ($("mc").checked ? "<br>Avec la droite des moindres carrés : y ≈ <b>" + fr(st.a * +xp + st.b) + "</b> (" + fr(st.a, 3) + " × " + fr(+xp) + " " + (st.b >= 0 ? "+ " : "− ") + fr(Math.abs(st.b), 3) + ")" : "");
+  }
+  function charger(nom) { $("data").value = JEUX[nom]; lire(); calcVue(); initPoignees(); $("xp").value = nom === "ca" ? 10 : nom === "abonnes" ? 12 : nom === "temp" ? 35 : ""; dessinerAj(); }
+  $("jeu").addEventListener("change", function () { charger(this.value); });
+  $("data").addEventListener("input", function () { lire(); if (pts.length >= 2) { calcVue(); initPoignees(); } dessinerAj(); });
+  ["mc", "xp"].forEach(function (id) { $(id).addEventListener("input", dessinerAj); });
+  var svg = $("g-aj"), drag = null;
+  function pos(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  svg.addEventListener("pointerdown", function (e) {
+    if (pts.length < 2) return;
+    var q = pos(e);
+    for (var i = 0; i < 2; i++) if (Math.hypot(X(poignees[i][0]) - q[0], Y(poignees[i][1]) - q[1]) < 16) { drag = i; svg.setPointerCapture(e.pointerId); return; }
+    for (var j = 0; j < pts.length; j++) if (Math.hypot(X(pts[j][0]) - q[0], Y(pts[j][1]) - q[1]) < 9) { pts.splice(j, 1); $("jeu").value = "perso"; ecrire(); dessinerAj(); return; }
+    if (q[0] > L && q[1] < H - B) { pts.push([Math.round(iX(q[0]) * 10) / 10, Math.round(iY(q[1]) * 10) / 10]); $("jeu").value = "perso"; ecrire(); dessinerAj(); }
+  });
+  svg.addEventListener("pointermove", function (e) { if (drag === null) return; var q = pos(e); poignees[drag] = [iX(q[0]), iY(q[1])]; dessinerAj(); });
+  svg.addEventListener("pointerup", function () { drag = null; });
+  charger("ca");
+})();
+</script>
+</body>
+</html>
