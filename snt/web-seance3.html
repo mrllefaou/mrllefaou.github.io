@@ -16,6 +16,50 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <style>
+    main { max-width: 1320px; }
+    .tp-grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.45fr); gap: 1rem; align-items: start; margin-top: .8rem; }
+    @media (max-width: 900px) { .tp-grid { grid-template-columns: 1fr; } }
+    .tp-etapes { max-height: 1050px; overflow-y: auto; padding-right: .3rem; }
+    .tp-editeur { position: sticky; top: 4.5rem; }
+    @media (max-width: 900px) { .tp-etapes { max-height: none; } .tp-editeur { position: static; } }
+    .tp-etapes .groupe { background: var(--primary-soft); border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; font-size: .93rem; }
+    .tp-etapes .groupe h3 { margin: 0 0 .3rem; font-size: 1rem; }
+    .tp-etapes .etape { border: 1px solid var(--border); border-radius: 10px; margin: .45rem 0; background: var(--surface); }
+    .tp-etapes .etape summary { cursor: pointer; padding: .55rem .7rem; font-size: .95rem; list-style: none; }
+    .tp-etapes .etape summary::-webkit-details-marker { display: none; }
+    .tp-etapes .etape summary b { color: var(--primary); margin-right: .3rem; }
+    .tp-etapes .etape .etat { float: right; }
+    .tp-etapes .etape.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .tp-etapes .etape .corps { padding: 0 .8rem .7rem; font-size: .92rem; }
+    .tp-etapes pre.code { font-size: .82rem; margin: .4rem 0; white-space: pre-wrap; }
+    .tp-etapes code { font-family: var(--mono); }
+    .tp-etapes .icones img { vertical-align: middle; margin: .15rem .3rem .15rem 0; }
+    .tabs { display: flex; gap: .3rem; }
+    .tabs button { border: 1px solid var(--border); border-bottom: 0; background: var(--bg); color: var(--muted); border-radius: 10px 10px 0 0; padding: .35rem .9rem; cursor: pointer; font: inherit; font-weight: 700; font-size: .88rem; font-family: var(--mono); }
+    .tabs button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    textarea.code { display: block; width: 100%; height: 340px; resize: vertical; font-family: var(--mono); font-size: .9rem; line-height: 1.5; tab-size: 2; padding: .7rem .9rem; background: #0f172a; color: #e2e8f0; border: 0; border-radius: 0 10px 10px 10px; }
+    textarea.code:focus { outline: 2px solid var(--primary); }
+    textarea.code[hidden] { display: none; }
+    .alertes { font-size: .88rem; margin-top: .4rem; }
+    .alertes div { background: var(--accent-soft); border-radius: 8px; padding: .3rem .6rem; margin-top: .3rem; }
+    .navig { margin-top: .7rem; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.08); }
+    .navig-onglets { background: #dfe3e8; padding: .35rem .5rem 0; }
+    .navig-onglet { display: inline-flex; align-items: center; gap: .45rem; background: #fff; border-radius: 8px 8px 0 0; padding: .35rem .8rem; font: 13px system-ui, sans-serif; color: #1e293b; max-width: 260px; }
+    .navig-onglet #onglet-titre { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .navig-x { color: #94a3b8; margin-left: .4rem; }
+    .navig-barre { display: flex; gap: .4rem; align-items: center; padding: .35rem .5rem; border-bottom: 1px solid #e2e8f0; font: 13px system-ui, sans-serif; color: #64748b; }
+    .navig-url { flex: 1; background: #f1f5f9; border-radius: 999px; padding: .2rem .8rem; color: #334155; }
+    iframe#apercu { display: block; width: 100%; height: 420px; border: 0; background: #fff; }
+    .bar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .3rem; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .hint { font-size: .84rem; color: var(--muted); }
+    .progress { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: .5rem; }
+    .progress div { height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+    .tp-score { font-size: .92rem; color: var(--muted); margin: .3rem 0 0; }
+  </style>
 </head>
 <body class="cahier">
 
@@ -35,13 +79,11 @@
     <section class="hero">
       <p class="eyebrow">Chapitre 2 – Le Web</p>
       <h1>À la découverte du HTML et du CSS</h1>
-      <p class="meta">Séance 3 · Comment mettre du contenu sur une page web, puis la mettre en forme</p>
+      <p class="meta">Séance 3 · Comment mettre du contenu sur une page web, puis la mettre en forme : un TP en 16 manipulations, directement dans la page</p>
       <div class="page-tabs">
         <a href="#html">HTML</a>
-        <a href="#fichiers">Fichiers</a>
-        <a href="#manip1">Manipulations 1 à 7</a>
-        <a href="#css">CSS</a>
-        <a href="#manip8">Manipulations 8 à 10</a>
+        <a href="#tp">Le TP (16 manipulations)</a>
+        <a href="#fichiers">Hors ligne</a>
         <a href="#inspecteur">Inspecteur</a>
       </div>
     </section>
@@ -69,226 +111,45 @@
         <img src="img/img16.png" width="800" height="400" loading="lazy" alt="Le code HTML et l’affichage associé, avec chaque balise colorée de la couleur du contenu qu’elle affiche">
         <figcaption>Chaque balise est colorée comme le contenu qu’elle affiche.</figcaption>
       </figure>
-      <div class="note">
-        <strong class="title">🛠️ Outil interactif</strong>
-        <p>Pour t’entraîner en plus des manipulations : écris du HTML et du CSS, la page se met à jour en direct, et 12 défis se cochent tout seuls.</p>
-        <p style="margin-top:.5rem"><a class="btn" href="outil-editeur-web.html">Ouvrir l’éditeur en direct</a></p>
+    </section>
+
+    <section class="card" id="tp" aria-labelledby="t-tp">
+      <h2 id="t-tp"><span class="num tp">TP</span> Construis ta page web, étape par étape</h2>
+      <p>Tu écris le code à droite, l’aperçu se met à jour tout seul en dessous, comme dans un vrai navigateur (regarde l’onglet : il affiche le <b>titre</b> et l’<b>icône</b> de ta page). Chaque manipulation de la liste se coche toute seule quand ta page la réussit. Ton travail est gardé dans ce navigateur.</p>
+      <div class="progress" aria-hidden="true"><div id="barre"></div></div>
+      <p class="tp-score"><b id="score">0</b> / <span id="total"></span> manipulations réussies</p>
+
+      <div class="tp-grid">
+        <div class="tp-etapes" id="etapes"></div>
+        <div class="tp-editeur">
+          <div class="tabs" role="tablist"><button id="tab-html" class="on" role="tab">mapage.html</button><button id="tab-css" role="tab">css_eleve.css</button></div>
+          <textarea class="code" id="code-html" spellcheck="false" aria-label="Code HTML de mapage.html"></textarea>
+          <textarea class="code" id="code-css" spellcheck="false" aria-label="Code CSS de css_eleve.css" hidden></textarea>
+          <div class="alertes" id="alertes" aria-live="polite"></div>
+          <div class="navig" aria-label="Aperçu dans un navigateur">
+            <div class="navig-onglets"><span class="navig-onglet"><img id="favicon" alt="" width="16" height="16"><span id="onglet-titre">Ma page</span><span class="navig-x">×</span></span></div>
+            <div class="navig-barre"><span class="navig-btn">←</span><span class="navig-btn">→</span><span class="navig-btn">⟳</span><span class="navig-url">🗋 Mon super site/mapage.html</span></div>
+            <iframe id="apercu" title="Aperçu de ta page" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </div>
+          <div class="bar">
+            <button class="tool-btn main" id="dl-html">⬇ mapage.html</button>
+            <button class="tool-btn main" id="dl-css">⬇ css_eleve.css</button>
+            <button class="tool-btn" id="reset">↺ Repartir des fichiers de départ</button>
+          </div>
+          <p class="hint">Les deux fichiers téléchargés vont dans un même dossier (par exemple « Mon super site ») : en ouvrant mapage.html, tu retrouves ta page. Les liens s’ouvrent dans un nouvel onglet ; dans l’aperçu, une vidéo YouTube intégrée est remplacée par un cadre gris (elle se lira dans la page téléchargée).</p>
+        </div>
       </div>
     </section>
 
     <section class="card" id="fichiers" aria-labelledby="t-fichiers">
-      <h2 id="t-fichiers"><span class="num">⬇</span> Récupérer les fichiers de travail</h2>
-      <p>Pour les manipulations, tu as besoin du fichier <code class="inline">mapage.html</code> (le contenu de ta page) et du fichier <code class="inline">css_eleve.css</code> (son style). Télécharge-les dans un même dossier, nommé par exemple « Mon super site ».</p>
+      <h2 id="t-fichiers"><span class="num">⬇</span> Travailler hors ligne avec Notepad++</h2>
+      <p>Tu peux aussi faire le TP avec un éditeur de texte installé sur l’ordinateur, comme <b>Notepad++</b> (clic droit sur le fichier, « Éditer avec Notepad++ », puis enregistrer et rafraîchir le navigateur avec <b>F5</b>). Récupère les fichiers de départ dans un même dossier :</p>
       <div class="dl-grid">
         <a class="btn dl" href="mapage.html" download="mapage.html">mapage.html</a>
         <a class="btn dl" href="css_eleve.css" download="css_eleve.css">css_eleve.css</a>
         <a class="btn secondary dl" href="mon-super-site.zip" download="mon-super-site.zip">Le dossier complet (.zip)</a>
       </div>
-      <p class="fix-note">Le dossier .zip contient les deux fichiers ci-dessus, les images et les pages de la séance (utiles pour tester les liens hypertextes de la manipulation 3).</p>
-      <p>Tu peux aussi voir le résultat de départ : <a href="mapage.html" target="_blank" rel="noopener">ouvrir ma page web (nouvel onglet) ↗</a></p>
-    </section>
-
-    <section class="card" id="manip1" aria-labelledby="t-manip1">
-      <h2 id="t-manip1"><span class="num tp">M1</span> Manipulation 1 : Changer le titre de la page</h2>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Aller dans le dossier « Mon super site » enregistré dans ton dossier personnel. Faire un clic droit sur le fichier <code class="inline">mapage</code> et cliquer sur « Éditer avec Notepad++ ».</li>
-          <li>À la <b>ligne 8</b> du fichier, modifier la ligne en indiquant ton nom et ton prénom. Sauvegarder le fichier en cliquant sur la disquette bleue en haut à gauche.</li>
-          <li>Retourner dans le répertoire « Mon super site » et ouvrir le fichier <code class="inline">mapage</code> avec un navigateur web.</li>
-        </ol>
-      </div>
-      <p><b>Notepad++</b> est un éditeur de texte qui colorie automatiquement les balises. Il s’adapte aussi à plusieurs langages de programmation. Vous devriez voir apparaître une fenêtre identique à l’image ci-dessous :</p>
-      <figure>
-        <img src="img/img17.png" width="800" height="400" loading="lazy" alt="Clic droit sur le fichier mapage avec l’entrée Éditer avec Notepad++">
-        <figcaption>Clic droit sur le fichier, puis « Éditer avec Notepad++ ».</figcaption>
-      </figure>
-      <figure>
-        <img src="img/img18.png" width="800" height="450" loading="lazy" alt="Le fichier mapage.html ouvert dans Notepad++">
-        <figcaption>Le fichier ouvert dans Notepad++.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/img39.png" width="1088" height="283" loading="lazy" alt="La ligne 8 du fichier mapage.html, qui contient la balise title">
-        <figcaption>La ligne 8 contient le titre de la page.</figcaption>
-      </figure>
-    </section>
-
-    <section class="card" id="manip2" aria-labelledby="t-manip2">
-      <h2 id="t-manip2"><span class="num tp">M2</span> Manipulation 2 : Insérer du texte</h2>
-      <p>Retourner dans Notepad++ afin de continuer à éditer le fichier <code class="inline">mapage.html</code>. Nous allons insérer la suite du code, en faisant un saut de ligne pour chaque nouveauté.</p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Utiliser les balises <code class="inline">&lt;h1&gt; &lt;/h1&gt;</code> pour écrire en titre : <i>Ma page web en SNT</i> (en ligne 9).</li>
-          <li>Utiliser les balises <code class="inline">&lt;p&gt; &lt;/p&gt;</code> pour un texte personnalisé (en ligne 10).</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé. Pour rafraîchir la page, appuyer sur <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip3" aria-labelledby="t-manip3">
-      <h2 id="t-manip3"><span class="num tp">M3</span> Manipulation 3 : Insérer un lien vers une autre page du site</h2>
-      <p>Les pages de la séance se situent dans le même répertoire que <code class="inline">mapage.html</code> (le dossier « Mon super site ») :</p>
-      <figure class="native">
-        <img src="img/img21.png" width="423" height="336" loading="lazy" alt="Contenu du dossier Mon super site : les fichiers HTML, le fichier CSS et le dossier img">
-        <figcaption>Le contenu du dossier « Mon super site ».</figcaption>
-      </figure>
-      <p>Le lien hypertexte a pour but de nous rediriger vers l’une des pages. Pour créer un lien hypertexte, nous avons besoin de la balise suivante :</p>
-      <pre class="code"><code>&lt;a href=&quot;chemin du fichier HTML&quot;&gt;Texte affiché et cliquable&lt;/a&gt;</code></pre>
-      <p>Le <b>chemin relatif</b> pour aller à la séance 1 est <code class="inline">web-seance1.html</code>, car les fichiers <code class="inline">mapage.html</code> et <code class="inline">web-seance1.html</code> se situent dans le même répertoire.</p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Créer un lien hypertexte permettant de se rediriger vers la séance 1, grâce à la ligne de code : <code class="inline">&lt;a href=&quot;web-seance1.html&quot;&gt;Séance 1&lt;/a&gt;</code></li>
-          <li>Créer un lien hypertexte permettant de se rediriger vers la séance 2 « Naviguer sur le web ». Le chemin relatif du fichier est : <code class="inline">web-seance2.html</code></li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip4" aria-labelledby="t-manip4">
-      <h2 id="t-manip4"><span class="num tp">M4</span> Manipulation 4 : Insérer un lien vers un autre site web</h2>
-      <p>Pour créer un lien hypertexte vers un autre site web, il suffit de remplacer, dans la balise <code class="inline">&lt;a href=&quot;chemin du fichier HTML&quot;&gt;</code>, le chemin du fichier par l’<b>adresse URL</b>. Par exemple, pour créer un lien vers Google, on tape dans notre fichier HTML :</p>
-      <pre class="code"><code>&lt;a href=&quot;https://www.google.fr&quot;&gt;Google&lt;/a&gt;</code></pre>
-      <p>…ce qui donne le résultat suivant sur la page : <a href="https://www.google.fr" target="_blank" rel="noopener">Google</a>.</p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Créer 3 liens hypertextes redirigeant vers des sites : le site du Télégramme, le site de la CNIL, YouTube.</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip5" aria-labelledby="t-manip5">
-      <h2 id="t-manip5"><span class="num tp">M5</span> Manipulation 5 : Insérer une image</h2>
-      <p><code class="inline">&lt;img src=&quot;chemin du fichier image&quot;&gt;</code> est la balise permettant d’afficher une image. Par exemple, le gif ci-dessous se situe, par rapport au répertoire courant, dans le répertoire <code class="inline">img</code> sous le nom <code class="inline">gif4.gif</code>. Le chemin relatif par rapport au fichier <code class="inline">mapage.html</code> est donc <code class="inline">img/gif4.gif</code>.</p>
-      <p>En tapant <code class="inline">&lt;img src=&quot;img/gif4.gif&quot;&gt;</code> dans notre fichier HTML, on obtient ceci : <img src="img/gif4.gif" width="64" alt="Un gif animé" style="vertical-align:middle"></p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Insérer le gif ci-dessus dans ta page web.</li>
-          <li>Insérer l’image qui a pour ressource : <code class="inline">https://ih0.redbubble.net/image.468377772.5294/flat,550x550,075,f.u1.jpg</code></li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip6" aria-labelledby="t-manip6">
-      <h2 id="t-manip6"><span class="num tp">M6</span> Manipulation 6 : Créer un lien hypertexte sur une image</h2>
-      <p>Pour qu’une image possède un lien hypertexte, il faut utiliser les deux balises : celle du lien hypertexte <code class="inline">&lt;a href=&quot;…&quot;&gt;Google&lt;/a&gt;</code>, et celle de l’image. Au lieu d’écrire le texte « Google » entre les balises, on peut insérer une balise image. Par exemple :</p>
-      <pre class="code"><code>&lt;a href=&quot;https://www.google.fr&quot;&gt;&lt;img src=&quot;https://cdn-icons-png.flaticon.com/512/5968/5968863.png&quot;&gt;&lt;/a&gt;</code></pre>
-      <p>…donnera le résultat suivant : <a href="https://www.google.fr" target="_blank" rel="noopener"><img src="img/web/icone-recherche.svg" width="48" height="48" alt="Icône de recherche cliquable vers Google" style="vertical-align:middle"></a></p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Créer une image dotée d’un lien hypertexte (différente de celle présentée ci-dessus).</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip7" aria-labelledby="t-manip7">
-      <h2 id="t-manip7"><span class="num tp">M7</span> Manipulation 7 : Intégrer une vidéo YouTube à la page</h2>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Aller sur YouTube et choisir une vidéo.</li>
-          <li>Sur la page de la vidéo, cliquer sur « Partager ».</li>
-          <li>Puis cliquer sur « Intégrer ».</li>
-          <li>Copier-coller le code généré par YouTube dans le fichier <code class="inline">mapage.html</code>.</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-      <figure class="native">
-        <img src="img/img22.png" width="258" height="81" loading="lazy" alt="Bouton Partager sous une vidéo YouTube entouré en rouge">
-        <figcaption>Le bouton « Partager ».</figcaption>
-      </figure>
-      <figure class="native">
-        <img src="img/img23.png" width="572" height="252" loading="lazy" alt="Fenêtre de partage YouTube avec le bouton Intégrer entouré en rouge">
-        <figcaption>Le bouton « Intégrer ».</figcaption>
-      </figure>
-      <figure class="native">
-        <img src="img/img24.png" width="580" height="526" loading="lazy" alt="Fenêtre Intégrer la vidéo affichant le code iframe à copier">
-        <figcaption>Le code à copier-coller dans le fichier.</figcaption>
-      </figure>
-    </section>
-
-    <section class="card" id="css" aria-labelledby="t-css">
-      <h2 id="t-css"><span class="num">🎨</span> À la découverte du CSS</h2>
-      <p>Après ces 7 manipulations, vous avez obtenu un résultat similaire à celui ci-dessous :</p>
-      <figure>
-        <img src="img/img25.png" width="800" height="404" loading="lazy" alt="Page web obtenue : un titre, du texte, des liens, des images et une vidéo YouTube intégrée">
-        <figcaption>Résultat attendu après les 7 manipulations.</figcaption>
-      </figure>
-      <p>Le <span class="keyword">CSS</span> est un langage web qui s’ajoute à un fichier HTML et permet d’éditer le design d’une page web. Ses paramètres sont chargés grâce à la balise suivante, placée dans le fichier HTML :</p>
-      <pre class="code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;css_eleve.css&quot; media=&quot;screen&quot;&gt;</code></pre>
-      <p>Elle indique où se situe le fichier <code class="inline">css_eleve.css</code>, qui contient les paramètres graphiques de la page.</p>
-      <p>Lancer dans Notepad++ le fichier <code class="inline">css_eleve.css</code> (clic droit, « Éditer avec Notepad++ »). Nous allons modifier quelques lignes de code.</p>
-      <figure>
-        <img src="img/img40.webp" width="974" height="550" loading="lazy" alt="Clic droit sur le fichier css_eleve avec l’entrée Éditer avec Notepad++">
-        <figcaption>Ouvrir le fichier <code class="inline">css_eleve.css</code> avec Notepad++.</figcaption>
-      </figure>
-      <p>À l’ouverture, vous devez obtenir ceci :</p>
-      <figure class="native">
-        <img src="img/img30.png" width="541" height="400" loading="lazy" alt="Le fichier css_eleve.css dans Notepad++ : blocs body, h1 et h2">
-        <figcaption>Le fichier <code class="inline">css_eleve.css</code>.</figcaption>
-      </figure>
-    </section>
-
-    <section class="card" id="manip8" aria-labelledby="t-manip8">
-      <h2 id="t-manip8"><span class="num tp">M8</span> Manipulation 8 : Mettre le texte des titres en rouge et celui des paragraphes en bleu</h2>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>À la <b>ligne 15</b> du fichier CSS, il y a un bloc consacré au style de la balise <code class="inline">&lt;h1&gt;</code>. À cette ligne, on a <code class="inline">color: green;</code>. Remplacer <code class="inline">green</code> par <code class="inline">red</code>.</li>
-          <li>Copier-coller à la fin du fichier le bloc suivant (il règle la couleur de la balise <code class="inline">&lt;p&gt;</code>) :</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-<pre class="code"><code>p
-{
-    color: blue;
-}</code></pre>
-    </section>
-
-    <section class="card" id="manip9" aria-labelledby="t-manip9">
-      <h2 id="t-manip9"><span class="num tp">M9</span> Manipulation 9 : Changer la couleur du fond</h2>
-      <p>La partie <code class="inline">body</code> du fichier CSS permet de modifier le corps de la page :</p>
-<pre class="code"><code>body {
-    font: 100% verdana, arial, sans-serif;
-    background-color: rgb(177,247,174);
-    margin: 50px;
-    padding-left: 250px;
-    padding-right: 250px;
-}</code></pre>
-      <p>La ligne <code class="inline">background-color: rgb(177,247,174);</code> définit la couleur de l’arrière-plan de la page. Pour définir une couleur, <b>rgb</b> (<em>red, green, blue</em>) prend trois paramètres : une série de trois nombres compris entre 0 et 255. La combinaison de ces trois nombres permet d’obtenir une couleur.</p>
-      <p>Pour savoir quelles valeurs correspondent à telle couleur, vous pouvez ouvrir le logiciel Paint et cliquer sur « Modifier les couleurs ». Sélectionner une couleur et noter la valeur du rouge, du vert et du bleu.</p>
-      <figure>
-        <img src="img/img31.png" width="800" height="449" loading="lazy" alt="Logiciel Paint avec la fenêtre Modifier les couleurs, qui affiche les valeurs rouge, vert et bleu d’une couleur">
-        <figcaption>La fenêtre « Modifier les couleurs » de Paint.</figcaption>
-      </figure>
-      <p>Ici, la couleur ocre a pour valeur rouge : 142, vert : 149, bleu : 17. En remplaçant <code class="inline">background-color: rgb(177,247,174);</code> par <code class="inline">background-color: rgb(142,149,17);</code>, la couleur de l’arrière-plan de la page sera ocre.</p>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Choisir une couleur dans les tons bleus et changer l’arrière-plan de la page par cette couleur.</li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="card" id="manip10" aria-labelledby="t-manip10">
-      <h2 id="t-manip10"><span class="num tp">M10</span> Manipulation 10 : Mettre une image en arrière-plan</h2>
-      <p>Pour mettre une image en arrière-plan, il faut remplacer <code class="inline">background-color: rgb(177,247,174);</code> par :</p>
-      <pre class="code"><code>background-image: url(&quot;url de l’image&quot;);</code></pre>
-      <div class="todo">
-        <span class="label">À faire</span>
-        <ol>
-          <li>Modifier l’arrière-plan de ta page web par l’image ayant comme adresse URL : <code class="inline">https://wallpapercave.com/wp/YpCO1pN.jpg</code></li>
-          <li>Sauvegarder le fichier, retourner sur le navigateur avec le fichier <code class="inline">mapage</code> chargé, puis rafraîchir la page avec <kbd>F5</kbd>.</li>
-        </ol>
-      </div>
+      <p class="fix-note">Le dossier .zip contient aussi les images et les pages de la séance (utiles pour tester les liens vers les pages du site).</p>
     </section>
 
     <section class="card" id="inspecteur" aria-labelledby="t-inspecteur">
@@ -310,6 +171,151 @@
     <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
   </footer>
 
+  <script>
+  /* ===== TP : éditeur HTML/CSS intégré, manipulations vérifiées automatiquement ===== */
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    var CLE = "snt-tp-html-css";
+    var DEPART_HTML = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <link rel="stylesheet" href="css_eleve.css" media="screen">\n  <title>Ma page</title>\n</head>\n<body>\n\n</body>\n</html>\n';
+    var DEPART_CSS = 'body {\n  font: 100% verdana, arial, sans-serif;\n  background-color: rgb(177,247,174);\n  margin: 50px;\n  padding-left: 40px;\n  padding-right: 40px;\n}\n\nh1 {\n  color: green;\n  text-align: center;\n}\n\nh2 {\n  color: #696;\n  font-family: Georgia;\n  font-style: italic;\n}\n';
+    function c(t) { return "<code>" + t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code>"; }
+    function pre(t) { return '<pre class="code"><code>' + t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code></pre>"; }
+    function rgb(s) { var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(s || ""); return m ? [+m[1], +m[2], +m[3]] : null; }
+    var tous = function (d, sel) { return Array.prototype.slice.call(d.querySelectorAll(sel)); };
+
+    var ETAPES = [
+      { groupe: "Partie A · Le contenu de la page (HTML)", intro: "<p>Un fichier HTML a deux parties : le <b>head</b> (l’en-tête, invisible dans la page : titre de l’onglet, icône, lien vers le CSS…) et le <b>body</b> (le corps : tout ce qui s’affiche). Repère-les dans " + c("mapage.html") + ".</p>" },
+      { id: "M1", titre: "Le titre de l’onglet", texte: "<p>Dans le <b>head</b>, la balise " + c("<title>") + " donne le texte affiché dans l’onglet du navigateur (et dans les favoris, et dans les résultats des moteurs de recherche).</p><p><b>À faire :</b> remplace « Ma page » par ton prénom et ton nom, puis regarde l’onglet de l’aperçu.</p>" + pre("<title>Prénom Nom</title>"),
+        test: function (d) { var t = (d.title || "").trim(); return t.length >= 3 && t !== "Ma page"; } },
+      { id: "M2", titre: "L’icône de l’onglet (favicon)", texte: "<p>Le <b>favicon</b> est la petite image à gauche du titre dans l’onglet. Il se déclare aussi dans le <b>head</b>, avec une balise " + c("<link>") + ".</p><p><b>À faire :</b> sous la ligne du titre, ajoute une de ces icônes :</p><p class=\"icones\"><img src=\"img/tp-web/fusee.svg\" alt=\"\" width=\"28\"> " + c("img/tp-web/fusee.svg") + "<br><img src=\"img/tp-web/etoile.svg\" alt=\"\" width=\"28\"> " + c("img/tp-web/etoile.svg") + "<br><img src=\"img/tp-web/coeur.svg\" alt=\"\" width=\"28\"> " + c("img/tp-web/coeur.svg") + "</p>" + pre('<link rel="icon" href="img/tp-web/fusee.svg">'),
+        test: function (d) { var l = d.querySelector('link[rel~="icon"][href]'); return l && l.getAttribute("href").trim() && iconeOk; } },
+      { id: "M3", titre: "Un titre et un paragraphe", texte: "<p>Tout ce qui s’affiche s’écrit entre " + c("<body>") + " et " + c("</body>") + ".</p><p><b>À faire :</b> écris le titre <i>Ma page web en SNT</i> entre les balises " + c("<h1> </h1>") + ", puis un petit texte de présentation entre " + c("<p> </p>") + ".</p>" + pre("<h1>Ma page web en SNT</h1>\n<p>Bonjour, je suis en Seconde et ...</p>"),
+        test: function (d) { var h = d.querySelector("body h1"), p = tous(d, "body p").some(function (x) { return x.textContent.trim().length >= 10; }); return h && /snt/i.test(h.textContent) && p; } },
+      { id: "M4", titre: "Du gras et de l’italique", texte: "<p>" + c("<b> </b>") + " (ou " + c("<strong>") + ") met en <b>gras</b>, " + c("<i> </i>") + " (ou " + c("<em>") + ") met en <i>italique</i>.</p><p><b>À faire :</b> dans ton paragraphe, mets un mot en gras et un autre en italique.</p>" + pre("<p>J’adore le <b>basket</b> et la musique <i>électro</i>.</p>"),
+        test: function (d) { return d.querySelector("body b, body strong") && d.querySelector("body i, body em"); } },
+      { id: "M5", titre: "Un sous-titre et une liste à puces", texte: "<p>" + c("<h2>") + " est un sous-titre. Une <b>liste à puces</b> s’écrit avec " + c("<ul>") + " (<i>unordered list</i>) et un " + c("<li>") + " (<i>list item</i>) par élément.</p><p><b>À faire :</b> ajoute le sous-titre <i>Mes loisirs</i> et une liste d’au moins 3 loisirs.</p>" + pre("<h2>Mes loisirs</h2>\n<ul>\n  <li>Le football</li>\n  <li>Les jeux vidéo</li>\n  <li>La lecture</li>\n</ul>"),
+        test: function (d) { return d.querySelector("body h2") && tous(d, "ul").some(function (u) { return u.querySelectorAll(":scope > li").length >= 3; }); } },
+      { id: "M6", titre: "Des liens vers les pages du site", texte: "<p>Un <b>lien hypertexte</b> s’écrit avec la balise " + c("<a>") + ". Son attribut " + c("href") + " indique où aller. Les pages de la séance sont dans le même dossier que mapage.html : leur <b>chemin relatif</b> est simplement leur nom de fichier.</p><p><b>À faire :</b> crée un lien vers la séance 1 (" + c("web-seance1.html") + ") et un autre vers la séance 2 « Naviguer sur le web » (" + c("web-seance2.html") + ").</p>" + pre('<a href="web-seance1.html">Séance 1</a>'),
+        test: function (d) { var h = tous(d, "a[href]").map(function (a) { return a.getAttribute("href").trim(); }); return h.indexOf("web-seance1.html") >= 0 && h.indexOf("web-seance2.html") >= 0; } },
+      { id: "M7", titre: "Des liens vers d’autres sites", texte: "<p>Pour un lien vers un autre site, on met son <b>adresse URL</b> complète dans " + c("href") + ".</p><p><b>À faire :</b> crée 3 liens : le site du <b>Télégramme</b>, celui de la <b>CNIL</b> et <b>YouTube</b>.</p>" + pre('<a href="https://www.cnil.fr">La CNIL</a>'),
+        test: function (d) { var h = tous(d, "a[href]").map(function (a) { return a.getAttribute("href").toLowerCase(); }).join(" "); return /letelegramme\.fr/.test(h) && /cnil\.fr/.test(h) && /youtube\.com|youtu\.be/.test(h); } },
+      { id: "M8", titre: "Une image", texte: "<p>La balise " + c("<img>") + " affiche une image ; elle n’a pas de balise fermante. " + c("src") + " donne le chemin de l’image, " + c("alt") + " une description lue aux personnes malvoyantes (et affichée si l’image ne se charge pas).</p><p><b>À faire :</b> insère le gif rangé dans le dossier " + c("img") + " sous le nom " + c("gif4.gif") + ", avec une description.</p>" + pre('<img src="img/gif4.gif" alt="Un gif animé">'),
+        test: function (d) { return tous(d, "img[src]").some(function (i) { return /gif4\.gif$/i.test(i.getAttribute("src")) && (i.getAttribute("alt") || "").trim() && i.complete && i.naturalWidth > 0; }); } },
+      { id: "M9", titre: "Une image cliquable", texte: "<p>Pour qu’une image soit un lien, on met la balise " + c("<img>") + " <b>à la place du texte</b>, entre " + c("<a …>") + " et " + c("</a>") + ".</p><p><b>À faire :</b> crée une image cliquable qui mène vers le site de ton choix. Tu peux utiliser " + c("img/photo/image-test.jpg") + " ou l’adresse d’une image trouvée sur le Web.</p>" + pre('<a href="https://www.wikipedia.org">\n  <img src="img/photo/image-test.jpg" alt="Wikipédia" width="200">\n</a>'),
+        test: function (d) { return d.querySelector("a[href] img[src]"); } },
+      { id: "M10", titre: "Un tableau", texte: "<p>Un tableau s’écrit avec " + c("<table>") + ", une balise " + c("<tr>") + " par ligne (<i>table row</i>), et dans chaque ligne une balise " + c("<td>") + " par case (" + c("<th>") + " pour une case d’en-tête).</p><p><b>À faire :</b> ajoute un petit emploi du temps d’au moins 2 lignes et 2 colonnes.</p>" + pre("<table>\n  <tr><th>Jour</th><th>Matière</th></tr>\n  <tr><td>Lundi</td><td>SNT</td></tr>\n  <tr><td>Mardi</td><td>Maths</td></tr>\n</table>"),
+        test: function (d) { var rows = tous(d, "table tr"); return rows.length >= 2 && rows.every(function (r) { return r.querySelectorAll("td, th").length >= 2; }); } },
+      { id: "M11", titre: "Une vidéo YouTube", texte: "<p>On peut intégrer une vidéo d’un autre site avec la balise " + c("<iframe>") + ".</p><p><b>À faire :</b> sur YouTube, choisis une vidéo, clique sur <b>Partager</b>, puis <b>Intégrer</b>, copie le code proposé et colle-le dans ta page.</p><p class=\"hint\">Dans l’aperçu, la vidéo est remplacée par un cadre gris ; elle se lira dans ta page téléchargée.</p>",
+        test: function (d, w, src) { return /<iframe[^>]+src=["'][^"']*(youtube\.com\/embed|youtube-nocookie\.com\/embed)/i.test(src); } },
+      { groupe: "Partie B · La mise en forme (CSS)", intro: "<p>Le <b>CSS</b> décrit l’apparence de la page. Il est rangé dans un autre fichier, " + c("css_eleve.css") + ", relié à la page par cette ligne du <b>head</b> :</p>" + pre('<link rel="stylesheet" href="css_eleve.css" media="screen">') + "<p>Essaie de supprimer cette ligne : la page perd ses couleurs. Remets-la ! Ouvre ensuite l’onglet <b>css_eleve.css</b>. Une règle CSS s’écrit : " + c("sélecteur { propriété: valeur; }") + ".</p>" },
+      { id: "M12", titre: "Des titres rouges, des paragraphes bleus", texte: "<p>Dans le bloc " + c("h1") + ", on a " + c("color: green;") + ".</p><p><b>À faire :</b> remplace " + c("green") + " par " + c("red") + ", puis ajoute à la fin du fichier un bloc qui met les paragraphes en bleu.</p>" + pre("p {\n  color: blue;\n}"),
+        test: function (d, w) { var h = d.querySelector("h1"), p = d.querySelector("p"); return h && p && w.getComputedStyle(h).color === "rgb(255, 0, 0)" && w.getComputedStyle(p).color === "rgb(0, 0, 255)"; } },
+      { id: "M13", titre: "Une couleur de fond bleue", texte: "<p>Dans le bloc " + c("body") + ", " + c("background-color: rgb(177,247,174);") + " définit la couleur du fond. " + c("rgb(rouge, vert, bleu)") + " mélange trois lumières, chacune de 0 à 255 (comme les pixels d’un écran).</p><p><b>À faire :</b> choisis une couleur dans les tons <b>bleus</b> (le bleu doit dominer).</p>" + pre("background-color: rgb(120, 180, 240);") + "<p class=\"hint\">Pour trouver les valeurs d’une couleur : Paint, « Modifier les couleurs », ou l’outil <a href=\"outil-pixels.html\">Labo pixels</a>.</p>",
+        test: function (d, w) { var k = rgb(w.getComputedStyle(d.body).backgroundColor); return k && k[2] >= 100 && k[2] > k[0] + 20 && k[2] >= k[1]; } },
+      { id: "M14", titre: "Une image en arrière-plan", texte: "<p>On peut remplacer la couleur du fond par une image, avec la propriété " + c("background-image") + ".</p><p><b>À faire :</b> dans le bloc " + c("body") + ", ajoute une image de fond (par exemple " + c("img/tp-web/fond-vagues.svg") + " ou " + c("img/tp-web/fond-pois.svg") + ").</p>" + pre('background-image: url("img/tp-web/fond-vagues.svg");'),
+        test: function (d, w) { var b = w.getComputedStyle(d.body).backgroundImage; return b && b !== "none"; } },
+      { id: "M15", titre: "Des bordures au tableau", texte: "<p>La propriété " + c("border") + " trace une bordure : épaisseur, style, couleur. On peut viser plusieurs balises à la fois en les séparant par des virgules.</p><p><b>À faire :</b> ajoute des bordures aux cases de ton tableau.</p>" + pre("table, th, td {\n  border: 2px solid black;\n  border-collapse: collapse;\n  padding: 5px;\n}"),
+        test: function (d, w) { var t = d.querySelector("td, th"); return t && parseFloat(w.getComputedStyle(t).borderTopWidth) > 0 && w.getComputedStyle(t).borderTopStyle !== "none"; } },
+      { id: "M16", titre: "Bonus : une classe", texte: "<p>Une <b>classe</b> permet de mettre en forme seulement certaines balises. Dans le HTML, on ajoute " + c('class="nom"') + " ; dans le CSS, le sélecteur commence par un point.</p><p><b>À faire :</b> crée une classe et utilise-la sur un élément de ta page.</p>" + pre('<p class="important">À lire !</p>') + pre(".important {\n  background-color: yellow;\n  font-weight: bold;\n}"),
+        test: function (d, w, src, css) { var ok = false; tous(d, "body [class]").forEach(function (e) { e.classList.forEach(function (k) { if (new RegExp("\\." + k.replace(/[^\w-]/g, "") + "\\b[^{]*\\{[^}]*:[^}]*\\}").test(css)) ok = true; }); }); return ok; } }
+    ];
+    var MANIPS = ETAPES.filter(function (e) { return e.id; });
+    var iconeOk = false;
+
+    /* liste des étapes */
+    $("etapes").innerHTML = ETAPES.map(function (e) {
+      if (e.groupe) return '<div class="groupe"><h3>' + e.groupe + "</h3>" + e.intro + "</div>";
+      return '<details class="etape" id="et-' + e.id + '"><summary><span class="etat">⬜</span><b>' + e.id + "</b> " + e.titre + '</summary><div class="corps">' + e.texte + "</div></details>";
+    }).join("");
+    $("total").textContent = MANIPS.length;
+
+    var html = $("code-html"), css = $("code-css"), frame = $("apercu");
+    function charger() {
+      var s = null; try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+      html.value = s && typeof s.html === "string" ? s.html : DEPART_HTML;
+      css.value = s && typeof s.css === "string" ? s.css : DEPART_CSS;
+    }
+    function sauver() { try { localStorage.setItem(CLE, JSON.stringify({ html: html.value, css: css.value })); } catch (e) {} }
+    var BASE = location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "");
+    function apercu() {
+      var src = html.value;
+      /* la feuille css_eleve.css est remplacée par le contenu de l'onglet CSS */
+      src = src.replace(/<link\b[^>]*href=["']?css_eleve\.css["']?[^>]*>/gi, function () { return "<style>\n" + css.value.replace(/<\/style/gi, "") + "\n</style>"; });
+      /* les vidéos intégrées ne sont pas chargées dans l'aperçu */
+      src = src.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '<div style="width:320px;max-width:100%;height:180px;background:#334155;color:#fff;display:flex;align-items:center;justify-content:center;font:14px sans-serif;border-radius:8px">▶ Vidéo intégrée</div>');
+      var base = '<base href="' + BASE + '" target="_blank">';
+      if (/<head[^>]*>/i.test(src)) src = src.replace(/<head[^>]*>/i, function (m) { return m + base; });
+      else src = base + src;
+      return src;
+    }
+    var timer = null;
+    function maj() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { sauver(); frame.srcdoc = apercu(); verifierBalises(); }, 300);
+    }
+    frame.addEventListener("load", function () {
+      var d = frame.contentDocument; if (!d) return;
+      $("onglet-titre").textContent = (d.title || "").trim() || "mapage.html";
+      var l = d.querySelector('link[rel~="icon"][href]'), fav = $("favicon");
+      iconeOk = false;
+      if (l) { fav.onload = function () { iconeOk = true; fav.hidden = false; verifier(); }; fav.onerror = function () { fav.hidden = true; verifier(); }; fav.src = l.href; } else { fav.hidden = true; fav.removeAttribute("src"); }
+      tous(d, "img").forEach(function (i) { i.addEventListener("load", verifier); });
+      setTimeout(verifier, 150);
+    });
+    function verifier() {
+      var d = frame.contentDocument, w = frame.contentWindow, n = 0;
+      if (!d || !d.body) return;
+      MANIPS.forEach(function (e) {
+        var ok = false; try { ok = !!e.test(d, w, html.value, css.value); } catch (x) {}
+        var el = $("et-" + e.id); el.classList.toggle("ok", ok); el.querySelector(".etat").textContent = ok ? "✅" : "⬜";
+        if (ok) n++;
+      });
+      $("score").textContent = n; $("barre").style.width = (100 * n / MANIPS.length) + "%";
+      if (!premierOuvert) { premierOuvert = true; var p = MANIPS.find(function (e) { return !$("et-" + e.id).classList.contains("ok"); }); if (p) $("et-" + p.id).open = true; }
+    }
+    var premierOuvert = false;
+    function verifierBalises() {
+      var src = html.value.replace(/<!--[\s\S]*?-->/g, ""), msgs = [];
+      ["p", "h1", "h2", "h3", "a", "b", "strong", "i", "em", "ul", "ol", "table", "tr", "td", "th", "title", "head", "body"].forEach(function (t) {
+        var o = (src.match(new RegExp("<" + t + "(\\s[^>]*)?>", "gi")) || []).length, f = (src.match(new RegExp("</" + t + "\\s*>", "gi")) || []).length;
+        if (o !== f && !(t === "p" && f === 0)) msgs.push("La balise <b>&lt;" + t + "&gt;</b> est ouverte " + o + " fois mais fermée " + f + " fois.");
+      });
+      if (/<img(?![^>]*\balt=)[^>]*>/i.test(src)) msgs.push("Une image n’a pas d’attribut <b>alt</b> (description pour les personnes malvoyantes).");
+      var b = src.search(/<body[^>]*>/i), fb = src.search(/<\/body>/i), apres = fb >= 0 ? src.slice(fb + 7).replace(/<\/html>/i, "").trim() : "";
+      if (apres) msgs.push("Du code est écrit <b>après &lt;/body&gt;</b> : place-le avant cette balise.");
+      if (b >= 0 && /<(h1|p|ul|table|img)\b/i.test(src.slice(0, b))) msgs.push("Du contenu est écrit dans le <b>head</b> : ce qui s’affiche va entre &lt;body&gt; et &lt;/body&gt;.");
+      var cs = css.value.replace(/\/\*[\s\S]*?\*\//g, ""), ob = (cs.match(/\{/g) || []).length, fe = (cs.match(/\}/g) || []).length;
+      if (ob !== fe) msgs.push("CSS : il y a " + ob + " accolade(s) ouvrante(s) { et " + fe + " fermante(s) }.");
+      cs.replace(/\{([^}]*)\}/g, function (m, corps) { corps.split(";").forEach(function (decl) { decl = decl.trim(); if (decl && decl.indexOf(":") < 0) msgs.push("CSS : « " + decl.replace(/</g, "&lt;").slice(0, 40) + " » : il manque les deux-points ou un point-virgule."); }); });
+      $("alertes").innerHTML = msgs.slice(0, 4).map(function (m) { return "<div>⚠️ " + m + "</div>"; }).join("");
+    }
+    function onglet(nom) {
+      $("tab-html").classList.toggle("on", nom === "html"); $("tab-css").classList.toggle("on", nom === "css");
+      html.hidden = nom !== "html"; css.hidden = nom !== "css"; (nom === "html" ? html : css).focus();
+    }
+    $("tab-html").addEventListener("click", function () { onglet("html"); });
+    $("tab-css").addEventListener("click", function () { onglet("css"); });
+    [html, css].forEach(function (ta) {
+      ta.addEventListener("input", maj);
+      ta.addEventListener("keydown", function (e) { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("  ", ta.selectionStart, ta.selectionEnd, "end"); maj(); } });
+    });
+    function telecharger(nom, contenu, type) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenu], { type: type + ";charset=utf-8" }));
+      a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+    }
+    $("dl-html").addEventListener("click", function () { telecharger("mapage.html", html.value, "text/html"); });
+    $("dl-css").addEventListener("click", function () { telecharger("css_eleve.css", css.value, "text/css"); });
+    (function () {
+      var bt = $("reset"), lbl = bt.textContent, arme = false, t;
+      bt.addEventListener("click", function () {
+        if (!arme) { arme = true; bt.textContent = "Ton travail sera effacé : clique encore"; t = setTimeout(function () { arme = false; bt.textContent = lbl; }, 3000); return; }
+        clearTimeout(t); arme = false; bt.textContent = lbl; html.value = DEPART_HTML; css.value = DEPART_CSS; maj();
+      });
+    })();
+    charger(); maj();
+  })();
+  </script>
   <script>
   /* Garde la page en haut au chargement : les lecteurs intégrés (vidéos, éditeurs) peuvent prendre le focus et faire défiler la page. */
   (function () {
