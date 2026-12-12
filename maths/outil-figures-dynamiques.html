@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonction affine, Pythagore, Thalès · 3ème · Maths</title>
+  <meta name="description" content="Maths 3ème – Outil interactif : fonction affine avec curseurs, théorème de Pythagore et de Thalès sur des figures que l’on déforme.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
+    svg.fig { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; user-select: none; }
+    .slider-row { display: grid; grid-template-columns: 2rem 1fr 3.5rem; gap: .5rem; align-items: center; margin: .4rem 0; }
+    .slider-row label { font-weight: 800; font-style: italic; font-family: Georgia, serif; font-size: 1.15rem; }
+    .slider-row output { font-family: var(--mono); text-align: right; font-weight: 700; }
+    .formule { font-family: Georgia, serif; font-size: 1.35rem; font-style: italic; margin: .3rem 0 .6rem; }
+    .info { background: var(--primary-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .95rem; margin-top: .6rem; }
+    .info .line { margin: .15rem 0; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .tool-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table.val { border-collapse: collapse; font-size: .92rem; margin-top: .5rem; }
+    table.val td, table.val th { border: 1px solid var(--border); padding: .25rem .5rem; text-align: center; }
+    table.val th { background: var(--primary-soft); font-style: italic; font-family: Georgia, serif; }
+    .defi { border: 1px dashed var(--accent); border-radius: 10px; padding: .6rem .8rem; margin-top: .8rem; background: var(--accent-soft); }
+    .ok-t { color: var(--ok); font-weight: 700; } .ko-t { color: #dc2626; font-weight: 700; }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .pt { cursor: grab; } .pt:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><a href="3eme.html">3ème</a><span class="sep">›</span><span>Figures dynamiques</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">3ème · Outil interactif</p>
+      <h1>Fonction affine, Pythagore et Thalès</h1>
+      <p class="meta">Bouge les curseurs et les points : observe ce qui change et ce qui reste vrai.</p>
+      <div class="page-tabs"><a href="#affine">Fonction affine</a><a href="#pythagore">Pythagore</a><a href="#thales">Thalès</a></div>
+    </section>
+
+    <!-- ======== AFFINE ======== -->
+    <section class="card" id="affine">
+      <h2><span class="num">1</span> La fonction affine f(x) = mx + p</h2>
+      <div class="lab">
+        <svg class="fig" id="g-aff" viewBox="0 0 400 400" aria-label="Repère avec la droite représentant f"></svg>
+        <div>
+          <div class="formule" id="aff-f"></div>
+          <div class="slider-row"><label for="m">m</label><input type="range" id="m" min="-5" max="5" step="0.5" value="2"><output id="m-o"></output></div>
+          <div class="slider-row"><label for="p">p</label><input type="range" id="p" min="-6" max="6" step="0.5" value="1"><output id="p-o"></output></div>
+          <div class="slider-row"><label for="xa">x</label><input type="range" id="xa" min="-6" max="6" step="0.5" value="2"><output id="xa-o"></output></div>
+          <div class="info" id="aff-info"></div>
+          <table class="val" id="aff-tab"></table>
+          <div class="defi"><b>Défi :</b> règle m et p pour que ta droite (en bleu) se superpose à la droite en pointillés orange. <span id="defi-res"></span><br><button class="tool-btn" id="defi-new" style="margin-top:.4rem">Nouvelle droite</button> <button class="tool-btn" id="defi-aide">Un indice</button></div>
+        </div>
+      </div>
+      <p class="hint">À retenir : <b>m</b> est le coefficient directeur (quand x augmente de 1, f(x) augmente de m) ; <b>p</b> est l’ordonnée à l’origine (la droite coupe l’axe vertical en p). Si p = 0, la fonction est linéaire : la droite passe par l’origine.</p>
+    </section>
+
+    <!-- ======== PYTHAGORE ======== -->
+    <section class="card" id="pythagore">
+      <h2><span class="num">2</span> Le théorème de Pythagore</h2>
+      <div class="lab">
+        <svg class="fig" id="g-pyt" viewBox="0 0 400 400" aria-label="Triangle ABC avec un carré sur chaque côté"></svg>
+        <div>
+          <p>Déplace les points <b>A</b>, <b>B</b> et <b>C</b>. Un carré est construit sur chaque côté : compare l’aire du grand carré à la somme des deux autres.</p>
+          <div class="info" id="pyt-info"></div>
+          <p><button class="tool-btn" id="pyt-droit">Remettre un angle droit en A</button> <button class="tool-btn" id="pyt-345">Triangle 3 – 4 – 5</button></p>
+          <p class="hint">Un carreau = 1 unité. Les longueurs sont arrondies au dixième.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== THALES ======== -->
+    <section class="card" id="thales">
+      <h2><span class="num">3</span> Le théorème de Thalès</h2>
+      <div class="lab">
+        <svg class="fig" id="g-tha" viewBox="0 0 400 400" aria-label="Configuration de Thalès"></svg>
+        <div>
+          <p><button class="tool-btn on" id="t-emb">Triangles emboîtés</button> <button class="tool-btn" id="t-pap">Papillon</button></p>
+          <p>Déplace <b>A</b>, <b>B</b>, <b>C</b> et le point <b>M</b> sur la droite (AB). La droite passant par M reste <b>parallèle</b> à (BC).</p>
+          <div class="info" id="tha-info"></div>
+          <p><label style="font-size:.92rem"><input type="checkbox" id="t-par" checked> (MN) parallèle à (BC)</label></p>
+          <p class="hint">Décoche la case : N devient déplaçable et les rapports ne sont plus égaux. C’est l’idée de la réciproque.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="3eme.html">← Retour à la page 3ème</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  function fr(x, d) { var r = Math.round(x * Math.pow(10, d === undefined ? 1 : d)) / Math.pow(10, d === undefined ? 1 : d); return String(r).replace(".", ",").replace(/^-/, "−"); }
+  function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, t, at) { var e = el("text", Object.assign({ x: x, y: y, "font-size": 14, "font-family": "system-ui, sans-serif" }, at || {}), parent); e.textContent = t; return e; }
+  function grille(svg, pas, avecAxes, o) {
+    for (var v = 0; v <= 400; v += pas) {
+      el("line", { x1: v, y1: 0, x2: v, y2: 400, stroke: "#e2e8f0" }, svg);
+      el("line", { x1: 0, y1: v, x2: 400, y2: v, stroke: "#e2e8f0" }, svg);
+    }
+    if (avecAxes) {
+      el("line", { x1: 0, y1: o, x2: 400, y2: o, stroke: "#334155", "stroke-width": 1.5 }, svg);
+      el("line", { x1: o, y1: 0, x2: o, y2: 400, stroke: "#334155", "stroke-width": 1.5 }, svg);
+    }
+  }
+  function draggable(svg, getPts, onMove) {
+    var actif = null;
+    function pos(e) { var r = svg.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * 400 / r.width, (p.clientY - r.top) * 400 / r.height]; }
+    svg.addEventListener("pointerdown", function (e) {
+      var q = pos(e), best = null, bd = 22;
+      getPts().forEach(function (pt) { var d = Math.hypot(pt.x - q[0], pt.y - q[1]); if (d < bd) { bd = d; best = pt; } });
+      if (best) { actif = best; svg.setPointerCapture(e.pointerId); e.preventDefault(); }
+    });
+    svg.addEventListener("pointermove", function (e) { if (actif) { var q = pos(e); onMove(actif, Math.max(8, Math.min(392, q[0])), Math.max(8, Math.min(392, q[1]))); } });
+    svg.addEventListener("pointerup", function () { actif = null; });
+  }
+
+  /* ========== AFFINE ========== */
+  var U = 25, O = 200, cible = null; // 1 unité = 25 px, origine au centre
+  function X(x) { return O + x * U; } function Y(y) { return O - y * U; }
+  function ecrireF(m, p) {
+    var s = "f(x) = ";
+    if (m === 0) s += fr(p); else {
+      s += (m === 1 ? "" : m === -1 ? "−" : fr(m)) + "x";
+      if (p > 0) s += " + " + fr(p); else if (p < 0) s += " − " + fr(-p);
+    }
+    return s;
+  }
+  function dessinerAffine() {
+    var m = +$("m").value, p = +$("p").value, xa = +$("xa").value, svg = $("g-aff");
+    $("m-o").textContent = fr(m); $("p-o").textContent = fr(p); $("xa-o").textContent = fr(xa);
+    svg.innerHTML = ""; grille(svg, U, true, O);
+    for (var k = -7; k <= 7; k += 1) if (k) { txt(svg, X(k) - 4, O + 15, k, { "font-size": 10, fill: "#64748b" }); txt(svg, O + 4, Y(k) + 4, k, { "font-size": 10, fill: "#64748b" }); }
+    if (cible) el("line", { x1: X(-8), y1: Y(cible.m * -8 + cible.p), x2: X(8), y2: Y(cible.m * 8 + cible.p), stroke: "#f59e0b", "stroke-width": 4, "stroke-dasharray": "8 6" }, svg);
+    el("line", { x1: X(-8), y1: Y(m * -8 + p), x2: X(8), y2: Y(m * 8 + p), stroke: "#2563eb", "stroke-width": 3 }, svg);
+    // triangle de pente à partir de x = 0
+    el("path", { d: "M" + X(0) + " " + Y(p) + " H" + X(1) + " V" + Y(p + m), fill: "none", stroke: "#16a34a", "stroke-width": 2.5 }, svg);
+    if (m) txt(svg, X(1) + 4, Y(p + m / 2) + 4, (m > 0 ? "+" : "") + fr(m), { fill: "#16a34a", "font-weight": 700, "font-size": 13 });
+    txt(svg, X(0.5) - 4, Y(p) + (m >= 0 ? 16 : -6), "+1", { fill: "#16a34a", "font-weight": 700, "font-size": 12 });
+    el("circle", { cx: X(0), cy: Y(p), r: 5, fill: "#dc2626" }, svg);
+    var ya = m * xa + p;
+    el("path", { d: "M" + X(xa) + " " + O + " V" + Y(ya) + " H" + O, fill: "none", stroke: "#7c3aed", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+    el("circle", { cx: X(xa), cy: Y(ya), r: 6, fill: "#7c3aed" }, svg);
+    $("aff-f").textContent = ecrireF(m, p);
+    var info = '<div class="line">Coefficient directeur : <b>m = ' + fr(m) + "</b> → la droite " + (m > 0 ? "monte (fonction croissante)" : m < 0 ? "descend (fonction décroissante)" : "est horizontale (fonction constante)") + ".</div>";
+    info += '<div class="line">Ordonnée à l’origine : <b style="color:#dc2626">p = ' + fr(p) + "</b> → la droite coupe l’axe des ordonnées au point (0 ; " + fr(p) + ")." + (p === 0 ? " La fonction est <b>linéaire</b>." : "") + "</div>";
+    info += '<div class="line" style="color:#7c3aed">Image de ' + fr(xa) + " : f(" + fr(xa) + ") = " + fr(m) + " × " + (xa < 0 ? "(" + fr(xa) + ")" : fr(xa)) + " + " + (p < 0 ? "(" + fr(p) + ")" : fr(p)) + " = <b>" + fr(ya, 2) + "</b></div>";
+    if (m) info += '<div class="line">Antécédent de 0 : ' + fr(m) + "x + " + (p < 0 ? "(" + fr(p) + ")" : fr(p)) + " = 0 donne x = " + fr(-p / m, 2) + "</div>";
+    $("aff-info").innerHTML = info;
+    var xs = [-2, -1, 0, 1, 2, 3];
+    $("aff-tab").innerHTML = "<tr><th>x</th>" + xs.map(function (x) { return "<td>" + fr(x) + "</td>"; }).join("") + "</tr><tr><th>f(x)</th>" + xs.map(function (x) { return "<td>" + fr(m * x + p, 2) + "</td>"; }).join("") + "</tr>";
+    if (cible) $("defi-res").innerHTML = (m === cible.m && p === cible.p) ? '<span class="ok-t">✅ Bravo ! C’est ' + ecrireF(m, p) + ".</span>" : "";
+  }
+  function nouvelleCible() {
+    var m, p;
+    do { m = [-3, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 3][Math.floor(Math.random() * 10)]; p = Math.floor(Math.random() * 11) - 5; } while (m === +$("m").value && p === +$("p").value);
+    cible = { m: m, p: p }; $("defi-res").innerHTML = ""; dessinerAffine();
+  }
+  ["m", "p", "xa"].forEach(function (id) { $(id).addEventListener("input", dessinerAffine); });
+  $("defi-new").addEventListener("click", nouvelleCible);
+  $("defi-aide").addEventListener("click", function () { if (cible) $("defi-res").innerHTML = "Indice : la droite orange coupe l’axe vertical en " + fr(cible.p) + ". Ensuite, quand on avance de 1 vers la droite, de combien monte-t-elle (ou descend-elle) ?"; });
+  nouvelleCible();
+
+  /* ========== PYTHAGORE ========== */
+  var G = 20; // 1 unité = 20 px
+  var T = { A: { x: 160, y: 260, n: "A" }, B: { x: 280, y: 260, n: "B" }, C: { x: 160, y: 140, n: "C" } };
+  function carre(svg, P, Q, couleur, autre) {
+    var dx = Q.x - P.x, dy = Q.y - P.y, nx = -dy, ny = dx;
+    // carré à l'extérieur du triangle
+    var mx = (P.x + Q.x) / 2, my = (P.y + Q.y) / 2;
+    if ((autre.x - mx) * nx + (autre.y - my) * ny > 0) { nx = -nx; ny = -ny; }
+    el("polygon", { points: [P.x, P.y, Q.x, Q.y, Q.x + nx, Q.y + ny, P.x + nx, P.y + ny].join(" "), fill: couleur, "fill-opacity": .25, stroke: couleur, "stroke-width": 2 }, svg);
+    return [mx + nx / 2, my + ny / 2];
+  }
+  function d(P, Q) { return Math.hypot(P.x - Q.x, P.y - Q.y) / G; }
+  function dessinerPyt() {
+    var svg = $("g-pyt"); svg.innerHTML = ""; grille(svg, G, false);
+    var A = T.A, B = T.B, C = T.C;
+    var ab = d(A, B), ac = d(A, C), bc = d(B, C);
+    var c1 = carre(svg, A, B, "#2563eb", C), c2 = carre(svg, A, C, "#16a34a", B), c3 = carre(svg, B, C, "#dc2626", A);
+    el("polygon", { points: [A.x, A.y, B.x, B.y, C.x, C.y].join(" "), fill: "#fef3c7", stroke: "#1c2333", "stroke-width": 2.5 }, svg);
+    // angle en A
+    var u = [B.x - A.x, B.y - A.y], v = [C.x - A.x, C.y - A.y];
+    var ang = Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(u[0], u[1]) * Math.hypot(v[0], v[1]))))) * 180 / Math.PI;
+    var droit = Math.abs(ang - 90) < .6;
+    if (droit) { var k = 12, nu = [u[0] / Math.hypot(u[0], u[1]) * k, u[1] / Math.hypot(u[0], u[1]) * k], nv = [v[0] / Math.hypot(v[0], v[1]) * k, v[1] / Math.hypot(v[0], v[1]) * k]; el("path", { d: "M" + (A.x + nu[0]) + " " + (A.y + nu[1]) + " L" + (A.x + nu[0] + nv[0]) + " " + (A.y + nu[1] + nv[1]) + " L" + (A.x + nv[0]) + " " + (A.y + nv[1]), fill: "none", stroke: "#1c2333", "stroke-width": 2 }, svg); }
+    txt(svg, c1[0] - 14, c1[1] + 5, fr(ab * ab), { fill: "#1d4ed8", "font-weight": 700 });
+    txt(svg, c2[0] - 14, c2[1] + 5, fr(ac * ac), { fill: "#15803d", "font-weight": 700 });
+    txt(svg, c3[0] - 14, c3[1] + 5, fr(bc * bc), { fill: "#b91c1c", "font-weight": 700 });
+    [A, B, C].forEach(function (P) { el("circle", { cx: P.x, cy: P.y, r: 8, fill: "#1c2333", class: "pt" }, svg); txt(svg, P.x + 9, P.y - 9, P.n, { "font-weight": 800, "font-size": 16 }); });
+    var s = ab * ab + ac * ac, h = bc * bc;
+    $("pyt-info").innerHTML = '<div class="line">Angle en A : <b>' + fr(ang) + "°</b>" + (droit ? " → le triangle est <b>rectangle en A</b>" : "") + '</div><div class="line"><span style="color:#1d4ed8">AB² = ' + fr(ab) + "² ≈ " + fr(ab * ab) + '</span> · <span style="color:#15803d">AC² = ' + fr(ac) + "² ≈ " + fr(ac * ac) + '</span></div><div class="line">AB² + AC² ≈ <b>' + fr(s) + '</b></div><div class="line" style="color:#b91c1c">BC² = ' + fr(bc) + "² ≈ <b>" + fr(h) + "</b></div>" +
+      '<div class="line" style="margin-top:.3rem">' + (Math.abs(s - h) < .05 * h ? "✅ AB² + AC² = BC² : c’est l’égalité de Pythagore, le triangle est rectangle en A." : s > h ? "AB² + AC² > BC² : l’angle en A est <b>aigu</b>, le triangle n’est pas rectangle en A." : "AB² + AC² < BC² : l’angle en A est <b>obtus</b>, le triangle n’est pas rectangle en A.") + "</div>";
+  }
+  draggable($("g-pyt"), function () { return [T.A, T.B, T.C]; }, function (pt, x, y) { pt.x = Math.round(x / G) * G; pt.y = Math.round(y / G) * G; dessinerPyt(); });
+  $("pyt-droit").addEventListener("click", function () { var r = Math.max(G, Math.round(d(T.A, T.C)) * G); T.C = { x: T.A.x, y: T.A.y - r, n: "C" }; T.B = { x: T.A.x + Math.max(G, Math.round(d(T.A, T.B)) * G), y: T.A.y, n: "B" }; dessinerPyt(); });
+  $("pyt-345").addEventListener("click", function () { T.A = { x: 160, y: 280, n: "A" }; T.B = { x: 160 + 4 * G, y: 280, n: "B" }; T.C = { x: 160, y: 280 - 3 * G, n: "C" }; dessinerPyt(); });
+  dessinerPyt();
+
+  /* ========== THALES ========== */
+  var mode = "emb";
+  var S = { A: { x: 80, y: 330, n: "A" }, B: { x: 330, y: 330, n: "B" }, C: { x: 250, y: 70, n: "C" }, M: { x: 0, y: 0, n: "M" }, N: { x: 0, y: 0, n: "N" } };
+  var tM = .55, tN = .55;
+  function setMode(m) {
+    mode = m; $("t-emb").classList.toggle("on", m === "emb"); $("t-pap").classList.toggle("on", m === "pap");
+    if (m === "emb") { S.A = { x: 80, y: 330, n: "A" }; S.B = { x: 330, y: 330, n: "B" }; S.C = { x: 250, y: 70, n: "C" }; tM = tN = .55; }
+    else { S.A = { x: 200, y: 200, n: "A" }; S.B = { x: 330, y: 320, n: "B" }; S.C = { x: 360, y: 150, n: "C" }; tM = tN = -.6; }
+    dessinerTha();
+  }
+  function lerp(P, Q, t) { return { x: P.x + (Q.x - P.x) * t, y: P.y + (Q.y - P.y) * t }; }
+  function dd(P, Q) { return Math.hypot(P.x - Q.x, P.y - Q.y) / 20; }
+  function dessinerTha() {
+    var svg = $("g-tha"); svg.innerHTML = ""; grille(svg, 20, false);
+    var A = S.A, B = S.B, C = S.C;
+    if ($("t-par").checked) tN = tM;
+    var M = lerp(A, B, tM), N = lerp(A, C, tN); S.M.x = M.x; S.M.y = M.y; S.N.x = N.x; S.N.y = N.y;
+    var ext = function (P, Q) { var a = lerp(P, Q, -3), b = lerp(P, Q, 3); el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#94a3b8", "stroke-width": 1.5 }, svg); };
+    ext(A, B); ext(A, C);
+    el("line", { x1: B.x, y1: B.y, x2: C.x, y2: C.y, stroke: "#2563eb", "stroke-width": 3 }, svg);
+    el("line", { x1: M.x, y1: M.y, x2: N.x, y2: N.y, stroke: $("t-par").checked ? "#16a34a" : "#dc2626", "stroke-width": 3 }, svg);
+    el("polygon", { points: [A.x, A.y, M.x, M.y, N.x, N.y].join(" "), fill: "#16a34a", "fill-opacity": .12 }, svg);
+    el("polygon", { points: [A.x, A.y, B.x, B.y, C.x, C.y].join(" "), fill: "#2563eb", "fill-opacity": .08 }, svg);
+    [A, B, C, S.M, S.N].forEach(function (P) {
+      var mobile = P !== S.N || !$("t-par").checked;
+      el("circle", { cx: P.x, cy: P.y, r: mobile ? 8 : 5, fill: P === S.M || P === S.N ? "#16a34a" : "#1c2333", class: mobile ? "pt" : "" }, svg);
+      txt(svg, P.x + 9, P.y - 9, P.n, { "font-weight": 800, "font-size": 16 });
+    });
+    var am = dd(A, M), ab = dd(A, B), an = dd(A, N), ac = dd(A, C), mn = dd(M, N), bc = dd(B, C);
+    var r1 = am / ab, r2 = an / ac, r3 = mn / bc, egal = Math.abs(r1 - r2) < .01;
+    $("tha-info").innerHTML = '<div class="line">AM / AB = ' + fr(am) + " / " + fr(ab) + " ≈ <b>" + fr(r1, 2) + '</b></div><div class="line">AN / AC = ' + fr(an) + " / " + fr(ac) + " ≈ <b>" + fr(r2, 2) + '</b></div><div class="line">MN / BC = ' + fr(mn) + " / " + fr(bc) + " ≈ <b>" + fr(r3, 2) + "</b></div>" +
+      '<div class="line" style="margin-top:.3rem">' + (egal ? "✅ Les trois rapports sont égaux : <b>AM/AB = AN/AC = MN/BC</b>." + (mode === "pap" ? " (configuration papillon : A est entre M et B, et entre N et C)" : "") : "❌ AM/AB ≠ AN/AC : les droites (MN) et (BC) ne sont pas parallèles.") + "</div><div class=\"line hint\">Longueurs en carreaux, arrondies au dixième.</div>";
+  }
+  function projeter(P, Q, x, y) { var dx = Q.x - P.x, dy = Q.y - P.y; return ((x - P.x) * dx + (y - P.y) * dy) / (dx * dx + dy * dy); }
+  draggable($("g-tha"), function () { var l = [S.A, S.B, S.C, S.M]; if (!$("t-par").checked) l.push(S.N); return l; }, function (pt, x, y) {
+    if (pt === S.M) { tM = Math.max(-1.5, Math.min(1.5, projeter(S.A, S.B, x, y))); if (Math.abs(tM) < .08) tM = tM < 0 ? -.08 : .08; }
+    else if (pt === S.N) { tN = Math.max(-1.5, Math.min(1.5, projeter(S.A, S.C, x, y))); if (Math.abs(tN) < .08) tN = tN < 0 ? -.08 : .08; }
+    else { pt.x = x; pt.y = y; }
+    dessinerTha();
+  });
+  $("t-emb").addEventListener("click", function () { setMode("emb"); });
+  $("t-pap").addEventListener("click", function () { setMode("pap"); });
+  $("t-par").addEventListener("change", dessinerTha);
+  setMode("emb");
+})();
+</script>
+</body>
+</html>
