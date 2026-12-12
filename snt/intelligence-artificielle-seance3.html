@@ -74,6 +74,11 @@
       <div class="cours-block">
       <h3>1. Apprentissage supervisé</h3>
       <p>Pour reconnaître des images, on utilise l’<b>apprentissage supervisé</b> : on fournit au réseau de neurones de nombreux exemples déjà <b>étiquetés</b> (« chat », « chien »…). Il ajuste ses poids pour minimiser ses erreurs, puis généralise à des images nouvelles.</p>
+      <div class="note">
+        <strong class="title">🛠️ Outil interactif</strong>
+        <p>Pour voir l’apprentissage supervisé en action sur un algorithme simple, place de nouveaux éléments et laisse l’algorithme des k plus proches voisins les classer d’après des exemples étiquetés.</p>
+        <p style="margin-top:.5rem"><a class="btn" href="outil-knn.html">Ouvrir l’outil k plus proches voisins</a></p>
+      </div>
       <div class="lexique"><strong class="title">Vocabulaire · Biais de données</strong><p>Défaut d’un jeu de données qui n’est pas représentatif : le modèle reproduit alors cette déformation (fond, éclairage, origine des personnes, etc.).</p></div>
       <h3>2. Générer une image</h3>
       <p>Les générateurs d’images actuels reposent le plus souvent sur des <b>modèles de diffusion</b> : le modèle a appris à retirer progressivement du « bruit » d’une image. Pour générer, il part d’un bruit aléatoire et le transforme peu à peu en image, guidé par le texte du prompt. Un <b>prompt négatif</b> indique ce qu’il faut éviter.</p>
