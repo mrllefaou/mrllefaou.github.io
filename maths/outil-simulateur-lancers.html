@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur de lancers · Probabilités · Maths</title>
+  <meta name="description" content="Maths 3ème et Terminale – Outil interactif : lancers de pièce, de dés, tirages dans une urne, fréquences et loi des grands nombres, fluctuation d’échantillonnage.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin-bottom: .8rem; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); }
+    .controls select, .controls input[type=number] { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .85rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
+    svg.chart { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    svg.chart text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+    .dernier { font-size: 2.6rem; min-height: 3.6rem; letter-spacing: .2rem; text-align: center; }
+    .stats { font-size: .95rem; }
+    table.freq { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .5rem; }
+    table.freq th, table.freq td { border: 1px solid var(--border); padding: .25rem .4rem; text-align: center; }
+    table.freq th { background: var(--primary-soft); }
+    .urne { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .urne input { width: 4rem; }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .legend { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+    .legend i { display: inline-block; width: 1.4rem; height: .25rem; vertical-align: middle; margin: 0 .3rem 0 .6rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><span>Simulateur de lancers</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">3ème · Terminale · Outil interactif</p>
+      <h1>Simulateur de lancers</h1>
+      <p class="meta">Lance des milliers de fois une pièce ou des dés : les fréquences se rapprochent-elles des probabilités ?</p>
+      <div class="page-tabs"><a href="#experience">L’expérience</a><a href="#grands-nombres">Loi des grands nombres</a><a href="#fluctuation">Fluctuation</a></div>
+    </section>
+
+    <section class="card" id="experience">
+      <h2><span class="num">1</span> L’expérience</h2>
+      <div class="controls">
+        <div><label for="exp">Expérience</label>
+          <select id="exp">
+            <option value="piece">Lancer une pièce</option>
+            <option value="de">Lancer un dé à 6 faces</option>
+            <option value="de-truque">Lancer un dé truqué</option>
+            <option value="somme">Lancer deux dés et faire la somme</option>
+            <option value="urne">Tirer une boule dans une urne</option>
+          </select></div>
+        <div id="urne-box" class="urne" hidden>
+          <label>🔴 <input type="number" id="u-r" min="0" max="20" value="3"></label>
+          <label>🔵 <input type="number" id="u-b" min="0" max="20" value="5"></label>
+          <label>🟢 <input type="number" id="u-v" min="0" max="20" value="2"></label>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="tool-btn main" data-n="1">Lancer 1 fois</button>
+        <button class="tool-btn" data-n="10">10 fois</button>
+        <button class="tool-btn" data-n="100">100 fois</button>
+        <button class="tool-btn" data-n="1000">1 000 fois</button>
+        <button class="tool-btn" data-n="10000">10 000 fois</button>
+        <button class="tool-btn" id="raz">Remettre à zéro</button>
+      </div>
+      <div class="lab">
+        <div>
+          <div class="dernier" id="dernier" aria-live="polite"></div>
+          <p class="stats" id="stats">Aucun lancer pour l’instant.</p>
+          <table class="freq" id="tab"></table>
+        </div>
+        <div>
+          <svg class="chart" id="barres" viewBox="0 0 420 260" aria-label="Diagramme des fréquences"></svg>
+          <p class="legend"><i style="background:#7c3aed"></i>fréquence observée <i style="background:#f59e0b"></i>probabilité théorique</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="grands-nombres">
+      <h2><span class="num">2</span> La loi des grands nombres</h2>
+      <div class="controls">
+        <div><label for="evt">Événement suivi</label><select id="evt"></select></div>
+      </div>
+      <svg class="chart" id="courbe" viewBox="0 0 640 260" aria-label="Évolution de la fréquence"></svg>
+      <p class="legend"><i style="background:#7c3aed"></i>fréquence de l’événement après n lancers <i style="background:#f59e0b"></i>probabilité</p>
+      <p>Au début, la fréquence varie beaucoup. Quand le nombre de lancers augmente, elle <b>se stabilise autour de la probabilité</b> de l’événement : c’est la <b>loi des grands nombres</b>. Elle ne devient pas forcément exactement égale à la probabilité.</p>
+    </section>
+
+    <section class="card" id="fluctuation">
+      <h2><span class="num">3</span> Fluctuation d’échantillonnage <small style="color:var(--muted);font-weight:600">(lycée)</small></h2>
+      <p>On réalise <b>100 échantillons</b> de n lancers et on calcule pour chacun la fréquence de l’événement suivi. Chaque point est un échantillon.</p>
+      <div class="controls">
+        <div><label for="taille">Taille n de chaque échantillon</label>
+          <select id="taille"><option>25</option><option selected>100</option><option>400</option><option>1000</option><option>2500</option></select></div>
+        <button class="tool-btn main" id="fluct">Simuler 100 échantillons</button>
+      </div>
+      <svg class="chart" id="nuage" viewBox="0 0 640 240" aria-label="Fréquences des échantillons"></svg>
+      <p class="stats" id="fluct-res"></p>
+      <p class="hint">La bande orange est l’intervalle [p − 1/√n ; p + 1/√n]. En moyenne, au moins 95 % des échantillons y tombent. Plus n est grand, plus la bande est étroite.</p>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="3eme.html">← 3ème</a> <a class="btn secondary" href="maths.html">Tous les niveaux</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { var k = Math.pow(10, d === undefined ? 3 : d); return String(Math.round(x * k) / k).replace(".", ","); }
+  var E, comptes, n, histo; // histo : fréquence de l'événement suivi après chaque lancer (échantillonnée)
+
+  function experience() {
+    var t = $("exp").value;
+    $("urne-box").hidden = t !== "urne";
+    if (t === "piece") return { issues: ["Pile", "Face"], icones: ["🪙P", "🪙F"], p: [.5, .5], evts: [["Obtenir Pile", [0]]] };
+    if (t === "de") return { issues: ["1", "2", "3", "4", "5", "6"], icones: ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"], p: [1, 1, 1, 1, 1, 1].map(function () { return 1 / 6; }), evts: [["Obtenir 6", [5]], ["Obtenir un nombre pair", [1, 3, 5]], ["Obtenir au moins 5", [4, 5]]] };
+    if (t === "de-truque") return { issues: ["1", "2", "3", "4", "5", "6"], icones: ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"], p: [.1, .1, .1, .1, .1, .5], evts: [["Obtenir 6", [5]], ["Obtenir un nombre pair", [1, 3, 5]]], note: "Ce dé tombe sur 6 une fois sur deux. Lance-le 10 fois : peux-tu déjà t’en rendre compte ?" };
+    if (t === "somme") {
+      var p = []; for (var s = 2; s <= 12; s++) p.push((6 - Math.abs(s - 7)) / 36);
+      return { issues: ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], p: p, somme: true, evts: [["Obtenir 7", [5]], ["Obtenir 2", [0]], ["Obtenir au moins 10", [8, 9, 10]]] };
+    }
+    var r = Math.max(0, +$("u-r").value | 0), b = Math.max(0, +$("u-b").value | 0), v = Math.max(0, +$("u-v").value | 0), tot = r + b + v || 1;
+    if (r + b + v === 0) { r = 1; tot = 1; }
+    return { issues: ["Rouge", "Bleue", "Verte"], icones: ["🔴", "🔵", "🟢"], p: [r / tot, b / tot, v / tot], evts: [["Tirer une boule rouge", [0]], ["Tirer une boule bleue", [1]], ["Tirer une boule verte", [2]]], frac: [r, b, v, tot] };
+  }
+  function tirer() {
+    var u = Math.random(), c = 0;
+    for (var i = 0; i < E.p.length; i++) { c += E.p[i]; if (u < c) return i; }
+    return E.p.length - 1;
+  }
+  function tirerSomme() { var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6); return [a + b - 2, a, b]; }
+  function probaEvt() { var ev = E.evts[+$("evt").value]; return ev[1].reduce(function (s, i) { return s + E.p[i]; }, 0); }
+
+  function raz() {
+    E = experience(); comptes = E.issues.map(function () { return 0; }); n = 0; histo = []; dansEvt = 0;
+    $("evt").innerHTML = E.evts.map(function (e, i) { return '<option value="' + i + '">' + e[0] + "</option>"; }).join("");
+    $("dernier").textContent = ""; $("stats").textContent = E.note || "Aucun lancer pour l’instant.";
+    tout(); $("nuage").innerHTML = ""; $("fluct-res").textContent = "";
+  }
+  var dansEvt = 0;
+  function lancer(k) {
+    var ev = E.evts[+$("evt").value][1], dernier = null, pas = Math.max(1, Math.floor((n + k) / 600));
+    for (var j = 0; j < k; j++) {
+      var i, txt;
+      if (E.somme) { var t = tirerSomme(); i = t[0]; txt = "⚀⚁⚂⚃⚄⚅"[t[1] - 1] + "⚀⚁⚂⚃⚄⚅"[t[2] - 1] + " = " + (i + 2); }
+      else { i = tirer(); txt = E.icones[i]; }
+      comptes[i]++; n++; if (ev.indexOf(i) >= 0) dansEvt++;
+      if (n <= 600 || n % pas === 0) histo.push([n, dansEvt / n]);
+      dernier = txt;
+    }
+    $("dernier").textContent = dernier;
+    tout();
+  }
+  function tout() { tableau(); barres(); courbe(); }
+  function tableau() {
+    var h = "<tr><th>Issue</th>" + E.issues.map(function (s) { return "<th>" + s + "</th>"; }).join("") + "</tr>";
+    h += "<tr><td>Effectif</td>" + comptes.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+    h += "<tr><td>Fréquence</td>" + comptes.map(function (c) { return "<td>" + (n ? fr(c / n, 3) : "—") + "</td>"; }).join("") + "</tr>";
+    h += "<tr><td>Probabilité</td>" + E.p.map(function (p, i) { return "<td>" + probaTxt(p, i) + "</td>"; }).join("") + "</tr>";
+    $("tab").innerHTML = h;
+    if (n) $("stats").innerHTML = "<b>" + n.toLocaleString("fr-FR") + "</b> lancer" + (n > 1 ? "s" : "") + " effectué" + (n > 1 ? "s" : "") + "." + (E.note ? " " + E.note : "");
+  }
+  function probaTxt(p, i) {
+    if (E.frac) return E.frac[i] + "/" + E.frac[3];
+    if (E.somme) return (6 - Math.abs(i + 2 - 7)) + "/36";
+    if (p === .5) return "1/2"; if (Math.abs(p - 1 / 6) < 1e-9) return "1/6";
+    return fr(p, 2);
+  }
+  function barres() {
+    var svg = $("barres"), W = 420, H = 260, m = 30, k = E.issues.length, bw = (W - m - 10) / k;
+    var max = Math.max.apply(null, E.p.concat(comptes.map(function (c) { return n ? c / n : 0; }))) * 1.15 || 1;
+    var Y = function (v) { return H - 25 - v / max * (H - 45); };
+    var s = "";
+    [0, .25, .5, .75, 1].forEach(function (f) { var v = f * max; s += '<line x1="' + m + '" x2="' + (W - 5) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--border)"/><text x="2" y="' + (Y(v) + 4) + '">' + fr(v, 2) + "</text>"; });
+    E.issues.forEach(function (lab, i) {
+      var x = m + i * bw, f = n ? comptes[i] / n : 0;
+      s += '<rect x="' + (x + bw * .15) + '" y="' + Y(f) + '" width="' + bw * .7 + '" height="' + (Y(0) - Y(f)) + '" fill="#7c3aed" rx="3"/>';
+      s += '<line x1="' + (x + bw * .05) + '" x2="' + (x + bw * .95) + '" y1="' + Y(E.p[i]) + '" y2="' + Y(E.p[i]) + '" stroke="#f59e0b" stroke-width="3"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + (lab.length > 6 ? lab.slice(0, 5) + "." : lab) + "</text>";
+    });
+    svg.innerHTML = s;
+  }
+  function courbe() {
+    var svg = $("courbe"), W = 640, H = 260, m = 40, p = probaEvt();
+    var nmax = Math.max(10, n), Xp = function (k) { return m + (k / nmax) * (W - m - 15); }, Y = function (v) { return H - 25 - v * (H - 45); };
+    var s = "";
+    [0, .25, .5, .75, 1].forEach(function (v) { s += '<line x1="' + m + '" x2="' + (W - 10) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--border)"/><text x="5" y="' + (Y(v) + 4) + '">' + fr(v, 2) + "</text>"; });
+    s += '<line x1="' + m + '" x2="' + (W - 10) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>';
+    if (histo.length) s += '<polyline fill="none" stroke="#7c3aed" stroke-width="2" points="' + histo.map(function (h) { return Xp(h[0]).toFixed(1) + "," + Y(h[1]).toFixed(1); }).join(" ") + '"/>';
+    s += '<text x="' + (W - 12) + '" y="' + (H - 6) + '" text-anchor="end">n = ' + n.toLocaleString("fr-FR") + "</text>";
+    if (n) s += '<text x="' + (m + 6) + '" y="16">fréquence actuelle : ' + fr(histo[histo.length - 1][1], 3) + " · probabilité : " + fr(p, 3) + "</text>";
+    svg.innerHTML = s;
+  }
+  function recalculerHisto() {
+    // changer d'événement : on repart de zéro pour la courbe (les lancers passés ne sont pas mémorisés un par un)
+    histo = []; dansEvt = 0; comptes = comptes.map(function () { return 0; }); n = 0; $("dernier").textContent = ""; tout();
+  }
+
+  function fluctuation() {
+    var N = +$("taille").value, p = probaEvt(), ev = E.evts[+$("evt").value][1], fs = [];
+    for (var e = 0; e < 100; e++) {
+      var c = 0;
+      for (var j = 0; j < N; j++) { var i = E.somme ? tirerSomme()[0] : tirer(); if (ev.indexOf(i) >= 0) c++; }
+      fs.push(c / N);
+    }
+    var svg = $("nuage"), W = 640, H = 240, m = 40, Y = function (v) { return H - 20 - v * (H - 35); }, Xp = function (k) { return m + 5 + k * (W - m - 20) / 99; };
+    var a = Math.max(0, p - 1 / Math.sqrt(N)), b = Math.min(1, p + 1 / Math.sqrt(N)), dedans = 0, s = "";
+    s += '<rect x="' + m + '" width="' + (W - m - 10) + '" y="' + Y(b) + '" height="' + (Y(a) - Y(b)) + '" fill="#f59e0b" fill-opacity=".18"/>';
+    [0, .25, .5, .75, 1].forEach(function (v) { s += '<line x1="' + m + '" x2="' + (W - 10) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--border)"/><text x="5" y="' + (Y(v) + 4) + '">' + fr(v, 2) + "</text>"; });
+    s += '<line x1="' + m + '" x2="' + (W - 10) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" stroke="#f59e0b" stroke-width="2"/>';
+    fs.forEach(function (f, k) { var ok = f >= a && f <= b; if (ok) dedans++; s += '<circle cx="' + Xp(k) + '" cy="' + Y(f) + '" r="3.5" fill="' + (ok ? "#7c3aed" : "#dc2626") + '"/>'; });
+    svg.innerHTML = s;
+    var moy = fs.reduce(function (x, y) { return x + y; }, 0) / 100;
+    $("fluct-res").innerHTML = "Événement : <b>" + E.evts[+$("evt").value][0] + "</b>, p = " + fr(p, 3) + ". Intervalle : [" + fr(a, 3) + " ; " + fr(b, 3) + "]. <b>" + dedans + " échantillons sur 100</b> sont dans l’intervalle. Moyenne des fréquences : " + fr(moy, 3) + ".";
+  }
+
+  document.querySelectorAll("[data-n]").forEach(function (b) { b.addEventListener("click", function () { lancer(+b.dataset.n); }); });
+  $("raz").addEventListener("click", raz);
+  $("exp").addEventListener("change", raz);
+  ["u-r", "u-b", "u-v"].forEach(function (id) { $(id).addEventListener("change", raz); });
+  $("evt").addEventListener("change", recalculerHisto);
+  $("fluct").addEventListener("click", fluctuation);
+  raz();
+})();
+</script>
+</body>
+</html>

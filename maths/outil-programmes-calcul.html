@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmes de calcul · 3ème · Maths</title>
+  <meta name="description" content="Maths 3ème – Outil interactif : programmes de calcul générés au hasard, avec vérification et correction détaillée.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin-bottom: .8rem; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: var(--surface); color: var(--text); padding: .4rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .seg button.on { background: var(--primary); color: #fff; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .prog { display: inline-flex; flex-direction: column; gap: .25rem; margin: .4rem 0 1rem; }
+    .prog .bloc { background: #f59e0b; color: #1c1917; font-weight: 700; padding: .45rem 1rem .45rem .9rem; border-radius: 6px 10px 10px 6px; position: relative; box-shadow: 0 2px 0 #b45309; }
+    .prog .bloc:first-child { background: #fbbf24; border-radius: 16px 16px 10px 6px; }
+    .prog .bloc.fin { background: #8b5cf6; color: #fff; box-shadow: 0 2px 0 #5b21b6; }
+    .q { border: 1px solid var(--border); border-radius: 12px; padding: .8rem 1rem; margin: .7rem 0; background: var(--surface); }
+    .q .titre { font-weight: 700; }
+    .q input { font: inherit; padding: .35rem .55rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); width: 12rem; max-width: 100%; }
+    .q.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .q.ko { border-color: #dc2626; }
+    .fb { margin-top: .4rem; font-size: .95rem; }
+    .corr { margin-top: .5rem; background: var(--bg); border-radius: 10px; padding: .6rem .8rem; font-size: .95rem; }
+    .corr table { border-collapse: collapse; margin-top: .3rem; }
+    .corr td { padding: .2rem .7rem .2rem 0; vertical-align: top; }
+    .corr td:first-child { color: var(--muted); }
+    .score { font-weight: 700; color: var(--muted); float: right; }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .ok-t { color: var(--ok); font-weight: 700; } .ko-t { color: #dc2626; font-weight: 700; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><a href="3eme.html">3ème</a><span class="sep">›</span><span>Programmes de calcul</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#f59e0b,#1c2333)">
+      <p class="eyebrow">3ème · Outil interactif</p>
+      <h1>Programmes de calcul</h1>
+      <p class="meta">Un nouveau programme à chaque clic : applique-le, remonte-le, puis exprime le résultat en fonction de x.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span> Le programme <span class="score" id="score"></span></h2>
+      <div class="controls">
+        <div><label>Niveau</label>
+          <div class="seg" id="niveau"><button data-n="1" class="on">Facile</button><button data-n="2">Moyen</button><button data-n="3">Brevet</button></div></div>
+        <button class="tool-btn main" id="nouveau">🎲 Nouveau programme</button>
+      </div>
+      <p class="hint" id="niv-desc"></p>
+      <div class="prog" id="prog" aria-label="Programme de calcul"></div>
+      <div id="questions"></div>
+      <p class="hint">Pour une expression, tu peux écrire par exemple <code>2x+3</code>, <code>x^2-4x</code> ou <code>x²+1</code>. Les nombres décimaux s’écrivent avec une virgule ou un point.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> La méthode</h2>
+      <ul>
+        <li><b>Appliquer</b> le programme : on effectue les étapes dans l’ordre, en notant le résultat de chaque étape.</li>
+        <li><b>Remonter</b> le programme (trouver le nombre de départ) : on fait les opérations <b>inverses</b>, dans l’ordre <b>inverse</b>. Ou on résout une équation.</li>
+        <li><b>Exprimer en fonction de x</b> : on remplace le nombre de départ par x et on écrit chaque étape avec des parenthèses, puis on développe et on réduit.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="3eme.html">← Retour à la page 3ème</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var niveau = 1, P, bons = 0, total = 0;
+  var DESC = { 1: "Nombres entiers positifs, additions, soustractions et multiplications.", 2: "Avec des nombres négatifs et le carré d’un nombre.", 3: "Programmes type brevet : carré, double, nombres négatifs ou décimaux." };
+
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(t) { return t[Math.floor(Math.random() * t.length)]; }
+  function fr(x) { var r = Math.round(x * 1e6) / 1e6; return String(r).replace(".", ",").replace("-", "−"); }
+  function par(x) { return x < 0 ? "(" + fr(x) + ")" : fr(x); }
+
+  /* Polynômes de degré ≤ 2 : [c0, c1, c2] */
+  function polyTxt(p) {
+    var s = "", t = [[p[2], "x²"], [p[1], "x"], [p[0], ""]];
+    t.forEach(function (m) {
+      var c = Math.round(m[0] * 1e6) / 1e6; if (!c) return;
+      var abs = Math.abs(c), coef = (abs === 1 && m[1]) ? "" : fr(abs);
+      s += (s ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : "")) + coef + m[1];
+    });
+    return s || "0";
+  }
+  function mulP(a, b) { var r = [0, 0, 0, 0, 0]; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r[i + j] += (a[i] || 0) * (b[j] || 0); return r.slice(0, 3); }
+
+  var OPS = {
+    add: function (k) { return { txt: "Ajouter " + fr(k), f: function (v) { return v + k; }, p: function (q) { return [q[0] + k, q[1], q[2]]; }, e: function (s) { return s + " + " + par(k); }, inv: "soustraire " + fr(k), invf: function (v) { return v - k; }, calc: function (v) { return fr(v) + " + " + par(k); } }; },
+    sub: function (k) { return { txt: "Soustraire " + fr(k), f: function (v) { return v - k; }, p: function (q) { return [q[0] - k, q[1], q[2]]; }, e: function (s) { return s + " − " + par(k); }, inv: "ajouter " + fr(k), invf: function (v) { return v + k; }, calc: function (v) { return fr(v) + " − " + par(k); } }; },
+    mul: function (k) { return { txt: k === 2 ? "Prendre le double" : k === 3 ? "Prendre le triple" : "Multiplier par " + fr(k), f: function (v) { return v * k; }, p: function (q) { return [q[0] * k, q[1] * k, q[2] * k]; }, e: function (s) { return "(" + s + ") × " + par(k); }, inv: "diviser par " + fr(k), invf: function (v) { return v / k; }, calc: function (v) { return par(v) + " × " + par(k); } }; },
+    carre: function () { return { txt: "Élever au carré", carre: true, f: function (v) { return v * v; }, p: function (q) { return mulP(q, q); }, e: function (s) { return "(" + s + ")²"; }, calc: function (v) { return par(v) + "²"; } }; },
+    plusx: function () { return { txt: "Ajouter le nombre de départ", plusx: true, calc: null }; }
+  };
+
+  function generer() {
+    var etapes = [], n = 2 + (niveau > 1 ? rnd(0, 1) : rnd(0, 1));
+    var neg = niveau >= 2, aCarre = false;
+    for (var i = 0; i < n; i++) {
+      var choix = ["add", "sub", "mul"];
+      if (niveau >= 2 && !aCarre && i < n) choix.push("carre");
+      if (niveau === 3 && !aCarre) choix.push("carre", "carre");
+      var c = pick(choix);
+      if (i > 0 && etapes[i - 1].nom === c) c = c === "mul" ? "add" : "mul";
+      if (c === "carre") { aCarre = true; etapes.push({ nom: c, op: OPS.carre() }); continue; }
+      var k = c === "mul" ? (niveau === 1 ? rnd(2, 5) : pick([2, 3, 4, 5, -2, -3, 10])) : rnd(1, niveau === 1 ? 10 : 12);
+      if (c === "mul" && niveau === 3 && Math.random() < .2) k = pick([0.5, 1.5]);
+      if (c === "mul" && !neg && k < 0) k = -k;
+      etapes.push({ nom: c, op: OPS[c](k) });
+    }
+    if (niveau === 3 && aCarre && Math.random() < .5) etapes.push({ nom: "sub", op: { txt: "Soustraire le carré du nombre de départ", f: null, p: function (q) { return [q[0], q[1], q[2] - 1]; }, e: function (s) { return s + " − x²"; }, special: "moinsx2" } });
+    // polynôme final
+    var q = [0, 1, 0], ex = "x";
+    etapes.forEach(function (e) { q = e.op.p(q); ex = e.op.e(ex); });
+    var depart = neg ? rnd(-6, 9) : rnd(1, 10); if (depart === 0) depart = 4;
+    if (niveau === 3 && Math.random() < .3) depart = pick([-2.5, 1.5, 0.5, -0.5]);
+    var degre = Math.abs(q[2]) > 1e-9 ? 2 : Math.abs(q[1]) > 1e-9 ? 1 : 0;
+    // départ pour la question « remonter » (seulement si degré 1)
+    var cible = null, depInv = null;
+    if (degre === 1) { depInv = rnd(neg ? -9 : 1, 12); if (depInv === depart) depInv++; cible = evalP(q, depInv); }
+    P = { etapes: etapes, q: q, ex: ex, depart: depart, degre: degre, cible: cible, depInv: depInv };
+    afficher();
+  }
+  function evalP(q, x) { return q[0] + q[1] * x + q[2] * x * x; }
+  function appliquer(x) {
+    var v = x, lignes = [];
+    P.etapes.forEach(function (e) {
+      var nv;
+      if (e.op.special === "moinsx2") { nv = v - x * x; lignes.push([e.op.txt, fr(v) + " − " + par(x) + "² = " + fr(nv)]); }
+      else { nv = e.op.f(v); lignes.push([e.op.txt, e.op.calc(v) + " = " + fr(nv)]); }
+      v = nv;
+    });
+    return { v: v, lignes: lignes };
+  }
+
+  function afficher() {
+    $("niv-desc").textContent = DESC[niveau];
+    $("prog").innerHTML = '<div class="bloc">Choisir un nombre</div>' + P.etapes.map(function (e) { return '<div class="bloc">' + e.op.txt + "</div>"; }).join("") + '<div class="bloc fin">Annoncer le résultat</div>';
+    var h = "";
+    h += question("a", "Quel résultat obtient-on en choisissant " + fr(P.depart) + " comme nombre de départ ?", "nombre");
+    if (P.degre === 1) h += question("b", "Quel nombre de départ faut-il choisir pour obtenir " + fr(P.cible) + " ?", "nombre");
+    h += question("c", "On choisit x comme nombre de départ. Exprime le résultat en fonction de x, sous forme développée et réduite.", "expression");
+    $("questions").innerHTML = h;
+    document.querySelectorAll(".q").forEach(function (d) {
+      var inp = d.querySelector("input"), bt = d.querySelector(".verif"), sol = d.querySelector(".sol");
+      bt.addEventListener("click", function () { verifier(d.dataset.id, inp.value, d); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") verifier(d.dataset.id, inp.value, d); });
+      sol.addEventListener("click", function () { montrerCorr(d.dataset.id, d); });
+    });
+  }
+  function question(id, txt, type) {
+    return '<div class="q" data-id="' + id + '"><div class="titre">' + id + ") " + txt + '</div><div style="margin-top:.4rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center"><input aria-label="Réponse ' + id + '" placeholder="' + (type === "nombre" ? "ex. 12" : "ex. 2x + 3") + '" autocomplete="off"><button class="tool-btn main verif">Vérifier</button><button class="tool-btn sol">Voir la correction</button></div><div class="fb"></div><div class="corr" hidden></div></div>';
+  }
+
+  /* Petit analyseur d'expressions : nombres, x, + − × / ^ ², parenthèses, multiplication implicite */
+  function parseExpr(s) {
+    s = s.replace(/\s+/g, "").replace(/,/g, ".").replace(/[−–]/g, "-").replace(/[×·*]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/X/g, "x");
+    var i = 0;
+    function peek() { return s[i]; }
+    function expr() { var v = term(); while (peek() === "+" || peek() === "-") { var o = s[i++], w = term(); v = o === "+" ? add(v, w) : add(v, neg(w)); } return v; }
+    function term() { var v = factor(); while (true) { var c = peek(); if (c === "*" || c === "/") { i++; var w = factor(); v = c === "*" ? mul(v, w) : div(v, w); } else if (c === "x" || c === "(" || (c && /[0-9.]/.test(c))) { v = mul(v, factor()); } else break; } return v; }
+    function factor() { if (peek() === "-") { i++; return neg(factor()); } if (peek() === "+") { i++; return factor(); } var b = base(); if (peek() === "^") { i++; var e = base(); if (!isConst(e)) throw 0; var n = e[0]; if (n !== Math.floor(n) || n < 0 || n > 4) throw 0; var r = [1]; for (var k = 0; k < n; k++) r = mul(r, b); return r; } return b; }
+    function base() {
+      var c = peek();
+      if (c === "(") { i++; var v = expr(); if (s[i++] !== ")") throw 0; return v; }
+      if (c === "x") { i++; return [0, 1]; }
+      var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return [parseFloat(m[0])];
+    }
+    var r = expr(); if (i !== s.length) throw 0; return r;
+  }
+  function isConst(p) { for (var k = 1; k < p.length; k++) if (Math.abs(p[k]) > 1e-9) return false; return true; }
+  function add(a, b) { var r = []; for (var k = 0; k < Math.max(a.length, b.length); k++) r[k] = (a[k] || 0) + (b[k] || 0); return r; }
+  function neg(a) { return a.map(function (c) { return -c; }); }
+  function mul(a, b) { var r = []; for (var k = 0; k < a.length + b.length - 1; k++) r[k] = 0; a.forEach(function (x, i) { b.forEach(function (y, j) { r[i + j] += x * y; }); }); return r; }
+  function div(a, b) { if (!isConst(b) || !b[0]) throw 0; return a.map(function (c) { return c / b[0]; }); }
+  function egalP(a, b) { for (var k = 0; k < Math.max(a.length, b.length); k++) if (Math.abs((a[k] || 0) - (b[k] || 0)) > 1e-6) return false; return true; }
+  function estDeveloppe(s) { return !/\(/.test(s); }
+
+  function verifier(id, val, d) {
+    var fb = d.querySelector(".fb"), ok = false, msg = "";
+    if (!val.trim()) { fb.textContent = "Écris d’abord ta réponse."; return; }
+    try {
+      if (id === "a" || id === "b") {
+        var p = parseExpr(val); if (!isConst(p)) throw 0;
+        var attendu = id === "a" ? appliquer(P.depart).v : P.depInv;
+        ok = Math.abs(p[0] - attendu) < 1e-6;
+        if (!ok && id === "b") { var test = appliquer(p[0]).v; msg = "Avec " + fr(p[0]) + " au départ, on obtient " + fr(test) + ", pas " + fr(P.cible) + "."; }
+      } else {
+        var e = parseExpr(val);
+        ok = egalP(e, P.q);
+        if (ok && !estDeveloppe(val)) { ok = false; msg = "C’est la bonne expression, mais elle n’est pas développée : enlève les parenthèses."; }
+        else if (!ok) msg = "Ce n’est pas la bonne expression. Teste-la avec le nombre de la question a) pour voir.";
+      }
+    } catch (err) { fb.innerHTML = '<span class="ko-t">Je n’arrive pas à lire ta réponse.</span> Vérifie l’écriture.'; return; }
+    total++; if (ok) bons++;
+    $("score").textContent = bons + " / " + total;
+    d.classList.toggle("ok", ok); d.classList.toggle("ko", !ok);
+    fb.innerHTML = ok ? '<span class="ok-t">✅ Bravo, c’est juste !</span>' : '<span class="ko-t">❌ Pas encore.</span> ' + msg;
+    if (ok) montrerCorr(id, d);
+  }
+  function montrerCorr(id, d) {
+    var c = d.querySelector(".corr"), h = "";
+    if (id === "a") {
+      var r = appliquer(P.depart);
+      h = "<table><tr><td>Choisir un nombre</td><td>" + fr(P.depart) + "</td></tr>" + r.lignes.map(function (l) { return "<tr><td>" + l[0] + "</td><td>" + l[1] + "</td></tr>"; }).join("") + "</table><p style=\"margin:.3rem 0 0\">Le résultat est <b>" + fr(r.v) + "</b>.</p>";
+    } else if (id === "b") {
+      var inversible = P.etapes.every(function (e) { return e.op.invf; });
+      if (inversible) {
+        h = "<p style=\"margin:0\"><b>Méthode 1 : remonter le programme</b> avec les opérations inverses, dans l’ordre inverse.</p><table>";
+        var v = P.cible;
+        h += "<tr><td>Résultat</td><td>" + fr(v) + "</td></tr>";
+        for (var i = P.etapes.length - 1; i >= 0; i--) { var e = P.etapes[i].op, nv = e.invf(v); h += "<tr><td>On doit " + e.inv + "</td><td>" + fr(nv) + "</td></tr>"; v = nv; }
+        h += "</table>";
+      } else h = "<p style=\"margin:0\">Ici, on ne peut pas simplement remonter le programme à cause du carré : on utilise l’expression de la question c).</p>";
+      h += "<p style=\"margin:.4rem 0 0\"><b>" + (inversible ? "Méthode 2 : r" : "R") + "ésoudre l’équation</b> " + polyTxt(P.q) + " = " + fr(P.cible) + ", d’où " + fr(P.q[1]) + "x = " + fr(P.cible - P.q[0]) + " et x = " + fr(P.depInv) + ".</p><p style=\"margin:.3rem 0 0\">Il faut choisir <b>" + fr(P.depInv) + "</b>.</p>";
+    } else {
+      h = "<p style=\"margin:0\">On remplace le nombre de départ par x et on écrit chaque étape :</p><table><tr><td>Choisir un nombre</td><td>x</td></tr>";
+      var ex = "x";
+      P.etapes.forEach(function (e) { ex = e.op.e(ex); h += "<tr><td>" + e.op.txt + "</td><td>" + ex + "</td></tr>"; });
+      h += "</table><p style=\"margin:.3rem 0 0\">On développe et on réduit : le résultat est <b>" + polyTxt(P.q) + "</b>.</p>";
+      if (P.degre === 1 && Math.abs(P.q[1] - 1) < 1e-9 && Math.abs(P.q[0]) < 1e-9) h += "<p>Remarque : le programme redonne toujours le nombre de départ !</p>";
+      else if (Math.abs(P.q[1]) < 1e-9 && Math.abs(P.q[2]) < 1e-9) h += "<p>Remarque : le résultat ne dépend pas du nombre de départ, c’est toujours " + fr(P.q[0]) + ".</p>";
+    }
+    c.innerHTML = h; c.hidden = false;
+  }
+
+  document.querySelectorAll("#niveau button").forEach(function (b) {
+    b.addEventListener("click", function () { document.querySelectorAll("#niveau button").forEach(function (o) { o.classList.remove("on"); }); b.classList.add("on"); niveau = +b.dataset.n; generer(); });
+  });
+  $("nouveau").addEventListener("click", generer);
+  generer();
+})();
+</script>
+</body>
+</html>
