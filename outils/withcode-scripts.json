@@ -1,0 +1,9 @@
+{
+  "5": "",
+  "BrZ": "print(\"Bonjour\")",
+  "Bra": "print(\"Hello World !\")",
+  "Brb": "print(\"Quisque eleifend elit nec odio malesuada, in tristique elit tristique.\")\nprint(\"Proin malesuada risus id iaculis pharetra.\")\nprint(\"Aenean bibendum leo quis justo faucibus, id condimentum arcu euismod.\")\nprint(\"Sed semper purus at fringilla interdum.\")",
+  "Brc": "print(\"Quisque eleifend elit nec odio malesuada, in tristique elit tristique.\\n Proin malesuada risus id iaculis pharetra. \\n Aenean bibendum leo quis justo faucibus, id condimentum arcu euismod.\\n Sed semper purus at fringilla interdum.\")",
+  "Brd": "prenom=\"Michel\"\nage=16\nmasse=75.4\nprint(\"Bonjour, je m'appelle\", prenom,\". J'ai\", age,\"ans. Je pèse\", masse,\"kg.\")",
+  "Bre": "prenom=\"Michel\"\nage=16\nmasse=75.4\nprint(\"Bonjour, je m'appelle\", prenom,\". J'ai\", age,\"ans. Je pèse\", masse,\"kg.\")\nprenom=\"Marie\"\nmasse=55.2\nprint(\"Bonjour, je m'appelle\", prenom,\". J'ai\", age,\"ans. Je pèse\", masse,\"kg.\")"
+}
