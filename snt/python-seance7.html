@@ -12,11 +12,11 @@
   <script src="../commun/impression.js"></script>
   <script src="../commun/recherche.js"></script>
   <script src="../commun/suivi.js"></script>
-  <script src="../commun/externe.js" defer></script>
   <link rel="stylesheet" href="../commun/fond.css">
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -42,7 +42,31 @@
 
 <section class="card" id="liste" aria-labelledby="t-liste">
 <h2 id="t-liste"><span class="num ">1</span> Qu’est-ce qu’une liste ?</h2>
-<p>Une <b>liste</b> est un type de variable particulier : elle peut stocker <b>plusieurs valeurs</b>. Pour manipuler les listes, les boucles jouent un rôle important.</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bu6" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bu6" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><ul><li>La première instruction crée une variable de type liste d’entiers, contenant trois valeurs : 1, 2 et 3. Elles sont placées aux <b>rangs</b> (indices) 0, 1 et 2 de la liste.</li><li>La deuxième instruction affiche la valeur de la liste au rang 0 : 1.</li><li>La troisième instruction affiche la valeur de la liste au rang 1 : 2.</li><li>La quatrième instruction affiche la valeur de la liste au rang 2 : 3.</li></ul><div class="note"><strong class="title">Attention</strong><p>Le premier élément d’une liste est au rang <b>0</b>, pas au rang 1.</p></div><p>Lorsque la liste est longue, il est préférable d’utiliser une boucle pour afficher ou faire évoluer ses valeurs.</p><p>On peut aussi placer des valeurs flottantes ou des chaînes de caractères dans une liste.</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/GZF" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/GZF" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><p>On peut enfin ajouter des éléments à une liste en partant d’une liste vide, grâce à la <a href="https://fr.wikipedia.org/wiki/M%C3%A9thode_(informatique)" target="_blank" rel="noopener">méthode</a> <code>.append()</code>.</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bu8" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bu8" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div>
+<p>Une <b>liste</b> est un type de variable particulier : elle peut stocker <b>plusieurs valeurs</b>. Pour manipuler les listes, les boucles jouent un rôle important.</p><div class="pyed" data-id="Bu6" data-fichier="Bu6"><textarea class="pyed-src" aria-label="Programme Python">liste=[1,2,3]
+print(liste[0])
+print(liste[1])
+print(liste[2])</textarea></div><ul><li>La première instruction crée une variable de type liste d’entiers, contenant trois valeurs : 1, 2 et 3. Elles sont placées aux <b>rangs</b> (indices) 0, 1 et 2 de la liste.</li><li>La deuxième instruction affiche la valeur de la liste au rang 0 : 1.</li><li>La troisième instruction affiche la valeur de la liste au rang 1 : 2.</li><li>La quatrième instruction affiche la valeur de la liste au rang 2 : 3.</li></ul><div class="note"><strong class="title">Attention</strong><p>Le premier élément d’une liste est au rang <b>0</b>, pas au rang 1.</p></div><p>Lorsque la liste est longue, il est préférable d’utiliser une boucle pour afficher ou faire évoluer ses valeurs.</p><p>On peut aussi placer des valeurs flottantes ou des chaînes de caractères dans une liste.</p><div class="pyed" data-id="GZF" data-fichier="GZF"><textarea class="pyed-src" aria-label="Programme Python">print("Bonjour ! Ici Jean-Charles Sabattier et Omar Da Fonseca pour vous présenter le classico Réal de Madrid-Barcelone !")
+print("Voici les compositions d'équipes")
+madrid=["Aréola","Marcelo","Ramos","Varane","Carvajal","Kroos","Casemiro","Modric","Isco","Benzema","Bale"]
+barcelone=["Ter Stegen","Alba","Lenglet","Umtiti", "S. Roberto", "De Jong", "Busquets", "Rakitic", "Griezmann", "Suarez", "Messi"]
+
+
+print("\n\nPour le Réal :")
+for i in range(0,11):
+    print(madrid[i])
+    
+print("\n\nPour le Barca :")
+for i in range(0,11):
+    print(barcelone[i])    </textarea></div><p>On peut enfin ajouter des éléments à une liste en partant d’une liste vide, grâce à la <a href="https://fr.wikipedia.org/wiki/M%C3%A9thode_(informatique)" target="_blank" rel="noopener">méthode</a> <code>.append()</code>.</p><div class="pyed" data-id="Bu8" data-fichier="Bu8"><textarea class="pyed-src" aria-label="Programme Python">prenom=[]
+
+print("Saisir 10 prenoms :")
+
+for i in range(0,10):
+    prenom.append(input("Saisir un prenom : "))
+    
+print("Voici la liste des prénoms :")
+for i in range(0,10):
+    print(prenom[i])</textarea></div>
 </section>
 
     <nav class="pager" aria-label="Navigation entre séances">

@@ -12,11 +12,11 @@
   <script src="../commun/impression.js"></script>
   <script src="../commun/recherche.js"></script>
   <script src="../commun/suivi.js"></script>
-  <script src="../commun/externe.js" defer></script>
   <link rel="stylesheet" href="../commun/fond.css">
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -43,7 +43,15 @@
 <section class="card" id="if" aria-labelledby="t-if">
 <h2 id="t-if"><span class="num ">1</span> La condition if</h2>
 <p class="guide"><a class="btn ext" href="https://www.youtube.com/watch?v=2xJTx3OcIJc" target="_blank" rel="noopener">▶ Guide vidéo de la séance</a> <span class="muted">Astuce : ouvre le guide dans une fenêtre et cette page dans une autre pour suivre plus facilement.</span></p>
-<p>Il est possible de faire évoluer le comportement d’un programme grâce aux <b>conditions</b>. Pour cela, on utilise l’instruction <code>if</code> (« si » en anglais), qui a la structure suivante :</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bss" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bss" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><ul><li>Première instruction : la valeur 5 est stockée dans la variable <code>x</code>.</li><li>Deuxième instruction : c’est la structure de condition.<ul><li><code>if</code> signale que l’on écrit une condition.</li><li><code>x==5</code> est l’<b>assertion</b> de la condition. Une assertion est une proposition soit vraie, soit fausse. Si elle est vraie, les instructions du bloc de la condition sont exécutées ; sinon, elles ne le sont pas. Le double égal <code>==</code> est l’opérateur logique d’égalité. Ici, l’assertion est vraie, car <code>x</code> vaut 5.</li><li>Le signe <code>:</code> marque la fin de l’assertion.</li></ul></li><li>Troisième instruction : elle affiche « La valeur de la variable x est égale à 5 ». Elle est <b>indentée</b> (décalée vers la droite, comme un alinéa). Cette indentation est essentielle : elle marque l’appartenance de l’instruction au bloc de la condition.</li></ul><p>En exécutant le programme, on obtient « La valeur de la variable x est égale à 5 ». Changeons maintenant <code>x=5</code> en <code>x=6</code>.</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bst" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bst" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><p>En exécutant le programme, il ne se passe rien : l’assertion <code>x==5</code> est fausse et la troisième instruction n’est pas exécutée.</p><p>Si l’on oublie l’indentation, le programme devient :</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsu" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsu" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><p>On obtient un message d’erreur : sans indentation, l’instruction n’appartient pas au bloc de la condition.</p><p><b>Exemple :</b></p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsv" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsv" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><p>Teste le programme en saisissant « Toto », puis « toto ». Dans le second cas, l’assertion est fausse : « T » et « t » sont deux informations différentes.</p>
+<p>Il est possible de faire évoluer le comportement d’un programme grâce aux <b>conditions</b>. Pour cela, on utilise l’instruction <code>if</code> (« si » en anglais), qui a la structure suivante :</p><div class="pyed" data-id="Bss" data-fichier="Bss"><textarea class="pyed-src" aria-label="Programme Python">x=5
+if x==5:
+  print("La valeur de la variable x est égale à 5")</textarea></div><ul><li>Première instruction : la valeur 5 est stockée dans la variable <code>x</code>.</li><li>Deuxième instruction : c’est la structure de condition.<ul><li><code>if</code> signale que l’on écrit une condition.</li><li><code>x==5</code> est l’<b>assertion</b> de la condition. Une assertion est une proposition soit vraie, soit fausse. Si elle est vraie, les instructions du bloc de la condition sont exécutées ; sinon, elles ne le sont pas. Le double égal <code>==</code> est l’opérateur logique d’égalité. Ici, l’assertion est vraie, car <code>x</code> vaut 5.</li><li>Le signe <code>:</code> marque la fin de l’assertion.</li></ul></li><li>Troisième instruction : elle affiche « La valeur de la variable x est égale à 5 ». Elle est <b>indentée</b> (décalée vers la droite, comme un alinéa). Cette indentation est essentielle : elle marque l’appartenance de l’instruction au bloc de la condition.</li></ul><p>En exécutant le programme, on obtient « La valeur de la variable x est égale à 5 ». Changeons maintenant <code>x=5</code> en <code>x=6</code>.</p><div class="pyed" data-id="Bst" data-fichier="Bst"><textarea class="pyed-src" aria-label="Programme Python">x=6
+if x==5:
+  print("La valeur de la variable x est égale à 5")</textarea></div><p>En exécutant le programme, il ne se passe rien : l’assertion <code>x==5</code> est fausse et la troisième instruction n’est pas exécutée.</p><p>Si l’on oublie l’indentation, le programme devient :</p><div class="pyed" data-id="Bsu" data-fichier="Bsu"><textarea class="pyed-src" aria-label="Programme Python">x=6
+if x==5:
+print("La valeur de la variable x est égale à 5")</textarea></div><p>On obtient un message d’erreur : sans indentation, l’instruction n’appartient pas au bloc de la condition.</p><p><b>Exemple :</b></p><div class="pyed" data-id="Bsv" data-fichier="Bsv"><textarea class="pyed-src" aria-label="Programme Python">nom=str(input("Quel est ton nom ? "))
+if nom=="Toto":
+  print("Salut Toto !")</textarea></div><p>Teste le programme en saisissant « Toto », puis « toto ». Dans le second cas, l’assertion est fausse : « T » et « t » sont deux informations différentes.</p>
 </section>
 
 <section class="card" id="operateurs" aria-labelledby="t-operateurs">
@@ -58,21 +66,156 @@
 <tr><td><code>and</code></td><td>Et logique</td><td>vrai si les deux assertions sont vraies</td></tr>
 <tr><td><code>or</code></td><td>Ou logique</td><td>vrai si au moins une assertion est vraie</td></tr>
 <tr><td><code>not</code></td><td>Non logique</td><td>inverse la valeur de vérité</td></tr>
-</tbody></table></div><p>Appliquons ces notions dans quelques exercices.</p><div class="tp-question"><span class="label">Exercice 1</span><p>Teste le programme ci-dessous et « déroule-le » : explique le rôle de chaque instruction.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsw" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsw" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><ul><li>Ligne 1 : on affiche « Saisir un nombre » et on stocke dans <code>nb1</code> la valeur (de type <code>float</code>) saisie.</li>
+</tbody></table></div><p>Appliquons ces notions dans quelques exercices.</p><div class="tp-question"><span class="label">Exercice 1</span><p>Teste le programme ci-dessous et « déroule-le » : explique le rôle de chaque instruction.</p></div><div class="pyed" data-id="Bsw" data-fichier="Bsw"><textarea class="pyed-src" aria-label="Programme Python">nb1=float(input("Saisir un nombre : "))
+nb2=float(input("Saisir un nombre : "))
+
+if nb1==nb2:
+    print("Les nombres sont égaux")
+    
+if nb1!=nb2:
+    print("Les nombres sont différents")    
+    
+if nb1&gt;nb2:
+    print(nb1, "est plus grand que", nb2)  
+    
+if nb1&lt;nb2:
+    print(nb1, "est plus petit que", nb2)  
+    </textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><ul><li>Ligne 1 : on affiche « Saisir un nombre » et on stocke dans <code>nb1</code> la valeur (de type <code>float</code>) saisie.</li>
 <li>Ligne 2 : idem pour <code>nb2</code>.</li>
 <li>Ligne 4 : si <code>nb1</code> est égal à <code>nb2</code>, on exécute la ligne 5.</li><li>Ligne 5 : on affiche « Les nombres sont égaux ».</li>
 <li>Ligne 7 : si <code>nb1</code> est différent de <code>nb2</code>, on exécute la ligne 8.</li><li>Ligne 8 : on affiche « Les nombres sont différents ».</li>
 <li>Ligne 10 : si <code>nb1</code> est strictement supérieur à <code>nb2</code>, on exécute la ligne 11.</li><li>Ligne 11 : on affiche <code>nb1</code>, « est plus grand que », <code>nb2</code>.</li>
-<li>Ligne 13 : si <code>nb1</code> est strictement inférieur à <code>nb2</code>, on exécute la ligne 14.</li><li>Ligne 14 : on affiche <code>nb1</code>, « est plus petit que », <code>nb2</code>.</li></ul></div></details><div class="tp-question"><span class="label">Exercice 2</span><p>Teste le programme suivant (opérateur <code>and</code>) et modifie la ligne 6 en écrivant un texte correspondant au contexte du programme.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsx" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsx" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsy" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsy" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details><div class="tp-question"><span class="label">Exercice 3</span><p>Teste le programme suivant (opérateur <code>or</code>) et modifie la ligne 6 en écrivant un texte correspondant au contexte du programme.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bsz" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bsz" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt2" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt2" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details><div class="tp-question"><span class="label">Exercice 4</span><p>Écris un programme qui demande à l’utilisateur de saisir une valeur entière, stockée dans une variable <code>age</code>, en affichant « Quel âge as-tu ? ». Si la valeur saisie est supérieure ou égale à 18, le programme affiche « Tu es majeur ».</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/5" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/5" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt3" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt3" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details>
+<li>Ligne 13 : si <code>nb1</code> est strictement inférieur à <code>nb2</code>, on exécute la ligne 14.</li><li>Ligne 14 : on affiche <code>nb1</code>, « est plus petit que », <code>nb2</code>.</li></ul></div></details><div class="tp-question"><span class="label">Exercice 2</span><p>Teste le programme suivant (opérateur <code>and</code>) et modifie la ligne 6 en écrivant un texte correspondant au contexte du programme.</p></div><div class="pyed" data-id="Bsx" data-fichier="Bsx"><textarea class="pyed-src" aria-label="Programme Python">nb=float(input("Saisir un nombre : "))
+a=5
+b=8
+
+if nb&gt;a and nb&lt;b:
+    print("Ecrire le texte qui correspond au contexte de l'exercice")</textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="Bsy" data-fichier="Bsy"><textarea class="pyed-src" aria-label="Programme Python">nb=float(input("Saisir un nombre : "))
+a=5
+b=8
+
+if nb&gt;a and nb&lt;b:
+    print(nb," est compris entre", a," et", b)</textarea></div></div></details><div class="tp-question"><span class="label">Exercice 3</span><p>Teste le programme suivant (opérateur <code>or</code>) et modifie la ligne 6 en écrivant un texte correspondant au contexte du programme.</p></div><div class="pyed" data-id="Bsz" data-fichier="Bsz"><textarea class="pyed-src" aria-label="Programme Python">nb=float(input("Saisir un nombre : "))
+a=5
+b=8
+
+if nb&lt;a or nb&gt;b:
+    print("Ecrire le texte correspondant au contexte de l'exercice.")</textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="Bt2" data-fichier="Bt2"><textarea class="pyed-src" aria-label="Programme Python">nb=float(input("Saisir un nombre : "))
+a=5
+b=8
+
+if nb&lt;a or nb&gt;b:
+    print("Le nombre est plus petit que 5 ou plus grand que 8")</textarea></div></div></details><div class="tp-question"><span class="label">Exercice 4</span><p>Écris un programme qui demande à l’utilisateur de saisir une valeur entière, stockée dans une variable <code>age</code>, en affichant « Quel âge as-tu ? ». Si la valeur saisie est supérieure ou égale à 18, le programme affiche « Tu es majeur ».</p></div><div class="pyed" data-id="5" data-fichier="5"><textarea class="pyed-src" aria-label="Programme Python"></textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="Bt3" data-fichier="Bt3"><textarea class="pyed-src" aria-label="Programme Python">age=int(input("Quel age as-tu ?"))
+if age&gt;=18:
+  print("Tu es majeur.")</textarea></div></div></details>
 </section>
 
 <section class="card" id="elif" aria-labelledby="t-elif">
 <h2 id="t-elif"><span class="num ">3</span> Les conditions if, elif, else</h2>
-<p>On peut rendre les conditions plus performantes avec <code>elif</code> et <code>else</code>. <code>if</code> signifie « si », <code>elif</code> « sinon si » (suivi d’une assertion) et <code>else</code> « sinon ». Cette dernière instruction s’écrit à la fin de la structure et s’exécute si les assertions du <code>if</code> et des <code>elif</code> sont toutes fausses. Un exemple pour mieux comprendre :</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt4" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt4" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><ul><li>Si l’on saisit « Paul » : l’assertion de la ligne 3 est vraie, celles des lignes 5, 7 et 9 sont fausses. On exécute la ligne 4.</li><li>Si l’on saisit « Jack » : l’assertion de la ligne 5 est vraie. On exécute la ligne 6.</li><li>Si l’on saisit « Léa » : l’assertion de la ligne 7 est vraie. On exécute la ligne 8.</li><li>Si l’on saisit « paul » : toutes les assertions sont fausses, car « paul » est différent de « Paul ». C’est le <code>else</code> (ligne 9) qui s’exécute : on exécute la ligne 10.</li></ul><p>Il est aussi possible d’imbriquer des conditions dans des conditions. Pour qu’elles s’exécutent, il faut respecter les indentations.</p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt5" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt5" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><div class="tp-question"><span class="label">Exercice 5</span><p>1) Teste et « déroule » le programme ci-dessous (explique le rôle de chaque instruction).<br>2) Ajoute un 4<sup>e</sup> menu à la borne d’achat JUNK FOOD.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt6" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt6" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><p><b>1)</b></p><ul><li>Ligne 1 : on affiche « Bienvenue sur la borne d’achat de JUNK FOOOOD ! Pour commander, tape : ».</li><li>Lignes 2 à 4 : on affiche les trois menus (1. Royal Kebab ; 2. Sublime Burger ; 3. Chaudron de Tenders).</li><li>Ligne 5 : on affiche « Choix : » et l’utilisateur saisit une valeur affectée à <code>choix</code>.</li>
+<p>On peut rendre les conditions plus performantes avec <code>elif</code> et <code>else</code>. <code>if</code> signifie « si », <code>elif</code> « sinon si » (suivi d’une assertion) et <code>else</code> « sinon ». Cette dernière instruction s’écrit à la fin de la structure et s’exécute si les assertions du <code>if</code> et des <code>elif</code> sont toutes fausses. Un exemple pour mieux comprendre :</p><div class="pyed" data-id="Bt4" data-fichier="Bt4"><textarea class="pyed-src" aria-label="Programme Python">prenom=str(input("C'est quoi ton nom ?"))
+
+if prenom=="Paul":
+    print("Bonjour Paul !")
+elif prenom=="Jack":
+    print("Bonjour Jack")
+elif prenom=="Léa":
+    print("Bonjour Léa")
+else:
+    print("Ah je te connais pas !")</textarea></div><ul><li>Si l’on saisit « Paul » : l’assertion de la ligne 3 est vraie, celles des lignes 5, 7 et 9 sont fausses. On exécute la ligne 4.</li><li>Si l’on saisit « Jack » : l’assertion de la ligne 5 est vraie. On exécute la ligne 6.</li><li>Si l’on saisit « Léa » : l’assertion de la ligne 7 est vraie. On exécute la ligne 8.</li><li>Si l’on saisit « paul » : toutes les assertions sont fausses, car « paul » est différent de « Paul ». C’est le <code>else</code> (ligne 9) qui s’exécute : on exécute la ligne 10.</li></ul><p>Il est aussi possible d’imbriquer des conditions dans des conditions. Pour qu’elles s’exécutent, il faut respecter les indentations.</p><div class="pyed" data-id="Bt5" data-fichier="Bt5"><textarea class="pyed-src" aria-label="Programme Python">prenom=str(input("C'est quoi ton prenom ?"))
+
+if prenom=="Paul":
+    nom=str(input("C'est quoi ton nom ?"))
+    if nom=="Martin":
+        print("Bonjour Paul Martin !")
+    else:
+        print("Connais pas !")
+elif prenom=="Jack":
+    nom=str(input("C'est quoi ton nom ?"))
+    if nom=="Moulin":
+        print("Bonjour Jack Moulin")
+    else:
+        print("Connais pas !")
+else:
+    print("Ah je te connais pas !")</textarea></div><div class="tp-question"><span class="label">Exercice 5</span><p>1) Teste et « déroule » le programme ci-dessous (explique le rôle de chaque instruction).<br>2) Ajoute un 4<sup>e</sup> menu à la borne d’achat JUNK FOOD.</p></div><div class="pyed" data-id="Bt6" data-fichier="Bt6"><textarea class="pyed-src" aria-label="Programme Python">print("Bienvenue sur la borne d'achat de JUNK FOOOOD ! Pour commander taper : \n")
+print("1. Pour le Royal Kebab")
+print("2. Pour le Sublime Burger")
+print("3. Pour le Chaudron de Tenders")
+choix=int(input("Choix : "))
+
+if choix==1:
+    print("Vous avez choisit un Royal Kebab, votre commande est en cours de préparation ;)")
+elif choix==2:
+    print("Vous avez choisit un Sublime Burger, votre commande est en cours de préparation ;)")
+elif choix==3:
+    print("Vous avez choisit un Chaudron de Tenders, votre commande est en cours de préparation ;)")
+else:
+    print("Erreur de saisie, veuillez relancer le programme pour choisir votre menu !")</textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><p><b>1)</b></p><ul><li>Ligne 1 : on affiche « Bienvenue sur la borne d’achat de JUNK FOOOOD ! Pour commander, tape : ».</li><li>Lignes 2 à 4 : on affiche les trois menus (1. Royal Kebab ; 2. Sublime Burger ; 3. Chaudron de Tenders).</li><li>Ligne 5 : on affiche « Choix : » et l’utilisateur saisit une valeur affectée à <code>choix</code>.</li>
 <li>Ligne 7 : si <code>choix==1</code>, on exécute la ligne 8, qui affiche « Vous avez choisi un Royal Kebab, votre commande est en cours de préparation ».</li>
 <li>Ligne 9 : sinon, si <code>choix==2</code>, on exécute la ligne 10 (Sublime Burger).</li>
 <li>Ligne 11 : sinon, si <code>choix==3</code>, on exécute la ligne 12 (Chaudron de Tenders).</li>
-<li>Ligne 13 : <code>else</code> : si les assertions des lignes 7, 9 et 11 sont fausses, on exécute la ligne 14 : « Erreur de saisie, veuillez relancer le programme pour choisir votre menu ! ».</li></ul><p><b>2)</b></p><div class="wc"><iframe data-src="https://create.withcode.uk/embed/GZE" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/GZE" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details><div class="tp-question"><span class="label">Exercice 6</span><p>Teste et « déroule » (sans l’écrire) le programme ci-dessous.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/Bt9" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/Bt9" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la réponse en vidéo</summary><div class="sol-body"><a class="video-lien" href="https://www.youtube.com/watch?v=5Kl-ZF2ebPo" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Exercice 6 – réponse en vidéo</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a></div></details><div class="tp-question"><span class="label">Exercice 7</span><p>Écris un programme qui demande l’âge de l’utilisateur et l’informe s’il est majeur ou mineur.</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/5" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/5" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/BtA" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/BtA" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details><div class="tp-question"><span class="label">Exercice 8</span><p>Écris un programme qui demande l’âge d’un enfant à l’utilisateur, puis l’informe de sa catégorie :</p><ul><li>« Pas de catégorie » : moins de 6 ans ;</li><li>« Poussin » : de 6 à 7 ans ;</li><li>« Pupille » : de 8 à 9 ans ;</li><li>« Minime » : de 10 à 11 ans ;</li><li>« Cadet » : à partir de 12 ans.</li></ul></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/5" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/5" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/GZD" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/GZD" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details><div class="tp-question"><span class="label">Exercice 9</span><p>Écris un programme qui demande à l’utilisateur de saisir trois valeurs correspondant aux longueurs des côtés d’un triangle. Le programme indique, selon les valeurs saisies, si le triangle est rectangle ou non.</p><p>Rappel : un triangle ABC est rectangle en A si et seulement si BC² = AB² + AC².</p></div><div class="wc"><iframe data-src="https://create.withcode.uk/embed/5" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/5" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="wc"><iframe data-src="https://create.withcode.uk/embed/BtC" title="Éditeur Python" loading="lazy" height="380"></iframe><a class="wc-link" href="https://create.withcode.uk/python/BtC" target="_blank" rel="noopener">Ouvrir l’éditeur dans un nouvel onglet ↗</a></div></div></details>
+<li>Ligne 13 : <code>else</code> : si les assertions des lignes 7, 9 et 11 sont fausses, on exécute la ligne 14 : « Erreur de saisie, veuillez relancer le programme pour choisir votre menu ! ».</li></ul><p><b>2)</b></p><div class="pyed" data-id="GZE" data-fichier="GZE"><textarea class="pyed-src" aria-label="Programme Python">print("Bienvenue sur la borne d'achat de JUNK FOOOOD ! Pour commander taper : \n")
+print("1. Pour le Royal Kebab")
+print("2. Pour le Sublime Burger")
+print("3. Pour le Chaudron de Tenders")
+print("4. Pour le Burrito Magnifico")
+choix=int(input("Choix : "))
+
+if choix==1:
+    print("Vous avez choisit un Royal Kebab, votre commande est en cours de préparation ;)")
+elif choix==2:
+    print("Vous avez choisit un Sublime Burger, votre commande est en cours de préparation ;)")
+elif choix==3:
+    print("Vous avez choisit un Chaudron de Tenders, votre commande est en cours de préparation ;)")
+elif choix==4:
+    print("Vous avez choisit un Burrito Magnifico, votre commande est en cours de préparation ;)")
+else:
+    print("Erreur de saisie, veuillez relancer le programme pour choisir votre menu !")</textarea></div></div></details><div class="tp-question"><span class="label">Exercice 6</span><p>Teste et « déroule » (sans l’écrire) le programme ci-dessous.</p></div><div class="pyed" data-id="Bt9" data-fichier="Bt9"><textarea class="pyed-src" aria-label="Programme Python">print("Bienvenue sur la borne de votre banque préfére : Super Bank ! \n")
+code=int(input("Veuillez taper votre code à 4 chiffres : "))
+solde=100000000000
+
+
+if code==1229:
+    print("Code validé, bienvenue sur votre compte Mr Bond !")
+    print("Votre solde actuel est de :", solde)
+    print("Taper 1 : Pour placer de l'argent")
+    print("Taper 2 : Pour retirer de l'argent")
+    choix=int(input("Choix : "))
+    if choix==1:
+        argent=float(input("Combien d'argent souhaitez vous rajouter sur votre compte ? "))
+        solde=solde+argent
+        print("Il vous reste ", solde, "euros.")
+    elif choix==2:
+        argent=float(input("Combien d'argent souhaitez vous retirer sur votre compte ? "))
+        solde=solde-argent
+        print("Il vous reste ", solde, "euros.")
+    else:
+        print("Erreur")
+else:
+    print("Code erroné !")
+</textarea></div><details class="solution"><summary>Voir la réponse en vidéo</summary><div class="sol-body"><a class="video-lien" href="https://www.youtube.com/watch?v=5Kl-ZF2ebPo" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Exercice 6 – réponse en vidéo</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a></div></details><div class="tp-question"><span class="label">Exercice 7</span><p>Écris un programme qui demande l’âge de l’utilisateur et l’informe s’il est majeur ou mineur.</p></div><div class="pyed" data-id="5" data-fichier="5"><textarea class="pyed-src" aria-label="Programme Python"></textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="BtA" data-fichier="BtA"><textarea class="pyed-src" aria-label="Programme Python">age=int(input("Quel age as tu ? "))
+if age&gt;=18:
+    print("Tu es majeur.")
+else:
+    print("Tu es mineur.")  
+    </textarea></div></div></details><div class="tp-question"><span class="label">Exercice 8</span><p>Écris un programme qui demande l’âge d’un enfant à l’utilisateur, puis l’informe de sa catégorie :</p><ul><li>« Pas de catégorie » : moins de 6 ans ;</li><li>« Poussin » : de 6 à 7 ans ;</li><li>« Pupille » : de 8 à 9 ans ;</li><li>« Minime » : de 10 à 11 ans ;</li><li>« Cadet » : à partir de 12 ans.</li></ul></div><div class="pyed" data-id="5" data-fichier="5"><textarea class="pyed-src" aria-label="Programme Python"></textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="GZD" data-fichier="GZD"><textarea class="pyed-src" aria-label="Programme Python">age=int(input("Quel age as tu ? "))
+if age&lt;6:
+    print("Pas de catégorie.")
+elif age&gt;=6 and age&lt;=7:
+    print("Tu es poussin.")
+elif age&gt;=8 and age&lt;=9:
+    print("Tu es pupille.")
+elif age&gt;=10 and age&lt;=11:
+    print("Tu es minime.")
+elif age&gt;=12:
+    print("Tu es cadet.")</textarea></div></div></details><div class="tp-question"><span class="label">Exercice 9</span><p>Écris un programme qui demande à l’utilisateur de saisir trois valeurs correspondant aux longueurs des côtés d’un triangle. Le programme indique, selon les valeurs saisies, si le triangle est rectangle ou non.</p><p>Rappel : un triangle ABC est rectangle en A si et seulement si BC² = AB² + AC².</p></div><div class="pyed" data-id="5" data-fichier="5"><textarea class="pyed-src" aria-label="Programme Python"></textarea></div><details class="solution"><summary>Voir la correction</summary><div class="sol-body"><div class="pyed" data-id="BtC" data-fichier="BtC"><textarea class="pyed-src" aria-label="Programme Python">print("Veuillez saisir les 3 longueurs de votre triangle, celle de l'hypothénuse en dernier.")
+a=float(input("Saisir la première longueur : "))
+b=float(input("Saisir la deuxième longueur : "))
+c=float(input("Saisir la longueur de l'hypothénuse: "))
+
+if a**2+b**2==c**2 or b**2+c**2==a**2 or a**2+c**2==b**2:
+    print("Le triangle est rectangle")
+else:
+    print("Le triangle n'est pas rectangle")</textarea></div></div></details>
 </section>
 
     <nav class="pager" aria-label="Navigation entre séances">

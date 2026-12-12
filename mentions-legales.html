@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="commun/cahier.css">
   <script src="commun/cahier.js" defer></script>
   <script src="commun/fond.js" defer></script>
-  <script src="commun/externe.js" defer></script>
   <style>.btn-retirer{font:inherit;font-size:.88rem;margin-top:.4rem;cursor:pointer;border:1px solid var(--border,#ccc);border-radius:8px;padding:.25rem .7rem;background:var(--surface,#fff);color:inherit}</style>
   <style>
     .card h2 { font-size: 1.15rem; }
@@ -56,7 +55,7 @@
       <h2>Données personnelles et cookies</h2>
       <ul>
         <li>Le site ne collecte aucune donnée personnelle : pas de compte, pas de formulaire envoyé, pas de mesure d'audience, pas de publicité, aucun cookie.</li>
-        <li>Tes préférences et tes réponses restent enregistrées <strong>uniquement dans ton navigateur</strong> (stockage local, ce ne sont pas des cookies) : thème clair ou sombre, réponses aux QCM, séances terminées, accès au site, fiche d'orientation, scores et réglages des jeux (records, calculatrice, classe et notions choisies, matchs gagnés, son et musique, intro déjà vue, partie en cours sauvegardée, cartes du Statédex obtenues, couronnes gagnées et costumes choisis, herbier des mutations obtenues, galerie des masques démasqués, notions choisies en Terminale, véhicules du garage obtenus, réglages d'aide choisis, tampons du carnet de voyage obtenus, épreuves choisies, icônes de cube débloquées, réglage des effets visuels, option « service sans chrono », options « aide-mémoire », « lâcher assisté » et « racines : calculs avancés », option « bonus suites arithmético-géométriques », mission choisie et apparence du personnage, peinture de fusée et médailles du hangar, option « limites de suites », option « coffre : arithmétique de 3e »), classe choisie sur la page des jeux et sur la page des vidéos, choix de charger l'éditeur Python, programmes modifiés dans l'éditeur Python intégré, code HTML et CSS écrit dans l'éditeur en direct de SNT. Ces informations ne sont envoyées nulle part ; elles servent seulement au fonctionnement des pages que tu utilises. Tu peux les effacer à tout moment en vidant les données du site dans ton navigateur.</li>
+        <li>Tes préférences et tes réponses restent enregistrées <strong>uniquement dans ton navigateur</strong> (stockage local, ce ne sont pas des cookies) : thème clair ou sombre, réponses aux QCM, séances terminées, accès au site, fiche d'orientation, scores et réglages des jeux (records, calculatrice, classe et notions choisies, matchs gagnés, son et musique, intro déjà vue, partie en cours sauvegardée, cartes du Statédex obtenues, couronnes gagnées et costumes choisis, herbier des mutations obtenues, galerie des masques démasqués, notions choisies en Terminale, véhicules du garage obtenus, réglages d'aide choisis, tampons du carnet de voyage obtenus, épreuves choisies, icônes de cube débloquées, réglage des effets visuels, option « service sans chrono », options « aide-mémoire », « lâcher assisté » et « racines : calculs avancés », option « bonus suites arithmético-géométriques », mission choisie et apparence du personnage, peinture de fusée et médailles du hangar, option « limites de suites », option « coffre : arithmétique de 3e »), classe choisie sur la page des jeux et sur la page des vidéos, programmes modifiés dans l'éditeur Python intégré, code HTML et CSS écrit dans l'éditeur en direct de SNT. Ces informations ne sont envoyées nulle part ; elles servent seulement au fonctionnement des pages que tu utilises. Tu peux les effacer à tout moment en vidant les données du site dans ton navigateur.</li>
         <li>La fiche d'orientation de 3e est transformée en PDF sur ton appareil : elle n'est envoyée nulle part.</li>
         <li>Les outils interactifs (labo pixels, décodeur NMEA, simulateurs, éditeur HTML et CSS, outils de maths) fonctionnent <strong>entièrement dans ton navigateur</strong>. Une photo que tu choisis dans le labo pixels pour l'explorer ou lire ses métadonnées est lue sur ton appareil : elle n'est envoyée nulle part.</li>
         <li>Les polices, les sons, les musiques et les images du site sont hébergés sur le site lui-même ou fabriqués dans ton navigateur : les pages ne font appel à aucun service extérieur (pas de Google Fonts, pas de bibliothèque en ligne).</li>
@@ -68,10 +67,7 @@
     <section class="card">
       <h2>Liens et services extérieurs</h2>
       <ul>
-        <li><strong>Éditeur Python intégré au site.</strong> Certaines séances de programmation utilisent un éditeur Python qui fonctionne <strong>entièrement dans ton navigateur</strong> : le programme est exécuté sur ton appareil et n’est envoyé nulle part. Tes modifications sont gardées dans ton navigateur (stockage local) pour que tu les retrouves ; le bouton « Code de départ » remet le programme d’origine.</li>
-        <li><strong>Éditeur Python (create.withcode.uk, Royaume-Uni).</strong> Les séances de programmation de SNT proposent cet éditeur gratuit, utilisable sans compte. Il <strong>ne se charge que si tu cliques</strong> sur « Charger l'éditeur Python » : avant ce clic, aucune donnée n'est envoyée à ce service. Une fois chargé, ton navigateur s'y connecte et le service reçoit ton adresse IP ; ton code n'est enregistré sur ses serveurs que si tu choisis de le sauvegarder. Voir sa <a href="https://blog.withcode.uk/about/privacy-and-personal-data/" target="_blank" rel="noopener">page sur les données personnelles</a> (en anglais).
-          <br><span id="choix-withcode">Ton choix est retenu dans ce navigateur pour les autres éditeurs du site.</span>
-          <button type="button" id="retirer-withcode" class="btn-retirer" hidden>Ne plus charger l'éditeur automatiquement</button></li>
+        <li><strong>Éditeur Python intégré au site.</strong> Les séances et les devoirs de programmation en Python utilisent un éditeur Python qui fonctionne <strong>entièrement dans ton navigateur</strong> : le programme est exécuté sur ton appareil et n’est envoyé nulle part. Tes modifications sont gardées dans ton navigateur (stockage local) pour que tu les retrouves ; le bouton « Code de départ » remet le programme d’origine. L’ancien éditeur extérieur (create.withcode.uk) n’est plus utilisé sur le site : aucune donnée ne lui est envoyée.</li>
         <li><strong>OpenStreetMap (fondation OpenStreetMap, Royaume-Uni).</strong> Le labo pixels et le décodeur NMEA proposent un bouton « Voir sur OpenStreetMap ». C'est un simple lien : rien n'est envoyé tant que tu ne cliques pas. Si tu cliques, les coordonnées affichées (par exemple celles trouvées dans une photo) font partie de l'adresse de la page ouverte, et OpenStreetMap les reçoit avec ton adresse IP. Voir sa <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">politique de confidentialité</a> (en anglais).</li>
         <li><strong>Liens vers d'autres sites</strong> (Onisep, Région Bretagne, vidéos YouTube, Wikipédia…). Ce sont de simples liens : rien n'est transmis à ces sites tant que tu ne cliques pas. Une fois sur leurs pages, ils appliquent leurs propres conditions d'utilisation et de confidentialité.</li>
       </ul>
@@ -102,21 +98,5 @@
     </section>
   </main>
 
-<script>
-  (function () {
-    function maj() {
-      var ok = window.ContenusExterieurs && window.ContenusExterieurs.autorise();
-      var b = document.getElementById('retirer-withcode'), t = document.getElementById('choix-withcode');
-      if (!b || !t) return;
-      b.hidden = !ok;
-      t.textContent = ok ? 'Tu as choisi de charger l’éditeur : il se charge désormais directement sur toutes les séances.'
-                         : 'Pour l’instant, l’éditeur ne se charge pas automatiquement sur ce navigateur.';
-    }
-    window.addEventListener('DOMContentLoaded', function () {
-      maj();
-      document.getElementById('retirer-withcode').addEventListener('click', function () { window.ContenusExterieurs.retirer(); maj(); });
-    });
-  })();
-</script>
 </body>
 </html>
