@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Décodeur de trames NMEA · Cartographie et localisation · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : décoder une trame NMEA 0183 (GLL, GGA, RMC), convertir en degrés, minutes, secondes et s’entraîner.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .trame-in { width: 100%; font-family: var(--mono); font-size: 1rem; padding: .6rem .8rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+    .trame-in:focus { outline: none; border-color: var(--primary); }
+    .exemples { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .colored { font-family: var(--mono); font-size: clamp(.85rem, 2.6vw, 1.15rem); word-break: break-all; padding: .7rem .9rem; background: #0f172a; color: #e2e8f0; border-radius: 10px; line-height: 2; }
+    .colored span { padding: .1rem .15rem; border-radius: 4px; cursor: help; }
+    .colored .sep { color: #64748b; padding: 0; }
+    table.champs { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .93rem; }
+    table.champs th, table.champs td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.champs td:first-child { font-family: var(--mono); white-space: nowrap; }
+    table.champs .chip { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .4rem; vertical-align: -.05rem; }
+    .calcul { background: var(--primary-soft); border-radius: 10px; padding: .8rem 1rem; margin-top: .8rem; }
+    .calcul .line { font-family: var(--mono); font-size: .92rem; }
+    .err { background: #fee2e2; color: #991b1b; border-radius: 10px; padding: .6rem .9rem; margin-top: .6rem; }
+    #carte { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; margin-top: .8rem; background: #dbeafe; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; margin: .6rem 0; }
+    .quiz-grid label { display: block; font-size: .82rem; color: var(--muted); }
+    .quiz-grid input, .quiz-grid select { width: 100%; font: inherit; padding: .3rem .45rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .ok { color: var(--ok); font-weight: 700; } .ko { color: #dc2626; font-weight: 700; }
+    .score { float: right; font-weight: 700; color: var(--muted); }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="cartographie.html">Chapitre 5 – Cartographie et localisation</a><span class="sep">›</span>
+        <span>Décodeur NMEA</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#dc2626,#1c2333)">
+      <p class="eyebrow">Chapitre 5 – Cartographie et localisation · Outil interactif</p>
+      <h1>Décodeur de trames NMEA</h1>
+      <p class="meta">Colle une trame envoyée par un récepteur GPS : l’outil explique chaque champ</p>
+      <div class="page-tabs"><a href="#decodeur">Décoder</a><a href="#entrainement">S’entraîner</a></div>
+    </section>
+
+    <section class="card" id="decodeur" aria-labelledby="t-dec">
+      <h2 id="t-dec"><span class="num tp">1</span> Décoder une trame</h2>
+      <p>Un récepteur GPS transmet ses données sous forme de lignes de texte, les <b>trames NMEA 0183</b>. Les champs sont séparés par des virgules. L’outil reconnaît les trames <b>GLL</b>, <b>GGA</b> et <b>RMC</b>.</p>
+      <label for="trame" class="hint" style="font-size:.88rem;color:var(--muted)">Trame à décoder :</label>
+      <input class="trame-in" id="trame" spellcheck="false" autocomplete="off" value="$GPGLL,4631.35,N,634.44,E,205532,A">
+      <div class="exemples">
+        <button class="tool-btn" data-t="$GPGLL,4631.35,N,634.44,E,205532,A">GLL (cours)</button>
+        <button class="tool-btn" data-t="$GPGGA,094512.00,4759.7530,N,00405.9540,W,1,08,0.9,28.4,M,51.2,M,,*">GGA (Quimper)</button>
+        <button class="tool-btn" data-t="$GARMC,141530.00,A,4851.5000,N,00217.6670,E,0.4,45.0,140726,,,A*">RMC Galileo (Paris)</button>
+        <button class="tool-btn" data-t="$GPGLL,3352.20,S,15112.90,E,013000,A">GLL (Sydney)</button>
+        <button class="tool-btn" data-t="$GPGLL,4042.77,N,7400.36,W,170000,V">Données invalides</button>
+      </div>
+      <div id="sortie" aria-live="polite"></div>
+      <svg id="carte" viewBox="0 0 720 360" role="img" aria-label="Planisphère avec la position"></svg>
+      <p class="hint" style="font-size:.85rem;color:var(--muted)">Planisphère simplifié : quadrillage tous les 30°, l’équateur et le méridien de Greenwich sont en gras.</p>
+    </section>
+
+    <section class="card" id="entrainement" aria-labelledby="t-ent">
+      <h2 id="t-ent"><span class="num tp">2</span> S’entraîner <span class="score" id="score"></span></h2>
+      <p>Une trame est tirée au hasard. Retrouve la <b>latitude</b> en degrés, minutes et secondes, et l’<b>heure UTC</b>.</p>
+      <div class="colored" id="q-trame"></div>
+      <div class="quiz-grid">
+        <div><label for="q-deg">Degrés</label><input type="number" id="q-deg"></div>
+        <div><label for="q-min">Minutes</label><input type="number" id="q-min"></div>
+        <div><label for="q-sec">Secondes (arrondies)</label><input type="number" id="q-sec"></div>
+        <div><label for="q-ns">Hémisphère</label><select id="q-ns"><option value="">?</option><option>N</option><option>S</option></select></div>
+        <div><label for="q-h">Heure (h)</label><input type="number" id="q-h"></div>
+        <div><label for="q-m">Minutes</label><input type="number" id="q-mn"></div>
+      </div>
+      <button class="tool-btn main" id="q-ok">Vérifier</button>
+      <button class="tool-btn" id="q-new">Nouvelle trame</button>
+      <div id="q-res" aria-live="polite" style="margin-top:.6rem"></div>
+    </section>
+
+    <p style="text-align:center;margin:2rem 0"><a class="btn secondary" href="cartographie.html">← Retour au chapitre Cartographie</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var COUL = ["#f472b6", "#60a5fa", "#fbbf24", "#34d399", "#a78bfa", "#f87171", "#22d3ee", "#fb923c", "#a3e635", "#e879f9", "#94a3b8", "#fcd34d", "#5eead4", "#c4b5fd"];
+  var TALKER = { GP: "GPS (États-Unis)", GA: "Galileo (Europe)", GL: "Glonass (Russie)", GB: "Beidou (Chine)", BD: "Beidou (Chine)", GN: "plusieurs systèmes combinés" };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fr(x, d) { return Number(x).toLocaleString("fr-FR", { maximumFractionDigits: d === undefined ? 2 : d }); }
+
+  function coord(str, ref, estLat) {
+    var v = parseFloat(str);
+    if (isNaN(v)) return null;
+    var deg = Math.floor(v / 100), min = v - deg * 100;
+    var minEnt = Math.floor(min + 1e-9), sec = (min - minEnt) * 60;
+    var dec = deg + min / 60;
+    if (ref === "S" || ref === "W") dec = -dec;
+    var lim = estLat ? 90 : 180;
+    return { deg: deg, min: min, minEnt: minEnt, sec: sec, dec: dec, ref: ref, ok: deg <= lim && min < 60 };
+  }
+  function heure(str) {
+    var m = /^(\d\d)(\d\d)(\d\d)(\.\d+)?$/.exec(str || "");
+    if (!m) return null;
+    return { h: +m[1], m: +m[2], s: +m[3] };
+  }
+  function txtHeure(h) { return h.h + " h " + String(h.m).padStart(2, "0") + " min " + String(h.s).padStart(2, "0") + " s"; }
+  function checksum(corps) { var c = 0; for (var i = 0; i < corps.length; i++) c ^= corps.charCodeAt(i); return c.toString(16).toUpperCase().padStart(2, "0"); }
+  function nomRef(r) { return { N: "Nord", S: "Sud", E: "Est", W: "Ouest (W = West)" }[r] || "?"; }
+
+  function decoder(brut) {
+    brut = brut.trim();
+    if (!brut) return { erreur: "Saisis une trame." };
+    if (brut[0] !== "$") return { erreur: "Une trame NMEA commence toujours par le caractère $." };
+    var cs = null, corps = brut.slice(1), star = corps.indexOf("*");
+    if (star >= 0) { cs = corps.slice(star + 1); corps = corps.slice(0, star); }
+    var f = corps.split(","), id = f[0];
+    if (id.length !== 5) return { erreur: "Le premier champ doit faire 5 lettres, par exemple GPGLL." };
+    var talker = id.slice(0, 2), type = id.slice(2);
+    var champs = [{ v: "$" + id, d: "<b>" + talker + "</b> : " + (TALKER[talker] || "système inconnu") + " · <b>" + type + "</b> : type de trame (" + ({ GLL: "latitude et longitude", GGA: "position et qualité du signal", RMC: "données minimales recommandées" }[type] || "non reconnu") + ")" }];
+    var r = { champs: champs, type: type };
+    function add(v, d) { champs.push({ v: v, d: d }); }
+    var iLat, iTime, iStat = -1;
+    if (type === "GLL") { iLat = 1; iTime = 5; iStat = 6; }
+    else if (type === "GGA") { iTime = 1; iLat = 2; }
+    else if (type === "RMC") { iTime = 1; iStat = 2; iLat = 3; }
+    else return { erreur: "Type de trame « " + esc(type) + " » non pris en charge : essaie GLL, GGA ou RMC." };
+    r.lat = coord(f[iLat], f[iLat + 1], true); r.lon = coord(f[iLat + 2], f[iLat + 3], false);
+    r.h = heure(f[iTime]);
+    for (var i = 1; i < f.length; i++) {
+      var v = f[i], d = "";
+      if (i === iLat) d = "Latitude : <b>" + (r.lat ? r.lat.deg + "°</b> et <b>" + fr(r.lat.min, 4) + " minutes</b>" : "?") + " (format ddmm.mm)";
+      else if (i === iLat + 1) d = "Hémisphère : <b>" + nomRef(v) + "</b>";
+      else if (i === iLat + 2) d = "Longitude : <b>" + (r.lon ? r.lon.deg + "°</b> et <b>" + fr(r.lon.min, 4) + " minutes</b>" : "?") + " (format dddmm.mm)";
+      else if (i === iLat + 3) d = "Côté du méridien de Greenwich : <b>" + nomRef(v) + "</b>";
+      else if (i === iTime) d = "Heure UTC : <b>" + (r.h ? txtHeure(r.h) : "?") + "</b>";
+      else if (i === iStat) d = v === "A" ? "Statut <b>A</b> : données <b>valides</b>" : v === "V" ? "Statut <b>V</b> : données <b>invalides</b> (pas assez de satellites)" : "Statut";
+      else if (type === "GLL" && i === 7) d = "Mode de positionnement (A = autonome)";
+      else if (type === "GGA") d = ({ 6: "Qualité du positionnement : " + ({ 0: "pas de position", 1: "GPS standard", 2: "GPS différentiel" }[v] || v), 7: "Nombre de satellites utilisés : <b>" + (+v) + "</b>" + (+v < 4 ? " (moins de 4 : position peu fiable)" : ""), 8: "Précision horizontale (HDOP) : plus c’est petit, mieux c’est", 9: "Altitude : <b>" + v + " m</b> au-dessus du niveau de la mer", 10: "Unité de l’altitude (M = mètres)", 11: "Hauteur du géoïde", 12: "Unité (mètres)" }[i] || "Champ vide ou réservé");
+      else if (type === "RMC") d = ({ 7: "Vitesse : " + v + " nœuds ≈ <b>" + fr(parseFloat(v) * 1.852, 1) + " km/h</b>", 8: "Cap : " + v + "° (0 = nord, 90 = est)", 9: "Date : <b>" + (v.length === 6 ? v.slice(0, 2) + "/" + v.slice(2, 4) + "/20" + v.slice(4) : v) + "</b>", 10: "Déclinaison magnétique", 11: "Sens de la déclinaison", 12: "Mode (A = autonome)" }[i] || "");
+      add(v, d || "—");
+    }
+    r.status = iStat >= 0 ? f[iStat] : (type === "GGA" ? (f[6] === "0" ? "V" : "A") : "A");
+    if (cs !== null) {
+      var calc = checksum(corps);
+      r.cs = { donne: cs, calc: calc };
+    }
+    return r;
+  }
+
+  function afficher() {
+    var r = decoder($("trame").value), out = $("sortie");
+    if (r.erreur) { out.innerHTML = '<div class="err">' + r.erreur + "</div>"; carte(null); return; }
+    var col = r.champs.map(function (c, i) { return '<span style="background:' + COUL[i % COUL.length] + '33;color:' + COUL[i % COUL.length] + '" title="' + esc(c.d.replace(/<[^>]+>/g, "")) + '">' + esc(c.v || "∅") + "</span>"; }).join('<span class="sep">,</span>');
+    if (r.cs) col += '<span class="sep">*</span><span style="color:#94a3b8">' + esc(r.cs.donne || "··") + "</span>";
+    var rows = r.champs.map(function (c, i) { return '<tr><td><span class="chip" style="background:' + COUL[i % COUL.length] + '"></span>' + esc(c.v || "(vide)") + "</td><td>" + c.d + "</td></tr>"; }).join("");
+    if (r.cs) rows += "<tr><td>*" + esc(r.cs.donne) + "</td><td>Somme de contrôle (checksum) : elle permet de détecter une erreur de transmission. Valeur attendue : <b>" + r.cs.calc + "</b>" + (r.cs.donne ? (r.cs.donne.toUpperCase() === r.cs.calc ? " ✅ la trame est intacte" : " ❌ la trame a été modifiée ou abîmée") : "") + "</td></tr>";
+    var calc = "";
+    if (r.lat && r.lon) {
+      var L = r.lat, G = r.lon;
+      calc = '<div class="calcul"><b>Conversion en degrés, minutes, secondes</b>' +
+        '<div class="line">Latitude : ' + fr(L.min, 4) + " min = " + L.minEnt + " min + " + fr(L.min - L.minEnt, 4) + " min ; " + fr(L.min - L.minEnt, 4) + " × 60 = " + fr(L.sec, 1) + " s</div>" +
+        '<div class="line">→ <b>' + L.deg + "° " + L.minEnt + "′ " + fr(Math.round(L.sec)) + "″ " + L.ref + "</b>   (en degrés décimaux : " + fr(L.dec, 5) + ")</div>" +
+        '<div class="line">Longitude : ' + fr(G.min, 4) + " min = " + G.minEnt + " min + " + fr(G.min - G.minEnt, 4) + " min ; " + fr(G.min - G.minEnt, 4) + " × 60 = " + fr(G.sec, 1) + " s</div>" +
+        '<div class="line">→ <b>' + G.deg + "° " + G.minEnt + "′ " + fr(Math.round(G.sec)) + "″ " + G.ref + "</b>   (en degrés décimaux : " + fr(G.dec, 5) + ")</div>";
+      if (r.h) { var hp = (r.h.h + 1) % 24; calc += '<div class="line" style="margin-top:.3rem">Heure : ' + txtHeure(r.h) + " UTC, soit " + hp + " h " + String(r.h.m).padStart(2, "0") + " en France l’hiver (UTC+1), " + ((r.h.h + 2) % 24) + " h " + String(r.h.m).padStart(2, "0") + " l’été (UTC+2).</div>"; }
+      if (r.status === "V") calc += '<div class="line ko" style="margin-top:.3rem">⚠️ Statut V : le récepteur signale que cette position n’est pas fiable.</div>';
+      if (!L.ok || !G.ok) calc += '<div class="line ko">⚠️ Coordonnées impossibles (minutes ≥ 60 ou degrés trop grands).</div>';
+      calc += '<p style="margin:.5rem 0 0"><a class="btn ext" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + L.dec.toFixed(5) + "&mlon=" + G.dec.toFixed(5) + "#map=12/" + L.dec.toFixed(5) + "/" + G.dec.toFixed(5) + '">Voir sur OpenStreetMap</a></p></div>';
+    }
+    out.innerHTML = '<div class="colored">' + col + '</div><table class="champs"><tbody>' + rows + "</tbody></table>" + calc;
+    carte(r.lat && r.lon && r.lat.ok && r.lon.ok ? [r.lat.dec, r.lon.dec] : null);
+  }
+
+  /* Planisphère : quadrillage simple (projection équirectangulaire) */
+  function carte(pos) {
+    var s = "", X = function (lon) { return (lon + 180) * 2; }, Y = function (lat) { return (90 - lat) * 2; };
+    for (var lo = -180; lo <= 180; lo += 30) s += '<line x1="' + X(lo) + '" y1="0" x2="' + X(lo) + '" y2="360" stroke="#93c5fd" stroke-width="' + (lo === 0 ? 2.5 : 1) + '"/>';
+    for (var la = -90; la <= 90; la += 30) s += '<line x1="0" y1="' + Y(la) + '" x2="720" y2="' + Y(la) + '" stroke="#93c5fd" stroke-width="' + (la === 0 ? 2.5 : 1) + '"/>';
+    for (lo = -150; lo <= 150; lo += 30) s += '<text x="' + (X(lo) + 2) + '" y="354" font-size="10" fill="#1e3a8a">' + Math.abs(lo) + "°" + (lo < 0 ? "W" : lo > 0 ? "E" : "") + "</text>";
+    for (la = -60; la <= 60; la += 30) s += '<text x="3" y="' + (Y(la) - 3) + '" font-size="10" fill="#1e3a8a">' + Math.abs(la) + "°" + (la < 0 ? "S" : la > 0 ? "N" : "") + "</text>";
+    s += '<text x="' + (X(0) + 4) + '" y="14" font-size="11" fill="#1e3a8a">Greenwich</text><text x="640" y="' + (Y(0) - 4) + '" font-size="11" fill="#1e3a8a">Équateur</text>';
+    if (pos) {
+      var x = X(pos[1]), y = Y(pos[0]);
+      s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="360" stroke="#dc2626" stroke-dasharray="4 4"/><line x1="0" y1="' + y + '" x2="720" y2="' + y + '" stroke="#dc2626" stroke-dasharray="4 4"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#dc2626" stroke="#fff" stroke-width="3"/>';
+    }
+    $("carte").innerHTML = s;
+  }
+
+  $("trame").addEventListener("input", afficher);
+  document.querySelectorAll(".exemples .tool-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.dataset.t;
+      if (t.slice(-1) === "*") { var c = t.slice(1, -1); t = t + checksum(c); }
+      $("trame").value = t; afficher();
+    });
+  });
+  afficher();
+
+  /* Entraînement */
+  var Q, bons = 0, total = 0;
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function nouvelle() {
+    var d = rnd(0, 79), m = rnd(0, 59), cent = rnd(0, 99), dl = rnd(0, 179), ml = rnd(0, 59), cl = rnd(0, 99);
+    var ns = Math.random() < .75 ? "N" : "S", ew = Math.random() < .5 ? "E" : "W";
+    var h = rnd(0, 23), mn = rnd(0, 59), s = rnd(0, 59);
+    var lat = d + String(m).padStart(2, "0") + "." + String(cent).padStart(2, "0");
+    var lon = dl + String(ml).padStart(2, "0") + "." + String(cl).padStart(2, "0");
+    var t = "$GPGLL," + lat + "," + ns + "," + lon + "," + ew + "," + String(h).padStart(2, "0") + String(mn).padStart(2, "0") + String(s).padStart(2, "0") + ",A";
+    Q = { d: d, m: m, s: Math.round(cent / 100 * 60), ns: ns, h: h, mn: mn, cent: cent };
+    $("q-trame").textContent = t;
+    ["q-deg", "q-min", "q-sec", "q-h", "q-mn"].forEach(function (id) { $(id).value = ""; }); $("q-ns").value = "";
+    $("q-res").innerHTML = "";
+  }
+  $("q-new").addEventListener("click", nouvelle);
+  $("q-ok").addEventListener("click", function () {
+    var tests = [
+      ["degrés", +$("q-deg").value === Q.d && $("q-deg").value !== "", Q.d],
+      ["minutes", +$("q-min").value === Q.m && $("q-min").value !== "", Q.m],
+      ["secondes", Math.abs(+$("q-sec").value - Q.s) <= 1 && $("q-sec").value !== "", Q.s + " (0," + String(Q.cent).padStart(2, "0") + " × 60 = " + fr(Q.cent / 100 * 60, 1) + ")"],
+      ["hémisphère", $("q-ns").value === Q.ns, Q.ns],
+      ["heure", +$("q-h").value === Q.h && $("q-h").value !== "" && +$("q-mn").value === Q.mn && $("q-mn").value !== "", Q.h + " h " + String(Q.mn).padStart(2, "0")]
+    ];
+    var ok = tests.every(function (t) { return t[1]; });
+    total++; if (ok) bons++;
+    $("score").textContent = bons + " / " + total;
+    $("q-res").innerHTML = (ok ? '<p class="ok">✅ Tout est juste !</p>' : "") + "<ul>" + tests.map(function (t) { return "<li>" + (t[1] ? '<span class="ok">✔</span> ' : '<span class="ko">✘</span> ') + t[0] + (t[1] ? "" : " : la bonne réponse est " + t[2]) + "</li>"; }).join("") + "</ul>";
+  });
+  nouvelle();
+})();
+</script>
+</body>
+</html>

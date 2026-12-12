@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Éditeur HTML et CSS en direct · Le Web · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : écrire du HTML et du CSS et voir le résultat en direct, avec des défis corrigés automatiquement.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    main { max-width: 1200px; }
+    .ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 860px) { .ed-grid { grid-template-columns: 1fr; } }
+    .tabs { display: flex; gap: .3rem; }
+    .tabs button { border: 1px solid var(--border); border-bottom: 0; background: var(--bg); color: var(--muted); border-radius: 10px 10px 0 0; padding: .35rem .9rem; cursor: pointer; font: inherit; font-weight: 700; font-size: .9rem; }
+    .tabs button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+    textarea.code { width: 100%; height: 420px; resize: vertical; font-family: var(--mono); font-size: .92rem; line-height: 1.5; tab-size: 2; padding: .7rem .9rem; background: #0f172a; color: #e2e8f0; border: 0; border-radius: 0 10px 10px 10px; caret-color: #fbbf24; }
+    textarea.code:focus { outline: 2px solid var(--primary); }
+    .preview-head { font-weight: 700; font-size: .9rem; padding: .35rem .2rem; color: var(--muted); }
+    iframe#apercu { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .bar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .alertes { font-size: .9rem; margin-top: .5rem; }
+    .alertes div { background: var(--accent-soft); border-radius: 8px; padding: .3rem .6rem; margin-top: .3rem; }
+    .defis { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .5rem; }
+    .defis li { border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; font-size: .93rem; background: var(--surface); }
+    .defis li.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .defis li .etat { float: right; font-size: 1.1rem; }
+    .defis li .aide { display: block; color: var(--muted); font-size: .82rem; margin-top: .2rem; font-family: var(--mono); }
+    .progress { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: .4rem; }
+    .progress div { height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+    .memo { columns: 2; font-size: .9rem; }
+    @media (max-width: 700px) { .memo { columns: 1; } }
+    .memo code { font-family: var(--mono); background: var(--primary-soft); padding: 0 .25rem; border-radius: 4px; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="web.html">Chapitre 2 – Le Web</a><span class="sep">›</span>
+        <span>Éditeur en direct</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#0891b2,#1c2333)">
+      <p class="eyebrow">Chapitre 2 – Le Web · Outil interactif</p>
+      <h1>Éditeur HTML et CSS en direct</h1>
+      <p class="meta">Écris le code à gauche, la page se met à jour à droite. Ton travail est gardé dans ce navigateur.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-ed">
+      <h2 id="t-ed"><span class="num tp">1</span> Ma page</h2>
+      <div class="ed-grid">
+        <div>
+          <div class="tabs" role="tablist"><button id="tab-html" class="on" role="tab">HTML</button><button id="tab-css" role="tab">CSS</button></div>
+          <textarea class="code" id="html" spellcheck="false" aria-label="Code HTML"></textarea>
+          <textarea class="code" id="css" spellcheck="false" aria-label="Code CSS" hidden></textarea>
+          <div class="alertes" id="alertes" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="preview-head">Aperçu de la page</div>
+          <iframe id="apercu" title="Aperçu de la page" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="bar">
+        <button class="tool-btn main" id="dl">⬇ Télécharger ma page (.html)</button>
+        <button class="tool-btn" id="modele">Repartir du modèle</button>
+        <button class="tool-btn" id="vide">Page vide</button>
+      </div>
+      <p class="hint" style="font-size:.85rem;color:var(--muted)">Les scripts JavaScript sont désactivés dans l’aperçu. Pour une image, tu peux essayer <code>img/photo/image-test.jpg</code>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-def">
+      <h2 id="t-def"><span class="num tp">2</span> Les défis</h2>
+      <p>Chaque défi se coche tout seul quand ta page le réussit. <b id="score">0</b> / <span id="total"></span> réussis.</p>
+      <div class="progress"><div id="barre"></div></div>
+      <ul class="defis" id="defis"></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num tp">3</span> Mémo</h2>
+      <div class="memo">
+        <p><code>&lt;h1&gt;…&lt;/h1&gt;</code> titre principal (jusqu’à <code>h6</code>)</p>
+        <p><code>&lt;p&gt;…&lt;/p&gt;</code> paragraphe</p>
+        <p><code>&lt;b&gt;</code> ou <code>&lt;strong&gt;</code> gras, <code>&lt;i&gt;</code> ou <code>&lt;em&gt;</code> italique</p>
+        <p><code>&lt;a href="https://…"&gt;texte&lt;/a&gt;</code> lien</p>
+        <p><code>&lt;img src="…" alt="description"&gt;</code> image</p>
+        <p><code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code> liste à puces (<code>ol</code> : numérotée)</p>
+        <p><code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;…&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code> tableau</p>
+        <p><code>h1 { color: navy; }</code> sélecteur, propriété, valeur</p>
+        <p><code>.important { … }</code> s’applique aux balises <code>class="important"</code></p>
+        <p><code>background-color</code>, <code>font-size</code>, <code>text-align</code>, <code>border</code>, <code>padding</code></p>
+      </div>
+    </section>
+
+    <p style="text-align:center;margin:2rem 0"><a class="btn secondary" href="web.html">← Retour au chapitre Le Web</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var CLE = "snt-editeur-web";
+  var MODELE_HTML = '<h1>Ma première page</h1>\n\n<p>Bonjour ! Je m’appelle ... et je suis en Seconde.</p>\n\n<h2>Mes loisirs</h2>\n<p>Écris ici un paragraphe sur tes loisirs.</p>\n';
+  var MODELE_CSS = 'body {\n  font-family: Arial, sans-serif;\n  margin: 2em;\n}\n\nh1 {\n  color: black;\n}\n';
+
+  var DEFIS = [
+    ["Un titre principal <b>h1</b> qui n’est plus « Ma première page »", "<h1>Mon titre</h1>", function (d) { var h = d.querySelector("h1"); return h && h.textContent.trim() && h.textContent.trim() !== "Ma première page"; }],
+    ["Un paragraphe contenant un mot en <b>gras</b>", "<p>… <b>mot</b> …</p>", function (d) { return d.querySelector("p b, p strong"); }],
+    ["Un mot en <i>italique</i>", "<i>…</i> ou <em>…</em>", function (d) { return d.querySelector("i, em"); }],
+    ["Un <b>lien</b> vers un autre site", '<a href="https://…">texte</a>', function (d) { var a = d.querySelector("a[href]"); return a && /^https?:\/\/.+\..+/.test(a.getAttribute("href")) && a.textContent.trim(); }],
+    ["Une <b>image</b> avec une description (attribut alt)", '<img src="…" alt="…">', function (d) { var i = d.querySelector("img[src][alt]"); return i && i.getAttribute("alt").trim() && i.complete && i.naturalWidth > 0; }],
+    ["Une <b>liste à puces</b> d’au moins 3 éléments", "<ul><li>…</li> ×3</ul>", function (d) { return Array.prototype.some.call(d.querySelectorAll("ul"), function (u) { return u.querySelectorAll(":scope > li").length >= 3; }); }],
+    ["Un <b>tableau</b> d’au moins 2 lignes et 2 colonnes", "<table><tr><td>…</td></tr></table>", function (d) { var rows = d.querySelectorAll("table tr"); return rows.length >= 2 && Array.prototype.every.call(rows, function (r) { return r.children.length >= 2; }); }],
+    ["CSS : le titre h1 n’est plus noir", "h1 { color: … ; }", function (d, w) { var h = d.querySelector("h1"); if (!h) return false; var c = w.getComputedStyle(h).color; return c !== "rgb(0, 0, 0)"; }],
+    ["CSS : la page a une couleur de fond", "body { background-color: … ; }", function (d, w) { var c = w.getComputedStyle(d.body).backgroundColor; return c !== "rgba(0, 0, 0, 0)" && c !== "rgb(255, 255, 255)" && c !== "transparent"; }],
+    ["CSS : le titre h1 est centré", "text-align: center;", function (d, w) { var h = d.querySelector("h1"); return h && w.getComputedStyle(h).textAlign === "center"; }],
+    ["CSS : une bordure autour d’un élément", "border: 2px solid …;", function (d, w) { return Array.prototype.some.call(d.body.querySelectorAll("*"), function (e) { var st = w.getComputedStyle(e); return parseFloat(st.borderTopWidth) > 0 && st.borderTopStyle !== "none"; }); }],
+    ["CSS : une <b>classe</b> utilisée dans le HTML et mise en forme dans le CSS", '<p class="x"> et .x { … }', function (d) {
+      var css = $("css").value, ok = false;
+      Array.prototype.forEach.call(d.querySelectorAll("[class]"), function (e) { e.classList.forEach(function (c) { if (new RegExp("\\." + c.replace(/[^\w-]/g, "") + "\\b[^{]*\\{[^}]*:[^}]*\\}").test(css)) ok = true; }); });
+      return ok;
+    }]
+  ];
+
+  var html = $("html"), css = $("css"), frame = $("apercu");
+  function charger() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+    html.value = s && typeof s.html === "string" ? s.html : MODELE_HTML;
+    css.value = s && typeof s.css === "string" ? s.css : MODELE_CSS;
+  }
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify({ html: html.value, css: css.value })); } catch (e) {} }
+  function documentComplet(pourTelecharger) {
+    var titre = (html.value.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, "Ma page"])[1].replace(/<[^>]+>/g, "").trim() || "Ma page";
+    var base = pourTelecharger ? "" : '<base href="' + location.href.replace(/[^\/]*$/, "") + '">\n';
+    return "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n" + base + "<title>" + titre + "</title>\n<style>\n" + css.value + "\n</style>\n</head>\n<body>\n" + html.value + "\n</body>\n</html>\n";
+  }
+  var timer = null;
+  function maj() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      sauver();
+      frame.srcdoc = documentComplet(false);
+      verifierBalises();
+    }, 250);
+  }
+  frame.addEventListener("load", function () { setTimeout(verifierDefis, 150); var d = frame.contentDocument; if (d) d.querySelectorAll("img").forEach(function (i) { i.addEventListener("load", verifierDefis); }); });
+
+  function verifierBalises() {
+    var src = html.value.replace(/<!--[\s\S]*?-->/g, ""), msgs = [];
+    ["p", "h1", "h2", "h3", "a", "b", "strong", "i", "em", "ul", "ol", "li", "table", "tr", "td", "th", "div", "span"].forEach(function (t) {
+      var o = (src.match(new RegExp("<" + t + "(\\s[^>]*)?>", "gi")) || []).length, f = (src.match(new RegExp("</" + t + "\\s*>", "gi")) || []).length;
+      if (o !== f && !(t === "li" && f === 0) && !(t === "p" && f === 0)) msgs.push("La balise <b>&lt;" + t + "&gt;</b> est ouverte " + o + " fois mais fermée " + f + " fois.");
+    });
+    if (/<img(?![^>]*\balt=)[^>]*>/i.test(src)) msgs.push("Une image n’a pas d’attribut <b>alt</b> (description pour les personnes malvoyantes).");
+    var cssSrc = css.value.replace(/\/\*[\s\S]*?\*\//g, "");
+    var ob = (cssSrc.match(/\{/g) || []).length, fb = (cssSrc.match(/\}/g) || []).length;
+    if (ob !== fb) msgs.push("CSS : il y a " + ob + " accolade(s) ouvrante(s) { et " + fb + " fermante(s) }.");
+    cssSrc.replace(/\{([^}]*)\}/g, function (m, corps) {
+      corps.split(";").forEach(function (decl) { decl = decl.trim(); if (decl && decl.indexOf(":") < 0) msgs.push("CSS : « " + decl.replace(/</g, "&lt;").slice(0, 40) + " » : il manque les deux-points ou un point-virgule."); });
+    });
+    $("alertes").innerHTML = msgs.slice(0, 4).map(function (m) { return "<div>⚠️ " + m + "</div>"; }).join("");
+  }
+  function verifierDefis() {
+    var d = frame.contentDocument, w = frame.contentWindow, n = 0;
+    if (!d || !d.body) return;
+    var lis = $("defis").children;
+    DEFIS.forEach(function (df, i) {
+      var ok = false; try { ok = !!df[2](d, w); } catch (e) {}
+      lis[i].classList.toggle("ok", ok); lis[i].querySelector(".etat").textContent = ok ? "✅" : "⬜";
+      if (ok) n++;
+    });
+    $("score").textContent = n; $("barre").style.width = (100 * n / DEFIS.length) + "%";
+  }
+  $("total").textContent = DEFIS.length;
+  $("defis").innerHTML = DEFIS.map(function (d, i) { return '<li><span class="etat">⬜</span><b>' + (i + 1) + ".</b> " + d[0] + '<span class="aide">' + d[1].replace(/</g, "&lt;") + "</span></li>"; }).join("");
+
+  function onglet(nom) {
+    $("tab-html").classList.toggle("on", nom === "html"); $("tab-css").classList.toggle("on", nom === "css");
+    html.hidden = nom !== "html"; css.hidden = nom !== "css"; (nom === "html" ? html : css).focus();
+  }
+  $("tab-html").addEventListener("click", function () { onglet("html"); });
+  $("tab-css").addEventListener("click", function () { onglet("css"); });
+  [html, css].forEach(function (ta) {
+    ta.addEventListener("input", maj);
+    ta.addEventListener("keydown", function (e) {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault(); var s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); maj();
+      }
+    });
+  });
+  $("dl").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([documentComplet(true)], { type: "text/html" }));
+    a.download = "ma-page.html"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  function doubleClic(bt, action) {
+    var lbl = bt.textContent, arme = false, t;
+    bt.addEventListener("click", function () {
+      if (!arme) { arme = true; bt.textContent = "Ton code sera effacé : clique encore"; t = setTimeout(function () { arme = false; bt.textContent = lbl; }, 3000); return; }
+      clearTimeout(t); arme = false; bt.textContent = lbl; action(); maj();
+    });
+  }
+  doubleClic($("modele"), function () { html.value = MODELE_HTML; css.value = MODELE_CSS; });
+  doubleClic($("vide"), function () { html.value = ""; css.value = ""; });
+
+  charger(); maj();
+})();
+</script>
+</body>
+</html>
