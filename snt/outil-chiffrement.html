@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chiffrement par décalage · Le Web · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : chiffrer et déchiffrer un message par décalage des lettres, puis casser le code par force brute et analyse des fréquences.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: var(--surface); color: var(--text); padding: .4rem .8rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .seg button.on { background: var(--primary); color: #fff; }
+    .lab { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
+    @media (max-width: 820px) { .lab { grid-template-columns: 1fr; } }
+    textarea.msg { width: 100%; min-height: 5.5rem; font-family: var(--mono); font-size: 1rem; padding: .6rem .8rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); resize: vertical; }
+    textarea.msg:focus { outline: none; border-color: var(--primary); }
+    .sortie { font-family: var(--mono); font-size: 1.05rem; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: .7rem .9rem; min-height: 3rem; word-break: break-word; white-space: pre-wrap; }
+    .k-row { display: grid; grid-template-columns: auto 1fr 3rem; gap: .6rem; align-items: center; margin: .8rem 0; }
+    .k-row output { font-weight: 800; font-size: 1.4rem; color: var(--primary); text-align: right; }
+    .bande { overflow-x: auto; margin: .6rem 0; }
+    .bande table { border-collapse: collapse; font-family: var(--mono); font-size: .92rem; }
+    .bande td { width: 1.55rem; text-align: center; padding: .2rem 0; border: 1px solid var(--border); }
+    .bande tr:first-child td { background: var(--primary-soft); }
+    .bande tr:last-child td { background: #fef3c7; font-weight: 700; }
+    .bande td.hl { outline: 3px solid #dc2626; outline-offset: -3px; }
+    svg.roue { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; touch-action: none; cursor: grab; }
+    table.bf { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    table.bf td { border-bottom: 1px solid var(--border); padding: .25rem .5rem; font-family: var(--mono); white-space: nowrap; }
+    table.bf td:first-child { width: 3.5rem; color: var(--muted); font-family: inherit; }
+    table.bf tr.best td { background: #dcfce7; font-weight: 700; }
+    .aide { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
+    .bilan { background: var(--primary-soft); border-radius: 10px; padding: .7rem 1rem; margin-top: .6rem; }
+    .defi { border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; margin: .6rem 0; }
+    .defi .c { font-family: var(--mono); font-weight: 700; letter-spacing: .03em; word-break: break-word; }
+    .defi input { width: 100%; font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); margin-top: .4rem; }
+    .ok { color: #15803d; font-weight: 700; } .ko { color: #dc2626; font-weight: 700; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="web.html">Chapitre 2 – Le Web</a><span class="sep">›</span>
+        <span>Chiffrement par décalage</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#0891b2,#1c2333)">
+      <p class="eyebrow">Chapitre 2 – Le Web · Outil interactif</p>
+      <h1>Le chiffrement par décalage</h1>
+      <p class="meta">Le « S » de HTTPS veut dire que les échanges sont chiffrés. Découvre le principe avec un des plus vieux chiffrements… et apprends à le casser</p>
+      <div class="page-tabs"><a href="#chiffrer">Chiffrer</a><a href="#casser">Casser le code</a><a href="#defis">Défis</a><a href="#aujourdhui">Et aujourd’hui ?</a></div>
+    </section>
+
+    <section class="card" id="chiffrer" aria-labelledby="t-c">
+      <h2 id="t-c"><span class="num tp">1</span> Chiffrer et déchiffrer</h2>
+      <p>Chaque lettre est remplacée par la lettre située <b>k rangs plus loin</b> dans l’alphabet ; après Z, on recommence à A. Le nombre <b>k</b> est la <b>clé</b> : l’expéditeur et le destinataire doivent être les seuls à la connaître.</p>
+      <div class="lab">
+        <div>
+          <div class="seg" role="group" aria-label="Sens"><button id="s-ch" class="on">🔒 Chiffrer</button><button id="s-de">🔓 Déchiffrer</button></div>
+          <label for="msg" class="aide" style="display:block;margin-top:.6rem" id="msg-lbl">Message en clair :</label>
+          <textarea class="msg" id="msg" spellcheck="false">Rendez-vous au CDI à midi, apporte la clé USB.</textarea>
+          <div class="k-row"><label for="k">Clé k =</label><input type="range" id="k" min="0" max="25" value="3"><output id="k-o">3</output></div>
+          <p class="aide" id="sortie-lbl">Message chiffré :</p>
+          <div class="sortie" id="sortie" aria-live="polite"></div>
+          <p style="margin-top:.5rem"><button class="tool-btn" id="copier">📋 Copier le résultat</button> <button class="tool-btn" id="echange">⇅ Utiliser le résultat comme message</button></p>
+        </div>
+        <div>
+          <svg class="roue" id="roue" viewBox="0 0 300 300" role="img" aria-label="Roue de chiffrement"></svg>
+          <p class="aide" style="text-align:center">Fais tourner la roue intérieure (ou utilise le curseur). Anneau extérieur : lettre en clair ; anneau intérieur : lettre chiffrée.</p>
+        </div>
+      </div>
+      <div class="bande" id="bande"></div>
+      <p class="aide">Les accents sont retirés et seules les lettres sont décalées : les espaces, chiffres et signes de ponctuation restent tels quels.</p>
+    </section>
+
+    <section class="card" id="casser" aria-labelledby="t-k">
+      <h2 id="t-k"><span class="num tp">2</span> Casser le code sans connaître la clé</h2>
+      <label for="cible" class="aide" style="display:block">Message chiffré intercepté :</label>
+      <textarea class="msg" id="cible" spellcheck="false">Sl jopmmyltlua why kljhshnl lza aylz hujplu. Ps lza mhjpsl h jhzzly jhy ps u f h xbl cpuna-jpux jslz wvzzpislz : ps zbmmpa kl slz lzzhfly avbalz.</textarea>
+      <div class="lab" style="margin-top:.8rem;grid-template-columns:1fr 1fr">
+        <div>
+          <h3 style="margin:.2rem 0">Méthode 1 : la force brute</h3>
+          <p class="aide" style="margin-top:0">Il n’y a que 25 clés possibles : on les essaie toutes et on cherche le texte qui a du sens. La ligne en vert est celle que l’ordinateur juge la plus « française ».</p>
+          <div style="max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:10px"><table class="bf" id="bf"></table></div>
+        </div>
+        <div>
+          <h3 style="margin:.2rem 0">Méthode 2 : l’analyse des fréquences</h3>
+          <p class="aide" style="margin-top:0">En français, la lettre la plus fréquente est le <b>E</b> (environ 15 % des lettres). Si une autre lettre domine dans le message chiffré, c’est sans doute un E déguisé.</p>
+          <svg id="freq" viewBox="0 0 520 250" style="width:100%;height:auto;display:block" role="img" aria-label="Fréquences des lettres"></svg>
+          <div class="bilan" id="freq-res"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="defis" aria-labelledby="t-d">
+      <h2 id="t-d"><span class="num tp">3</span> Défis <span id="d-score" style="float:right;font-weight:700;color:var(--muted)"></span></h2>
+      <p>Chaque message a été chiffré avec une clé différente. Déchiffre-le (avec la roue, la force brute ou les fréquences) et écris le message en clair.</p>
+      <div id="defis-liste"></div>
+      <p><button class="tool-btn" id="d-new">🔀 Changer les clés</button></p>
+    </section>
+
+    <section class="card" id="aujourdhui" aria-labelledby="t-a">
+      <h2 id="t-a"><span class="num tp">4</span> Et aujourd’hui ?</h2>
+      <ul>
+        <li>Le chiffrement par décalage est utilisé depuis l’Antiquité, mais il n’offre <b>aucune sécurité</b> : 25 clés seulement, et les fréquences des lettres trahissent le message.</li>
+        <li>Quand tu vas sur un site en <b>HTTPS</b>, ton navigateur et le serveur se mettent d’accord sur une clé secrète, puis chiffrent tout avec un algorithme comme <b>AES</b>. Une clé AES de 128 bits, c’est 2<sup>128</sup> ≈ 3,4 × 10<sup>38</sup> clés possibles : même en essayant mille milliards de clés par seconde, il faudrait bien plus que l’âge de l’Univers pour toutes les tester.</li>
+        <li>Le principe reste le même : un <b>algorithme</b> connu de tous, et une <b>clé</b> qui doit rester secrète.</li>
+      </ul>
+      <details class="solution"><summary>Le chiffrement par décalage en Python</summary>
+<pre><code>def chiffrer(message, k):
+    resultat = ""
+    for lettre in message.upper():
+        if "A" &lt;= lettre &lt;= "Z":
+            rang = ord(lettre) - ord("A")        # A → 0, B → 1, …, Z → 25
+            nouveau = (rang + k) % 26            # on avance de k, et on revient à A après Z
+            resultat = resultat + chr(nouveau + ord("A"))
+        else:
+            resultat = resultat + lettre         # espaces et ponctuation inchangés
+    return resultat
+
+def dechiffrer(message, k):
+    return chiffrer(message, -k)
+
+print(chiffrer("BONJOUR", 3))     # ERQMRXU
+print(dechiffrer("ERQMRXU", 3))   # BONJOUR</code></pre>
+      </details>
+    </section>
+
+    <nav class="pager" aria-label="Navigation">
+      <a class="btn secondary" href="web.html">Retour au chapitre</a>
+    </nav>
+  </main>
+
+  <footer>SNT · Seconde · Sciences Numériques et Technologie
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  /* fréquences des lettres en français (en %) */
+  var FR = { A: 7.64, B: 0.90, C: 3.26, D: 3.67, E: 14.72, F: 1.07, G: 0.87, H: 0.74, I: 7.53, J: 0.55, K: 0.05, L: 5.46, M: 2.97, N: 7.10, O: 5.80, P: 3.02, Q: 1.36, R: 6.55, S: 7.95, T: 7.24, U: 6.31, V: 1.63, W: 0.11, X: 0.39, Y: 0.31, Z: 0.14 };
+  function sansAccents(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/Œ/g, "OE").replace(/æ/g, "ae").replace(/Æ/g, "AE"); }
+  function decaler(t, k) {
+    k = ((k % 26) + 26) % 26;
+    return sansAccents(t).replace(/[a-z]/gi, function (c) {
+      var maj = c === c.toUpperCase(), i = AB.indexOf(c.toUpperCase());
+      var r = AB[(i + k) % 26]; return maj ? r : r.toLowerCase();
+    });
+  }
+  function score(t) { /* plus le score est petit, plus le texte ressemble à du français (khi-deux) */
+    var n = 0, c = {}; sansAccents(t).toUpperCase().replace(/[A-Z]/g, function (l) { c[l] = (c[l] || 0) + 1; n++; });
+    if (!n) return Infinity; var s = 0;
+    for (var l in FR) { var att = FR[l] / 100 * n, o = c[l] || 0; s += (o - att) * (o - att) / att; }
+    return s;
+  }
+
+  /* ----- partie 1 ----- */
+  var sens = 1, k = 3;
+  function maj() {
+    k = +$("k").value; $("k-o").textContent = k;
+    $("sortie").textContent = decaler($("msg").value, sens * k);
+    $("msg-lbl").textContent = sens > 0 ? "Message en clair :" : "Message chiffré :";
+    $("sortie-lbl").textContent = sens > 0 ? "Message chiffré :" : "Message en clair :";
+    var h = "<table><tr>" + AB.split("").map(function (l) { return "<td>" + l + "</td>"; }).join("") + "</tr><tr>" + AB.split("").map(function (l, i) { return "<td>" + AB[(i + k) % 26] + "</td>"; }).join("") + "</tr></table>";
+    $("bande").innerHTML = '<p class="aide" style="margin:0 0 .2rem">Ligne du haut : clair · ligne du bas : chiffré (clé ' + k + ")</p>" + h;
+    roue();
+  }
+  function roue() {
+    var s = '<circle cx="150" cy="150" r="146" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/><circle cx="150" cy="150" r="108" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><circle cx="150" cy="150" r="72" fill="#fff" stroke="#cbd5e1"/>';
+    for (var i = 0; i < 26; i++) {
+      var a = (i / 26) * 2 * Math.PI - Math.PI / 2, a2 = ((i + .5) / 26) * 2 * Math.PI - Math.PI / 2;
+      s += '<line x1="' + (150 + 72 * Math.cos(a2)) + '" y1="' + (150 + 72 * Math.sin(a2)) + '" x2="' + (150 + 146 * Math.cos(a2)) + '" y2="' + (150 + 146 * Math.sin(a2)) + '" stroke="#cbd5e1" stroke-width=".8"/>';
+      s += '<text x="' + (150 + 127 * Math.cos(a)) + '" y="' + (150 + 127 * Math.sin(a) + 5) + '" text-anchor="middle" font-weight="700" font-size="14" fill="#0e7490">' + AB[i] + "</text>";
+      s += '<text x="' + (150 + 90 * Math.cos(a)) + '" y="' + (150 + 90 * Math.sin(a) + 5) + '" text-anchor="middle" font-weight="700" font-size="14" fill="#b45309">' + AB[(i + k) % 26] + "</text>";
+    }
+    s += '<text x="150" y="146" text-anchor="middle" font-size="13" fill="#64748b">clé</text><text x="150" y="172" text-anchor="middle" font-size="28" font-weight="800" fill="#0891b2">' + k + "</text>";
+    s += '<path d="M150 2 l-7 -0 l7 12 l7 -12z" fill="#dc2626"/>';
+    $("roue").innerHTML = s;
+  }
+  $("k").addEventListener("input", maj);
+  $("msg").addEventListener("input", maj);
+  $("s-ch").addEventListener("click", function () { sens = 1; this.classList.add("on"); $("s-de").classList.remove("on"); maj(); });
+  $("s-de").addEventListener("click", function () { sens = -1; this.classList.add("on"); $("s-ch").classList.remove("on"); maj(); });
+  $("echange").addEventListener("click", function () { $("msg").value = $("sortie").textContent; maj(); });
+  $("copier").addEventListener("click", function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText($("sortie").textContent).then(function () { b.textContent = "✅ Copié"; setTimeout(function () { b.textContent = "📋 Copier le résultat"; }, 1500); }); });
+  /* faire tourner la roue au doigt ou à la souris */
+  (function () {
+    var svg = $("roue"), dep = null;
+    function angle(e) { var r = svg.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); }
+    svg.addEventListener("pointerdown", function (e) { dep = { a: angle(e), k: k }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener("pointermove", function (e) {
+      if (!dep) return; var d = angle(e) - dep.a, pas = Math.round(-d / (2 * Math.PI / 26));
+      var nk = (((dep.k + pas) % 26) + 26) % 26; if (nk !== k) { $("k").value = nk; maj(); }
+    });
+    svg.addEventListener("pointerup", function () { dep = null; });
+  })();
+
+  /* ----- partie 2 ----- */
+  function casser() {
+    var t = $("cible").value, sc = [], best = 1, i;
+    for (i = 1; i < 26; i++) sc.push([i, decaler(t, -i), score(decaler(t, -i))]);
+    sc.forEach(function (x) { if (x[2] < sc[best - 1][2]) best = x[0]; });
+    $("bf").innerHTML = sc.map(function (x) { return '<tr' + (x[0] === best ? ' class="best"' : "") + "><td>clé " + x[0] + "</td><td>" + x[1].slice(0, 42).replace(/</g, "&lt;") + (x[1].length > 42 ? "…" : "") + "</td></tr>"; }).join("");
+    /* histogramme */
+    var c = {}, n = 0; sansAccents(t).toUpperCase().replace(/[A-Z]/g, function (l) { c[l] = (c[l] || 0) + 1; n++; });
+    var s = "", bw = 16.5, x0 = 22, hmax = 190, max = 16;
+    AB.split("").forEach(function (l) { max = Math.max(max, n ? (c[l] || 0) / n * 100 : 0); });
+    var top = AB.split("").reduce(function (a, l) { return (c[l] || 0) > (c[a] || 0) ? l : a; }, "A");
+    AB.split("").forEach(function (l, i) {
+      var x = x0 + i * (bw + 1.5), v = n ? (c[l] || 0) / n * 100 : 0, h = v / max * hmax, hf = FR[l] / max * hmax;
+      s += '<rect x="' + x + '" y="' + (215 - h) + '" width="' + bw + '" height="' + h + '" fill="' + (l === top ? "#dc2626" : "#0891b2") + '" rx="2"/>';
+      s += '<line x1="' + x + '" y1="' + (215 - hf) + '" x2="' + (x + bw) + '" y2="' + (215 - hf) + '" stroke="#0f172a" stroke-width="2"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="230" font-size="11" text-anchor="middle" fill="#334155">' + l + "</text>";
+    });
+    s += '<line x1="' + x0 + '" y1="215" x2="' + (x0 + 26 * (bw + 1.5)) + '" y2="215" stroke="#334155"/><text x="' + x0 + '" y="246" font-size="11" fill="#64748b">barres : message intercepté · traits noirs : français habituel</text>';
+    $("freq").innerHTML = s;
+    if (!n) { $("freq-res").innerHTML = "Colle un message chiffré."; return; }
+    var kd = (AB.indexOf(top) - 4 + 26) % 26;
+    $("freq-res").innerHTML = "Lettre la plus fréquente : <b>" + top + "</b> (" + Math.round((c[top] / n) * 100) + " %). Si c’est un E déguisé, la clé vaut <b>" + AB.indexOf(top) + " − 4 = " + kd + "</b> (E est la 5<sup>e</sup> lettre, de rang 4)." +
+      (kd === best ? " Cela confirme la force brute ✔" : " La force brute propose plutôt la clé " + best + " : le message est peut-être trop court pour que les fréquences soient fiables.");
+  }
+  $("cible").addEventListener("input", casser);
+
+  /* ----- partie 3 ----- */
+  var DEFIS = ["Le mot de passe du wifi est sur le tableau", "Les donnees voyagent en paquets sur Internet", "Un bon mot de passe est long et unique", "Ne partage jamais ton code de carte bancaire", "Le cadenas du navigateur indique une connexion chiffree"];
+  var cles = [], bons = {};
+  function normal(t) { return sansAccents(t).toUpperCase().replace(/[^A-Z]/g, ""); }
+  function defis() {
+    cles = DEFIS.map(function () { return 1 + Math.floor(Math.random() * 25); }); bons = {};
+    $("defis-liste").innerHTML = DEFIS.map(function (d, i) {
+      return '<div class="defi"><div>Défi ' + (i + 1) + (i === 4 ? " (sans indice)" : i >= 2 ? " (indice : le message parle de sécurité)" : "") + ' :</div><div class="c">' + decaler(d.toUpperCase(), cles[i]) + '</div><input data-i="' + i + '" placeholder="Écris le message en clair" autocomplete="off"><div class="r" id="r' + i + '"></div></div>';
+    }).join("");
+    $("defis-liste").querySelectorAll("input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var i = +inp.dataset.i, ok = normal(inp.value) === normal(DEFIS[i]);
+        $("r" + i).innerHTML = ok ? '<span class="ok">✅ Bravo ! La clé était ' + cles[i] + ".</span>" : "";
+        bons[i] = ok; $("d-score").textContent = Object.keys(bons).filter(function (j) { return bons[j]; }).length + " / " + DEFIS.length;
+      });
+    });
+    $("d-score").textContent = "0 / " + DEFIS.length;
+  }
+  $("d-new").addEventListener("click", defis);
+
+  maj(); casser(); defis();
+})();
+</script>
+</body>
+</html>

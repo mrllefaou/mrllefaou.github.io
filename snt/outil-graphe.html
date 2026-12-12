@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphe d’amis et petit monde · Les réseaux sociaux · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : construire un graphe d’amis, calculer degré, distance, écartement, diamètre, rayon et centre, et simuler l’effet petit monde.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: .4rem 0 .8rem; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); }
+    .controls select, .controls input[type=number] { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: var(--surface); color: var(--text); padding: .4rem .8rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .seg button.on { background: var(--primary); color: #fff; }
+    svg.g { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; user-select: none; }
+    svg.g .e { stroke: #94a3b8; stroke-width: 3; }
+    svg.g .e.chem { stroke: #16a34a; stroke-width: 7; }
+    svg.g .e.del:hover { stroke: #dc2626; cursor: pointer; }
+    svg.g .hit { stroke: transparent; stroke-width: 14; }
+    svg.g .n circle { fill: #eff6ff; stroke: #2563eb; stroke-width: 3; cursor: pointer; }
+    svg.g .n.sel circle { fill: #fde68a; stroke: #d97706; }
+    svg.g .n.centre circle { stroke: #7c3aed; stroke-width: 5; }
+    svg.g .n.chem circle { fill: #dcfce7; stroke: #16a34a; }
+    svg.g .n text { font: 700 14px system-ui, sans-serif; fill: #0f172a; pointer-events: none; }
+    svg.g .n .deg { font: 600 11px system-ui, sans-serif; fill: #64748b; }
+    .aide { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
+    table.res { border-collapse: collapse; width: 100%; font-size: .93rem; margin-top: .5rem; }
+    table.res th, table.res td { border-bottom: 1px solid var(--border); padding: .35rem .5rem; text-align: center; }
+    table.res th { color: var(--muted); font-weight: 600; }
+    .bilan { background: var(--primary-soft); border-radius: 10px; padding: .7rem 1rem; margin-top: .7rem; }
+    .lab { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 820px) { .lab { grid-template-columns: 1fr; } }
+    .ok { color: #15803d; font-weight: 700; } .ko { color: #dc2626; font-weight: 700; }
+    .quiz input { width: 4.5rem; font: inherit; padding: .3rem .4rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); text-align: center; }
+    .score { float: right; font-weight: 700; color: var(--muted); }
+    .big { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="reseaux-sociaux.html">Chapitre 8 – Les réseaux sociaux</a><span class="sep">›</span>
+        <span>Graphe d’amis</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">Chapitre 8 – Les réseaux sociaux · Outil interactif</p>
+      <h1>Graphe d’amis et « petit monde »</h1>
+      <p class="meta">Construis un réseau d’amis, mesure-le, puis vérifie la théorie des six relations</p>
+      <div class="page-tabs"><a href="#graphe">Mon graphe</a><a href="#entrainement">S’entraîner</a><a href="#petit-monde">Petit monde</a></div>
+    </section>
+
+    <section class="card" id="graphe" aria-labelledby="t-g">
+      <h2 id="t-g"><span class="num tp">1</span> Construire un graphe</h2>
+      <p>Chaque <b>sommet</b> est une personne, chaque <b>arête</b> un lien d’amitié. Le <b>degré</b> d’un sommet (le petit nombre sous son nom) est son nombre d’amis.</p>
+      <div class="controls">
+        <div><label for="modele">Point de départ</label>
+          <select id="modele">
+            <option value="classe">Un groupe d’amis (8 personnes)</option>
+            <option value="g1">Graphe 1 de la séance</option>
+            <option value="g2">Graphe 2 de la séance</option>
+            <option value="etoile">Une « star » et ses abonnés</option>
+            <option value="vide">Graphe vide</option>
+          </select></div>
+        <div><label>Action d’un clic</label>
+          <div class="seg" role="group" aria-label="Mode"><button data-m="lien" class="on">Relier / déplacer</button><button data-m="ajout">Ajouter un sommet</button><button data-m="suppr">Supprimer</button></div></div>
+      </div>
+      <svg class="g" id="svg" viewBox="0 0 720 420" role="img" aria-label="Graphe d’amis modifiable"></svg>
+      <p class="aide" id="aide"></p>
+
+      <div class="lab" style="margin-top:1rem">
+        <div>
+          <h3 style="margin:0">Distance entre deux personnes</h3>
+          <div class="controls">
+            <div><label for="d-a">De</label><select id="d-a"></select></div>
+            <div><label for="d-b">À</label><select id="d-b"></select></div>
+          </div>
+          <div id="d-res" class="bilan" aria-live="polite"></div>
+        </div>
+        <div>
+          <h3 style="margin:0">Le paradoxe de l’amitié</h3>
+          <div id="paradoxe" class="bilan"></div>
+        </div>
+      </div>
+
+      <details class="solution" style="margin-top:1rem" id="mesures-box">
+        <summary>Vérifier mes réponses : écartements, diamètre, rayon et centre</summary>
+        <div id="mesures"></div>
+      </details>
+    </section>
+
+    <section class="card" id="entrainement" aria-labelledby="t-q">
+      <h2 id="t-q"><span class="num tp">2</span> S’entraîner <span class="score" id="q-score"></span></h2>
+      <p>Un graphe au hasard : calcule les valeurs demandées, puis vérifie.</p>
+      <svg class="g" id="q-svg" viewBox="0 0 720 340" role="img" aria-label="Graphe d’entraînement"></svg>
+      <div class="quiz" id="q-zone" style="margin-top:.6rem"></div>
+      <p style="margin-top:.6rem"><button class="tool-btn main" id="q-ok">Vérifier</button> <button class="tool-btn" id="q-new">Nouveau graphe</button></p>
+      <div id="q-res" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="petit-monde" aria-labelledby="t-pm">
+      <h2 id="t-pm"><span class="num tp">3</span> Simuler un « petit monde »</h2>
+      <p>On place des personnes en cercle : chacune connaît ses voisins proches. Puis on remplace une partie des liens par des liens <b>au hasard</b> (un ami parti vivre loin, un contact sur un réseau social…). Combien d’intermédiaires faut-il alors, en moyenne, pour relier deux personnes ?</p>
+      <div class="controls">
+        <div><label for="pm-n">Nombre de personnes</label><select id="pm-n"><option>30</option><option selected>200</option><option>1000</option><option>5000</option></select></div>
+        <div><label for="pm-k">Amis proches de chaque côté</label><select id="pm-k"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></div>
+        <div style="min-width:220px"><label for="pm-p">Liens remplacés au hasard : <b id="pm-p-o">5 %</b></label><input type="range" id="pm-p" min="0" max="50" value="5" style="width:100%"></div>
+        <div><button class="tool-btn main" id="pm-go">Lancer la simulation</button></div>
+      </div>
+      <div class="lab">
+        <svg class="g" id="pm-svg" viewBox="0 0 400 400" role="img" aria-label="Réseau en cercle"></svg>
+        <div id="pm-res" class="bilan" aria-live="polite"></div>
+      </div>
+      <p class="aide">À 0 %, il faut beaucoup d’étapes pour traverser le cercle. Avec seulement quelques liens au hasard, la distance moyenne s’effondre : c’est l’effet « petit monde » observé par Milgram (5,2 intermédiaires en moyenne en 1967) et mesuré sur Facebook en 2016 (3,57 degrés de séparation).</p>
+    </section>
+
+    <nav class="pager" aria-label="Navigation">
+      <a class="btn secondary" href="reseaux-sociaux-seance2.html">← Séance 2 : graphes et petit monde</a>
+      <a class="btn secondary" href="reseaux-sociaux.html">Retour au chapitre</a>
+    </nav>
+  </main>
+
+  <footer>SNT · Seconde · Sciences Numériques et Technologie
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { var k = Math.pow(10, d === undefined ? 2 : d); return String(Math.round(x * k) / k).replace(".", ","); }
+  var NS = "http://www.w3.org/2000/svg";
+
+  /* ---------- outils sur les graphes ---------- */
+  function voisins(G, i) { var v = []; G.e.forEach(function (e) { if (e[0] === i) v.push(e[1]); else if (e[1] === i) v.push(e[0]); }); return v; }
+  function bfs(G, s) { /* distances et prédécesseurs depuis s */
+    var d = G.n.map(function () { return Infinity; }), pr = G.n.map(function () { return -1; }), f = [s]; d[s] = 0;
+    while (f.length) { var u = f.shift(); voisins(G, u).forEach(function (v) { if (d[v] === Infinity) { d[v] = d[u] + 1; pr[v] = u; f.push(v); } }); }
+    return { d: d, pr: pr };
+  }
+  function mesures(G) {
+    var ecart = G.n.map(function (_, i) { return Math.max.apply(null, bfs(G, i).d); });
+    var diam = Math.max.apply(null, ecart), rayon = Math.min.apply(null, ecart);
+    return { ecart: ecart, diam: diam, rayon: rayon, centres: ecart.map(function (e, i) { return e === rayon ? i : -1; }).filter(function (i) { return i >= 0; }) };
+  }
+
+  /* ---------- graphes de départ ---------- */
+  var MODELES = {
+    classe: { n: [["Inès", 120, 90], ["Léo", 290, 60], ["Sarah", 460, 90], ["Tom", 620, 160], ["Yanis", 90, 260], ["Emma", 270, 230], ["Noé", 450, 300], ["Lina", 620, 340]],
+      e: [[0, 1], [1, 2], [0, 4], [0, 5], [1, 5], [2, 3], [2, 6], [5, 6], [3, 7], [6, 7], [4, 5]] },
+    g1: { n: [["1", 560, 220], ["2", 470, 330], ["3", 270, 340], ["4", 240, 170], ["5", 440, 140], ["6", 100, 70]], e: [[5, 3], [3, 4], [3, 2], [4, 0], [4, 1], [0, 1], [2, 1]] },
+    g2: { n: [["1", 150, 210], ["2", 360, 60], ["3", 350, 240], ["4", 560, 210], ["5", 250, 370], ["6", 470, 370]], e: [[1, 0], [1, 2], [1, 3], [0, 4], [2, 3], [2, 4], [2, 5]] },
+    etoile: { n: [["Star", 360, 210]], e: [] },
+    vide: { n: [], e: [] }
+  };
+  (function () { var m = MODELES.etoile, noms = ["Ana", "Ben", "Chloé", "Dylan", "Elsa", "Fares", "Gaby", "Hugo"];
+    noms.forEach(function (nm, i) { var a = i / noms.length * 2 * Math.PI; m.n.push([nm, 360 + 230 * Math.cos(a), 210 + 165 * Math.sin(a)]); m.e.push([0, i + 1]); });
+    m.e.push([1, 2], [3, 4], [5, 6]); })();
+
+  var G, mode = "lien", sel = -1, svg = $("svg"), chemin = [];
+  function charger(nom) {
+    var m = MODELES[nom]; G = { n: m.n.map(function (x) { return { nom: x[0], x: x[1], y: x[2] }; }), e: m.e.map(function (e) { return e.slice(); }) };
+    sel = -1; listes(); maj();
+  }
+  function nomLibre() { var i = G.n.length + 1, noms = G.n.map(function (n) { return n.nom; }); while (noms.indexOf(String(i)) >= 0) i++; return String(i); }
+  function listes() {
+    var opts = G.n.map(function (n, i) { return '<option value="' + i + '">' + n.nom + "</option>"; }).join("");
+    var a = $("d-a").value, b = $("d-b").value;
+    $("d-a").innerHTML = opts; $("d-b").innerHTML = opts;
+    $("d-a").value = a && +a < G.n.length ? a : 0; $("d-b").value = b && +b < G.n.length ? b : Math.max(0, G.n.length - 1);
+  }
+  function dessiner(cible, H, opt) {
+    opt = opt || {}; var s = "";
+    H.e.forEach(function (e, k) {
+      var a = H.n[e[0]], b = H.n[e[1]], c = opt.chemin && estDansChemin(opt.chemin, e) ? " chem" : "";
+      s += '<g data-e="' + k + '"><line class="e' + c + (mode === "suppr" && !opt.statique ? " del" : "") + '" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>' +
+        (opt.statique ? "" : '<line class="hit" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>') + "</g>";
+    });
+    H.n.forEach(function (n, i) {
+      var cls = "n" + (i === opt.sel ? " sel" : "") + (opt.chemin && opt.chemin.indexOf(i) >= 0 ? " chem" : "") + (opt.centres && opt.centres.indexOf(i) >= 0 ? " centre" : "");
+      var r = Math.max(20, 8 + n.nom.length * 4.2);
+      s += '<g class="' + cls + '" data-n="' + i + '"><circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '"/><text x="' + n.x + '" y="' + (n.y + 5) + '" text-anchor="middle">' + n.nom + "</text>" +
+        (opt.degres ? '<text class="deg" x="' + n.x + '" y="' + (n.y + r + 13) + '" text-anchor="middle">degré ' + voisins(H, i).length + "</text>" : "") + "</g>";
+    });
+    cible.innerHTML = s;
+  }
+  function estDansChemin(c, e) { for (var i = 0; i + 1 < c.length; i++) if ((c[i] === e[0] && c[i + 1] === e[1]) || (c[i] === e[1] && c[i + 1] === e[0])) return true; return false; }
+
+  function maj() {
+    var a = +$("d-a").value, b = +$("d-b").value; chemin = [];
+    var txt = "";
+    if (G.n.length < 2) txt = "Ajoute au moins deux sommets.";
+    else {
+      var r = bfs(G, a);
+      if (r.d[b] === Infinity) txt = "Aucune chaîne ne relie <b>" + G.n[a].nom + "</b> à <b>" + G.n[b].nom + "</b> : le graphe n’est pas <b>connexe</b>.";
+      else {
+        for (var v = b; v !== -1; v = r.pr[v]) chemin.unshift(v);
+        txt = "Distance = <span class=\"big\">" + r.d[b] + "</span> " + (r.d[b] > 1 ? "arêtes" : "arête") + "<br>Une plus courte chaîne : <b>" + chemin.map(function (i) { return G.n[i].nom; }).join(" – ") + "</b>" +
+          (r.d[b] > 1 ? "<br>soit " + (r.d[b] - 1) + " intermédiaire" + (r.d[b] > 2 ? "s" : "") + "." : "");
+      }
+    }
+    $("d-res").innerHTML = txt;
+    dessiner(svg, G, { sel: sel, chemin: chemin, degres: true });
+    paradoxe(); tableau();
+    $("aide").textContent = mode === "lien" ? "Clique sur une personne puis sur une autre pour créer (ou retirer) leur lien d’amitié. Fais glisser une personne pour la déplacer." :
+      mode === "ajout" ? "Clique dans une zone vide pour ajouter une personne." : "Clique sur une personne ou sur un lien pour le supprimer.";
+  }
+  function paradoxe() {
+    if (!G.e.length) { $("paradoxe").innerHTML = "Ajoute des liens pour comparer."; return; }
+    var deg = G.n.map(function (_, i) { return voisins(G, i).length; });
+    var moy = deg.reduce(function (s, d) { return s + d; }, 0) / G.n.length;
+    var somme = 0, nb = 0;
+    G.n.forEach(function (_, i) { voisins(G, i).forEach(function (v) { somme += deg[v]; nb++; }); });
+    var moyAmis = somme / nb;
+    $("paradoxe").innerHTML = "Nombre moyen d’amis d’une personne : <b>" + fr(moy) + "</b><br>Nombre moyen d’amis <i>de ses amis</i> : <b>" + fr(moyAmis) + "</b><br>" +
+      (moyAmis > moy + 1e-9 ? "👉 En moyenne, tes amis ont plus d’amis que toi ! Les personnes très connectées apparaissent dans beaucoup de listes d’amis, donc elles comptent plusieurs fois." : "Ici les deux moyennes sont égales : tout le monde a autant d’amis.");
+  }
+  function tableau() {
+    if (G.n.length < 2) { $("mesures").innerHTML = ""; return; }
+    var M = mesures(G);
+    if (!isFinite(M.diam)) { $("mesures").innerHTML = "<p>Le graphe n’est pas connexe : certaines personnes ne sont reliées par aucune chaîne, l’écartement et le diamètre ne sont pas définis.</p>"; return; }
+    var h = '<table class="res"><thead><tr><th>Sommet</th><th>Degré</th><th>Écartement</th></tr></thead><tbody>';
+    G.n.forEach(function (n, i) { h += "<tr" + (M.centres.indexOf(i) >= 0 ? ' style="background:#f3e8ff"' : "") + "><td><b>" + n.nom + "</b></td><td>" + voisins(G, i).length + "</td><td>" + M.ecart[i] + "</td></tr>"; });
+    h += "</tbody></table><div class=\"bilan\">Diamètre = <b>" + M.diam + "</b> (plus grand écartement) · Rayon = <b>" + M.rayon + "</b> (plus petit écartement)<br>Centre" + (M.centres.length > 1 ? "s" : "") + " : <b>" +
+      M.centres.map(function (i) { return G.n[i].nom; }).join(", ") + "</b> (entouré" + (M.centres.length > 1 ? "s" : "") + " en violet sur le graphe quand cette zone est ouverte)</div>";
+    $("mesures").innerHTML = h;
+    if ($("mesures-box").open) dessiner(svg, G, { sel: sel, chemin: chemin, degres: true, centres: M.centres });
+  }
+  $("mesures-box").addEventListener("toggle", maj);
+
+  /* ---------- interactions ---------- */
+  function point(e) { var r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * 720 / r.width, y: (e.clientY - r.top) * 420 / r.height }; }
+  var drag = null;
+  svg.addEventListener("pointerdown", function (e) {
+    var gn = e.target.closest("[data-n]"), ge = e.target.closest("[data-e]"), p = point(e);
+    if (mode === "ajout") {
+      if (gn) return;
+      G.n.push({ nom: nomLibre(), x: Math.max(25, Math.min(695, p.x)), y: Math.max(25, Math.min(395, p.y)) }); listes(); maj(); return;
+    }
+    if (mode === "suppr") {
+      if (gn) { var i = +gn.dataset.n; G.n.splice(i, 1); G.e = G.e.filter(function (x) { return x[0] !== i && x[1] !== i; }).map(function (x) { return [x[0] > i ? x[0] - 1 : x[0], x[1] > i ? x[1] - 1 : x[1]]; }); sel = -1; listes(); maj(); }
+      else if (ge) { G.e.splice(+ge.dataset.e, 1); maj(); }
+      return;
+    }
+    if (gn) { drag = { i: +gn.dataset.n, x0: p.x, y0: p.y, bouge: false }; svg.setPointerCapture(e.pointerId); }
+    else { sel = -1; maj(); }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!drag) return; var p = point(e);
+    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) > 6) drag.bouge = true;
+    if (drag.bouge) { G.n[drag.i].x = Math.max(25, Math.min(695, p.x)); G.n[drag.i].y = Math.max(25, Math.min(395, p.y)); dessiner(svg, G, { sel: sel, chemin: chemin, degres: true }); }
+  });
+  svg.addEventListener("pointerup", function () {
+    if (!drag) return; var i = drag.i;
+    if (!drag.bouge) {
+      if (sel === -1) sel = i;
+      else if (sel === i) sel = -1;
+      else {
+        var k = G.e.findIndex(function (x) { return (x[0] === sel && x[1] === i) || (x[0] === i && x[1] === sel); });
+        if (k >= 0) G.e.splice(k, 1); else G.e.push([sel, i]);
+        sel = -1;
+      }
+    }
+    drag = null; maj();
+  });
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () { document.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("on", x === b); }); mode = b.dataset.m; sel = -1; maj(); });
+  });
+  $("modele").addEventListener("change", function () { charger(this.value); });
+  $("d-a").addEventListener("change", maj); $("d-b").addEventListener("change", maj);
+  charger("classe");
+
+  /* ---------- entraînement ---------- */
+  var Q, bons = 0, total = 0;
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function nouveauQuiz() {
+    var n = rnd(6, 8), H;
+    do {
+      H = { n: [], e: [] };
+      for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI + Math.random() * .4; H.n.push({ nom: "ABCDEFGH"[i], x: 360 + 280 * Math.cos(a), y: 170 + 125 * Math.sin(a) }); }
+      for (var j = 1; j < n; j++) H.e.push([j, rnd(0, j - 1)]); /* arbre : connexe */
+      for (var k = 0; k < rnd(1, 3); k++) { var u = rnd(0, n - 1), v = rnd(0, n - 1); if (u !== v && !H.e.some(function (x) { return (x[0] === u && x[1] === v) || (x[0] === v && x[1] === u); })) H.e.push([u, v]); }
+    } while (mesures(H).diam < 2);
+    var s = rnd(0, n - 1), t; do { t = rnd(0, n - 1); } while (t === s);
+    Q = { H: H, s: s, t: t, M: mesures(H) };
+    dessiner($("q-svg"), H, { statique: true });
+    $("q-zone").innerHTML = "<p>Degré de <b>" + H.n[s].nom + "</b> : <input id=\"q1\" inputmode=\"numeric\"> · Distance entre <b>" + H.n[s].nom + "</b> et <b>" + H.n[t].nom + "</b> : <input id=\"q2\" inputmode=\"numeric\"> · Écartement de <b>" + H.n[s].nom + "</b> : <input id=\"q3\" inputmode=\"numeric\"> · Diamètre du graphe : <input id=\"q4\" inputmode=\"numeric\"></p>";
+    $("q-res").innerHTML = "";
+  }
+  $("q-new").addEventListener("click", nouveauQuiz);
+  $("q-ok").addEventListener("click", function () {
+    var H = Q.H, r = bfs(H, Q.s);
+    var att = [["degré de " + H.n[Q.s].nom, voisins(H, Q.s).length], ["distance " + H.n[Q.s].nom + "–" + H.n[Q.t].nom, r.d[Q.t]], ["écartement de " + H.n[Q.s].nom, Q.M.ecart[Q.s]], ["diamètre", Q.M.diam]];
+    var ok = 0, li = att.map(function (a, i) { var v = $("q" + (i + 1)).value.trim(), b = v !== "" && +v === a[1]; if (b) ok++; return "<li>" + (b ? '<span class="ok">✔</span> ' : '<span class="ko">✘</span> ') + a[0] + (b ? "" : " : la bonne réponse est <b>" + a[1] + "</b>") + "</li>"; });
+    total++; if (ok === 4) bons++; $("q-score").textContent = bons + " / " + total;
+    var c = []; for (var v = Q.t; v !== -1; v = r.pr[v]) c.unshift(v);
+    dessiner($("q-svg"), H, { statique: true, chemin: c, sel: Q.s });
+    $("q-res").innerHTML = (ok === 4 ? '<p class="ok">✅ Tout est juste !</p>' : "") + "<ul>" + li.join("") + "</ul><p class=\"aide\">En vert : une plus courte chaîne entre " + H.n[Q.s].nom + " et " + H.n[Q.t].nom + ".</p>";
+  });
+  nouveauQuiz();
+
+  /* ---------- petit monde (modèle de Watts et Strogatz) ---------- */
+  $("pm-p").addEventListener("input", function () { $("pm-p-o").textContent = this.value + " %"; });
+  function simuler() {
+    var n = +$("pm-n").value, k = +$("pm-k").value, p = +$("pm-p").value / 100, adj = [], i, j;
+    for (i = 0; i < n; i++) adj.push(new Set());
+    for (i = 0; i < n; i++) for (j = 1; j <= k; j++) { adj[i].add((i + j) % n); adj[(i + j) % n].add(i); }
+    var aleat = [];
+    for (i = 0; i < n; i++) for (j = 1; j <= k; j++) {
+      if (Math.random() < p) {
+        var a = i, b = (i + j) % n, c, essais = 0;
+        do { c = Math.floor(Math.random() * n); essais++; } while ((c === a || adj[a].has(c)) && essais < 50);
+        if (essais < 50 && adj[a].has(b)) { adj[a].delete(b); adj[b].delete(a); adj[a].add(c); adj[c].add(a); aleat.push([a, c]); }
+      }
+    }
+    /* distance moyenne sur un échantillon de départs */
+    var depart = Math.min(n, 60), somme = 0, nb = 0, maxi = 0, inatt = 0;
+    for (var t = 0; t < depart; t++) {
+      var s = Math.floor(t * n / depart), d = new Int32Array(n).fill(-1), f = [s], h = 0; d[s] = 0;
+      while (h < f.length) { var u = f[h++]; adj[u].forEach(function (v) { if (d[v] < 0) { d[v] = d[u] + 1; f.push(v); } }); }
+      for (i = 0; i < n; i++) if (i !== s) { if (d[i] < 0) inatt++; else { somme += d[i]; nb++; if (d[i] > maxi) maxi = d[i]; } }
+    }
+    var moy = somme / nb;
+    /* dessin (au plus 200 personnes affichées) */
+    var aff = Math.min(n, 200), sc = "", R = 170;
+    function P(x) { var a = x / n * 2 * Math.PI - Math.PI / 2; return [200 + R * Math.cos(a), 200 + R * Math.sin(a)]; }
+    if (n <= 200) {
+      for (i = 0; i < n; i++) adj[i].forEach(function (v) { if (v > i) { var A = P(i), B = P(v), loin = Math.min(Math.abs(i - v), n - Math.abs(i - v)) > k; sc += '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="' + (loin ? "#db2777" : "#cbd5e1") + '" stroke-width="' + (loin ? 1.6 : 1) + '"/>'; } });
+      for (i = 0; i < n; i++) { var A = P(i); sc += '<circle cx="' + A[0].toFixed(1) + '" cy="' + A[1].toFixed(1) + '" r="' + (n <= 30 ? 6 : 2.4) + '" fill="#2563eb"/>'; }
+    } else {
+      sc = '<text x="200" y="190" text-anchor="middle" font-size="15" fill="#64748b">' + n + ' personnes : trop pour</text><text x="200" y="212" text-anchor="middle" font-size="15" fill="#64748b">les dessiner, mais le calcul est fait.</text>';
+    }
+    $("pm-svg").innerHTML = sc;
+    $("pm-res").innerHTML = "<p>" + n + " personnes, chacune avec " + (2 * k) + " amis proches ; <b>" + aleat.length + "</b> liens remplacés par des liens au hasard (en rose).</p>" +
+      "<p>Distance moyenne entre deux personnes :<br><span class=\"big\">" + fr(moy, 1) + "</span> arêtes, soit environ <b>" + fr(Math.max(0, moy - 1), 1) + " intermédiaires</b>.</p>" +
+      "<p>Plus grande distance trouvée : <b>" + maxi + "</b>" + (inatt ? " · " + inatt + " couples non reliés" : "") + ".</p>" +
+      "<p class=\"aide\">Sans aucun lien au hasard, la distance moyenne serait d’environ " + fr(n / (4 * k), 1) + ".</p>";
+  }
+  $("pm-go").addEventListener("click", simuler);
+  simuler();
+})();
+</script>
+</body>
+</html>
