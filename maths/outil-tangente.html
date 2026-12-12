@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tangente et nombre dérivé · Terminale · Maths</title>
+  <meta name="description" content="Maths Terminale – Outil interactif : la tangente glisse le long de la courbe, la sécante devient tangente, et la courbe de la dérivée se dessine.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 800px) { .lab { grid-template-columns: 1fr; } }
+    svg.fig { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); margin-top: .5rem; }
+    .controls select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); width: 100%; }
+    .slider-row { display: grid; grid-template-columns: 1.6rem 1fr 3.6rem; gap: .5rem; align-items: center; }
+    .slider-row b { font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; }
+    .slider-row output { font-family: var(--mono); text-align: right; font-weight: 700; }
+    .chk { display: flex; gap: .4rem; align-items: center; font-size: .92rem; margin-top: .4rem; }
+    .res { background: var(--primary-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: .8rem; font-size: .95rem; }
+    .res .line { margin: .2rem 0; }
+    .res .eq { font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .legend { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+    .legend span { white-space: nowrap; }
+    .legend i { display: inline-block; width: 1.3rem; height: .25rem; vertical-align: middle; margin: 0 .3rem 0 .6rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><span>Tangente et nombre dérivé</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#dc2626,#1c2333)">
+      <p class="eyebrow">Terminale · Dérivation · Outil interactif</p>
+      <h1>Tangente et nombre dérivé</h1>
+      <p class="meta">Fais glisser le point sur la courbe : la tangente le suit, et son coefficient directeur est le nombre dérivé.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span> La tangente glissante</h2>
+      <div class="lab">
+        <div>
+          <svg class="fig" id="fig" viewBox="0 0 480 400" aria-label="Courbe, tangente et sécante"></svg>
+          <p class="legend"><span><i style="background:#2563eb"></i>courbe de f</span> <span><i style="background:#dc2626"></i>tangente</span> <span><i style="background:#16a34a"></i>sécante</span> <span><i style="background:#f59e0b"></i>courbe de f′</span></p>
+        </div>
+        <div class="controls">
+          <label for="fn">Fonction f</label>
+          <select id="fn"></select>
+          <label>Point de contact A(a ; f(a)) — tu peux aussi le faire glisser sur la courbe</label>
+          <div class="slider-row"><b>a</b><input type="range" id="a" step="0.01"><output id="a-o"></output></div>
+          <label class="chk"><input type="checkbox" id="sec"> Afficher la sécante (AM) avec M d’abscisse a + h</label>
+          <div class="slider-row" id="h-row" hidden><b>h</b><input type="range" id="h" min="-2" max="2" step="0.01" value="1"><output id="h-o"></output></div>
+          <label class="chk"><input type="checkbox" id="trace"> Tracer la courbe de f′ point par point</label>
+          <p style="margin-top:.5rem"><button class="tool-btn" id="play">▶ Faire glisser A</button></p>
+          <div class="res" id="res" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Ce qu’il faut retenir</h2>
+      <ul>
+        <li>Le <b>nombre dérivé</b> f′(a) est le <b>coefficient directeur de la tangente</b> à la courbe au point d’abscisse a.</li>
+        <li>Équation de la tangente : <b>y = f′(a)(x − a) + f(a)</b>.</li>
+        <li>Quand h se rapproche de 0, le coefficient directeur de la sécante, <b>(f(a + h) − f(a)) / h</b>, se rapproche de f′(a).</li>
+        <li>Si f′(a) &gt; 0, la tangente « monte » et f est croissante autour de a ; si f′(a) &lt; 0, elle « descend » ; si f′(a) = 0, la tangente est <b>horizontale</b> (souvent un maximum ou un minimum).</li>
+      </ul>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="maths.html">← Tous les niveaux</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function fr(x, d) { if (!isFinite(x)) return "—"; var k = Math.pow(10, d === undefined ? 2 : d); var v = Math.round(x * k) / k; if (Object.is(v, -0)) v = 0; return String(v).replace(".", ",").replace(/^-/, "−"); }
+  var F = [
+    { t: "f(x) = x²", f: function (x) { return x * x; }, d: function (x) { return 2 * x; }, dt: "f′(x) = 2x", dom: [-3, 3], vue: [-3.5, 3.5, -1.5, 9] },
+    { t: "f(x) = x³ − 3x", f: function (x) { return x * x * x - 3 * x; }, d: function (x) { return 3 * x * x - 3; }, dt: "f′(x) = 3x² − 3", dom: [-2.1, 2.1], vue: [-3, 3, -5, 5] },
+    { t: "f(x) = −x² + 4x − 1", f: function (x) { return -x * x + 4 * x - 1; }, d: function (x) { return -2 * x + 4; }, dt: "f′(x) = −2x + 4", dom: [-1, 5], vue: [-1.5, 5.5, -4, 5] },
+    { t: "f(x) = eˣ", f: Math.exp, d: Math.exp, dt: "f′(x) = eˣ", dom: [-3, 2], vue: [-3.5, 2.5, -1, 8] },
+    { t: "f(x) = ln(x)", f: Math.log, d: function (x) { return 1 / x; }, dt: "f′(x) = 1/x", pos: true, dom: [0.2, 6], vue: [-0.5, 6.5, -2.5, 3] },
+    { t: "f(x) = 1/x (x > 0)", f: function (x) { return 1 / x; }, d: function (x) { return -1 / (x * x); }, dt: "f′(x) = −1/x²", pos: true, dom: [0.3, 5], vue: [-0.5, 5.5, -2, 4] },
+    { t: "f(x) = √x", f: Math.sqrt, d: function (x) { return 1 / (2 * Math.sqrt(x)); }, dt: "f′(x) = 1/(2√x)", pos: true, dom: [0.05, 6], vue: [-0.5, 6.5, -1, 3] },
+    { t: "f(x) = sin(x)", f: Math.sin, d: Math.cos, dt: "f′(x) = cos(x)", dom: [-3.1, 6.3], vue: [-3.5, 6.8, -2, 2] },
+    { t: "f(x) = x·e^(−x)", f: function (x) { return x * Math.exp(-x); }, d: function (x) { return (1 - x) * Math.exp(-x); }, dt: "f′(x) = (1 − x)e^(−x)", dom: [-0.5, 5], vue: [-1, 5.5, -1, 1] }
+  ];
+  $("fn").innerHTML = F.map(function (f, i) { return '<option value="' + i + '">' + f.t + "</option>"; }).join("");
+  var fo, traces = [], W = 480, H = 400, pad = 10;
+  function X(x) { return pad + (x - fo.vue[0]) / (fo.vue[1] - fo.vue[0]) * (W - 2 * pad); }
+  function Y(y) { return H - pad - (y - fo.vue[2]) / (fo.vue[3] - fo.vue[2]) * (H - 2 * pad); }
+  function invX(px) { return fo.vue[0] + (px - pad) / (W - 2 * pad) * (fo.vue[1] - fo.vue[0]); }
+
+  function choisir() {
+    fo = F[+$("fn").value]; traces = [];
+    var a = $("a"); a.min = fo.dom[0]; a.max = fo.dom[1]; a.value = Math.round((fo.dom[0] + (fo.dom[1] - fo.dom[0]) * .6) * 100) / 100;
+    dessiner();
+  }
+  function ligne(x1, y1, x2, y2, att) { return '<line x1="' + X(x1) + '" y1="' + Y(y1) + '" x2="' + X(x2) + '" y2="' + Y(y2) + '" ' + att + "/>"; }
+  function dessiner() {
+    var a = +$("a").value, h = +$("h").value, s = "";
+    $("a-o").textContent = fr(a); $("h-o").textContent = fr(h);
+    var v = fo.vue;
+    for (var gx = Math.ceil(v[0]); gx <= v[1]; gx++) s += ligne(gx, v[2], gx, v[3], 'stroke="#eef2f7"') + (gx ? '<text x="' + (X(gx) + 2) + '" y="' + (Y(0) + 13) + '" font-size="11" fill="#64748b">' + gx + "</text>" : "");
+    for (var gy = Math.ceil(v[2]); gy <= v[3]; gy++) s += ligne(v[0], gy, v[1], gy, 'stroke="#eef2f7"') + (gy ? '<text x="' + (X(0) + 3) + '" y="' + (Y(gy) - 2) + '" font-size="11" fill="#64748b">' + gy + "</text>" : "");
+    s += ligne(v[0], 0, v[1], 0, 'stroke="#334155" stroke-width="1.5"') + ligne(0, v[2], 0, v[3], 'stroke="#334155" stroke-width="1.5"');
+    function courbe(g, col, w, dash) {
+      var pts = [], seg = [];
+      for (var i = 0; i <= 400; i++) {
+        var x = v[0] + (v[1] - v[0]) * i / 400;
+        if (fo.pos && x <= 0.01) continue;
+        var y = g(x);
+        if (!isFinite(y) || y > v[3] + 3 || y < v[2] - 3) { if (seg.length) pts.push(seg); seg = []; continue; }
+        seg.push(X(x).toFixed(1) + "," + Y(y).toFixed(1));
+      }
+      if (seg.length) pts.push(seg);
+      return pts.map(function (p) { return '<polyline points="' + p.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>"; }).join("");
+    }
+    if ($("trace").checked) {
+      s += traces.map(function (t) { return '<circle cx="' + X(t[0]) + '" cy="' + Y(t[1]) + '" r="2.2" fill="#f59e0b"/>'; }).join("");
+    }
+    s += courbe(fo.f, "#2563eb", 3);
+    var fa = fo.f(a), da = fo.d(a);
+    s += ligne(v[0], da * (v[0] - a) + fa, v[1], da * (v[1] - a) + fa, 'stroke="#dc2626" stroke-width="2.5"');
+    // triangle de pente : avance de 1
+    s += '<path d="M' + X(a) + " " + Y(fa) + " H" + X(a + 1) + " V" + Y(fa + da) + '" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    var secTxt = "";
+    if ($("sec").checked && Math.abs(h) > 1e-9) {
+      var b = a + h, fb = fo.f(b);
+      if (isFinite(fb) && !(fo.pos && b <= 0)) {
+        var m = (fb - fa) / h;
+        s += ligne(v[0], m * (v[0] - a) + fa, v[1], m * (v[1] - a) + fa, 'stroke="#16a34a" stroke-width="2"');
+        s += '<circle cx="' + X(b) + '" cy="' + Y(fb) + '" r="6" fill="#16a34a"/><text x="' + (X(b) + 8) + '" y="' + (Y(fb) - 8) + '" font-weight="700" fill="#15803d">M</text>';
+        secTxt = '<div class="line" style="color:#15803d">Sécante (AM) : (f(a + h) − f(a)) / h = (' + fr(fb, 3) + " − " + fr(fa, 3) + ") / " + fr(h) + " ≈ <b>" + fr(m, 3) + "</b></div>" +
+          '<div class="line" style="color:#15803d;font-size:.88rem">Écart avec f′(a) : ' + fr(Math.abs(m - da), 3) + " → rapproche h de 0 pour voir la sécante devenir la tangente.</div>";
+      } else secTxt = '<div class="line" style="color:#15803d">M est en dehors de l’ensemble de définition.</div>';
+    }
+    s += '<circle cx="' + X(a) + '" cy="' + Y(fa) + '" r="8" fill="#dc2626" stroke="#fff" stroke-width="2" style="cursor:grab"/><text x="' + (X(a) + 10) + '" y="' + (Y(fa) + 18) + '" font-weight="700" fill="#b91c1c">A</text>';
+    $("fig").innerHTML = s;
+    var p = fa - da * a;
+    var eq = "y = " + fr(da) + "x " + (p >= 0 ? "+ " + fr(p) : "− " + fr(-p));
+    $("res").innerHTML = '<div class="line">' + fo.dt + "</div>" +
+      '<div class="line">A(' + fr(a) + " ; " + fr(fa) + ") · <b>f′(" + fr(a) + ") ≈ " + fr(da, 3) + "</b></div>" +
+      '<div class="line" style="color:#b91c1c">Tangente : y = f′(a)(x − a) + f(a)</div><div class="line eq" style="color:#b91c1c">' + eq + "</div>" +
+      '<div class="line">' + (Math.abs(da) < 0.02 ? "➡️ Tangente horizontale : f′(a) = 0." : da > 0 ? "↗️ f′(a) > 0 : la tangente monte, f est croissante ici." : "↘️ f′(a) < 0 : la tangente descend, f est décroissante ici.") + "</div>" + secTxt;
+    if ($("trace").checked) traces.push([a, da]);
+  }
+  ["a", "h"].forEach(function (id) { $(id).addEventListener("input", dessiner); });
+  $("fn").addEventListener("change", choisir);
+  $("sec").addEventListener("change", function () { $("h-row").hidden = !this.checked; dessiner(); });
+  $("trace").addEventListener("change", function () { traces = []; dessiner(); });
+  // glisser A directement sur la courbe
+  var svg = $("fig"), drag = false;
+  function versA(e) {
+    var r = svg.getBoundingClientRect(), x = invX((e.clientX - r.left) * W / r.width);
+    x = Math.max(fo.dom[0], Math.min(fo.dom[1], x)); $("a").value = x; dessiner();
+  }
+  svg.addEventListener("pointerdown", function (e) { drag = true; svg.setPointerCapture(e.pointerId); versA(e); });
+  svg.addEventListener("pointermove", function (e) { if (drag) versA(e); });
+  svg.addEventListener("pointerup", function () { drag = false; });
+  var timer = null;
+  $("play").addEventListener("click", function () {
+    var b = this;
+    if (timer) { clearInterval(timer); timer = null; b.textContent = "▶ Faire glisser A"; return; }
+    $("trace").checked = true; traces = []; $("a").value = fo.dom[0]; b.textContent = "⏸ Pause";
+    timer = setInterval(function () {
+      var a = +$("a").value + (fo.dom[1] - fo.dom[0]) / 160;
+      if (a > fo.dom[1]) { clearInterval(timer); timer = null; b.textContent = "▶ Faire glisser A"; return; }
+      $("a").value = a; dessiner();
+    }, 40);
+  });
+  choisir();
+})();
+</script>
+</body>
+</html>
