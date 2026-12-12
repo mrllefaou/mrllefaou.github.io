@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dijkstra pas à pas · Cartographie et localisation · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : l’algorithme de Dijkstra étape par étape, plus court ou plus rapide chemin sur un graphe routier.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: .4rem 0 1rem; }
+    .controls label { display: block; font-size: .82rem; color: var(--muted); }
+    .controls select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; font: inherit; font-size: .92rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .tool-btn:disabled { opacity: .45; cursor: default; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: var(--surface); color: var(--text); padding: .4rem .8rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .seg button.on { background: var(--primary); color: #fff; }
+    #svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); touch-action: manipulation; }
+    #svg .edge line { stroke: #94a3b8; stroke-width: 3; }
+    #svg .edge.fast line { stroke-dasharray: none; stroke: #64748b; stroke-width: 5; }
+    #svg .edge.examine line { stroke: #f59e0b; stroke-width: 6; }
+    #svg .edge.path line { stroke: #16a34a; stroke-width: 8; }
+    #svg .edge .w { fill: var(--text); font: 600 13px system-ui, sans-serif; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; cursor: pointer; }
+    #svg .node circle { fill: var(--surface); stroke: #2563eb; stroke-width: 3; cursor: pointer; }
+    #svg .node text { font: 700 14px system-ui, sans-serif; fill: var(--text); pointer-events: none; }
+    #svg .node .lbl { font: 600 12px system-ui, sans-serif; fill: var(--muted); }
+    #svg .node .dist { font: 700 12px system-ui, sans-serif; fill: #b45309; }
+    #svg .node.start circle { fill: #2563eb; } #svg .node.start text.id { fill: #fff; }
+    #svg .node.end circle { stroke: #dc2626; stroke-width: 5; }
+    #svg .node.done circle { fill: #cbd5e1; stroke: #64748b; }
+    #svg .node.current circle { fill: #f59e0b; stroke: #b45309; }
+    #svg .node.onpath circle { fill: #16a34a; stroke: #14532d; } #svg .node.onpath text.id { fill: #fff; }
+    .explain { background: var(--accent-soft); border-radius: 10px; padding: .7rem 1rem; margin: .8rem 0; min-height: 3rem; }
+    .table-wrap { overflow-x: auto; margin-top: .6rem; }
+    table.dij { border-collapse: collapse; font-size: .92rem; min-width: 100%; }
+    table.dij th, table.dij td { border: 1px solid var(--border); padding: .35rem .45rem; text-align: center; white-space: nowrap; }
+    table.dij th { background: var(--primary-soft); }
+    table.dij td.chosen { background: #fde68a; color: #1c2333; font-weight: 700; }
+    table.dij td.gone { background: var(--bg); color: var(--muted); }
+    table.dij td.choix { font-weight: 700; }
+    .legend { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+    .result { background: var(--ok-soft); border-radius: 10px; padding: .7rem 1rem; margin-top: .8rem; font-weight: 600; }
+    .edit-box { display: none; gap: .4rem; align-items: center; margin: .5rem 0; flex-wrap: wrap; background: var(--primary-soft); padding: .5rem .8rem; border-radius: 10px; }
+    .edit-box input { width: 6rem; font: inherit; padding: .25rem .4rem; border: 1px solid var(--border); border-radius: 6px; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="cartographie.html">Chapitre 5 – Cartographie et localisation</a><span class="sep">›</span>
+        <span>Dijkstra pas à pas</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#dc2626,#1c2333)">
+      <p class="eyebrow">Chapitre 5 – Cartographie et localisation · Outil interactif</p>
+      <h1>L’algorithme de Dijkstra pas à pas</h1>
+      <p class="meta">Choisis un départ, une arrivée, puis déroule l’algorithme étape par étape</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-graphe">
+      <h2 id="t-graphe"><span class="num tp">1</span> Le graphe</h2>
+      <p>Les <b>sommets</b> sont des villes, les <b>arêtes</b> des routes. En mode <b>distance</b>, chaque arête porte sa longueur en km ; en mode <b>durée</b>, le temps de parcours en minutes, calculé avec <b>t = d ÷ v</b> (les routes épaisses sont des voies rapides, à 110 km/h en Bretagne et 130 km/h dans le graphe de la séance ; les autres sont limitées à 80 km/h). Clique sur un sommet pour en faire le départ, puis sur un autre pour l’arrivée.</p>
+      <div class="controls">
+        <div><label for="graphe">Graphe</label>
+          <select id="graphe">
+            <option value="bzh">Villes de Bretagne</option>
+            <option value="cours">Graphe de la séance (A à H)</option>
+            <option value="hasard">Graphe au hasard (entraînement)</option>
+          </select></div>
+        <div><label>On cherche le chemin le plus…</label>
+          <div class="seg" role="group"><button id="m-d" class="on">court (km)</button><button id="m-t">rapide (min)</button></div></div>
+        <div><label for="dep">Départ</label><select id="dep"></select></div>
+        <div><label for="arr">Arrivée</label><select id="arr"></select></div>
+      </div>
+      <svg id="svg" viewBox="0 0 760 485" role="img" aria-label="Graphe routier"></svg>
+      <div class="edit-box" id="edit-box"><span id="edit-lbl"></span><input type="number" id="edit-val" min="1" step="any"><span>km</span><button class="tool-btn" id="edit-ok">Valider</button><button class="tool-btn" id="edit-x">Annuler</button></div>
+      <p class="legend">Astuce : clique sur le nombre d’une arête pour changer sa longueur. Légende : 🟦 départ · ⭕ rouge arrivée · 🟧 sommet choisi à cette étape · ⬜ sommet définitivement traité · 🟩 chemin trouvé.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-algo">
+      <h2 id="t-algo"><span class="num tp">2</span> Dérouler l’algorithme</h2>
+      <div class="controls">
+        <button class="tool-btn main" id="step">Étape suivante ▶</button>
+        <button class="tool-btn" id="all">Tout dérouler ⏩</button>
+        <button class="tool-btn" id="reset">Recommencer ↺</button>
+        <label style="display:flex;gap:.4rem;align-items:center;font-size:.92rem;color:var(--text)"><input type="checkbox" id="devine"> Je devine d’abord le prochain sommet choisi</label>
+      </div>
+      <div class="explain" id="explain" aria-live="polite"></div>
+      <div class="table-wrap"><table class="dij" id="tab"></table></div>
+      <p class="legend">Lecture : « 9 v A » signifie « 9 en venant de A ». Une case grisée correspond à un sommet déjà choisi : sa valeur ne changera plus.</p>
+      <div id="res"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num tp">3</span> Le principe en résumé</h2>
+      <ol>
+        <li>Le départ reçoit la valeur 0, tous les autres sommets la valeur ∞ (infini).</li>
+        <li>On <b>choisit</b> le sommet non traité qui a la <b>plus petite valeur</b>. Sa valeur est définitive.</li>
+        <li>Pour chacun de ses voisins non traités, on calcule « valeur du sommet choisi + arête ». Si c’est plus petit que ce que le voisin avait, on le remplace (et on note d’où l’on vient).</li>
+        <li>On recommence à l’étape 2 jusqu’à choisir l’arrivée. On remonte ensuite les « en venant de » pour retrouver le chemin.</li>
+      </ol>
+      <div class="tp-question"><span class="label">Défi</span><p>En Bretagne, compare le chemin le plus court et le plus rapide entre Brest et Rennes. Change ensuite la longueur d’une route pour que le chemin le plus court passe par Pontivy.</p></div>
+    </section>
+
+    <p style="text-align:center;margin:2rem 0"><a class="btn secondary" href="cartographie.html">← Retour au chapitre Cartographie</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+
+  var GRAPHES = {
+    bzh: {
+      nodes: { BR: [70, 150, "Brest"], MX: [215, 95, "Morlaix"], QU: [140, 290, "Quimper"], CX: [270, 210, "Carhaix"], LO: [300, 365, "Lorient"], SB: [430, 115, "Saint-Brieuc"], PO: [430, 270, "Pontivy"], VA: [500, 400, "Vannes"], RE: [680, 230, "Rennes"] },
+      edges: [["BR", "MX", 60, 110], ["BR", "QU", 72, 110], ["BR", "CX", 85, 80], ["MX", "CX", 47, 80], ["MX", "SB", 87, 110], ["QU", "CX", 60, 80], ["QU", "LO", 68, 110], ["CX", "PO", 65, 80], ["CX", "SB", 78, 80], ["LO", "PO", 57, 80], ["LO", "VA", 59, 110], ["PO", "VA", 53, 80], ["PO", "SB", 59, 80], ["SB", "RE", 100, 110], ["VA", "RE", 110, 110], ["PO", "RE", 110, 80]],
+      dep: "BR", arr: "RE"
+    },
+    cours: {
+      nodes: { A: [236, 74, ""], B: [484, 74, ""], C: [293, 248, ""], D: [108, 301, ""], E: [361, 427, ""], F: [456, 219, ""], G: [669, 180, ""], H: [636, 386, ""] },
+      edges: [["A", "B", 12, 80], ["A", "D", 14, 80], ["B", "F", 9, 80], ["B", "G", 16, 80], ["B", "H", 21, 80], ["C", "F", 10, 80], ["C", "E", 13, 80], ["D", "E", 10, 130], ["E", "F", 16, 80], ["E", "H", 10, 130], ["F", "H", 11, 130], ["G", "H", 11, 80]],
+      dep: "A", arr: "H"
+    }
+  };
+  var G, mode = "d", dep, arr, state, editing = null;
+
+  function hasard() {
+    var base = JSON.parse(JSON.stringify(GRAPHES.cours));
+    base.edges.forEach(function (e) { e[2] = 4 + Math.floor(Math.random() * 20); e[3] = Math.random() < .3 ? 130 : 80; });
+    return base;
+  }
+  function charger(nom) {
+    G = nom === "hasard" ? hasard() : JSON.parse(JSON.stringify(GRAPHES[nom]));
+    dep = G.dep; arr = G.arr;
+    var opts = Object.keys(G.nodes).map(function (k) { return '<option value="' + k + '">' + nomDe(k) + "</option>"; }).join("");
+    $("dep").innerHTML = opts; $("arr").innerHTML = opts;
+    reset();
+  }
+  function nomDe(k) { return G.nodes[k][2] ? G.nodes[k][2] + " (" + k + ")" : k; }
+  function court(k) { return G.nodes[k][2] || k; }
+  function poids(e) {
+    if (mode === "d") return e[2];
+    return Math.round(e[2] / e[3] * 60 * 10) / 10;
+  }
+  function f(x) { return x === Infinity ? "∞" : String(x).replace(".", ","); }
+  function unite() { return mode === "d" ? "km" : "min"; }
+
+  function reset() {
+    $("dep").value = dep; $("arr").value = arr;
+    var keys = Object.keys(G.nodes), dist = {}, prev = {};
+    keys.forEach(function (k) { dist[k] = Infinity; prev[k] = null; });
+    dist[dep] = 0;
+    state = { keys: keys, dist: dist, prev: prev, done: {}, rows: [], current: null, examine: [], fini: false, attente: false };
+    state.rows.push({ vals: snapshot(), choix: null });
+    $("explain").innerHTML = "Au départ, <b>" + court(dep) + "</b> vaut 0 et tous les autres sommets valent ∞. Clique sur <b>Étape suivante</b>.";
+    $("res").innerHTML = "";
+    $("step").disabled = false; $("all").disabled = false;
+    dessiner(); tableau();
+  }
+  function snapshot() {
+    var o = {};
+    state.keys.forEach(function (k) { o[k] = { d: state.dist[k], p: state.prev[k], done: !!state.done[k] }; });
+    return o;
+  }
+  function voisins(k) {
+    var r = [];
+    G.edges.forEach(function (e, i) { if (e[0] === k) r.push([e[1], e, i]); else if (e[1] === k) r.push([e[0], e, i]); });
+    return r;
+  }
+  function prochain() {
+    var best = null;
+    state.keys.forEach(function (k) { if (!state.done[k] && state.dist[k] < Infinity && (best === null || state.dist[k] < state.dist[best])) best = k; });
+    return best;
+  }
+  function etape(choisi) {
+    if (state.fini) return;
+    var u = choisi || prochain();
+    if (u === null) { finir(); return; }
+    state.done[u] = true; state.current = u; state.examine = [];
+    var msgs = [];
+    voisins(u).forEach(function (v) {
+      var w = v[0], e = v[1];
+      if (state.done[w]) return;
+      state.examine.push(v[2]);
+      var nd = Math.round((state.dist[u] + poids(e)) * 10) / 10;
+      if (nd < state.dist[w]) {
+        msgs.push(court(w) + " : " + f(state.dist[u]) + " + " + f(poids(e)) + " = " + f(nd) + (state.dist[w] === Infinity ? " (au lieu de ∞)" : " &lt; " + f(state.dist[w]) + ", on remplace"));
+        state.dist[w] = nd; state.prev[w] = u;
+      } else {
+        msgs.push(court(w) + " : " + f(state.dist[u]) + " + " + f(poids(e)) + " = " + f(nd) + " ≥ " + f(state.dist[w]) + ", on garde " + f(state.dist[w]));
+      }
+    });
+    state.rows[state.rows.length - 1].choix = u;
+    var expl = "On choisit <b>" + court(u) + "</b>, le sommet non traité de plus petite valeur (" + f(state.dist[u]) + " " + unite() + ").";
+    if (u === arr) {
+      expl += " C’est l’arrivée : l’algorithme s’arrête.";
+      $("explain").innerHTML = expl;
+      finir();
+    } else {
+      state.rows.push({ vals: snapshot(), choix: null });
+      expl += msgs.length ? "<br>On met à jour ses voisins non traités :<br>• " + msgs.join("<br>• ") : "<br>Il n’a aucun voisin non traité.";
+      $("explain").innerHTML = expl;
+      if (prochain() === null) finir();
+    }
+    dessiner(); tableau();
+  }
+  function finir() {
+    state.fini = true; state.current = null; state.examine = [];
+    $("step").disabled = true; $("all").disabled = true;
+    if (state.dist[arr] === Infinity) { $("res").innerHTML = '<div class="result">Aucun chemin ne relie ces deux sommets.</div>'; return; }
+    var chemin = [arr], k = arr;
+    while (state.prev[k]) { k = state.prev[k]; chemin.unshift(k); }
+    state.chemin = chemin;
+    var txt = mode === "d" ? f(state.dist[arr]) + " km" : f(state.dist[arr]) + " min (environ " + Math.floor(state.dist[arr] / 60) + " h " + String(Math.round(state.dist[arr] % 60)).padStart(2, "0") + ")";
+    $("res").innerHTML = '<div class="result">✅ Chemin le plus ' + (mode === "d" ? "court" : "rapide") + " : " + chemin.map(court).join(" → ") + " · " + txt + "<br><span style=\"font-weight:400\">On l’obtient en remontant les « en venant de » depuis l’arrivée.</span></div>";
+    dessiner();
+  }
+
+  function dessiner() {
+    var svg = $("svg"); svg.innerHTML = "";
+    var surChemin = {};
+    if (state.fini && state.chemin) for (var i = 0; i + 1 < state.chemin.length; i++) { surChemin[state.chemin[i] + "|" + state.chemin[i + 1]] = 1; surChemin[state.chemin[i + 1] + "|" + state.chemin[i]] = 1; }
+    G.edges.forEach(function (e, idx) {
+      var a = G.nodes[e[0]], b = G.nodes[e[1]], g = document.createElementNS(NS, "g");
+      var cls = "edge" + (e[3] > 80 ? " fast" : "") + (state.examine.indexOf(idx) >= 0 ? " examine" : "") + (surChemin[e[0] + "|" + e[1]] ? " path" : "");
+      g.setAttribute("class", cls);
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+      g.appendChild(l);
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", (a[0] + b[0]) / 2); t.setAttribute("y", (a[1] + b[1]) / 2 + 4); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "w");
+      t.textContent = f(poids(e)); t.addEventListener("click", function () { ouvrirEdition(idx); });
+      var tt = document.createElementNS(NS, "title"); tt.textContent = e[2] + " km à " + e[3] + " km/h"; t.appendChild(tt);
+      g.appendChild(t); svg.appendChild(g);
+    });
+    Object.keys(G.nodes).forEach(function (k) {
+      var n = G.nodes[k], g = document.createElementNS(NS, "g");
+      var cls = "node";
+      if (state.chemin && state.fini && state.chemin.indexOf(k) >= 0) cls += " onpath";
+      else if (k === state.current) cls += " current";
+      else if (state.done[k]) cls += " done";
+      if (k === dep) cls += " start"; if (k === arr) cls += " end";
+      g.setAttribute("class", cls);
+      var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", n[0]); c.setAttribute("cy", n[1]); c.setAttribute("r", 20);
+      g.appendChild(c);
+      var t = document.createElementNS(NS, "text"); t.setAttribute("x", n[0]); t.setAttribute("y", n[1] + 5); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "id"); t.textContent = k;
+      g.appendChild(t);
+      if (n[2]) { var l = document.createElementNS(NS, "text"); l.setAttribute("x", n[0]); l.setAttribute("y", n[1] - 27); l.setAttribute("text-anchor", "middle"); l.setAttribute("class", "lbl"); l.textContent = n[2]; g.appendChild(l); }
+      var d = document.createElementNS(NS, "text"); d.setAttribute("x", n[0]); d.setAttribute("y", n[1] + 38); d.setAttribute("text-anchor", "middle"); d.setAttribute("class", "dist");
+      d.textContent = f(state.dist[k]) + (state.prev[k] ? " v " + state.prev[k] : ""); g.appendChild(d);
+      c.addEventListener("click", function () { clicSommet(k); });
+      svg.appendChild(g);
+    });
+  }
+  var clics = 0;
+  function clicSommet(k) {
+    if (state.attente) { deviner(k); return; }
+    if (clics % 2 === 0) { dep = k; if (arr === k) arr = Object.keys(G.nodes).filter(function (x) { return x !== k; }).pop(); }
+    else if (k !== dep) arr = k;
+    clics++; reset();
+  }
+  function tableau() {
+    var keys = state.keys, h = "<tr>" + keys.map(function (k) { return "<th>" + k + "</th>"; }).join("") + "<th>Choix</th></tr>";
+    state.rows.forEach(function (r) {
+      h += "<tr>";
+      keys.forEach(function (k) {
+        var v = r.vals[k];
+        if (v.done) { h += '<td class="gone"></td>'; return; }
+        var txt = v.d === Infinity ? "∞" : f(v.d) + (v.p ? " v " + v.p : "");
+        h += "<td" + (r.choix === k ? ' class="chosen"' : "") + ">" + txt + "</td>";
+      });
+      h += '<td class="choix">' + (r.choix ? r.choix + " (" + f(r.vals[r.choix].d) + ")" : (state.attente ? "?" : "")) + "</td></tr>";
+    });
+    $("tab").innerHTML = h;
+  }
+
+  /* Mode « je devine » */
+  function deviner(k) {
+    var bon = prochain();
+    state.attente = false;
+    if (k === bon || (!state.done[k] && state.dist[k] === state.dist[bon])) { etape(k); $("explain").innerHTML = "👍 Bien vu ! " + $("explain").innerHTML; }
+    else {
+      $("explain").innerHTML = "❌ Pas tout à fait : " + court(k) + (state.done[k] ? " est déjà traité." : " vaut " + f(state.dist[k]) + ", ce n’est pas la plus petite valeur parmi les sommets non traités.") + " Réessaie.";
+      state.attente = true;
+    }
+  }
+  $("step").addEventListener("click", function () {
+    if ($("devine").checked && !state.fini) {
+      state.attente = true; tableau();
+      $("explain").innerHTML = "🤔 À toi : clique dans le graphe sur le sommet qui sera choisi à cette étape.";
+      return;
+    }
+    etape();
+  });
+  $("all").addEventListener("click", function () { state.attente = false; var n = 0; while (!state.fini && n++ < 50) etape(); });
+  $("reset").addEventListener("click", function () { if ($("graphe").value === "hasard") charger("hasard"); else reset(); });
+  $("graphe").addEventListener("change", function () { clics = 0; charger(this.value); });
+  $("dep").addEventListener("change", function () { dep = this.value; if (dep === arr) arr = Object.keys(G.nodes).filter(function (x) { return x !== dep; }).pop(); reset(); });
+  $("arr").addEventListener("change", function () { if (this.value !== dep) arr = this.value; reset(); });
+  $("m-d").addEventListener("click", function () { mode = "d"; this.classList.add("on"); $("m-t").classList.remove("on"); reset(); });
+  $("m-t").addEventListener("click", function () { mode = "t"; this.classList.add("on"); $("m-d").classList.remove("on"); reset(); });
+
+  function ouvrirEdition(idx) {
+    editing = idx; var e = G.edges[idx];
+    $("edit-lbl").textContent = "Route " + court(e[0]) + " – " + court(e[1]) + " (" + e[3] + " km/h) :";
+    $("edit-val").value = e[2]; $("edit-box").style.display = "flex"; $("edit-val").focus();
+  }
+  $("edit-ok").addEventListener("click", function () {
+    var v = parseFloat($("edit-val").value);
+    if (editing !== null && v > 0) G.edges[editing][2] = v;
+    editing = null; $("edit-box").style.display = "none"; reset();
+  });
+  $("edit-val").addEventListener("keydown", function (e) { if (e.key === "Enter") $("edit-ok").click(); });
+  $("edit-x").addEventListener("click", function () { editing = null; $("edit-box").style.display = "none"; });
+
+  charger("bzh");
+})();
+</script>
+</body>
+</html>
