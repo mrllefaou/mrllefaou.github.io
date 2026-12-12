@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo pixels et métadonnées · Photographie numérique · SNT</title>
+  <meta name="description" content="SNT Seconde – Outil interactif : couleurs RVB, pixels, filtres, poids d’une image et métadonnées EXIF. Tout se passe dans le navigateur.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 700px) { .lab-grid { grid-template-columns: 1fr; } }
+    .slider-row { display: grid; grid-template-columns: 4.5rem 1fr 3.2rem; gap: .6rem; align-items: center; margin: .45rem 0; }
+    .slider-row label { font-weight: 700; }
+    .slider-row input[type=range] { width: 100%; }
+    .slider-row output { font-family: var(--mono); text-align: right; }
+    #r-row label { color: #dc2626; } #g-row label { color: #16a34a; } #b-row label { color: #2563eb; }
+    .big-swatch { height: 150px; border-radius: var(--radius); border: 1px solid var(--border); }
+    .codes { font-family: var(--mono); font-size: .92rem; margin-top: .6rem; line-height: 1.8; }
+    .codes b { font-family: system-ui, sans-serif; }
+    .presets { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
+    .presets button, .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    .presets button:hover, .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .canvas-wrap { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: repeating-conic-gradient(#ccc 0 25%, #eee 0 50%) 0 0/16px 16px; }
+    .canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: crosshair; image-rendering: auto; }
+    #loupe { width: 100%; max-width: 330px; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    .pix-info { font-family: var(--mono); margin-top: .5rem; font-size: .95rem; }
+    .pix-info .sw { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.15em; border: 1px solid var(--border); border-radius: 3px; margin-right: .3rem; }
+    .upload { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+    .upload input[type=file] { font: inherit; font-size: .9rem; max-width: 100%; }
+    .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+    pre.py { background: #0f172a; color: #e2e8f0; padding: .8rem 1rem; border-radius: 10px; overflow-x: auto; font-size: .86rem; line-height: 1.5; margin: .6rem 0 0; }
+    pre.py .k { color: #f472b6; } pre.py .c { color: #94a3b8; } pre.py .n { color: #fbbf24; }
+    .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .6rem 0; }
+    .calc label { display: block; font-size: .85rem; color: var(--muted); }
+    .calc input, .calc select { width: 100%; font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .result { background: var(--primary-soft); border-radius: 10px; padding: .8rem 1rem; margin-top: .6rem; }
+    .result .line { font-family: var(--mono); font-size: .95rem; }
+    table.exif { width: 100%; border-collapse: collapse; font-size: .93rem; margin-top: .6rem; }
+    table.exif th, table.exif td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.exif th { width: 42%; color: var(--muted); font-weight: 600; }
+    table.exif tr.alert td, table.exif tr.alert th { background: var(--accent-soft); }
+    .note-privee { font-size: .88rem; color: var(--muted); }
+    .hint { font-size: .9rem; color: var(--muted); }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="snt.html">Accueil</a><span class="sep">›</span>
+        <a href="photographie-numerique.html">Chapitre 7 – Photographie numérique</a><span class="sep">›</span>
+        <span>Labo pixels</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">Chapitre 7 – Photographie numérique · Outil interactif</p>
+      <h1>Labo pixels et métadonnées</h1>
+      <p class="meta">Manipule les couleurs, les pixels et les données cachées d’une photo</p>
+      <div class="page-tabs"><a href="#rvb">Couleurs RVB</a><a href="#pixels">Au cœur des pixels</a><a href="#filtres">Filtres</a><a href="#poids">Poids d’une image</a><a href="#exif">Métadonnées</a></div>
+    </section>
+
+    <section class="card">
+      <p class="note-privee">🔒 <b>Tout se passe dans ton navigateur.</b> Les images que tu choisis ne sont envoyées nulle part : elles ne quittent pas ton appareil.</p>
+    </section>
+
+    <!-- ============ A. RVB ============ -->
+    <section class="card" id="rvb" aria-labelledby="t-rvb">
+      <h2 id="t-rvb"><span class="num tp">A</span> Le mélangeur de couleurs RVB</h2>
+      <p>Chaque pixel d’un écran est formé de trois petites lumières : <b style="color:#dc2626">rouge</b>, <b style="color:#16a34a">verte</b> et <b style="color:#2563eb">bleue</b>. L’intensité de chacune est un nombre entre <b>0</b> et <b>255</b>, codé sur <b>1 octet</b> (8 bits).</p>
+      <div class="lab-grid">
+        <div>
+          <div class="slider-row" id="r-row"><label for="r">Rouge</label><input type="range" id="r" min="0" max="255" value="60"><output id="r-o">60</output></div>
+          <div class="slider-row" id="g-row"><label for="g">Vert</label><input type="range" id="g" min="0" max="255" value="163"><output id="g-o">163</output></div>
+          <div class="slider-row" id="b-row"><label for="b">Bleu</label><input type="range" id="b" min="0" max="255" value="87"><output id="b-o">87</output></div>
+          <div class="presets" aria-label="Couleurs à essayer">
+            <button data-c="0,0,0">Noir</button><button data-c="255,255,255">Blanc</button><button data-c="255,255,0">Jaune ?</button><button data-c="255,0,255">Magenta ?</button><button data-c="0,255,255">Cyan ?</button><button data-c="128,128,128">Gris</button><button data-c="255,128,0">Orange</button>
+          </div>
+        </div>
+        <div>
+          <div class="big-swatch" id="swatch" role="img" aria-label="Couleur obtenue"></div>
+          <div class="codes" id="codes" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="tp-question"><span class="label">Défi</span><p>Sans regarder les boutons, trouve les réglages qui donnent du jaune, puis un gris foncé. Que remarques-tu pour tous les gris ?</p></div>
+    </section>
+
+    <!-- ============ B. PIXELS ============ -->
+    <section class="card" id="pixels" aria-labelledby="t-pixels">
+      <h2 id="t-pixels"><span class="num tp">B</span> Au cœur des pixels</h2>
+      <p>Une image numérique est un <b>tableau de pixels</b>. Survole (ou touche) l’image : la loupe montre les pixels un par un, avec leur code RVB et leurs coordonnées. L’origine (0, 0) est le pixel <b>en haut à gauche</b>.</p>
+      <div class="upload">
+        <label class="btn secondary" for="file-img" style="cursor:pointer">📷 Choisir une de mes images</label>
+        <input type="file" id="file-img" accept="image/*" hidden>
+        <button class="tool-btn" id="reset-img">Revenir à l’image de travail</button>
+        <span class="hint" id="img-name">Image de travail : image.jpg</span>
+      </div>
+      <div class="lab-grid">
+        <div class="canvas-wrap"><canvas id="cv" aria-label="Image à explorer"></canvas></div>
+        <div>
+          <canvas id="loupe" width="330" height="330" aria-label="Loupe : pixels agrandis"></canvas>
+          <div class="pix-info" id="pix-info">Survole l’image…</div>
+          <p class="hint">Clique sur l’image pour figer la loupe, clique encore pour la libérer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C. FILTRES ============ -->
+    <section class="card" id="filtres" aria-labelledby="t-filtres">
+      <h2 id="t-filtres"><span class="num tp">C</span> Les filtres : modifier les pixels avec un programme</h2>
+      <p>Un filtre, c’est un <b>programme</b> qui parcourt tous les pixels et remplace chaque code RVB par un autre. Choisis un filtre : il s’applique à l’image de la partie B (ou à la tienne), et le programme Python correspondant (bibliothèque Pillow, comme en classe) s’affiche.</p>
+      <div class="filters" id="filters">
+        <button class="tool-btn on" data-f="aucun">Original</button>
+        <button class="tool-btn" data-f="negatif">Négatif</button>
+        <button class="tool-btn" data-f="gris">Niveaux de gris</button>
+        <button class="tool-btn" data-f="nb">Noir et blanc</button>
+        <button class="tool-btn" data-f="rouge">Garder le rouge</button>
+        <button class="tool-btn" data-f="sepia">Sépia</button>
+        <button class="tool-btn" data-f="lum">Luminosité</button>
+        <button class="tool-btn" data-f="pixel">Pixellisation</button>
+      </div>
+      <div class="slider-row" id="param-row" hidden><label for="param" id="param-l">Seuil</label><input type="range" id="param"><output id="param-o"></output></div>
+      <div class="lab-grid">
+        <div class="canvas-wrap"><canvas id="cv2" aria-label="Image après le filtre" style="cursor:default"></canvas></div>
+        <pre class="py" id="py" aria-label="Programme Python équivalent" style="margin:0"></pre>
+      </div>
+    </section>
+
+    <!-- ============ D. POIDS ============ -->
+    <section class="card" id="poids" aria-labelledby="t-poids">
+      <h2 id="t-poids"><span class="num tp">D</span> Combien pèse une image ?</h2>
+      <p>Sans compression, chaque pixel occupe <b>3 octets</b> (un pour le rouge, un pour le vert, un pour le bleu). Le poids brut vaut donc : <b>largeur × hauteur × 3</b> octets.</p>
+      <div class="calc">
+        <div><label for="w">Largeur (pixels)</label><input type="number" id="w" min="1" value="4000"></div>
+        <div><label for="h">Hauteur (pixels)</label><input type="number" id="h" min="1" value="3000"></div>
+        <div><label for="preset">Exemples</label>
+          <select id="preset">
+            <option value="">— choisir —</option>
+            <option value="4000x3000">Smartphone 12 Mpx (4000 × 3000)</option>
+            <option value="1920x1080">Écran Full HD (1920 × 1080)</option>
+            <option value="3840x2160">Écran 4K (3840 × 2160)</option>
+            <option value="640x360">image.jpg (640 × 360)</option>
+            <option value="8x8">Une icône minuscule (8 × 8)</option>
+          </select></div>
+        <div><label for="real">Taille réelle du fichier (ko, facultatif)</label><input type="number" id="real" min="0" step="any" placeholder="ex. 35"></div>
+      </div>
+      <div class="result" id="poids-res" aria-live="polite"></div>
+      <p class="hint">Astuce : choisis une image en partie B, ses dimensions et sa taille réelle seront recopiées ici.</p>
+    </section>
+
+    <!-- ============ E. EXIF ============ -->
+    <section class="card" id="exif" aria-labelledby="t-exif">
+      <h2 id="t-exif"><span class="num tp">E</span> Les métadonnées : ce que la photo dit sans le montrer</h2>
+      <p>Un fichier JPEG contient, en plus des pixels, des <b>métadonnées EXIF</b> : marque du téléphone, date et heure, réglages… et parfois la <b>position GPS</b> exacte de la prise de vue. Choisis une photo (de préférence prise avec un téléphone) pour voir ce qu’elle révèle.</p>
+      <div class="upload">
+        <label class="btn secondary" for="file-exif" style="cursor:pointer">🔍 Analyser une photo</label>
+        <input type="file" id="file-exif" accept="image/jpeg,.jpg,.jpeg" hidden>
+        <button class="tool-btn" id="demo-exif">Photo d’exemple</button>
+      </div>
+      <div id="exif-res" aria-live="polite"><p class="hint">Aucune photo analysée pour l’instant.</p></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">🛡️</span><p><b>Bon réflexe :</b> avant de publier une photo, désactive la géolocalisation de l’appareil photo ou supprime les métadonnées. Beaucoup de réseaux sociaux les effacent, mais pas les mails, ni les messageries, ni les clés USB.</p></div>
+    </section>
+
+    <p style="text-align:center;margin:2rem 0"><a class="btn secondary" href="photographie-numerique.html">← Retour au chapitre Photographie numérique</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- A. RVB ---------- */
+  var R = $("r"), G = $("g"), B = $("b");
+  function hex2(n) { return n.toString(16).toUpperCase().padStart(2, "0"); }
+  function bin8(n) { return n.toString(2).padStart(8, "0"); }
+  function majRVB() {
+    var r = +R.value, g = +G.value, b = +B.value;
+    $("r-o").textContent = r; $("g-o").textContent = g; $("b-o").textContent = b;
+    $("swatch").style.background = "rgb(" + r + "," + g + "," + b + ")";
+    $("codes").innerHTML =
+      "<b>Décimal :</b> (" + r + ", " + g + ", " + b + ")<br>" +
+      "<b>Hexadécimal :</b> #" + hex2(r) + hex2(g) + hex2(b) + "<br>" +
+      "<b>Binaire :</b> " + bin8(r) + " " + bin8(g) + " " + bin8(b) + "<br>" +
+      "<b>Couleurs possibles :</b> 256 × 256 × 256 = 16 777 216";
+  }
+  [R, G, B].forEach(function (s) { s.addEventListener("input", majRVB); });
+  document.querySelectorAll(".presets button").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      var c = bt.dataset.c.split(","); R.value = c[0]; G.value = c[1]; B.value = c[2]; majRVB();
+    });
+  });
+  majRVB();
+
+  /* ---------- B. Pixels ---------- */
+  var cv = $("cv"), ctx = cv.getContext("2d", { willReadFrequently: true });
+  var loupe = $("loupe"), lctx = loupe.getContext("2d");
+  var src = null;          // ImageData d'origine (taille de travail)
+  var natW = 0, natH = 0, scale = 1, fige = false;
+  var MAXW = 900;
+  var DEFAULT = "img/photo/image-test.jpg";
+
+  function chargerImage(url, nom, octets) {
+    var img = new Image();
+    img.onload = function () {
+      natW = img.naturalWidth; natH = img.naturalHeight;
+      scale = Math.min(1, MAXW / natW);
+      cv.width = Math.round(natW * scale); cv.height = Math.round(natH * scale);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      src = ctx.getImageData(0, 0, cv.width, cv.height);
+      $("img-name").textContent = nom + " · " + natW + " × " + natH + " pixels" + (scale < 1 ? " (affichée réduite)" : "");
+      $("w").value = natW; $("h").value = natH;
+      $("real").value = octets ? (octets / 1024).toFixed(1) : "";
+      majPoids();
+      appliquerFiltre();
+      dessinerLoupe(Math.floor(cv.width / 2), Math.floor(cv.height / 2));
+    };
+    img.src = url;
+  }
+  function chargerDefaut() {
+    fetch(DEFAULT).then(function (r) { return r.blob(); }).then(function (bl) {
+      chargerImage(URL.createObjectURL(bl), "image.jpg", bl.size);
+    }).catch(function () { chargerImage(DEFAULT, "image.jpg", 0); });
+  }
+  $("file-img").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    chargerImage(URL.createObjectURL(f), f.name, f.size);
+  });
+  $("reset-img").addEventListener("click", chargerDefaut);
+
+  var N = 11; // pixels dans la loupe
+  function dessinerLoupe(x, y) {
+    var cell = loupe.width / N, half = (N - 1) / 2;
+    var data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    lctx.clearRect(0, 0, loupe.width, loupe.height);
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+      var px = x - half + i, py = y - half + j;
+      if (px < 0 || py < 0 || px >= cv.width || py >= cv.height) { lctx.fillStyle = "#888"; }
+      else { var k = (py * cv.width + px) * 4; lctx.fillStyle = "rgb(" + data[k] + "," + data[k + 1] + "," + data[k + 2] + ")"; }
+      lctx.fillRect(i * cell, j * cell, cell, cell);
+    }
+    lctx.strokeStyle = "rgba(0,0,0,.25)"; lctx.lineWidth = 1;
+    for (var t = 0; t <= N; t++) {
+      lctx.beginPath(); lctx.moveTo(t * cell, 0); lctx.lineTo(t * cell, loupe.height); lctx.stroke();
+      lctx.beginPath(); lctx.moveTo(0, t * cell); lctx.lineTo(loupe.width, t * cell); lctx.stroke();
+    }
+    lctx.strokeStyle = "#fff"; lctx.lineWidth = 3; lctx.strokeRect(half * cell, half * cell, cell, cell);
+    lctx.strokeStyle = "#000"; lctx.lineWidth = 1; lctx.strokeRect(half * cell - 2, half * cell - 2, cell + 4, cell + 4);
+    var k0 = (y * cv.width + x) * 4, r = data[k0], g = data[k0 + 1], b = data[k0 + 2];
+    var rx = Math.min(natW - 1, Math.floor(x / scale)), ry = Math.min(natH - 1, Math.floor(y / scale));
+    $("pix-info").innerHTML = '<span class="sw" style="background:rgb(' + r + "," + g + "," + b + ')"></span>' +
+      "Pixel (" + rx + ", " + ry + ")<br>R = " + r + " · V = " + g + " · B = " + b + "<br>#" + hex2(r) + hex2(g) + hex2(b) + (fige ? "  📌 figée" : "");
+  }
+  function posCanvas(e) {
+    var rc = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+    return [Math.max(0, Math.min(cv.width - 1, Math.floor((p.clientX - rc.left) * cv.width / rc.width))),
+            Math.max(0, Math.min(cv.height - 1, Math.floor((p.clientY - rc.top) * cv.height / rc.height)))];
+  }
+  cv.addEventListener("mousemove", function (e) { if (!fige && src) { var p = posCanvas(e); dessinerLoupe(p[0], p[1]); } });
+  cv.addEventListener("touchmove", function (e) { if (src) { e.preventDefault(); var p = posCanvas(e); dessinerLoupe(p[0], p[1]); } }, { passive: false });
+  cv.addEventListener("click", function (e) { fige = !fige; var p = posCanvas(e); dessinerLoupe(p[0], p[1]); });
+
+  /* ---------- C. Filtres ---------- */
+  var filtre = "aucun", cv2 = $("cv2"), ctx2 = cv2.getContext("2d");
+  var PARAMS = {
+    nb: { l: "Seuil", min: 0, max: 255, v: 128 },
+    lum: { l: "Ajout", min: -150, max: 150, v: 60 },
+    pixel: { l: "Taille", min: 2, max: 40, v: 10 }
+  };
+  var head = '<span class="k">from</span> PIL <span class="k">import</span> Image\nimg = Image.open(<span class="n">"image.jpg"</span>)\nlargeur, hauteur = img.size\n';
+  var loop = '<span class="k">for</span> x <span class="k">in</span> range(largeur):\n    <span class="k">for</span> y <span class="k">in</span> range(hauteur):\n        r, v, b = img.getpixel((x, y))\n';
+  var tail = 'img.show()';
+  function code(corps) { return head + loop + corps + tail; }
+  function pyFor(f, p) {
+    switch (f) {
+      case "aucun": return head + '<span class="c"># Aucun filtre : on affiche l’image telle quelle</span>\n' + tail;
+      case "negatif": return code('        img.putpixel((x, y), (255 - r, 255 - v, 255 - b))\n');
+      case "gris": return code('        g = (r + v + b) // 3          <span class="c"># moyenne des trois</span>\n        img.putpixel((x, y), (g, g, g))\n');
+      case "nb": return code('        g = (r + v + b) // 3\n        <span class="k">if</span> g &gt; ' + p + ':\n            img.putpixel((x, y), (255, 255, 255))\n        <span class="k">else</span>:\n            img.putpixel((x, y), (0, 0, 0))\n');
+      case "rouge": return code('        img.putpixel((x, y), (r, 0, 0))   <span class="c"># on éteint vert et bleu</span>\n');
+      case "sepia": return code('        r2 = min(255, int(0.393*r + 0.769*v + 0.189*b))\n        v2 = min(255, int(0.349*r + 0.686*v + 0.168*b))\n        b2 = min(255, int(0.272*r + 0.534*v + 0.131*b))\n        img.putpixel((x, y), (r2, v2, b2))\n');
+      case "lum": return code('        <span class="c"># min et max évitent de sortir de l’intervalle 0..255</span>\n        r2 = max(0, min(255, r + (' + p + ')))\n        v2 = max(0, min(255, v + (' + p + ')))\n        b2 = max(0, min(255, b + (' + p + ')))\n        img.putpixel((x, y), (r2, v2, b2))\n');
+      case "pixel": return head + 't = ' + p + '   <span class="c"># taille des gros carrés</span>\n<span class="k">for</span> x <span class="k">in</span> range(0, largeur, t):\n    <span class="k">for</span> y <span class="k">in</span> range(0, hauteur, t):\n        couleur = img.getpixel((x, y))   <span class="c"># couleur du coin</span>\n        <span class="k">for</span> i <span class="k">in</span> range(x, min(x + t, largeur)):\n            <span class="k">for</span> j <span class="k">in</span> range(y, min(y + t, hauteur)):\n                img.putpixel((i, j), couleur)\n' + tail;
+    }
+  }
+  function cl(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
+  function appliquerFiltre() {
+    if (!src) return;
+    var p = PARAMS[filtre] ? +$("param").value : null;
+    var out = new ImageData(new Uint8ClampedArray(src.data), src.width, src.height), d = out.data, n = d.length, i, r, g, b, m;
+    if (filtre === "pixel") {
+      var W = src.width, H = src.height, t = Math.max(1, Math.round(p * scale)) || 1;
+      for (var x = 0; x < W; x += t) for (var y = 0; y < H; y += t) {
+        var k0 = (y * W + x) * 4;
+        for (var ii = x; ii < Math.min(x + t, W); ii++) for (var jj = y; jj < Math.min(y + t, H); jj++) {
+          var k = (jj * W + ii) * 4; d[k] = src.data[k0]; d[k + 1] = src.data[k0 + 1]; d[k + 2] = src.data[k0 + 2];
+        }
+      }
+    } else if (filtre !== "aucun") {
+      for (i = 0; i < n; i += 4) {
+        r = d[i]; g = d[i + 1]; b = d[i + 2];
+        switch (filtre) {
+          case "negatif": d[i] = 255 - r; d[i + 1] = 255 - g; d[i + 2] = 255 - b; break;
+          case "gris": m = Math.floor((r + g + b) / 3); d[i] = d[i + 1] = d[i + 2] = m; break;
+          case "nb": m = Math.floor((r + g + b) / 3) > p ? 255 : 0; d[i] = d[i + 1] = d[i + 2] = m; break;
+          case "rouge": d[i + 1] = 0; d[i + 2] = 0; break;
+          case "sepia": d[i] = cl(.393 * r + .769 * g + .189 * b); d[i + 1] = cl(.349 * r + .686 * g + .168 * b); d[i + 2] = cl(.272 * r + .534 * g + .131 * b); break;
+          case "lum": d[i] = cl(r + p); d[i + 1] = cl(g + p); d[i + 2] = cl(b + p); break;
+        }
+      }
+    }
+    cv2.width = src.width; cv2.height = src.height;
+    ctx2.putImageData(out, 0, 0);
+    $("py").innerHTML = pyFor(filtre, p);
+  }
+  document.querySelectorAll("#filters .tool-btn").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      document.querySelectorAll("#filters .tool-btn").forEach(function (o) { o.classList.remove("on"); });
+      bt.classList.add("on"); filtre = bt.dataset.f;
+      var P = PARAMS[filtre];
+      $("param-row").hidden = !P;
+      if (P) { var s = $("param"); s.min = P.min; s.max = P.max; s.value = P.v; $("param-l").textContent = P.l; $("param-o").textContent = P.v; }
+      appliquerFiltre();
+    });
+  });
+  $("param").addEventListener("input", function () { $("param-o").textContent = this.value; appliquerFiltre(); });
+
+  /* ---------- D. Poids ---------- */
+  function fmt(n, d) { return n.toLocaleString("fr-FR", { maximumFractionDigits: d === undefined ? 2 : d }); }
+  function majPoids() {
+    var w = Math.max(0, Math.floor(+$("w").value || 0)), h = Math.max(0, Math.floor(+$("h").value || 0));
+    var px = w * h, o = px * 3, real = parseFloat($("real").value);
+    var html = '<div class="line">Définition : ' + fmt(w, 0) + " × " + fmt(h, 0) + " = <b>" + fmt(px, 0) + " pixels</b> (" + fmt(px / 1e6, 1) + " mégapixels)</div>" +
+      '<div class="line">Poids brut : ' + fmt(px, 0) + " × 3 = <b>" + fmt(o, 0) + " octets</b></div>" +
+      '<div class="line">≈ ' + fmt(o / 1e3, 1) + " ko ≈ <b>" + fmt(o / 1e6, 2) + " Mo</b></div>";
+    if (real > 0) {
+      var ratio = o / (real * 1024);
+      html += '<div class="line" style="margin-top:.4rem">Fichier réel : ' + fmt(real, 1) + " ko → il est <b>" + fmt(ratio, 1) + " fois plus léger</b> grâce à la compression.</div>";
+    }
+    if (o > 0) html += '<div class="line" style="margin-top:.4rem">Une clé USB de 32 Go pourrait stocker environ <b>' + fmt(Math.floor(32e9 / o), 0) + "</b> images non compressées de cette taille.</div>";
+    $("poids-res").innerHTML = html;
+  }
+  ["w", "h", "real"].forEach(function (id) { $(id).addEventListener("input", majPoids); });
+  $("preset").addEventListener("change", function () {
+    if (!this.value) return; var t = this.value.split("x"); $("w").value = t[0]; $("h").value = t[1]; $("real").value = ""; majPoids();
+  });
+
+  /* ---------- E. EXIF ---------- */
+  function lireExif(buf) {
+    var v = new DataView(buf);
+    if (v.getUint16(0) !== 0xFFD8) return { erreur: "Ce fichier n’est pas un JPEG." };
+    var off = 2;
+    while (off + 4 < v.byteLength) {
+      var marker = v.getUint16(off), len = v.getUint16(off + 2);
+      if (marker === 0xFFE1 && v.getUint32(off + 4) === 0x45786966) return lireTiff(v, off + 10);
+      if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+      off += 2 + len;
+    }
+    return {};
+  }
+  function lireTiff(v, t) {
+    var le = v.getUint16(t) === 0x4949;
+    var u16 = function (o) { return v.getUint16(o, le); }, u32 = function (o) { return v.getUint32(o, le); }, s32 = function (o) { return v.getInt32(o, le); };
+    var SZ = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+    function ifd(o) {
+      var res = {}, n = u16(t + o);
+      for (var i = 0; i < n; i++) {
+        var e = t + o + 2 + i * 12, tag = u16(e), type = u16(e + 2), cnt = u32(e + 4);
+        var size = (SZ[type] || 1) * cnt, p = size > 4 ? t + u32(e + 8) : e + 8, val;
+        if (p + size > v.byteLength) continue;
+        if (type === 2) { val = ""; for (var c = 0; c < cnt; c++) { var ch = v.getUint8(p + c); if (ch) val += String.fromCharCode(ch); } val = val.trim(); }
+        else if (type === 5 || type === 10) { val = []; for (var c2 = 0; c2 < cnt; c2++) { var a = type === 5 ? u32(p + 8 * c2) : s32(p + 8 * c2), b = type === 5 ? u32(p + 8 * c2 + 4) : s32(p + 8 * c2 + 4); val.push(b ? a / b : 0); } if (cnt === 1) val = val[0]; }
+        else if (type === 3) { val = []; for (var c3 = 0; c3 < cnt; c3++) val.push(u16(p + 2 * c3)); if (cnt === 1) val = val[0]; }
+        else if (type === 4) { val = []; for (var c4 = 0; c4 < cnt; c4++) val.push(u32(p + 4 * c4)); if (cnt === 1) val = val[0]; }
+        else if (type === 1 || type === 7) { val = []; for (var c5 = 0; c5 < Math.min(cnt, 8); c5++) val.push(v.getUint8(p + c5)); if (cnt === 1) val = val[0]; }
+        res[tag] = val;
+      }
+      return res;
+    }
+    var out = ifd(u32(t + 4));
+    if (out[0x8769]) { var ex = ifd(out[0x8769]); for (var k in ex) out[k] = ex[k]; }
+    if (out[0x8825]) out.gps = ifd(out[0x8825]);
+    return out;
+  }
+  function dms(a) { return Math.floor(a[0]) + "° " + Math.floor(a[1]) + "′ " + fmt(a[2], 1) + "″"; }
+  function dec(a, ref) { var d = a[0] + a[1] / 60 + a[2] / 3600; return (ref === "S" || ref === "W") ? -d : d; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function afficherExif(buf, nom, taille) {
+    var e;
+    try { e = lireExif(buf); } catch (err) { e = {}; }
+    var res = $("exif-res");
+    if (e.erreur) { res.innerHTML = "<p>" + esc(e.erreur) + "</p>"; return; }
+    var rows = [];
+    function add(lbl, val, alert) { if (val !== undefined && val !== "" && val !== null) rows.push("<tr" + (alert ? ' class="alert"' : "") + "><th>" + lbl + "</th><td>" + val + "</td></tr>"); }
+    add("Fichier", esc(nom) + " (" + fmt(taille / 1024, 1) + " ko)");
+    add("Marque de l’appareil", e[0x010F] && esc(e[0x010F]));
+    add("Modèle", e[0x0110] && esc(e[0x0110]));
+    add("Logiciel", e[0x0131] && esc(e[0x0131]));
+    var date = e[0x9003] || e[0x0132];
+    if (date) { var m = /^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/.exec(date); add("Date et heure de la prise de vue", m ? m[3] + "/" + m[2] + "/" + m[1] + " à " + m[4] + " h " + m[5] : esc(date), true); }
+    if (e[0xA002] && e[0xA003]) add("Dimensions enregistrées", e[0xA002] + " × " + e[0xA003] + " pixels");
+    if (e[0x829A]) add("Temps de pose", e[0x829A] < 1 ? "1/" + Math.round(1 / e[0x829A]) + " s" : fmt(e[0x829A]) + " s");
+    if (e[0x829D]) add("Ouverture", "f/" + fmt(e[0x829D], 1));
+    if (e[0x8827]) add("Sensibilité ISO", Array.isArray(e[0x8827]) ? e[0x8827][0] : e[0x8827]);
+    if (e[0x920A]) add("Focale", fmt(e[0x920A], 1) + " mm");
+    if (e[0x9209] !== undefined) add("Flash", (e[0x9209] & 1) ? "déclenché" : "non déclenché");
+    var g = e.gps, carte = "";
+    if (g && Array.isArray(g[2]) && Array.isArray(g[4])) {
+      var lat = dec(g[2], g[1]), lon = dec(g[4], g[3]);
+      add("Latitude", dms(g[2]) + " " + esc(g[1] || "") + " (" + fmt(lat, 5) + ")", true);
+      add("Longitude", dms(g[4]) + " " + esc(g[3] || "") + " (" + fmt(lon, 5) + ")", true);
+      if (typeof g[6] === "number") add("Altitude", fmt(g[6], 0) + " m", true);
+      var la = lat.toFixed(5), lo = lon.toFixed(5);
+      carte = '<p style="margin-top:.8rem"><b>⚠️ Cette photo contient sa position GPS.</b> N’importe qui ayant le fichier peut savoir où elle a été prise.</p>' +
+        '<p><a class="btn ext" href="https://www.openstreetmap.org/?mlat=' + la + "&mlon=" + lo + "#map=16/" + la + "/" + lo + '" target="_blank" rel="noopener">Voir le lieu sur OpenStreetMap</a></p>';
+    }
+    var nb = rows.length - 1;
+    var intro = nb <= 0 ? '<p>Aucune métadonnée EXIF trouvée. La photo a peut-être été <b>nettoyée</b> (réseau social, capture d’écran, logiciel…).</p>' :
+      "<p><b>" + nb + " information" + (nb > 1 ? "s" : "") + "</b> trouvée" + (nb > 1 ? "s" : "") + " dans le fichier, sans regarder un seul pixel. Les lignes surlignées sont les plus sensibles.</p>";
+    res.innerHTML = intro + '<table class="exif"><tbody>' + rows.join("") + "</tbody></table>" + carte;
+  }
+  $("file-exif").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    f.arrayBuffer().then(function (b) { afficherExif(b, f.name, f.size); });
+  });
+  $("demo-exif").addEventListener("click", function () {
+    fetch("img/photo/exemple-exif.jpg").then(function (r) { return r.arrayBuffer(); })
+      .then(function (b) { afficherExif(b, "exemple.jpg", b.byteLength); })
+      .catch(function () { $("exif-res").innerHTML = "<p>Impossible de charger la photo d’exemple.</p>"; });
+  });
+
+  chargerDefaut();
+})();
+</script>
+</body>
+</html>
