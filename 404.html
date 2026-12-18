@@ -6,6 +6,27 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Page introuvable – M. Le Faou</title>
   <link rel="icon" href="/favicon.ico">
+  <script>
+    /* Liens courts des QR codes des cours V2 (cours-lefaou.fr/3e/4, /mc/2/carte, /v/T3.4…).
+       GitHub Pages renvoie ici toute adresse inconnue : on redirige vers la bonne page. */
+    (function () {
+      var p = location.pathname.replace(/\/+$/, '');
+      var niv = { '3e': ['3eme', '3eme.html#chapitres'], 'mc': ['tmc', 'terminale-maths-complementaires.html'],
+                  'sti2d': ['tsti2d', 'terminale-sti2d.html'], 'stmg': ['tstmg', 'terminale-stmg.html'] };
+      var m, cible = null;
+      if ((m = /^\/(3e|mc|sti2d|stmg)\/(\d+)(?:\/(carte|quiz))?$/.exec(p))) {
+        var n = niv[m[1]], c = m[2];
+        if (m[3] === 'carte') cible = '/maths/' + n[0] + '-carte-chapitre' + (n[0] === 'tstmg' && c === '1' ? '1-1' : c) + '.html';
+        else if (m[3] === 'quiz') cible = '/maths/' + n[0] + '-qcm-chapitre' + c + '.html';
+        else cible = '/maths/' + n[1];
+      } else if ((m = /^\/(3e|mc|sti2d|stmg)$/.exec(p))) {
+        cible = '/maths/' + niv[m[1]][1];
+      } else if ((m = /^\/v\/([TA]?[\d.]+)$/.exec(p))) {
+        cible = '/video/video.html#v' + m[1];
+      }
+      if (cible) location.replace(cible);
+    })();
+  </script>
   <script src="/commun/acces.js"></script>
   <script src="/commun/theme.js"></script>
   <script src="/commun/impression.js"></script>
