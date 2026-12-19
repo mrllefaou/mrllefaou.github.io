@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sections de solides · 3ème · Maths</title>
+  <meta name="description" content="Maths 3ème – Outil interactif : couper un pavé, un cube, un cylindre, un cône, une pyramide ou une sphère par un plan, faire tourner le solide en 3D et voir la section en vraie grandeur.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 820px) { .lab { grid-template-columns: 1fr; } }
+    canvas.fig { width: 100%; display: block; border: 1px solid var(--border); border-radius: 12px; background: #fff; touch-action: none; user-select: none; cursor: grab; }
+    canvas.fig:active { cursor: grabbing; }
+    canvas.vg { width: 100%; max-width: 320px; display: block; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; margin: .15rem .1rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .ctrl { margin: .55rem 0; }
+    .ctrl > .lbl { display: block; font-weight: 700; font-size: .9rem; margin-bottom: .2rem; }
+    .slider-row { display: grid; grid-template-columns: 1fr 5.5rem; gap: .5rem; align-items: center; }
+    .slider-row output { font-family: var(--mono); text-align: right; font-weight: 700; font-size: .9rem; }
+    .info { background: var(--primary-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .95rem; margin-top: .6rem; }
+    .info .nat { font-size: 1.15rem; font-weight: 800; }
+    .info .line { margin: .2rem 0; }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .defi { border: 1px dashed var(--accent); border-radius: 10px; padding: .8rem 1rem; background: var(--accent-soft); }
+    .defi .qtxt { font-size: 1.05rem; margin: .2rem 0 .6rem; }
+    .defi input[type=text] { font: inherit; padding: .3rem .5rem; width: 7rem; border: 1px solid var(--border); border-radius: 8px; }
+    .ok-t { color: var(--ok); font-weight: 700; } .ko-t { color: #dc2626; font-weight: 700; }
+    .score { font-weight: 700; float: right; }
+    .legende { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+    .legende i { display: inline-block; width: 1.1rem; height: .7rem; border-radius: 3px; vertical-align: middle; margin-right: .25rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><a href="3eme.html">3ème</a><span class="sep">›</span><span>Sections de solides</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">3ème · Géométrie dans l’espace · Outil interactif</p>
+      <h1>✂️ Sections de solides</h1>
+      <p class="meta">Choisis un solide, place le plan de coupe, fais tourner la figure : la section apparaît en couleur, et en vraie grandeur à côté.</p>
+      <div class="page-tabs"><a href="#labo">Le labo de coupe</a><a href="#retenir">À retenir</a><a href="#defi">Défi</a></div>
+    </section>
+
+    <!-- ======== LABO ======== -->
+    <section class="card" id="labo">
+      <h2><span class="num">1</span> Le labo de coupe</h2>
+      <div class="lab">
+        <div>
+          <canvas class="fig" id="vue" width="560" height="460" aria-label="Solide en perspective coupé par un plan. Glisser pour le faire tourner."></canvas>
+          <div class="legende"><span><i style="background:#f97316"></i>section</span><span><i style="background:rgba(37,99,235,.25);border:1px solid #2563eb"></i>plan de coupe</span><span>🖱️ Glisse sur la figure pour la faire tourner</span></div>
+        </div>
+        <div>
+          <div class="ctrl"><span class="lbl">Solide</span><div id="b-solide"></div></div>
+          <div class="ctrl"><span class="lbl">Plan de coupe</span><div id="b-plan"></div></div>
+          <div class="ctrl" id="c-angle"><span class="lbl">Inclinaison du plan</span><div class="slider-row"><input type="range" id="angle" min="0" max="90" step="1" value="40" aria-label="Inclinaison du plan"><output id="angle-o"></output></div></div>
+          <div class="ctrl"><span class="lbl" id="pos-lbl">Position du plan</span><div class="slider-row"><input type="range" id="pos" min="1" max="29" step="1" value="15" aria-label="Position du plan"><output id="pos-o"></output></div></div>
+          <div class="ctrl"><span class="lbl">Affichage</span><div id="b-mode"></div></div>
+          <div class="info" id="info"></div>
+          <p style="margin:.8rem 0 .3rem;font-weight:700;font-size:.9rem">La section en vraie grandeur <span class="hint">(1 carreau = 1 cm)</span></p>
+          <canvas class="vg" id="vg" width="320" height="230" aria-label="Section dessinée en vraie grandeur"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== A RETENIR ======== -->
+    <section class="card" id="retenir">
+      <h2><span class="num">2</span> À retenir</h2>
+      <table class="val" style="border-collapse:collapse;width:100%;font-size:.95rem">
+        <tbody>
+          <tr><td style="padding:.4rem;border:1px solid var(--border)"><b>Pavé droit, cube</b></td><td style="padding:.4rem;border:1px solid var(--border)">Plan parallèle à une face : un <b>rectangle</b> de mêmes dimensions que cette face (un <b>carré</b> pour le cube).<br>Plan parallèle à une arête : un <b>rectangle</b> dont une dimension est la longueur de cette arête.</td></tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border)"><b>Cylindre</b></td><td style="padding:.4rem;border:1px solid var(--border)">Plan parallèle à la base : un <b>disque</b> de même rayon que la base.<br>Plan parallèle à l’axe : un <b>rectangle</b> dont une dimension est la hauteur du cylindre.</td></tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border)"><b>Pyramide, cône</b></td><td style="padding:.4rem;border:1px solid var(--border)">Plan parallèle à la base : une <b>réduction</b> de la base (même forme, plus petite). Si k est le rapport de réduction, les longueurs sont multipliées par k et l’aire par k².</td></tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border)"><b>Sphère, boule</b></td><td style="padding:.4rem;border:1px solid var(--border)">Tout plan qui la coupe donne un <b>cercle</b> (un <b>disque</b> pour la boule). Son rayon r se calcule avec Pythagore : r² = R² − OH², où OH est la distance du centre au plan.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ======== DEFI ======== -->
+    <section class="card" id="defi">
+      <h2><span class="num">3</span> Défi : prévois la section</h2>
+      <div class="defi">
+        <span class="score" id="score">0 / 0</span>
+        <div class="qtxt" id="q"></div>
+        <div id="rep"></div>
+        <div id="fb" style="margin-top:.6rem"></div>
+        <p style="margin:.6rem 0 0"><button class="tool-btn main" id="suiv">Nouvelle question</button> <button class="tool-btn" id="voir" hidden>Voir dans le labo</button></p>
+      </div>
+      <p class="hint">Les questions mélangent la nature de la section et des calculs (Pythagore pour la sphère, rapport de réduction pour le cône et la pyramide).</p>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="3eme.html">← Retour à la page 3ème</a> <a class="btn secondary" href="../3e/6/">Chapitre 6 : géométrie dans l’espace</a></nav>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fr = (x, d = 1) => { const p = Math.pow(10, d); let r = Math.round(x * p) / p; if (Object.is(r, -0)) r = 0; return String(r).replace(".", ",").replace(/^-/, "−"); };
+  const RAD = Math.PI / 180;
+
+  /* ---------- vecteurs ---------- */
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = a => Math.hypot(a[0], a[1], a[2]);
+  const unit = a => mul(a, 1 / (len(a) || 1));
+  const mean = pts => mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
+  const key = p => p.map(c => Math.round(c * 1e4)).join(",");
+
+  /* ---------- solides (listes de faces, z vers le haut) ---------- */
+  function box(a, b, c) {
+    const P = (i, j, k) => [i * a / 2, j * b / 2, k * c / 2];
+    return [[P(-1,-1,-1),P(1,-1,-1),P(1,1,-1),P(-1,1,-1)],[P(-1,-1,1),P(1,-1,1),P(1,1,1),P(-1,1,1)],
+      [P(-1,-1,-1),P(1,-1,-1),P(1,-1,1),P(-1,-1,1)],[P(1,-1,-1),P(1,1,-1),P(1,1,1),P(1,-1,1)],
+      [P(1,1,-1),P(-1,1,-1),P(-1,1,1),P(1,1,1)],[P(-1,1,-1),P(-1,-1,-1),P(-1,-1,1),P(-1,1,1)]];
+  }
+  const ring = (n, r, z, off) => Array.from({ length: n }, (_, i) => [r * Math.cos(off + 2 * Math.PI * i / n), r * Math.sin(off + 2 * Math.PI * i / n), z]);
+  function prism(n, r, h) {
+    const b = ring(n, r, -h / 2, 0), t = ring(n, r, h / 2, 0), F = [b, t];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; F.push([b[i], b[j], t[j], t[i]]); }
+    return F;
+  }
+  function pyramid(n, r, h, off) {
+    const b = ring(n, r, -h / 2, off), S = [0, 0, h / 2], F = [b];
+    for (let i = 0; i < n; i++) F.push([b[i], b[(i + 1) % n], S]);
+    return F;
+  }
+  function sphere(R, nl, nt) {
+    const P = (j, i) => { const t = Math.PI * j / nt, f = 2 * Math.PI * i / nl; return [R * Math.sin(t) * Math.cos(f), R * Math.sin(t) * Math.sin(f), R * Math.cos(t)]; };
+    const F = [];
+    for (let j = 0; j < nt; j++) for (let i = 0; i < nl; i++) {
+      if (j === 0) F.push([[0, 0, R], P(1, i), P(1, i + 1)]);
+      else if (j === nt - 1) F.push([P(j, i), [0, 0, -R], P(j, i + 1)]);
+      else F.push([P(j, i), P(j + 1, i), P(j + 1, i + 1), P(j, i + 1)]);
+    }
+    return F;
+  }
+  // orientation des faces vers l'extérieur + normales
+  function orient(polys, extra) {
+    const all = [].concat(...polys.map(p => p.pts || p)); const c = mean(all);
+    return polys.map(p => {
+      const pts = p.pts || p; let n = [0, 0, 0];
+      for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; n = add(n, [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]); }
+      n = unit(n); let q = pts;
+      if (dot(n, sub(mean(pts), c)) < 0) { n = mul(n, -1); q = pts.slice().reverse(); }
+      return Object.assign({ pts: q, n: n }, extra && p.cap ? { cap: true } : {}, p.cap ? { cap: true } : {});
+    });
+  }
+
+  /* ---------- plan : base orthonormée ---------- */
+  function basis(n) {
+    let e1 = cross(n, [0, 0, 1]);
+    if (len(e1) < 1e-6) e1 = [1, 0, 0]; else e1 = unit(mul(e1, -1));
+    if (Math.abs(n[2]) > 0.999) e1 = [1, 0, 0];
+    const e2 = cross(n, e1);
+    return { e1: e1, e2: e2 };
+  }
+  // points d'intersection triés (polygone de section)
+  function sortInPlane(pts, n) {
+    const seen = {}, u = [];
+    pts.forEach(p => { const k = key(p); if (!seen[k]) { seen[k] = 1; u.push(p); } });
+    if (u.length < 3) return [];
+    const c = mean(u), B = basis(n);
+    u.sort((a, b) => Math.atan2(dot(sub(a, c), B.e2), dot(sub(a, c), B.e1)) - Math.atan2(dot(sub(b, c), B.e2), dot(sub(b, c), B.e1)));
+    // supprime les points alignés (côtés d'un polygone)
+    const out = [];
+    for (let i = 0; i < u.length; i++) {
+      const a = u[(i - 1 + u.length) % u.length], b = u[i], d = u[(i + 1) % u.length];
+      if (len(cross(sub(b, a), sub(d, b))) > 1e-6 * len(sub(b, a)) * len(sub(d, b)) * 50) out.push(b);
+    }
+    return out.length >= 3 ? out : u;
+  }
+  function section(faces, n, d) {
+    const pts = [];
+    faces.forEach(f => { const P = f.pts; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], sa = dot(n, a) - d, sb = dot(n, b) - d;
+      if (Math.abs(sa) < 1e-9) pts.push(a);
+      else if (sa * sb < 0) pts.push(add(a, mul(sub(b, a), sa / (sa - sb)))); } });
+    return sortInPlane(pts, n);
+  }
+  // garde la partie s*(n.x - d) <= 0 et ajoute le "couvercle" (la section)
+  function clip(faces, n, d, s) {
+    const out = [];
+    faces.forEach(f => {
+      const P = f.pts, q = [];
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i], b = P[(i + 1) % P.length], sa = s * (dot(n, a) - d), sb = s * (dot(n, b) - d);
+        if (sa <= 1e-9) q.push(a);
+        if ((sa < -1e-9 && sb > 1e-9) || (sa > 1e-9 && sb < -1e-9)) q.push(add(a, mul(sub(b, a), sa / (sa - sb))));
+      }
+      if (q.length >= 3) out.push({ pts: q });
+    });
+    const cap = section(faces, n, d);
+    if (cap.length >= 3) out.push({ pts: cap, cap: true });
+    return orient(out);
+  }
+
+  /* ---------- catalogue ---------- */
+  const SOLIDES = {
+    pave: { nom: "Pavé droit", faces: orient(box(6, 4, 3)), col: [96, 165, 250],
+      plans: [{ id: "base", nom: "parallèle à la base", n: [0, 0, 1], ref: "Hauteur au-dessus de la base" },
+              { id: "avant", nom: "parallèle à la face avant", n: [0, 1, 0], ref: "Distance à la face avant" },
+              { id: "cote", nom: "parallèle à une face de côté", n: [1, 0, 0], ref: "Distance à la face de gauche" },
+              { id: "arete", nom: "parallèle à une arête", incl: [15, 75, 35], ref: "Position du plan" }] },
+    cube: { nom: "Cube", faces: orient(box(4, 4, 4)), col: [129, 140, 248],
+      plans: [{ id: "base", nom: "parallèle à une face", n: [0, 0, 1], ref: "Hauteur au-dessus de la base" },
+              { id: "arete", nom: "parallèle à une arête", incl: [15, 75, 45], ref: "Position du plan" }] },
+    cyl: { nom: "Cylindre", faces: orient(prism(72, 2, 5)), col: [52, 211, 153], smooth: true,
+      plans: [{ id: "base", nom: "parallèle à la base", n: [0, 0, 1], ref: "Hauteur au-dessus de la base" },
+              { id: "axe", nom: "parallèle à l’axe", n: [1, 0, 0], ref: "Distance à l’axe" }] },
+    cone: { nom: "Cône", faces: orient(pyramid(72, 3, 6, 0)), col: [251, 191, 36], smooth: true,
+      plans: [{ id: "base", nom: "parallèle à la base", n: [0, 0, 1], ref: "Hauteur au-dessus de la base" },
+              { id: "axe", nom: "parallèle à l’axe (curiosité)", n: [1, 0, 0], ref: "Distance à l’axe" }] },
+    pyr: { nom: "Pyramide", faces: orient(pyramid(4, 2 * Math.SQRT2, 6, Math.PI / 4)), col: [244, 114, 182],
+      plans: [{ id: "base", nom: "parallèle à la base", n: [0, 0, 1], ref: "Hauteur au-dessus de la base" },
+              { id: "vert", nom: "vertical (curiosité)", n: [1, 0, 0], ref: "Distance au sommet (horizontale)" }] },
+    sph: { nom: "Sphère", faces: orient(sphere(3, 64, 32)), col: [56, 189, 248], smooth: true,
+      plans: [{ id: "horiz", nom: "horizontal", n: [0, 0, 1], ref: "Distance au centre O" },
+              { id: "incl", nom: "incliné", incl: [0, 90, 50], ref: "Distance au centre O" }] }
+  };
+  const DESC = { pave: "6 cm × 4 cm × 3 cm", cube: "arête 4 cm", cyl: "rayon 2 cm, hauteur 5 cm", cone: "rayon 3 cm, hauteur 6 cm", pyr: "base carrée de 4 cm, hauteur 6 cm", sph: "rayon 3 cm" };
+
+  const st = { s: "pave", p: 0, mode: "entier", yaw: -32 * RAD, pitch: 22 * RAD, frac: 0.5 };
+
+  function planCourant() {
+    const S = SOLIDES[st.s], P = S.plans[st.p];
+    const a = +$("angle").value * RAD;
+    const n = P.incl ? unit([Math.sin(a), 0, Math.cos(a)]) : P.n;
+    let dmin = Infinity, dmax = -Infinity;
+    S.faces.forEach(f => f.pts.forEach(p => { const v = dot(n, p); dmin = Math.min(dmin, v); dmax = Math.max(dmax, v); }));
+    if (st.s === "cone" && P.id === "axe") dmin = 0; // un seul côté suffit (symétrie)
+    if (st.s === "pyr" && P.id === "vert") dmin = 0;
+    if (st.s === "cyl" && P.id === "axe") dmin = 0;
+    const ext = dmax - dmin, steps = Math.max(2, Math.round(ext * 10));
+    const pos = $("pos");
+    pos.max = st.s === "sph" || (P.id === "axe" || P.id === "vert") ? steps : steps - 1;
+    pos.min = st.s === "sph" ? -steps + 1 : (P.id === "axe" || P.id === "vert") ? 0 : 1;
+    if (st.s === "sph") { pos.min = Math.round(-dmax * 10) + 1; pos.max = Math.round(dmax * 10) - 1; }
+    if (P.id === "axe" || P.id === "vert") pos.max = steps - 1;
+    let v = Math.round(+pos.min + st.frac * (pos.max - pos.min));
+    pos.value = v;
+    let d;
+    if (st.s === "sph") d = v / 10;
+    else if (P.id === "axe" || P.id === "vert") d = v / 10;
+    else d = dmin + v / 10;
+    return { S, P, n, d, dmin, dmax, val: v / 10, alpha: +$("angle").value };
+  }
+
+  /* ---------- rendu 3D ---------- */
+  const cv = $("vue"), ctx = cv.getContext("2d");
+  const W = 560, H = 460;
+  function setupCanvas(c, w, h) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr; c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); }
+  setupCanvas(cv, W, H);
+  function view(p) {
+    const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), x1 = p[0] * cy - p[1] * sy, y1 = p[0] * sy + p[1] * cy, z1 = p[2];
+    const ct = Math.cos(st.pitch), stt = Math.sin(st.pitch);
+    return [x1, y1 * stt + z1 * ct, -y1 * ct + z1 * stt];
+  }
+  const SC = 46, CX = W / 2, CY = H / 2 + 10;
+  const scr = p => { const v = view(p); return [CX + SC * v[0], CY - SC * v[1], v[2]]; };
+  const facing = n => view(n)[2] > 1e-9;
+  const LIGHT = unit([-0.45, 0.6, 0.75]);
+  function shade(col, n, k) { const v = view(n); const l = Math.max(0, dot(v, LIGHT)); const f = 0.58 + 0.42 * l; return "rgba(" + col.map(c => Math.round(c * f)).join(",") + "," + k + ")"; }
+  function poly(pts) { ctx.beginPath(); pts.forEach((p, i) => { const s = scr(p); if (i) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); }); ctx.closePath(); }
+  function edges(faces) {
+    const E = {};
+    faces.forEach((f, fi) => { const P = f.pts; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ka = key(a), kb = key(b); if (ka === kb) continue; const k = ka < kb ? ka + "|" + kb : kb + "|" + ka; (E[k] = E[k] || { a: a, b: b, f: [] }).f.push(f); } });
+    const vis = [], hid = [];
+    Object.values(E).forEach(e => {
+      const f0 = e.f[0], f1 = e.f[1];
+      if (!f1) { (facing(f0.n) ? vis : hid).push(e); return; }
+      const feature = dot(f0.n, f1.n) < Math.cos(25 * RAD), F0 = facing(f0.n), F1 = facing(f1.n);
+      if (feature) (F0 || F1 ? vis : hid).push(e);
+      else if (F0 !== F1) vis.push(e);
+    });
+    return { vis, hid };
+  }
+  function strokeEdges(list, style, w, dash) {
+    ctx.strokeStyle = style; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+    list.forEach(e => { const a = scr(e.a), b = scr(e.b); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function label(t, p, col, dx, dy) { const s = scr(p); ctx.font = "700 15px system-ui, sans-serif"; ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(t, s[0] + (dx || 6), s[1] + (dy || -6)); ctx.fillStyle = col || "#1c2333"; ctx.fillText(t, s[0] + (dx || 6), s[1] + (dy || -6)); }
+  function dot3(p, col) { const s = scr(p); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(s[0], s[1], 4, 0, 7); ctx.fill(); }
+  function seg(a, b, col, w, dash) { const A = scr(a), B = scr(b); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]); }
+
+  function drawPart(faces, col, alphaFaces) {
+    faces.filter(f => facing(f.n)).forEach(f => { poly(f.pts); ctx.fillStyle = f.cap ? shade([249, 115, 22], f.n, 0.95) : shade(col, f.n, alphaFaces); ctx.fill(); if (!f.cap) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.8; ctx.stroke(); } });
+    const E = edges(faces);
+    strokeEdges(E.hid, "rgba(30,41,59,.45)", 1.3, [5, 5]);
+    strokeEdges(E.vis, "#1e293b", 1.8);
+  }
+
+  function draw() {
+    const C = planCourant(), S = C.S;
+    ctx.clearRect(0, 0, W, H);
+    const sec = section(S.faces, C.n, C.d);
+    const B = basis(C.n), o = mul(C.n, C.d);
+    if (st.mode === "entier") {
+      const E = edges(S.faces);
+      strokeEdges(E.hid, "rgba(30,41,59,.5)", 1.3, [5, 5]);
+      // plan de coupe
+      const L = 4.6, Q = [add(o, add(mul(B.e1, -L), mul(B.e2, -L))), add(o, add(mul(B.e1, L), mul(B.e2, -L))), add(o, add(mul(B.e1, L), mul(B.e2, L))), add(o, add(mul(B.e1, -L), mul(B.e2, L)))];
+      poly(Q); ctx.fillStyle = "rgba(37,99,235,.13)"; ctx.fill(); ctx.strokeStyle = "rgba(37,99,235,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      if (sec.length >= 3) { poly(sec); ctx.fillStyle = "rgba(249,115,22,.85)"; ctx.fill(); ctx.strokeStyle = "#c2410c"; ctx.lineWidth = 2.2; ctx.stroke(); }
+      S.faces.filter(f => facing(f.n)).forEach(f => { poly(f.pts); ctx.fillStyle = shade(S.col, f.n, 0.22); ctx.fill(); });
+      strokeEdges(E.vis, "#1e293b", 1.8);
+    } else {
+      const A = clip(S.faces, C.n, C.d, 1), Bp = clip(S.faces, C.n, C.d, -1);
+      const gap = 1.6, Bt = Bp.map(f => ({ pts: f.pts.map(p => add(p, mul(C.n, gap))), n: f.n, cap: f.cap }));
+      const parts = st.mode === "ecarte" ? [A, Bt] : [A];
+      parts.sort((p, q) => view(mean(p[0].pts.concat(...p.map(f => f.pts))))[2] - view(mean(q[0].pts.concat(...q.map(f => f.pts))))[2]);
+      parts.forEach(P => drawPart(P, S.col, 1));
+    }
+    // repères : sphère (Pythagore), cône/pyramide (sommet)
+    if (st.s === "sph" && sec.length >= 3) {
+      const O = [0, 0, 0], Hh = o, r = Math.sqrt(Math.max(0, 9 - C.d * C.d)), M = add(Hh, mul(B.e1, r));
+      const off = st.mode === "ecarte" && C.d < 0 ? 0 : 0;
+      if (st.mode !== "ecarte") {
+        seg(O, Hh, "#7c3aed", 2, [4, 4]); seg(Hh, M, "#7c3aed", 2); seg(O, M, "#7c3aed", 2, [4, 4]);
+        dot3(O, "#7c3aed"); dot3(Hh, "#7c3aed"); dot3(M, "#7c3aed");
+        label("O", O, "#7c3aed", 6, 16); label("H", Hh, "#7c3aed"); label("M", M, "#7c3aed");
+      }
+      void off;
+    }
+    if ((st.s === "cone" || st.s === "pyr") && st.mode === "entier") { label("S", [0, 0, 3], "#1c2333", 8, -4); }
+    dessinerInfo(C, sec);
+  }
+
+  /* ---------- vraie grandeur + explications ---------- */
+  const vg = $("vg"), vctx = vg.getContext("2d"); setupCanvas(vg, 320, 230);
+  function dessinerVG(C, sec, circleR) {
+    const w = 320, h = 230; vctx.clearRect(0, 0, w, h);
+    if (sec.length < 3) { vctx.fillStyle = "#64748b"; vctx.font = "14px system-ui"; vctx.textAlign = "center"; vctx.fillText("Le plan ne coupe pas le solide.", w / 2, h / 2); vctx.textAlign = "left"; return; }
+    const B = basis(C.n), c = mean(sec);
+    let P2 = sec.map(p => [dot(sub(p, c), B.e1), dot(sub(p, c), B.e2)]);
+    let xs = P2.map(p => p[0]), ys = P2.map(p => p[1]);
+    const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+    const k = Math.min(30, (w - 70) / (bw || 1), (h - 60) / (bh || 1));
+    const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const T = p => [w / 2 + (p[0] - mx) * k, h / 2 - (p[1] - my) * k];
+    // quadrillage 1 cm
+    vctx.strokeStyle = "#e2e8f0"; vctx.lineWidth = 1;
+    const g0 = T([Math.min(...xs), Math.min(...ys)]), ox = g0[0], oy = g0[1];
+    for (let x = ((ox % k) + k) % k; x < w; x += k) { vctx.beginPath(); vctx.moveTo(x, 0); vctx.lineTo(x, h); vctx.stroke(); }
+    for (let y = ((oy % k) + k) % k; y < h; y += k) { vctx.beginPath(); vctx.moveTo(0, y); vctx.lineTo(w, y); vctx.stroke(); }
+    vctx.beginPath(); P2.forEach((p, i) => { const q = T(p); if (i) vctx.lineTo(q[0], q[1]); else vctx.moveTo(q[0], q[1]); }); vctx.closePath();
+    vctx.fillStyle = "rgba(249,115,22,.8)"; vctx.fill(); vctx.strokeStyle = "#c2410c"; vctx.lineWidth = 2; vctx.stroke();
+    vctx.font = "700 13px system-ui, sans-serif"; vctx.fillStyle = "#1c2333";
+    const lab = (t, x, y) => { vctx.lineWidth = 4; vctx.strokeStyle = "#fff"; vctx.strokeText(t, x, y); vctx.fillText(t, x, y); };
+    if (circleR !== undefined) {
+      const ctr = T([0 - mx + mx, 0]), e = T([circleR, 0]);
+      const cc = T([0, 0]);
+      vctx.strokeStyle = "#1c2333"; vctx.lineWidth = 1.5; vctx.beginPath(); vctx.moveTo(cc[0], cc[1]); vctx.lineTo(e[0], e[1]); vctx.stroke();
+      vctx.beginPath(); vctx.arc(cc[0], cc[1], 3, 0, 7); vctx.fill();
+      vctx.textAlign = "center"; lab("r = " + fr(circleR, 2) + " cm", (cc[0] + e[0]) / 2, cc[1] - 8); vctx.textAlign = "left";
+      void ctr;
+    } else if (sec.length <= 12) {
+      const done = {}; const cx = P2.reduce((s, p) => s + p[0], 0) / P2.length, cy = P2.reduce((s, p) => s + p[1], 0) / P2.length;
+      vctx.textAlign = "center"; vctx.textBaseline = "middle";
+      for (let i = 0; i < P2.length; i++) {
+        const a = P2[i], b = P2[(i + 1) % P2.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), kk = fr(L, 2);
+        if (done[kk] || L < 0.3) continue; done[kk] = 1;
+        let mxp = (a[0] + b[0]) / 2, myp = (a[1] + b[1]) / 2, dx = mxp - cx, dy = myp - cy, dl = Math.hypot(dx, dy) || 1;
+        const q = T([mxp, myp]);
+        lab(kk + " cm", q[0] + dx / dl * 26, q[1] - dy / dl * 16);
+      }
+      vctx.textAlign = "left"; vctx.textBaseline = "alphabetic";
+    }
+  }
+  function cotes(sec, n) {
+    const B = basis(n); const P2 = sec.map(p => [dot(p, B.e1), dot(p, B.e2)]);
+    return P2.map((a, i) => { const b = P2[(i + 1) % P2.length]; return Math.hypot(b[0] - a[0], b[1] - a[1]); });
+  }
+  function dessinerInfo(C, sec) {
+    const s = st.s, id = C.P.id, v = C.val;
+    let nat = "", lines = [], circleR;
+    $("pos-o").textContent = (s === "sph" ? fr(Math.abs(v)) : fr(v)) + " cm";
+    $("angle-o").textContent = C.alpha + "°";
+    if (s === "pave" || s === "cube") {
+      if (id === "arete") {
+        const L = cotes(sec, C.n), a = Math.min(...L), b = Math.max(...L);
+        const carre = Math.abs(a - b) < 0.05;
+        nat = carre ? "Un carré" : "Un rectangle";
+        lines.push("Dimensions : <b>" + fr(b, 2) + " cm × " + fr(a, 2) + " cm</b>.");
+        lines.push("Le plan est parallèle aux arêtes de 4 cm : une des dimensions du rectangle est <b>4 cm</b>, la longueur de ces arêtes.");
+      } else if (s === "cube") {
+        nat = "Un carré"; lines.push("Un plan parallèle à une face du cube donne un <b>carré de 4 cm de côté</b>, comme la face.");
+      } else {
+        const dims = { base: "6 cm × 4 cm", avant: "6 cm × 3 cm", cote: "4 cm × 3 cm" }[id];
+        nat = "Un rectangle"; lines.push("Le plan est parallèle à une face : la section a <b>les mêmes dimensions que cette face</b>, " + dims + ".");
+        lines.push("Où que soit le plan, la section ne change pas de taille.");
+      }
+    } else if (s === "cyl") {
+      if (id === "base") { nat = "Un disque"; circleR = 2; lines.push("Même rayon que la base : <b>r = 2 cm</b>. Aire = π × 2² = 4π ≈ " + fr(4 * Math.PI, 2) + " cm²."); }
+      else { const wdt = 2 * Math.sqrt(Math.max(0, 4 - v * v)); nat = "Un rectangle"; lines.push("Une dimension est la <b>hauteur du cylindre : 5 cm</b>. L’autre est une corde de la base : <b>" + fr(wdt, 2) + " cm</b>."); lines.push("Plus le plan s’approche de l’axe, plus le rectangle est large (au maximum le diamètre, 4 cm)."); }
+    } else if (s === "cone") {
+      if (id === "base") { const SH = 6 - v, k = SH / 6, r = 3 * k; circleR = r; nat = "Un disque";
+        lines.push("C’est une <b>réduction de la base</b>. Rapport : k = SH / SO = " + fr(SH) + " / 6 ≈ <b>" + fr(k, 3) + "</b>.");
+        lines.push("Rayon : r = k × 3 ≈ <b>" + fr(r, 2) + " cm</b>. Aire de la section = k² × aire de la base ≈ " + fr(k * k * 9 * Math.PI, 2) + " cm².");
+        lines.push("Le petit cône au-dessus est une réduction du grand : son volume est k³ fois celui du grand cône."); }
+      else { nat = v < 0.05 ? "Un triangle isocèle" : "Une forme courbe"; lines.push(v < 0.05 ? "Le plan passe par le sommet et l’axe : la section est un <b>triangle isocèle</b> de base 6 cm et de hauteur 6 cm." : "Hors programme : quand le plan ne passe pas par le sommet, le bord de la section est une courbe appelée <b>hyperbole</b>."); }
+    } else if (s === "pyr") {
+      if (id === "base") { const SH = 6 - v, k = SH / 6, c = 4 * k; nat = "Un carré";
+        lines.push("C’est une <b>réduction de la base carrée</b>. Rapport : k = SH / SO = " + fr(SH) + " / 6 ≈ <b>" + fr(k, 3) + "</b>.");
+        lines.push("Côté : c = k × 4 ≈ <b>" + fr(c, 2) + " cm</b>. Aire = k² × 16 ≈ " + fr(16 * k * k, 2) + " cm²."); }
+      else { nat = v < 0.05 ? "Un triangle isocèle" : "Un trapèze"; lines.push(v < 0.05 ? "Le plan passe par le sommet : la section est un <b>triangle isocèle</b>." : "Pour la curiosité : un plan vertical qui ne passe pas par le sommet donne un <b>trapèze</b>."); }
+    } else if (s === "sph") {
+      const d = Math.abs(v), r = Math.sqrt(Math.max(0, 9 - d * d)); circleR = r; nat = "Un cercle (disque pour la boule)";
+      lines.push("Le centre de la section est le point <b>H</b>, projeté du centre O sur le plan.");
+      lines.push("Dans le triangle OHM rectangle en H : r² = OM² − OH² = 3² − " + fr(d) + "² = " + fr(9 - d * d, 2) + ", donc <b>r ≈ " + fr(r, 2) + " cm</b>.");
+      if (d < 0.05) lines.push("Le plan passe par le centre : c’est un <b>grand cercle</b>, de même rayon que la sphère.");
+    }
+    $("info").innerHTML = '<div class="nat">' + nat + '</div><div class="hint" style="margin:.1rem 0 .4rem">' + SOLIDES[s].nom + " (" + DESC[s] + ") coupé par un plan " + C.P.nom.replace(" (curiosité)", "") + ".</div>" + lines.map(l => '<div class="line">' + l + "</div>").join("");
+    dessinerVG(C, sec, circleR);
+  }
+
+  /* ---------- interface ---------- */
+  function boutons(div, items, cur, onClick) {
+    div.innerHTML = "";
+    items.forEach((it, i) => { const b = document.createElement("button"); b.className = "tool-btn" + (it.id === cur ? " on" : ""); b.textContent = it.nom; b.type = "button"; b.onclick = () => onClick(it, i); div.appendChild(b); });
+  }
+  function majUI() {
+    boutons($("b-solide"), Object.keys(SOLIDES).map(k => ({ id: k, nom: SOLIDES[k].nom })), st.s, it => { st.s = it.id; st.p = 0; st.frac = 0.5; majUI(); });
+    const S = SOLIDES[st.s];
+    boutons($("b-plan"), S.plans, S.plans[st.p].id, (it, i) => { st.p = i; st.frac = it.id === "axe" || it.id === "vert" ? 0.35 : 0.5; majUI(); });
+    boutons($("b-mode"), [{ id: "entier", nom: "Solide + plan" }, { id: "ecarte", nom: "Couper et écarter" }, { id: "partie", nom: "Garder le bas" }], st.mode, it => { st.mode = it.id; majUI(); });
+    const P = S.plans[st.p];
+    $("c-angle").hidden = !P.incl;
+    if (P.incl) { $("angle").min = P.incl[0]; $("angle").max = P.incl[1]; if (+$("angle").value < P.incl[0] || +$("angle").value > P.incl[1] || majUI.last !== st.s + st.p) $("angle").value = P.incl[2]; }
+    majUI.last = st.s + st.p;
+    $("pos-lbl").textContent = P.ref;
+    draw();
+  }
+  $("pos").addEventListener("input", () => { const p = $("pos"); st.frac = (p.value - p.min) / ((p.max - p.min) || 1); draw(); });
+  $("angle").addEventListener("input", draw);
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; st.yaw += (e.clientX - drag.x) * 0.01; st.pitch = Math.max(-80 * RAD, Math.min(89 * RAD, st.pitch + (e.clientY - drag.y) * 0.01)); drag = { x: e.clientX, y: e.clientY }; draw(); });
+  cv.addEventListener("pointerup", () => { drag = null; });
+  cv.addEventListener("pointercancel", () => { drag = null; });
+  majUI();
+
+  /* ---------- défi ---------- */
+  const R = n => Math.floor(Math.random() * n), pick = a => a[R(a.length)];
+  const NATS = ["Un carré", "Un rectangle", "Un triangle", "Un disque", "Un trapèze"];
+  const CAS_NAT = [
+    { t: "On coupe un <b>pavé droit</b> de 7 cm × 5 cm × 3 cm par un plan parallèle à sa base (7 cm × 5 cm).", r: "Un rectangle", x: "Un rectangle de 7 cm × 5 cm, comme la base.", go: ["pave", 0] },
+    { t: "On coupe un <b>cube</b> par un plan parallèle à une de ses faces.", r: "Un carré", x: "Un carré de mêmes dimensions que la face.", go: ["cube", 0] },
+    { t: "On coupe un <b>cube</b> par un plan parallèle à une arête, mais pas à une face.", r: "Un rectangle", x: "Un rectangle : une dimension est l’arête du cube, l’autre est plus grande.", go: ["cube", 1] },
+    { t: "On coupe un <b>cylindre</b> par un plan parallèle à sa base.", r: "Un disque", x: "Un disque de même rayon que la base.", go: ["cyl", 0] },
+    { t: "On coupe un <b>cylindre</b> par un plan parallèle à son axe.", r: "Un rectangle", x: "Un rectangle dont une dimension est la hauteur du cylindre.", go: ["cyl", 1] },
+    { t: "On coupe un <b>cône</b> par un plan parallèle à sa base.", r: "Un disque", x: "Un disque, réduction de la base.", go: ["cone", 0] },
+    { t: "On coupe une <b>pyramide à base carrée</b> par un plan parallèle à sa base.", r: "Un carré", x: "Un carré, réduction de la base.", go: ["pyr", 0] },
+    { t: "On coupe une <b>boule</b> par un plan.", r: "Un disque", x: "Toujours un disque (le bord est un cercle).", go: ["sph", 1] },
+    { t: "On coupe un <b>cône</b> par un plan qui contient son axe (il passe par le sommet).", r: "Un triangle", x: "Un triangle isocèle.", go: ["cone", 1, 0] }
+  ];
+  const TRIPLES = [[5, 3, 4], [5, 4, 3], [10, 6, 8], [10, 8, 6], [13, 5, 12], [13, 12, 5], [15, 9, 12], [17, 8, 15], [17, 15, 8], [25, 7, 24]];
+  let Q = null, score = [0, 0];
+  function genQ() {
+    const t = R(4);
+    if (t <= 1) { const c = pick(CAS_NAT); return { kind: "qcm", txt: c.t + " Quelle est la nature de la section ?", choix: NATS.slice(0, 4).concat(c.r === "Un trapèze" ? [] : []), rep: c.r, expl: c.x, go: c.go }; }
+    if (t === 2) { const [Rr, d, r] = pick(TRIPLES); return { kind: "num", txt: "Une sphère de centre O a pour rayon <b>" + Rr + " cm</b>. On la coupe par un plan situé à <b>" + d + " cm</b> du centre. Quel est le rayon de la section (en cm) ?", rep: r, expl: "r² = " + Rr + "² − " + d + "² = " + (Rr * Rr) + " − " + (d * d) + " = " + (r * r) + ", donc r = √" + (r * r) + " = " + r + " cm.", go: ["sph", 0, d / Rr * 3] }; }
+    if (R(2)) { const h = pick([6, 8, 9, 10, 12, 15]), parts = [2, 3, 4, 5].filter(q => h % q === 0), q = pick(parts), sh = h / q * pick([1, q - 1].filter(z => z >= 1)), r = pick([3, 4, 6, 9, 12]) * 1; const k = sh / h, rr = Math.round(r * k * 100) / 100;
+      return { kind: "num", txt: "Un cône de sommet S a une hauteur SO = <b>" + h + " cm</b> et un rayon de base <b>" + r + " cm</b>. On le coupe par un plan parallèle à la base, à <b>" + sh + " cm du sommet</b>. Quel est le rayon de la section (en cm) ?", rep: rr, expl: "La section est une réduction de la base de rapport k = " + sh + " / " + h + " = " + fr(k, 3) + ". Rayon : " + r + " × " + fr(k, 3) + " = " + fr(rr, 2) + " cm.", go: ["cone", 0, 6 - 6 * k] }; }
+    const rr = pick([5, 10, 13, 17]), tr = TRIPLES.filter(z => z[0] === rr), [, d, half] = pick(tr), hh = pick([6, 8, 10, 12]);
+    return { kind: "num", txt: "Un cylindre a un rayon de <b>" + rr + " cm</b> et une hauteur de <b>" + hh + " cm</b>. On le coupe par un plan parallèle à son axe, à <b>" + d + " cm</b> de l’axe. La section est un rectangle de longueur " + hh + " cm. Quelle est sa largeur (en cm) ?", rep: 2 * half, expl: "La demi-largeur vérifie (Pythagore dans la base) : " + rr + "² − " + d + "² = " + (half * half) + ", donc elle vaut " + half + " cm. Largeur : 2 × " + half + " = " + (2 * half) + " cm.", go: ["cyl", 1, d / rr * 2] };
+  }
+  function poser() {
+    Q = genQ(); $("q").innerHTML = Q.txt; $("fb").innerHTML = ""; $("voir").hidden = true; const rep = $("rep"); rep.innerHTML = "";
+    if (Q.kind === "qcm") NATS.slice(0, 4).forEach(c => { const b = document.createElement("button"); b.className = "tool-btn"; b.type = "button"; b.textContent = c; b.onclick = () => corriger(c); rep.appendChild(b); });
+    else { rep.innerHTML = '<input type="text" id="ans" inputmode="decimal" aria-label="Ta réponse"> <button class="tool-btn main" type="button" id="ok">Valider</button>'; $("ok").onclick = () => corriger($("ans").value); $("ans").addEventListener("keydown", e => { if (e.key === "Enter") corriger($("ans").value); }); $("ans").focus({ preventScroll: true }); }
+  }
+  function corriger(v) {
+    if (!Q || Q.done) return;
+    let juste;
+    if (Q.kind === "qcm") juste = v === Q.rep;
+    else { const x = parseFloat(String(v).replace(",", ".").replace(/[^\d.\-]/g, "")); if (isNaN(x)) { $("fb").innerHTML = '<span class="ko-t">Écris un nombre.</span>'; return; } juste = Math.abs(x - Q.rep) < 0.011 + Math.abs(Q.rep) * 0.005; }
+    Q.done = true; score[1]++; if (juste) score[0]++;
+    $("score").textContent = score[0] + " / " + score[1];
+    $("fb").innerHTML = (juste ? '<span class="ok-t">✅ Bravo !</span> ' : '<span class="ko-t">❌ Pas tout à fait.</span> Réponse : <b>' + (Q.kind === "qcm" ? Q.rep : fr(Q.rep, 2)) + "</b>. ") + Q.expl;
+    $("rep").querySelectorAll("button,input").forEach(b => b.disabled = true);
+    $("voir").hidden = false;
+  }
+  $("suiv").onclick = poser;
+  $("voir").onclick = () => {
+    const [s, p, dv] = Q.go; st.s = s; st.p = p; st.mode = "entier";
+    majUI();
+    if (dv !== undefined) { const pos = $("pos"); const target = Math.round(s === "sph" ? dv * 10 : (SOLIDES[s].plans[p].id === "axe" || SOLIDES[s].plans[p].id === "vert") ? dv * 10 : dv * 10); pos.value = Math.max(+pos.min, Math.min(+pos.max, target)); st.frac = (pos.value - pos.min) / ((pos.max - pos.min) || 1); draw(); }
+    $("labo").scrollIntoView({ behavior: "smooth" });
+  };
+  poser();
+})();
+</script>
+</body>
+</html>
