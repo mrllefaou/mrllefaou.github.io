@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TP noté, puis les traces · Les données et les traces · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 6 : TP noté individuel sur le tableur ; le profil mystère ; classer des traces déclarées, enregistrées ou déduites.">
+  <title>Données personnelles et RGPD · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 6 : Données personnelles et sensibles, principes et droits du RGPD ; l’export fictif de Léa ; demande d’effacement ; QCM du chapitre.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -28,45 +28,81 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
       <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 6</p>
-      <h1>TP noté, puis les traces</h1>
-      <p class="meta">Séance 6 · TP noté · traces déclarées, enregistrées, déduites</p>
-      <div class="page-tabs"><a href="#tp">TP noté</a><a href="#act1">Profil mystère</a><a href="#act2">Classer</a><a href="#cours">Je retiens</a></div>
+      <h1>Données personnelles et RGPD</h1>
+      <p class="meta">Séance 6 · Donnée personnelle · RGPD · CNIL</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Export de Léa</a><a href="#act2">Mes droits</a><a href="#exos">Situations</a><a href="#cours">Je retiens</a><a href="#qcm">QCM</a></div>
     </section>
 
-    <div class="part-sep"><h3>TP noté individuel (45 min)</h3></div>
-    <section class="card" id="tp" aria-labelledby="t-tp">
-      <h2 id="t-tp"><span class="num tp">📝</span> Filtrer et trier une table</h2>
-      <div class="todo"><strong class="title">Règles du TP</strong><p>Travail <b>individuel</b>, sans aide extérieure ni IA. Le tableur et cette page sont autorisés. Tu notes tes réponses dans le document indiqué par le professeur.</p></div>
-      <div class="dl-grid"><a class="btn dl" href="fichiers/bibliotheque.csv" download>Télécharger bibliotheque.csv</a></div>
-      <p>Le fichier décrit les livres du CDI d’un lycée fictif : titre, auteur, genre, année, pages, emprunts.</p>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>N°</th><th>Consigne</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>Combien la table compte-t-elle d’enregistrements et de descripteurs ?</td><td>2</td></tr><tr><td>2</td><td>Trie par année croissante : quel est le livre le plus ancien ?</td><td>2</td></tr><tr><td>3</td><td>Filtre le genre BD : combien y en a-t-il ?</td><td>2</td></tr><tr><td>4</td><td>Trie par emprunts décroissants : cite les 3 livres les plus empruntés.</td><td>3</td></tr><tr><td>5</td><td>Combien de romans font plus de 300 pages ?</td><td>3</td></tr><tr><td>6</td><td>Quel est le livre de science-fiction le plus récent ?</td><td>3</td></tr><tr><td>7</td><td>Une ligne contient une année impossible : trouve-la et propose une correction.</td><td>2</td></tr><tr><td>8</td><td>Quel genre conseilles-tu au CDI d’acheter en priorité ? Justifie avec un chiffre tiré de la table.</td><td>3</td></tr></tbody></table></div>
+    <div class="part-sep"><h3>Le cours · Données personnelles et RGPD (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Données personnelles et RGPD</h2>
+      <div class="cours-block">
+<p>Une <b>donnée personnelle</b> est une information qui permet d’identifier une personne, <b>directement</b> (nom, photo, voix) ou <b>en recoupant</b> plusieurs informations (adresse IP, position, date de naissance + ville). Certaines sont <b>sensibles</b> et très protégées : santé, religion, opinions politiques, orientation sexuelle, origine.</p><p>Le <b>RGPD</b> (règlement général sur la protection des données, 2018) s’applique à toute organisation qui traite les données de personnes vivant dans l’Union européenne. Il impose quelques grands principes :</p><ul><li>une donnée est collectée pour un <b>but précis</b>, et seulement si elle est <b>nécessaire</b> à ce but ;</li><li>elle n’est gardée que le <b>temps nécessaire</b> ;</li><li>elle est <b>protégée</b> contre les fuites ;</li><li>pour certains usages, il faut le <b>consentement</b> de la personne ; en France, on peut consentir seul à partir de <b>15 ans</b>, avant il faut aussi l’accord d’un parent.</li></ul><div class="table-wrap"><table class="data-table"><thead><tr><th>Droit</th><th>Ce qu’il permet</th></tr></thead><tbody><tr><td>Accès</td><td>Savoir quelles données une organisation détient sur moi</td></tr><tr><td>Rectification</td><td>Faire corriger une donnée fausse</td></tr><tr><td>Effacement</td><td>Faire supprimer mes données (article 17)</td></tr><tr><td>Opposition</td><td>Refuser certains usages, comme la publicité ciblée</td></tr></tbody></table></div>
+<p>L’organisation doit répondre en <b>un mois</b>. Sans réponse, on peut se plaindre à la <b>CNIL</b> (Commission nationale de l’informatique et des libertés).</p>      </div>
 
     </section>
-    <div class="part-sep"><h3>Activité · Les traces (40 min)</h3></div>
+    <div class="part-sep"><h3>Activité 1 · Ce que l’application sait de Léa (20 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Le profil mystère</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🕵️</span><p><b>Consigne :</b> le professeur projette les traces laissées par l’utilisateur n° 4821. Sans rien chercher sur Internet, devine le plus de choses possible sur cette personne.</p></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Trace observée par l’application</th></tr></thead><tbody><tr><td>Connexions vers 7 h 10 et vers 23 h 50, du lundi au vendredi</td></tr><tr><td>Deux positions qui reviennent chaque jour, dont celle d’un lycée</td></tr><tr><td>Abonnement à 3 comptes de clubs de handball</td></tr><tr><td>Recherche : « bac de français oral »</td></tr><tr><td>Achats de jeux à 2 € environ</td></tr><tr><td>40 minutes par jour sur des vidéos de cuisine</td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 1</span><p>Que peut-on deviner : âge, classe, quartier, loisirs ? Cette personne a-t-elle <b>donné</b> elle-même ces informations ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act1"><span class="num tp">1</span> L’export de Léa</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">📂</span><p><b>Consigne :</b> Léa, 16 ans, utilise l’application fictive « Pixo » pour partager ses photos. Elle a demandé l’export de ses données. Lis l’extrait ci-dessous et réponds aux questions.</p></div>
+      <pre class="extrait"><code>profil.prenom            : "Léa"
+profil.date_naissance    : "2010-04-12"
+profil.ville_declaree    : "Quimper"
+connexions[0]            : 2026-11-02 23:47 · IP 90.12.x.x · Android 15
+photos_geolocalisees     : 47
+temps_moyen_journalier   : "2 h 41"
+centres_interet_deduits  : ["football", "mangas", "voyage en Espagne"]
+categorie_publicitaire   : "16-18 ans · sportive · petit budget"
+contacts_importes        : 213</code></pre>
+      <div class="tp-question"><span class="label">Question 1</span><p>Classe chaque ligne : trace déclarée, enregistrée ou déduite.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Quelles lignes concernent <b>d’autres personnes</b> que Léa ? Ces personnes ont-elles donné leur accord ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Quelles données ne sont <b>pas nécessaires</b> pour partager des photos avec ses amis ? Quel principe du RGPD est en jeu ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>À quoi sert, selon toi, la « catégorie publicitaire » ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
+    <div class="part-sep"><h3>Activité 2 · Mes droits (15 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
-      <h2 id="t-act2"><span class="num tp">2</span> Déclarée, enregistrée ou déduite ?</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🗂️</span><p><b>Consigne :</b> ouvre l’outil de classement et range les 12 traces dans la bonne catégorie, puis vérifie.</p></div>
-      <a class="lien-carte" href="outil-traces.html"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : classer les traces</span><span class="lien-info">12 traces à ranger · correction immédiate</span></span></a>
-      <div class="tp-question"><span class="label">Question 2</span><p>Parmi les 12 traces, laquelle concerne <b>d’autres personnes</b> que l’utilisateur ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act2"><span class="num tp">2</span> Demander l’effacement de ses données</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">✉️</span><p><b>Consigne :</b> complète la demande d’effacement de Léa en remplaçant chaque [ … ].</p></div>
+      <pre class="extrait"><code>Objet : demande d’effacement de mes données personnelles
+
+Madame, Monsieur,
+
+Je vous demande, en application de l’article [ … ] du RGPD (droit à l’[ … ]),
+de supprimer les données suivantes me concernant : [ … ].
+Mon identifiant sur Pixo est : [ … ].
+
+Je vous remercie de me répondre dans un délai d’[ … ] mois.
+Sans réponse, je pourrai saisir la [ … ].
+
+Léa</code></pre>
+
+    </section>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> Quel droit, quel principe ?</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Situation 1</span><p>Tu veux savoir quelles données un site de vente en ligne garde sur toi. Quel droit utilises-tu ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★ Situation 2</span><p>Ton adresse est fausse dans le fichier d’un club de sport. Quel droit utilises-tu ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Situation 3</span><p>Un jeu en ligne demande ton groupe sanguin pour créer un compte. Est-ce acceptable ? Quel principe est en jeu ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Situation 4</span><p>Une application garde toutes tes données 10 ans après que tu as fermé ton compte. Quel principe n’est pas respecté ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Situation 5</span><p>Ton adresse IP est-elle une donnée personnelle ? Justifie.</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
-      <h2 id="t-cours"><span class="num ">📘</span> Les traces</h2>
+      <h2 id="t-cours"><span class="num ">📘</span> Données personnelles et RGPD</h2>
       <div class="cours-block">
-<ul><li><b>Trace déclarée</b> : une information que je saisis moi-même (prénom, date de naissance, photo de profil).</li><li><b>Trace enregistrée</b> : une information notée automatiquement pendant que j’utilise un service (heure de connexion, position, temps passé sur une vidéo).</li><li><b>Trace déduite</b> : une information <b>calculée</b> par le service à partir des autres traces (« aime le foot », « sensible aux promotions »). Je ne l’ai jamais donnée.</li></ul>      </div>
+<ul><li>Une <b>donnée personnelle</b> permet d’identifier une personne, directement ou par recoupement. Les données <b>sensibles</b> sont très protégées.</li><li>Le <b>RGPD</b> impose un but précis, des données nécessaires, une durée limitée, la sécurité et parfois le consentement (seul à partir de 15 ans en France).</li><li>Droits principaux : accès, rectification, <b>effacement</b> (article 17), opposition. Réponse en <b>un mois</b>.</li><li>En cas de problème, on peut saisir la <b>CNIL</b>.</li></ul>      </div>
+
+    </section>
+    <section class="card" id="qcm" aria-labelledby="t-qcm">
+      <h2 id="t-qcm"><span class="num tp">✅</span> QCM du chapitre (25 min)</h2>
+      <div class="todo"><strong class="title">Évaluation</strong><p>Le QCM est distribué sur papier. Il porte sur les séances 1 à 6 : bits et octets, binaire, unités, table de caractères, images, capteurs, compression, métadonnées, tables, traces et RGPD.</p></div>
 
     </section>
 
     <nav class="pager" aria-label="Navigation entre séances">
-      <a class="btn secondary" href="donnees-traces-seance5.html">← Séance 5</a><a class="btn secondary" href="donnees-traces-seance7.html">Séance 7 →</a>
+      <a class="btn secondary" href="donnees-traces-seance5.html">← Séance 5</a><a class="btn secondary" href="donnees-traces.html">Retour au chapitre →</a>
     </nav>
 
   </main>

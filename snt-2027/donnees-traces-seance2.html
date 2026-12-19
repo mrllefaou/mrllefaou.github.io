@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Parcours Pix · Les données et les traces · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 2 : Parcours Pix de rentrée des secondes.">
+  <title>Octets, unités et texte · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 2 : Convertir entre binaire et décimal ; octet, ko, Mo, Go, To ; poids des fichiers d’un téléphone ; coder un texte avec ASCII et Unicode.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -28,15 +28,75 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
       <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 2</p>
-      <h1>Parcours Pix</h1>
-      <p class="meta">Séance 2 · Positionnement sur les compétences numériques</p>
+      <h1>Octets, unités et texte</h1>
+      <p class="meta">Séance 2 · Binaire · octet · unités · table de caractères</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#conv">Convertir</a><a href="#act1">Unités</a><a href="#act2">Message secret</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <section class="card" id="pix" aria-labelledby="t-pix">
-      <h2 id="t-pix"><span class="num tp">🎯</span> Le parcours Pix de rentrée</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🎯</span><p><b>Consigne :</b> connecte-toi à Pix avec le code de parcours donné par le professeur et réalise le parcours de rentrée en entier, sans aide extérieure. Tes résultats servent à faire le point sur tes compétences numériques.</p></div>
-      <a class="lien-carte" href="https://pix.fr" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">Pix</span><span class="lien-info">Site officiel · nouvel onglet</span></span></a>
-      <div class="note"><strong class="title">À savoir</strong><p>Pix n’est pas noté dans cet enseignement. Fais-le sérieusement : il te montre ce que tu sais déjà et ce que nous travaillerons cette année.</p></div>
+    <div class="part-sep"><h3>Le cours · Du binaire à l’octet (20 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Du binaire à l’octet</h2>
+      <div class="cours-block">
+<p>En décimal, chaque chiffre a un <b>poids</b> : unités, dizaines, centaines (1, 10, 100…). En binaire, c’est pareil, mais les poids <b>doublent</b> à chaque rang : 1, 2, 4, 8, 16, 32, 64, 128.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Poids</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><td>Bits de 77</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p><b>Binaire → décimal</b> : on additionne les poids des bits à 1. 01001101 = 64 + 8 + 4 + 1 = <b>77</b>.</p><p><b>Décimal → binaire</b> : on prend le plus grand poids possible, on le retire, et on recommence avec le reste. 77 = 64 + 13 ; 13 = 8 + 5 ; 5 = 4 + 1. On met 1 sous 64, 8, 4 et 1, et 0 ailleurs.</p><p><b>Les unités.</b> 1 octet = 8 bits. Comme pour les mètres, on utilise des préfixes qui multiplient par 1 000 :</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Unité</th><th>Symbole</th><th>Nombre d’octets</th><th>Ordre de grandeur</th></tr></thead><tbody><tr><td>kilooctet</td><td>ko</td><td>1 000</td><td>une page de texte</td></tr><tr><td>mégaoctet</td><td>Mo</td><td>1 000 000</td><td>une photo, une chanson</td></tr><tr><td>gigaoctet</td><td>Go</td><td>1 000 000 000</td><td>un film</td></tr><tr><td>téraoctet</td><td>To</td><td>1 000 000 000 000</td><td>un disque dur</td></tr></tbody></table></div>
+<p><b>Le texte.</b> Chaque caractère reçoit un numéro dans une <b>table de caractères</b>. Dans la table <b>ASCII</b>, A = 65, B = 66… a = 97, l’espace = 32. Ce numéro est écrit en binaire sur un octet. La table ASCII ne contient que 128 caractères, sans accents : aujourd’hui on utilise <b>Unicode</b> (codage UTF-8), où un caractère occupe de 1 à 4 octets (é en occupe 2).</p><div class="note"><strong class="title">À savoir</strong><p>Ton ordinateur compte parfois par paquets de 1 024 (1 Kio = 1 024 octets). C’est pour cela qu’un téléphone vendu « 128 Go » affiche environ 119 « Go » dans ses réglages.</p></div>
+      </div>
+
+    </section>
+    <section class="card" id="conv" aria-labelledby="t-conv">
+      <h2 id="t-conv"><span class="num tp">1</span> Convertir</h2>
+      <div class="note"><strong class="title">Exemple guidé · 01100100 en décimal</strong><p>On additionne les poids des bits à 1 : 64 + 32 + 4 = <b>100</b>.</p></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Convertis en décimal : <b>1010</b> · <b>11001</b> · <b>10000000</b> · <b>11111111</b>.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Convertis en binaire sur 8 bits : <b>6</b> · <b>19</b> · <b>100</b> · <b>200</b>.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Pourquoi un octet ne peut-il pas dépasser 255 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Combien pèse mon téléphone ? (20 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">2</span> Octets, kilo, méga, giga</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">📱</span><p><b>Consigne :</b> ouvre l’outil de conversion (partie A). Utilise-le pour répondre aux questions. Tu peux regarder la capacité de ton téléphone dans ses réglages, ou utiliser 128 Go.</p></div>
+      <a class="lien-carte" href="outil-octets.html#conversion"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : convertir des unités</span><span class="lien-info">Partie A de l’outil Octets et caractères</span></span></a>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier (ordre de grandeur)</th><th>Taille</th></tr></thead><tbody><tr><td>Une photo prise avec un téléphone</td><td>3 Mo</td></tr><tr><td>Une chanson au format MP3</td><td>4 Mo</td></tr><tr><td>Une minute de vidéo en haute définition</td><td>100 Mo</td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Combien de <b>photos</b> peut contenir un téléphone de 128 Go, s’il ne contient que des photos ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Combien de <b>minutes de vidéo</b> ? Combien d’heures environ ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Un fichier fait 2 500 000 octets. Écris sa taille en ko, puis en Mo.</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Le message secret (20 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">3</span> Coder un texte avec la table ASCII</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🔐</span><p><b>Consigne :</b> dans la partie B de l’outil, une table associe un nombre à chaque caractère : A = 65, B = 66… Décode le message secret, vérifie ta réponse dans l’outil, puis code ton prénom.</p></div>
+      <a class="lien-carte" href="outil-octets.html#ascii"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : le message secret</span><span class="lien-info">Partie B de l’outil Octets et caractères</span></span></a>
+      <div class="tp-question"><span class="label">Question 7</span><p>Écris ton prénom en codes ASCII. Combien d’octets faut-il pour le stocker (1 caractère = 1 octet) ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 8</span><p>Le code de « a » minuscule est 97. Quelle différence y a-t-il entre le code d’une majuscule et celui de la minuscule correspondante ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 9</span><p>Le prénom « Zoé » occupe 4 octets en UTF-8 et non 3. Explique pourquoi.</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Classe du plus petit au plus grand : 2 Go · 900 Mo · 1 To · 3 000 000 ko.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★ Exercice 2</span><p>Un SMS de 160 caractères sans accent occupe combien d’octets ? combien de bits ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 3</span><p>Une clé USB de 32 Go contient déjà 20 Go. Combien de chansons de 4 Mo peut-on encore y mettre ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 4</span><p>Décode le mot écrit en binaire : <code>01001111 01001011</code> (aide : convertis chaque octet, puis utilise la table ASCII).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 5</span><p>Une vidéo de 1 h en haute définition pèse environ 6 Go. Avec une connexion qui télécharge 50 Mo par seconde, combien de temps faut-il pour la télécharger ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Octets et caractères</h2>
+      <div class="cours-block">
+<ul><li>En binaire, les poids des rangs sont 1, 2, 4, 8, 16, 32, 64, 128. On convertit en additionnant ou en retirant ces poids.</li><li><b>1 octet = 8 bits</b> : de 0 à 255.</li><li>1 ko = 1 000 octets ; 1 Mo = 1 000 ko ; 1 Go = 1 000 Mo ; 1 To = 1 000 Go.</li><li>Un texte est codé grâce à une <b>table de caractères</b> (ASCII, puis Unicode) : chaque caractère correspond à un nombre, écrit en binaire.</li><li>Le codage d’un texte est <b>exact</b> : on retrouve exactement le texte de départ.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Écris ton prénom entier en binaire, octet par octet (majuscules sans accent).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Combien de bits faut-il pour numéroter les 1 200 élèves d’un lycée ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 3</span><p>En additionnant deux nombres binaires, on fait des retenues comme en décimal, mais 1 + 1 = 10. Calcule 0101 + 0011, puis vérifie en décimal.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

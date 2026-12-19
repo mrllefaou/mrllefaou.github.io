@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fichiers, métadonnées et tables · Les données et les traces · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 5 : Extension et format, enquête sur les métadonnées d’une photo ; entraînement au tableur : filtrer et trier une table.">
+  <title>TP noté, puis les traces · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 5 : TP noté individuel sur le tableur ; traces déclarées, enregistrées, déduites ; cookies et navigation privée.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -28,41 +28,66 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
       <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 5</p>
-      <h1>Fichiers, métadonnées et tables</h1>
-      <p class="meta">Séance 5 · Fichier · format · métadonnées · table · CSV</p>
-      <div class="page-tabs"><a href="#act1">Métadonnées</a><a href="#act2">Tableur</a><a href="#cours">Je retiens</a></div>
+      <h1>TP noté, puis les traces</h1>
+      <p class="meta">Séance 5 · TP noté · traces · cookies</p>
+      <div class="page-tabs"><a href="#tp">TP noté</a><a href="#lecon">Cours</a><a href="#act1">Profil mystère</a><a href="#act2">Classer</a><a href="#cookies">Cookies</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Fichiers et métadonnées (35 min)</h3></div>
+    <div class="part-sep"><h3>TP noté individuel (45 min)</h3></div>
+    <section class="card" id="tp" aria-labelledby="t-tp">
+      <h2 id="t-tp"><span class="num tp">📝</span> Filtrer et trier une table</h2>
+      <div class="todo"><strong class="title">Règles du TP</strong><p>Travail <b>individuel</b>, sans aide extérieure ni IA. Le tableur et cette page sont autorisés. Tu notes tes réponses dans le document indiqué par le professeur.</p></div>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/bibliotheque.csv" download>Télécharger bibliotheque.csv</a></div>
+      <p>Le fichier décrit les livres du CDI d’un lycée fictif : titre, auteur, genre, année, pages, emprunts.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>N°</th><th>Consigne</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>Combien la table compte-t-elle d’enregistrements et de descripteurs ?</td><td>2</td></tr><tr><td>2</td><td>Trie par année croissante : quel est le livre le plus ancien ?</td><td>2</td></tr><tr><td>3</td><td>Filtre le genre BD : combien y en a-t-il ?</td><td>2</td></tr><tr><td>4</td><td>Trie par emprunts décroissants : cite les 3 livres les plus empruntés.</td><td>3</td></tr><tr><td>5</td><td>Combien de romans font plus de 300 pages ?</td><td>3</td></tr><tr><td>6</td><td>Quel est le livre de science-fiction le plus récent ?</td><td>3</td></tr><tr><td>7</td><td>Une ligne contient une année impossible : trouve-la et propose une correction.</td><td>2</td></tr><tr><td>8</td><td>Quel genre conseilles-tu au CDI d’acheter en priorité ? Justifie avec un chiffre tiré de la table.</td><td>3</td></tr></tbody></table></div>
+
+    </section>
+    <div class="part-sep"><h3>Le cours · Les traces numériques (10 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Les traces numériques</h2>
+      <div class="cours-block">
+<p>À chaque utilisation d’un service numérique, des informations sont enregistrées : ce sont les <b>traces</b>. On en distingue trois sortes.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Trace</th><th>Définition</th><th>Exemple</th></tr></thead><tbody><tr><td>Déclarée</td><td>ce que je saisis moi-même</td><td>prénom, photo de profil</td></tr><tr><td>Enregistrée</td><td>ce qui est noté automatiquement quand j’utilise le service</td><td>heure de connexion, position, temps passé sur une vidéo</td></tr><tr><td>Déduite</td><td>ce que le service <b>calcule</b> à partir des autres traces</td><td>« aime le foot », « sensible aux promotions »</td></tr></tbody></table></div>
+<p>Un <b>cookie</b> est un petit fichier qu’un site dépose dans le navigateur pour se souvenir de moi (panier, connexion). Les <b>cookies tiers</b>, déposés par des régies publicitaires présentes sur de nombreux sites, permettent de me suivre d’un site à l’autre. En France, le site doit demander mon <b>accord</b> pour les cookies qui ne sont pas indispensables : c’est le rôle du bandeau, où l’on doit pouvoir refuser aussi facilement qu’accepter.</p><p>La <b>navigation privée</b> n’enregistre pas l’historique sur l’appareil, mais les sites visités, le réseau du lycée et le fournisseur d’accès voient toujours la connexion.</p>      </div>
+
+    </section>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Ce que dit un fichier</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🔎</span><p><b>Consigne :</b> télécharge la photo ci-dessous. Sur ton poste, renomme une copie en <code>photo.txt</code> et essaie de l’ouvrir. Puis mène l’enquête avec la partie E du Labo pixels.</p></div>
-      <figure class="native"><img src="img/photo_kidnapping_apercu.jpg" style="width:min(100%,320px);height:auto" width="900" height="1200" loading="lazy" alt="Un moulin à vent au bord d’un canal, vu depuis un bateau"><figcaption>Avis de recherche (scénario fictif) : un couple de touristes a envoyé cette photo du lieu où il est retenu. Retrouve l’adresse.</figcaption></figure>
-      <div class="dl-grid"><a class="btn dl" href="fichiers/photo_kidnapping.jpg" download>Télécharger photo_kidnapping.jpg</a></div>
-      <a class="lien-carte" href="outil-pixels.html#exif"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : lire les métadonnées (partie E)</span><span class="lien-info">La photo reste sur ton ordinateur, rien n’est envoyé</span></span></a>
-      <div class="tp-question"><span class="label">Question 1</span><p>Que se passe-t-il quand tu ouvres <code>photo.txt</code> ? Changer l’extension a-t-il changé le contenu du fichier ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Relève trois métadonnées de la photo : date, appareil, position. Quelle est l’adresse du lieu ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Quelles informations sur toi une photo publiée telle quelle pourrait-elle révéler ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act1"><span class="num tp">1</span> Le profil mystère</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🕵️</span><p><b>Consigne :</b> voici les traces laissées par l’utilisateur n° 4821. Sans rien chercher sur Internet, devine le plus de choses possible sur cette personne.</p></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Trace observée par l’application</th></tr></thead><tbody><tr><td>Connexions vers 7 h 10 et vers 23 h 50, du lundi au vendredi</td></tr><tr><td>Deux positions qui reviennent chaque jour, dont celle d’un lycée</td></tr><tr><td>Abonnement à 3 comptes de clubs de handball</td></tr><tr><td>Recherche : « bac de français oral »</td></tr><tr><td>Achats de jeux à 2 € environ</td></tr><tr><td>40 minutes par jour sur des vidéos de cuisine</td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Que peut-on deviner : âge, classe, quartier, loisirs ? Cette personne a-t-elle <b>donné</b> elle-même ces informations ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Filtrer et trier une table (45 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
-      <h2 id="t-act2"><span class="num tp">2</span> Entraînement au tableur</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">📊</span><p><b>Consigne :</b> télécharge le fichier <code>jeux-video.csv</code> et ouvre-le avec le tableur (Excel). Active le filtre (Données › Filtrer), puis réponds aux questions. La séance suivante, un TP noté individuel te demandera les mêmes gestes sur un autre fichier.</p></div>
-      <div class="dl-grid"><a class="btn dl" href="fichiers/jeux-video.csv" download>Télécharger jeux-video.csv</a></div>
-      <div class="tp-question"><span class="label">Question 4</span><p>Combien la table compte-t-elle d’<b>enregistrements</b> (lignes) et de <b>descripteurs</b> (colonnes) ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Trie par <b>année</b> croissante. Quel est le jeu le plus ancien ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 6</span><p>Filtre le genre <b>sport</b>. Combien y en a-t-il ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 7</span><p>Trie par <b>note</b> décroissante. Quels sont les 3 jeux les mieux notés ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 8</span><p>Combien de jeux de <b>plateforme</b> sont sortis <b>après 2018</b> ? (deux filtres)</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 9</span><p>Quel est le jeu d’<b>aventure</b> le plus récent ? (un filtre et un tri)</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act2"><span class="num tp">2</span> Déclarée, enregistrée ou déduite ?</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🗂️</span><p><b>Consigne :</b> ouvre l’outil de classement et range les 12 traces dans la bonne catégorie, puis vérifie.</p></div>
+      <a class="lien-carte" href="outil-traces.html"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : classer les traces</span><span class="lien-info">12 traces à ranger · correction immédiate</span></span></a>
+      <div class="tp-question"><span class="label">Question 2</span><p>Parmi les 12 traces, laquelle concerne <b>d’autres personnes</b> que l’utilisateur ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Cite deux réglages de ton téléphone ou de ton navigateur qui réduisent les traces enregistrées.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Vrai ou faux, justifie : « En navigation privée, le lycée ne peut pas savoir quels sites je visite. »</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <section class="card" id="cookies" aria-labelledby="t-cookies">
+      <h2 id="t-cookies"><span class="num tp">3</span> Le rôle des cookies</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🍪</span><p><b>Consigne :</b> regarde la vidéo, puis réponds.</p></div>
+      <a class="video-lien" href="https://www.youtube.com/watch?v=eGTxXqm8cr8" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Le rôle d’un cookie</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a>
+      <div class="tp-question"><span class="label">Question 5</span><p>À quoi sert un cookie pour le site qui le dépose ? Que permet un cookie tiers ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Quand un bandeau de cookies s’affiche, quels choix dois-tu pouvoir faire ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
-      <h2 id="t-cours"><span class="num ">📘</span> Fichiers, métadonnées, tables</h2>
+      <h2 id="t-cours"><span class="num ">📘</span> Les traces</h2>
       <div class="cours-block">
-<ul><li>Un <b>fichier</b> a un nom, une <b>extension</b> (.jpg, .csv…), un <b>format</b> (la façon dont les données sont rangées) et une taille. L’extension indique le format mais ne le garantit pas.</li><li>Les <b>métadonnées</b> sont des données sur les données : date, appareil, position GPS… Elles peuvent révéler où et quand une photo a été prise.</li><li>Une <b>table</b> range des <b>enregistrements</b> (une ligne par objet) décrits par des <b>descripteurs</b> (une colonne par caractéristique). Le format <b>CSV</b> est un fichier texte où les valeurs sont séparées par un séparateur (virgule ou point-virgule).</li><li><b>Filtrer</b> garde les lignes qui vérifient une condition ; <b>trier</b> les range dans un ordre.</li></ul>      </div>
+<ul><li><b>Trace déclarée</b> : une information que je saisis moi-même (prénom, date de naissance, photo de profil).</li><li><b>Trace enregistrée</b> : une information notée automatiquement pendant que j’utilise un service (heure de connexion, position, temps passé sur une vidéo).</li><li><b>Trace déduite</b> : une information <b>calculée</b> par le service à partir des autres traces. Je ne l’ai jamais donnée.</li><li>Les <b>cookies</b> permettent à un site de me reconnaître ; les cookies tiers servent à me suivre de site en site. Je peux les refuser.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Sur un site d’information de ton choix, clique sur « Paramétrer » ou « Refuser » dans le bandeau des cookies. Combien de partenaires publicitaires sont listés ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <a class="video-lien" href="https://www.youtube.com/watch?v=fm5MSdPU8tY&amp;t=67s" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Les différents types de cookies</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Imagine les traces <b>déduites</b> qu’une application de musique pourrait calculer à partir de ce que tu écoutes, à quelle heure et où.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
