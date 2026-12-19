@@ -1,12 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/maths/terminale-sti2d.html">
-<link rel="canonical" href="/maths/terminale-sti2d.html">
-<title>Redirection…</title>
-<script>location.replace("/maths/terminale-sti2d.html");</script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 9 · Variables aléatoires et loi binomiale · Terminale STI2D</title>
+  <meta name="description" content="Terminale STI2D – Chapitre 9 : Variables aléatoires et loi binomiale. L’essentiel du cours, la carte mentale, les vidéos, les jeux et le quiz.">
+  <link rel="canonical" href="https://cours-lefaou.fr/sti2d/9/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <script src="/commun/recherche.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <link rel="stylesheet" href="/commun/cahier.css">
+  <script src="/commun/cahier.js" defer></script>
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .essentiel { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+    .essentiel li { position: relative; padding: .7rem 1rem .7rem 2.6rem; border-radius: 12px; background: var(--card, rgba(127,127,127,.08)); border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #db2777; line-height: 1.45; }
+    .essentiel li::before { content: "☐"; position: absolute; left: .9rem; top: .62rem; color: #db2777; font-weight: 700; }
+    .essentiel .m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+  </style>
 </head>
-<body><p><a href="/maths/terminale-sti2d.html">Continuer vers la page</a></p></body>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/terminale-sti2d.html#chapitres">Tle STI2D</a><span class="sep">›</span><span>Chapitre 9</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">Terminale STI2D · Chapitre 9</p>
+      <h1>🎲 Variables aléatoires et loi binomiale</h1>
+      <p class="meta">Tout le chapitre au même endroit : l’essentiel du cours, la carte mentale, les vidéos méthode, les jeux et le quiz.</p>
+    </section>
+
+    <h2 style="margin-top:1.5rem">🎯 L’essentiel du cours</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">À la fin du chapitre, je sais :</p>
+    <ul class="essentiel">
+        <li>reconnaître une épreuve et un schéma de Bernoulli</li>
+        <li>déterminer la loi d’une variable aléatoire, son espérance, sa variance et son écart type</li>
+        <li>reconnaître une loi binomiale et calculer des probabilités</li>
+        <li>utiliser la calculatrice pour une loi binomiale</li>
+        <li>calculer et interpréter l’espérance d’une loi binomiale</li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🧠 Réviser</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">La carte mentale résume le cours ; elle ne le remplace pas. Le quiz permet de vérifier que c’est su.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/maths/tsti2d-carte-chapitre9.html" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Fiche A4</span><span class="ch-icon" aria-hidden="true">🧠</span></span>
+          <span class="ch-title">Carte mentale</span>
+          <span class="ch-desc">L’essentiel du cours sur une fiche à télécharger ou imprimer.</span>
+          <span class="ch-foot"><span class="status ok">🧠 Carte mentale</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/maths/tsti2d-qcm-chapitre9.html" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">QCM</span><span class="ch-icon" aria-hidden="true">✅</span></span>
+          <span class="ch-title">Quiz du chapitre</span>
+          <span class="ch-desc">Des QCM corrigés pour vérifier que tu as compris, avec ton score.</span>
+          <span class="ch-foot"><span class="status ok">✅ Quiz</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎬 Les vidéos <small style="color:var(--muted);font-weight:600">(6)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Les méthodes du cours expliquées en vidéo courte, à revoir autant de fois que nécessaire.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.1" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.1</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer une espérance</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (41 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.2" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.2</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer une variance et un écart type</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (40 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.3" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.3</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Reconnaître une loi binomiale</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (37 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.4" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.4</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer P(X = k)</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (45 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.5" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.5</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer P(X ≤ k) et P(X ≥ k) à la calculatrice</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (40 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT12.6" style="--c:#db2777">
+          <span class="ch-top"><span class="ch-num">Vidéo T12.6</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Espérance d&#x27;une loi binomiale</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (35 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎮 Les jeux <small style="color:var(--muted);font-weight:600">(2)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Pour s’entraîner en jouant, et ne pas oublier au fil de l’année.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/jeu/loup-de-probaville/" style="--c:#6b3a3a">
+          <span class="ch-top"><span class="ch-num">Probabilités</span><span class="ch-icon" aria-hidden="true">🐺</span></span>
+          <span class="ch-title">Le Loup de Probaville</span>
+          <span class="ch-desc">Jeu d'enquête : chaque nuit, le Loup sème le désordre au village et Selma observe un indice. Retourne les cartes des suspects écartés et calcule sur les suspects restants : équiprobabilité, contraire, « A ou B », arbres avec ou sans remise, en 2de tableaux à double entrée et probabilités conditionnelles ; en Terminale probabilités totales, indépendance et loi binomiale (au choix). Vote du village, cloche d'accusation, partie courte ou longue avec code de reprise.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/jeu/mutation-garden/" style="--c:#3f8f4a">
+          <span class="ch-top"><span class="ch-num">Probabilités</span><span class="ch-icon" aria-hidden="true">🌱</span></span>
+          <span class="ch-title">Mutation Garden</span>
+          <span class="ch-desc">Quatre saisons pour faire revivre la parcelle n°11 : plante, récolte et fais muter tes légumes (dorés, géants, arc-en-ciel, givrés…). Avant chaque récolte, une probabilité à calculer : contraire, « A ou B », « ni… ni », diagrammes de Venn, arbres, en 2de tableaux et probabilités conditionnelles, en 1re – Tle probabilités totales et inversion d'arbres (Bayes), et en Terminale la loi binomiale (calculatrice intégrée). Version courte ou longue avec code de sauvegarde.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <nav class="pager" aria-label="Navigation entre chapitres">
+      <a class="btn secondary" href="/sti2d/8/">← Chapitre 8</a>
+      <a class="btn secondary" href="/maths/terminale-sti2d.html#chapitres">Tous les chapitres</a>
+      <a class="btn" href="/sti2d/10/">Chapitre 10 →</a>
+    </nav>
+  </main>
+
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
 </html>

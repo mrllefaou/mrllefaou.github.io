@@ -1,12 +1,135 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/maths/terminale-sti2d.html">
-<link rel="canonical" href="/maths/terminale-sti2d.html">
-<title>Redirection…</title>
-<script>location.replace("/maths/terminale-sti2d.html");</script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 6 · Fonction logarithme népérien · Terminale STI2D</title>
+  <meta name="description" content="Terminale STI2D – Chapitre 6 : Fonction logarithme népérien. L’essentiel du cours, la carte mentale, les vidéos, les jeux et le quiz.">
+  <link rel="canonical" href="https://cours-lefaou.fr/sti2d/6/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <script src="/commun/recherche.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <link rel="stylesheet" href="/commun/cahier.css">
+  <script src="/commun/cahier.js" defer></script>
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .essentiel { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+    .essentiel li { position: relative; padding: .7rem 1rem .7rem 2.6rem; border-radius: 12px; background: var(--card, rgba(127,127,127,.08)); border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #d97706; line-height: 1.45; }
+    .essentiel li::before { content: "☐"; position: absolute; left: .9rem; top: .62rem; color: #d97706; font-weight: 700; }
+    .essentiel .m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+  </style>
 </head>
-<body><p><a href="/maths/terminale-sti2d.html">Continuer vers la page</a></p></body>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/terminale-sti2d.html#chapitres">Tle STI2D</a><span class="sep">›</span><span>Chapitre 6</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
+      <p class="eyebrow">Terminale STI2D · Chapitre 6</p>
+      <h1>📏 Fonction logarithme népérien</h1>
+      <p class="meta">Tout le chapitre au même endroit : l’essentiel du cours, la carte mentale, les vidéos méthode, les jeux et le quiz.</p>
+    </section>
+
+    <h2 style="margin-top:1.5rem">🎯 L’essentiel du cours</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">À la fin du chapitre, je sais :</p>
+    <ul class="essentiel">
+        <li>définir <span class="m">ln a</span> comme la solution de <span class="m">eˣ = a</span></li>
+        <li>connaître la courbe, les variations et les limites de <span class="m">ln</span></li>
+        <li>utiliser les propriétés de calcul du logarithme népérien</li>
+        <li>résoudre une équation ou une inéquation avec <span class="m">ln</span> ou <span class="m">exp</span></li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🧠 Réviser</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">La carte mentale résume le cours ; elle ne le remplace pas. Le quiz permet de vérifier que c’est su.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/maths/tsti2d-carte-chapitre6.html" style="--c:#d97706">
+          <span class="ch-top"><span class="ch-num">Fiche A4</span><span class="ch-icon" aria-hidden="true">🧠</span></span>
+          <span class="ch-title">Carte mentale</span>
+          <span class="ch-desc">L’essentiel du cours sur une fiche à télécharger ou imprimer.</span>
+          <span class="ch-foot"><span class="status ok">🧠 Carte mentale</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/maths/tsti2d-qcm-chapitre6.html" style="--c:#d97706">
+          <span class="ch-top"><span class="ch-num">QCM</span><span class="ch-icon" aria-hidden="true">✅</span></span>
+          <span class="ch-title">Quiz du chapitre</span>
+          <span class="ch-desc">Des QCM corrigés pour vérifier que tu as compris, avec ton score.</span>
+          <span class="ch-foot"><span class="status ok">✅ Quiz</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎬 Les vidéos <small style="color:var(--muted);font-weight:600">(2)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Les méthodes du cours expliquées en vidéo courte, à revoir autant de fois que nécessaire.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT7.2" style="--c:#d97706">
+          <span class="ch-top"><span class="ch-num">Vidéo T7.2</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Résoudre une équation ou inéquation avec ln</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (47 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT7.1" style="--c:#d97706">
+          <span class="ch-top"><span class="ch-num">Vidéo T7.1</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Simplifier avec les propriétés de ln</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (36 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎮 Les jeux <small style="color:var(--muted);font-weight:600">(3)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Pour s’entraîner en jouant, et ne pas oublier au fil de l’année.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/jeu/wizard-memories/" style="--c:#5b3fb0">
+          <span class="ch-top"><span class="ch-num">Formules du cours</span><span class="ch-icon" aria-hidden="true">🧙</span></span>
+          <span class="ch-title">Wizard Memories</span>
+          <span class="ch-desc">Incarne Gandlem, mage des lemmes, et traverse le château de Zêta : chaque monstre ne cède qu'à la bonne formule du cours ou au bon automatisme de 3e. Choisis ta classe et tes notions, apprends-les par cœur ! 20 monstres, 5 étages, 3 cœurs.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/jeu/sign-dash/" style="--c:#c2307a">
+          <span class="ch-top"><span class="ch-num">Inéquations · tableaux de signes</span><span class="ch-icon" aria-hidden="true">🟨</span></span>
+          <span class="ch-title">Sign Dash</span>
+          <span class="ch-desc">Jeu de rythme : la ville de Signopolis a été aplatie sur l'axe des réels. Reconstruis chaque piste : en 3e, résous les inéquations du premier degré (attention au sens quand on divise par un négatif) ; de la 2de à la Terminale, remplis le tableau de signes (produits, quotients et valeur interdite, trinôme et Δ, exponentielle et logarithme), puis donne l'ensemble des solutions. Option « dérivée → tableau de variations » en 1re et Terminale, partie courte ou longue avec code de reprise.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/jeu/super-calcul-dash-2/" style="--c:#2f9e44">
+          <span class="ch-top"><span class="ch-num">Équations</span><span class="ch-icon" aria-hidden="true">🚃</span></span>
+          <span class="ch-title">Super Calcul Dash 2</span>
+          <span class="ch-desc">Zêta a capturé Racine et a posé des obstacles sur ses rails ! Aide la Princesse Pi à le libérer : résous chaque équation avant l'obstacle pour sauter, glisser ou changer de rail, et ramasse les pièces π. 20 obstacles, 3 cœurs.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <nav class="pager" aria-label="Navigation entre chapitres">
+      <a class="btn secondary" href="/sti2d/5/">← Chapitre 5</a>
+      <a class="btn secondary" href="/maths/terminale-sti2d.html#chapitres">Tous les chapitres</a>
+      <a class="btn" href="/sti2d/7/">Chapitre 7 →</a>
+    </nav>
+  </main>
+
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
 </html>

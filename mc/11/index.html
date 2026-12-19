@@ -1,12 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/maths/terminale-maths-complementaires.html">
-<link rel="canonical" href="/maths/terminale-maths-complementaires.html">
-<title>Redirection…</title>
-<script>location.replace("/maths/terminale-maths-complementaires.html");</script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 11 · Convexité · Terminale Maths complémentaires</title>
+  <meta name="description" content="Terminale Maths complémentaires – Chapitre 11 : Convexité. L’essentiel du cours, la carte mentale, les vidéos, les jeux et le quiz.">
+  <link rel="canonical" href="https://cours-lefaou.fr/mc/11/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <script src="/commun/recherche.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <link rel="stylesheet" href="/commun/cahier.css">
+  <script src="/commun/cahier.js" defer></script>
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .essentiel { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+    .essentiel li { position: relative; padding: .7rem 1rem .7rem 2.6rem; border-radius: 12px; background: var(--card, rgba(127,127,127,.08)); border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #0d9488; line-height: 1.45; }
+    .essentiel li::before { content: "☐"; position: absolute; left: .9rem; top: .62rem; color: #0d9488; font-weight: 700; }
+    .essentiel .m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+  </style>
 </head>
-<body><p><a href="/maths/terminale-maths-complementaires.html">Continuer vers la page</a></p></body>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/terminale-maths-complementaires.html#chapitres">Tle Maths compl.</a><span class="sep">›</span><span>Chapitre 11</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#0d9488,#1c2333)">
+      <p class="eyebrow">Terminale Maths complémentaires · Chapitre 11</p>
+      <h1>〰️ Convexité</h1>
+      <p class="meta">Tout le chapitre au même endroit : l’essentiel du cours, la carte mentale, les vidéos méthode, les jeux et le quiz.</p>
+    </section>
+
+    <h2 style="margin-top:1.5rem">🎯 L’essentiel du cours</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">À la fin du chapitre, je sais :</p>
+    <ul class="essentiel">
+        <li>reconnaître graphiquement une fonction convexe ou concave</li>
+        <li>relier la convexité aux tangentes et aux variations de <span class="m">f&#x27;</span></li>
+        <li>étudier la convexité avec le signe de <span class="m">f&#x27;&#x27;</span></li>
+        <li>déterminer un point d’inflexion</li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🧠 Réviser</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">La carte mentale résume le cours ; elle ne le remplace pas. Le quiz permet de vérifier que c’est su.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/maths/tmc-carte-chapitre11.html" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Fiche A4</span><span class="ch-icon" aria-hidden="true">🧠</span></span>
+          <span class="ch-title">Carte mentale</span>
+          <span class="ch-desc">L’essentiel du cours sur une fiche à télécharger ou imprimer.</span>
+          <span class="ch-foot"><span class="status ok">🧠 Carte mentale</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/maths/tmc-qcm-chapitre11.html" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">QCM</span><span class="ch-icon" aria-hidden="true">✅</span></span>
+          <span class="ch-title">Quiz du chapitre</span>
+          <span class="ch-desc">Des QCM corrigés pour vérifier que tu as compris, avec ton score.</span>
+          <span class="ch-foot"><span class="status ok">✅ Quiz</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎬 Les vidéos <small style="color:var(--muted);font-weight:600">(2)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Les méthodes du cours expliquées en vidéo courte, à revoir autant de fois que nécessaire.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT4.1" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo T4.1</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Étudier la convexité avec f″</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (39 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#vT4.2" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo T4.2</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Trouver un point d&#x27;inflexion</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (38 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎮 Les jeux <small style="color:var(--muted);font-weight:600">(1)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Pour s’entraîner en jouant, et ne pas oublier au fil de l’année.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/jeu/sign-dash/" style="--c:#c2307a">
+          <span class="ch-top"><span class="ch-num">Inéquations · tableaux de signes</span><span class="ch-icon" aria-hidden="true">🟨</span></span>
+          <span class="ch-title">Sign Dash</span>
+          <span class="ch-desc">Jeu de rythme : la ville de Signopolis a été aplatie sur l'axe des réels. Reconstruis chaque piste : en 3e, résous les inéquations du premier degré (attention au sens quand on divise par un négatif) ; de la 2de à la Terminale, remplis le tableau de signes (produits, quotients et valeur interdite, trinôme et Δ, exponentielle et logarithme), puis donne l'ensemble des solutions. Option « dérivée → tableau de variations » en 1re et Terminale, partie courte ou longue avec code de reprise.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <nav class="pager" aria-label="Navigation entre chapitres">
+      <a class="btn secondary" href="/mc/10/">← Chapitre 10</a>
+      <a class="btn secondary" href="/maths/terminale-maths-complementaires.html#chapitres">Tous les chapitres</a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
 </html>
