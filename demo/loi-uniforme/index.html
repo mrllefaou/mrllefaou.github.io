@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démonstration · Espérance, variance et écart type d'une loi uniforme · Terminale Maths complémentaires</title>
+  <meta name="description" content="Démonstration : Espérance, variance et écart type d'une loi uniforme. Terminale Maths complémentaires, chapitre 10.">
+  <link rel="canonical" href="https://cours-lefaou.fr/demo/loi-uniforme/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <link rel="stylesheet" href="/commun/katex/katex.min.css">
+  <script src="/commun/katex/katex.min.js"></script>
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .demo { max-width: 820px; margin: 0 auto; }
+    .enonce { padding: 1rem 1.2rem; border-radius: 12px; border: 2px solid #6d3a96; background: rgba(109,58,150,.07); line-height: 1.6; }
+    .enonce h2 { margin: 0 0 .4rem; font-size: 1.05rem; color: #6d3a96; }
+    .etape { margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: 12px; border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #2563eb; background: var(--card, rgba(127,127,127,.05)); line-height: 1.6; }
+    .etape h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .etape h3 span { display: inline-block; min-width: 1.6rem; height: 1.6rem; line-height: 1.6rem; text-align: center; border-radius: 50%; background: #2563eb; color: #fff; margin-right: .5rem; font-size: .85rem; }
+    .md { overflow-x: auto; overflow-y: hidden; margin: .5rem 0; }
+    .cqfd { text-align: right; font-weight: 700; color: #b03a2e; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/terminale-maths-complementaires.html#chapitres">Tle Maths comp.</a><span class="sep">›</span><a href="/mc/10/">Chapitre 10</a><span class="sep">›</span><span>Démonstration</span></nav>
+    </div>
+  </header>
+  <main class="demo">
+    <section class="hero" style="background:linear-gradient(135deg,#6d3a96,#1c2333)">
+      <p class="eyebrow">Tle Maths complémentaires · Chapitre 10 · Lois à densité</p>
+      <h1>✍️ Espérance, variance et écart type d'une loi uniforme</h1>
+      <p class="meta">La démonstration du cours, étape par étape.</p>
+    </section>
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Si <span class="m">X</span> suit la loi uniforme sur <span class="m">[a;b]</span>, de densité <span class="m">f(x)=\dfrac{1}{b-a}</span>, alors <span class="m">E(X)=\dfrac{a+b}{2}</span>, <span class="m">Var(X)=\dfrac{(b-a)^2}{12}</span> et <span class="m">\sigma(X)=\dfrac{b-a}{2\sqrt3}</span>.</div>
+    <section class="etape"><h3><span>1</span>L&#x27;espérance</h3>
+      <div class="md">\begin{aligned}E(X)&=\int_a^b x\,f(x)\,dx=\int_a^b x\,\dfrac{1}{b-a}\,dx=\dfrac{1}{b-a}\left[\dfrac12x^2\right]_a^b\\&=\dfrac{b^2-a^2}{2(b-a)}=\dfrac{(b-a)(b+a)}{2(b-a)}=\dfrac{a+b}{2}.\end{aligned}</div>
+    </section>
+    <section class="etape"><h3><span>2</span>La variance</h3>
+      <div class="md">\begin{aligned}Var(X)&=\int_a^b\left(x-\dfrac{a+b}{2}\right)^2\dfrac{1}{b-a}\,dx=\dfrac{1}{3(b-a)}\left[\left(x-\dfrac{a+b}{2}\right)^3\right]_a^b\\&=\dfrac{1}{3(b-a)}\left(\left(\dfrac{b-a}{2}\right)^3-\left(\dfrac{a-b}{2}\right)^3\right)=\dfrac{1}{3(b-a)}\times\dfrac{2(b-a)^3}{8}\\&=\dfrac13\times\dfrac{(b-a)^2}{4}=\dfrac{(b-a)^2}{12}.\end{aligned}</div>
+    </section>
+    <section class="etape"><h3><span>3</span>L&#x27;écart type</h3>
+      <div class="md">\sigma(X)=\sqrt{Var(X)}=\sqrt{\dfrac{(b-a)^2}{12}}=\dfrac{b-a}{\sqrt{12}}=\dfrac{b-a}{2\sqrt3}\quad(\text{car } b-a>0).</div>
+    </section>
+    <p class="cqfd">∎ CQFD</p>
+    <nav class="pager" aria-label="Navigation">
+      <span></span>
+      <a class="btn" href="/mc/10/">Tout le chapitre 10</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+  <script>
+    document.querySelectorAll('.m').forEach(e => katex.render(e.textContent, e, {throwOnError:false}));
+    document.querySelectorAll('.md').forEach(e => katex.render(e.textContent, e, {throwOnError:false, displayMode:true}));
+  </script>
+</body>
+</html>

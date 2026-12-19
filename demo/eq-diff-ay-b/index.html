@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démonstration · Solutions de y′ = ay + b · Terminale Maths complémentaires</title>
+  <meta name="description" content="Démonstration : Solutions de y′ = ay + b. Terminale Maths complémentaires, chapitre 7.">
+  <link rel="canonical" href="https://cours-lefaou.fr/demo/eq-diff-ay-b/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <link rel="stylesheet" href="/commun/katex/katex.min.css">
+  <script src="/commun/katex/katex.min.js"></script>
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .demo { max-width: 820px; margin: 0 auto; }
+    .enonce { padding: 1rem 1.2rem; border-radius: 12px; border: 2px solid #6d3a96; background: rgba(109,58,150,.07); line-height: 1.6; }
+    .enonce h2 { margin: 0 0 .4rem; font-size: 1.05rem; color: #6d3a96; }
+    .etape { margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: 12px; border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #2563eb; background: var(--card, rgba(127,127,127,.05)); line-height: 1.6; }
+    .etape h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .etape h3 span { display: inline-block; min-width: 1.6rem; height: 1.6rem; line-height: 1.6rem; text-align: center; border-radius: 50%; background: #2563eb; color: #fff; margin-right: .5rem; font-size: .85rem; }
+    .md { overflow-x: auto; overflow-y: hidden; margin: .5rem 0; }
+    .cqfd { text-align: right; font-weight: 700; color: #b03a2e; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/terminale-maths-complementaires.html#chapitres">Tle Maths comp.</a><span class="sep">›</span><a href="/mc/7/">Chapitre 7</a><span class="sep">›</span><span>Démonstration</span></nav>
+    </div>
+  </header>
+  <main class="demo">
+    <section class="hero" style="background:linear-gradient(135deg,#6d3a96,#1c2333)">
+      <p class="eyebrow">Tle Maths complémentaires · Chapitre 7 · Primitives et équations différentielles</p>
+      <h1>✍️ Solutions de y′ = ay + b</h1>
+      <p class="meta">La démonstration du cours, étape par étape.</p>
+    </section>
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soient <span class="m">a\in\mathbb{R}^*</span> et <span class="m">b\in\mathbb{R}</span>. Les solutions de l'équation différentielle <span class="m">(E) : y'=ay+b</span> sont les fonctions <span class="m">f</span> de la forme <span class="m">f(x)=Ce^{ax}-\dfrac{b}{a}</span>, avec <span class="m">C\in\mathbb{R}</span> une constante.</div>
+    <section class="etape"><h3><span>1</span>La solution constante</h3>
+      On cherche la solution constante <span class="m">\varphi : x\mapsto k</span> de <span class="m">(E)</span>, avec <span class="m">k\in\mathbb{R}</span>. La fonction <span class="m">\varphi</span> est dérivable sur <span class="m">\mathbb{R}</span> et <span class="m">\varphi'(x)=0</span>. Donc <span class="m">\varphi</span> est solution de <span class="m">(E)</span> si et seulement si :<div class="md">\begin{aligned}\varphi'(x)=a\varphi(x)+b&\iff 0=ak+b\\&\iff k=-\dfrac{b}{a}\end{aligned}</div>Donc pour tout <span class="m">x\in\mathbb{R}</span>, <span class="m">\varphi(x)=-\dfrac{b}{a}</span>.
+    </section>
+    <section class="etape"><h3><span>2</span>Si f est solution de (E), alors f − φ est solution de y′ = ay</h3>
+      Soit <span class="m">f</span> une fonction dérivable sur <span class="m">\mathbb{R}</span>, solution de <span class="m">(E)</span> : <span class="m">f'(x)=af(x)+b</span>. La fonction <span class="m">f-\varphi</span> est dérivable, de dérivée <span class="m">f'-\varphi'</span>, et :<div class="md">f'(x)-\varphi'(x)=af(x)+b-0=a\left(f(x)+\dfrac{b}{a}\right)=a\big(f(x)-\varphi(x)\big).</div><span class="m">f-\varphi</span> est donc solution de l'équation différentielle <span class="m">(E_0) : y'=ay</span>.
+    </section>
+    <section class="etape"><h3><span>3</span>Réciproquement</h3>
+      Si <span class="m">f-\varphi</span> est solution de <span class="m">(E_0)</span>, alors pour tout <span class="m">x\in\mathbb{R}</span> :<div class="md">\begin{aligned}f'(x)-\varphi'(x)&=a\big(f(x)-\varphi(x)\big)\\\iff f'(x)-0&=af(x)-a\times\left(-\dfrac{b}{a}\right)\\\iff f'(x)&=af(x)+b\end{aligned}</div><span class="m">f</span> est donc solution de <span class="m">(E)</span>.
+    </section>
+    <section class="etape"><h3><span>4</span>Conclusion</h3>
+      Les solutions de <span class="m">(E_0) : y'=ay</span> sont les fonctions <span class="m">x\mapsto Ce^{ax}</span>, avec <span class="m">C\in\mathbb{R}</span>. Donc <span class="m">f</span> est solution de <span class="m">(E)</span> si et seulement si :<div class="md">\begin{aligned}f(x)-\varphi(x)&=Ce^{ax}\\f(x)&=Ce^{ax}+\varphi(x)\\f(x)&=Ce^{ax}-\dfrac{b}{a}\end{aligned}</div>Les solutions de <span class="m">(E)</span> sont les fonctions <span class="m">x\mapsto Ce^{ax}-\dfrac{b}{a}</span>.
+    </section>
+    <p class="cqfd">∎ CQFD</p>
+    <nav class="pager" aria-label="Navigation">
+      <span></span>
+      <a class="btn" href="/mc/7/">Tout le chapitre 7</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+  <script>
+    document.querySelectorAll('.m').forEach(e => katex.render(e.textContent, e, {throwOnError:false}));
+    document.querySelectorAll('.md').forEach(e => katex.render(e.textContent, e, {throwOnError:false, displayMode:true}));
+  </script>
+</body>
+</html>
