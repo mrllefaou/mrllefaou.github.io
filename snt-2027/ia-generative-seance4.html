@@ -31,8 +31,17 @@
       <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 4</p>
       <h1>Mini-projet : le perroquet statistique</h1>
       <p class="meta">Séance 4 · Mini-projet noté · modèle bigramme · instructions cachées</p>
+      <div class="page-tabs"><a href="#rappel">Rappels</a><a href="#projet">Mini-projet</a><a href="#bonus">Défis</a></div>
     </section>
 
+    <section class="card" id="rappel" aria-labelledby="t-rappel">
+      <h2 id="t-rappel"><span class="num ">📘</span> Rappels avant de commencer</h2>
+      <div class="cours-block">
+<ul><li>Le dictionnaire <code>suivants</code> associe à chaque mot la liste des mots qui le suivent dans le corpus.</li><li><code>random.choice(liste)</code> tire un élément au hasard dans une liste : un mot présent deux fois dans la liste a deux fois plus de chances d’être tiré.</li><li>Le <b>fournisseur</b> crée le modèle, le <b>déployeur</b> l’intègre dans son service et écrit les instructions cachées.</li><li>Une <b>déclaration d’usage</b> dit quel outil, pour quoi faire, et ce qui a été vérifié ou modifié soi-même.</li></ul>
+      </div>
+      <figure><img src="img/ch4/generation.svg" alt="Boucle de génération : partir du mot actuel, chercher la liste de ses successeurs, tirer un mot au hasard, l’ajouter au texte, et recommencer avec ce nouveau mot" loading="lazy" style="width:min(100%,560px)"><figcaption>La boucle que ton programme répète.</figcaption></figure>
+
+    </section>
     <section class="card" id="projet" aria-labelledby="t-projet">
       <h2 id="t-projet"><span class="num tp">🦜</span> Le perroquet statistique</h2>
       <div class="todo"><strong class="title">Règles du mini-projet</strong><p>Travail individuel ou en binôme, en classe, sans IA. Livrable : ton programme complété (copié depuis la page) et tes réponses, dans un document déposé sur l’ENT. Les réponses argumentées peuvent être rendues en texte court ou en audio dans Pronote.</p></div>
@@ -70,6 +79,14 @@ print(texte)</textarea></div>
       <h3>Étape 5 · Déclaration d’usage (10 min)</h3>
       <p>Cas fictif : un élève a utilisé un agent pour trouver des idées de titre pour son exposé, puis a choisi et modifié lui-même un titre. Rédige sa déclaration d’usage.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Critère</th><th>Points</th></tr></thead><tbody><tr><td>Programme complété et fonctionnel</td><td>4</td></tr><tr><td>Tirage au hasard expliqué</td><td>4</td></tr><tr><td>Trois textes générés et analysés</td><td>4</td></tr><tr><td>Comparaison des instructions cachées, fournisseur et déployeur</td><td>4</td></tr><tr><td>Déclaration d’usage du cas fictif précise</td><td>2</td></tr><tr><td>Clarté de la rédaction</td><td>2</td></tr></tbody></table></div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Avec la fable comme corpus, ajoute à la fin du programme <code>print(suivants["le"])</code> et <code>print(len(suivants))</code>. Quels mots peuvent suivre « le » ? Combien de mots différents ont au moins un successeur ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Transforme ton perroquet en modèle <b>trigramme</b> : la clé du dictionnaire devient la paire des deux derniers mots, par exemple <code>cle = mots[i] + " " + mots[i + 1]</code>, et le successeur est <code>mots[i + 2]</code>. Le texte produit est-il plus cohérent ? Pourquoi recopie-t-il presque la fable ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

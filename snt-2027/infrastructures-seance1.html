@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le voyage d’une donnée · Infrastructures, sécurité et sobriété · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 1 : Transit en paquets avec le simulateur ; stockage dans les centres de données, réplication et sauvegardes ; souveraineté numérique.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 1 : Internet, adresses IP, protocoles, DNS ; transit en paquets avec le simulateur ; stockage dans les centres de données, réplication et sauvegardes ; souveraineté numérique.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -29,40 +29,68 @@
     <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
       <p class="eyebrow">Chapitre 5 – Infrastructures, sécurité et sobriété · Séance 1</p>
       <h1>Le voyage d’une donnée</h1>
-      <p class="meta">Séance 1 · Paquet · routeur · centre de données · copies · souveraineté</p>
-      <div class="page-tabs"><a href="#act1">Transit</a><a href="#act2">Stockage</a><a href="#act3">Souveraineté</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 1 · Adresse IP · paquet · routeur · DNS · centre de données · souveraineté</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Transit</a><a href="#act2">Stockage</a><a href="#act3">Souveraineté</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Le transit : des paquets et des routeurs (30 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Internet, un réseau de réseaux (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Internet, un réseau de réseaux</h2>
+      <div class="cours-block">
+<p><b>Internet</b> relie entre eux des millions de réseaux (box, réseaux mobiles, réseaux d’entreprises…) grâce à des câbles en fibre optique, dont des câbles sous-marins qui traversent les océans, et à des antennes. Chaque machine connectée a une <b>adresse IP</b>, par exemple <code>91.198.174.192</code> : quatre nombres de 0 à 255.</p><p>Pour qu’elles se comprennent, toutes les machines suivent les mêmes règles, appelées <b>protocoles</b>. Le protocole <b>IP</b> découpe les données en <b>paquets</b> qui portent l’adresse de départ et l’adresse d’arrivée. Des <b>routeurs</b> aiguillent chaque paquet de proche en proche. Le protocole <b>TCP</b> numérote les paquets, vérifie qu’ils sont tous arrivés, redemande ceux qui sont perdus et les remet dans l’ordre.</p><figure><img src="img/ch5/paquets.svg" alt="Un message est découpé en quatre paquets numérotés 1 à 4 ; ils traversent un réseau de routeurs par des chemins différents, arrivent dans le désordre, puis sont remis dans l’ordre à l’arrivée" loading="lazy" style="width:min(100%,680px)"><figcaption>Les paquets peuvent prendre des chemins différents ; ils sont remis dans l’ordre à l’arrivée.</figcaption></figure><p>On retient plus facilement un nom qu’une adresse IP. Le <b>DNS</b> (annuaire d’Internet) traduit un <b>nom de domaine</b> comme <code>education.gouv.fr</code> en adresse IP.</p><figure><img src="img/ch5/dns.svg" alt="Le navigateur demande au serveur DNS l’adresse IP de education.gouv.fr ; le DNS répond par une adresse IP ; le navigateur envoie alors sa demande au serveur du site, qui renvoie la page" loading="lazy" style="width:min(100%,640px)"><figcaption>Le DNS traduit le nom du site en adresse IP.</figcaption></figure><p>Les services que nous utilisons (messagerie, vidéos, stockage) fonctionnent sur des <b>serveurs</b> regroupés dans des <b>centres de données</b> (<i>data centers</i>) : d’immenses bâtiments remplis de machines, qui consomment de l’électricité pour fonctionner et pour être refroidis.</p><figure><img src="img/ch5/voyage.svg" alt="Le voyage d’une photo : du téléphone à l’antenne ou à la box, puis à travers plusieurs routeurs jusqu’à un serveur dans un centre de données, qui en garde une copie dans un deuxième centre de données ; les amis la téléchargent ensuite" loading="lazy" style="width:min(100%,700px)"><figcaption>Le voyage d’une photo, du téléphone au centre de données.</figcaption></figure>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Le transit : des paquets et des routeurs (20 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Envoyer une photo</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">📦</span><p><b>Consigne :</b> ouvre le simulateur de paquets. Envoie un message, observe son découpage en paquets et le chemin de chacun à travers les routeurs.</p></div>
+      <h2 id="t-act1"><span class="num tp">1</span> Envoyer un message</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">📦</span><p><b>Consigne :</b> ouvre le simulateur de paquets. Envoie un message, observe son découpage en paquets et le chemin de chacun à travers les routeurs. Clique ensuite sur un routeur pour le mettre en panne et renvoie le message.</p></div>
       <a class="lien-carte" href="outil-paquets.html"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : le simulateur de paquets</span><span class="lien-info">Ouvre dans cette fenêtre</span></span></a>
+      <figure><img src="img/ch5/capture-paquets.jpg" alt="Capture du simulateur : un réseau de sept routeurs, R1 à R7, relie l’ordinateur émetteur au serveur ; chaque machine affiche son adresse IP" loading="lazy" style="width:min(100%,640px)"><figcaption>Le réseau du simulateur : on peut cliquer sur un routeur pour le mettre en panne.</figcaption></figure>
       <div class="tp-question"><span class="label">Question 1</span><p>Pourquoi le message est-il découpé en paquets ? Les paquets prennent-ils tous le même chemin ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Quel est le rôle d’un <b>routeur</b> ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Quel est le rôle d’un <b>routeur</b> ? Que se passe-t-il quand un routeur tombe en panne ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Les paquets peuvent arriver dans le désordre. Comment l’ordinateur d’arrivée retrouve-t-il le bon ordre ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Le stockage : où est ma photo ? (35 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Le stockage : où est ma photo ? (25 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Combien de copies ?</h2>
-      <p>Tu envoies une photo dans un groupe de messagerie de 3 amis. La photo part de ton téléphone, traverse la box ou l’antenne, plusieurs routeurs, et arrive sur un <b>serveur</b> dans un <b>centre de données</b> (<i>data center</i>). Le service garde une <b>réplication</b> dans un deuxième centre de données, pour ne rien perdre en cas de panne, et une <b>sauvegarde</b> chaque nuit. Chaque ami télécharge ensuite la photo.</p>
-      <div class="tp-question"><span class="label">Question 3</span><p>Fais la liste de toutes les copies complètes de la photo qui existent à la fin. Combien y en a-t-il au minimum ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 4</span><p>Tu supprimes la photo de ton téléphone. Combien de copies restent-elles ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>La photo fait 3 Mo. Quelle place occupe-t-elle en tout, toutes copies comprises ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <p>Tu envoies une photo dans un groupe de messagerie de 3 amis. La photo part de ton téléphone, traverse la box ou l’antenne, plusieurs routeurs, et arrive sur un <b>serveur</b> dans un <b>centre de données</b>. Le service garde une <b>réplication</b> dans un deuxième centre de données, pour ne rien perdre en cas de panne, et une <b>sauvegarde</b> chaque nuit. Chaque ami télécharge ensuite la photo.</p>
+      <div class="tp-question"><span class="label">Question 4</span><p>Fais la liste de toutes les copies complètes de la photo qui existent à la fin. Combien y en a-t-il au minimum ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Tu supprimes la photo de ton téléphone. Combien de copies restent-elles ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>La photo fait 3 Mo. Quelle place occupe-t-elle en tout, toutes copies comprises ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Pourquoi les services font-ils autant de copies ? Quel en est le coût ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Activité 3 · Quel droit s’applique ? (15 min)</h3></div>
     <section class="card" id="act3" aria-labelledby="t-act3">
       <h2 id="t-act3"><span class="num tp">3</span> Souveraineté numérique</h2>
-      <div class="tp-question"><span class="label">Question 6</span><p>Les serveurs de la messagerie sont aux États-Unis, la sauvegarde en Irlande, et tu vis en France. Le RGPD protège-t-il tes données ? Les lois américaines peuvent-elles aussi s’appliquer ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 7</span><p>Pourquoi un pays ou une administration peut-il vouloir stocker ses données sur des serveurs situés chez lui, gérés par des entreprises de chez lui ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <a class="lien-carte" href="https://www.submarinecablemap.com/" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">Carte des câbles sous-marins</span><span class="lien-info">Repère les câbles qui arrivent en Bretagne · nouvel onglet</span></span></a>
+      <div class="tp-question"><span class="label">Question 8</span><p>Les serveurs de la messagerie sont aux États-Unis, la sauvegarde en Irlande, et tu vis en France. Le RGPD protège-t-il tes données ? Les lois américaines peuvent-elles aussi s’appliquer ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 9</span><p>Pourquoi un pays ou une administration peut-il vouloir stocker ses données sur des serveurs situés chez lui, gérés par des entreprises de chez lui ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Remets dans l’ordre le trajet d’une page web : le serveur renvoie la page · le DNS donne l’adresse IP · tu tapes le nom du site · le navigateur affiche la page · le navigateur envoie sa demande au serveur.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Une photo de 3 Mo (3 000 000 octets) est découpée en paquets de 1 500 octets. Combien de paquets faut-il ? Avec une connexion à 8 Mbit/s (8 millions de bits par seconde), combien de temps dure l’envoi ? (1 octet = 8 bits)</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Une adresse IP (version 4) est formée de 4 nombres de 0 à 255. Combien d’adresses différentes existe-t-il ? Pourquoi cela ne suffit-il plus aujourd’hui ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Le parcours d’une donnée</h2>
       <div class="cours-block">
-<ul><li>Sur Internet, une donnée est découpée en <b>paquets</b> qui passent de <b>routeur</b> en routeur jusqu’à un <b>serveur</b>.</li><li>Les serveurs sont rassemblés dans des <b>centres de données</b>. Une donnée y existe en plusieurs <b>copies</b> : copies en transit, <b>réplication</b> dans un autre centre, <b>sauvegardes</b>.</li><li>Supprimer une donnée sur son appareil ne supprime pas les autres copies.</li><li>Le droit qui s’applique dépend du pays des serveurs et de l’entreprise : c’est l’enjeu de la <b>souveraineté numérique</b> et de la <b>dépendance</b> à quelques grandes entreprises.</li></ul>      </div>
+<ul><li><b>Internet</b> est un réseau de réseaux. Chaque machine a une <b>adresse IP</b>.</li><li>Les <b>protocoles</b> sont les règles communes. <b>IP</b> : une donnée est découpée en <b>paquets</b> aiguillés de <b>routeur</b> en routeur. <b>TCP</b> : vérifie que tous les paquets arrivent et les remet dans l’ordre.</li><li>Le <b>DNS</b> traduit un nom de domaine en adresse IP.</li><li>Les <b>serveurs</b> sont rassemblés dans des <b>centres de données</b>. Une donnée y existe en plusieurs <b>copies</b> : <b>réplication</b> dans un autre centre, <b>sauvegardes</b>. Supprimer une donnée sur son appareil ne supprime pas les autres copies.</li><li>Le droit qui s’applique dépend du pays des serveurs et de l’entreprise : c’est l’enjeu de la <b>souveraineté numérique</b>.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Sur la carte des câbles sous-marins, combien de câbles arrivent en Bretagne ? Vers quels pays partent-ils ? Que se passerait-il si l’un d’eux était coupé ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Une vidéo de 1 Go est stockée en 3 copies dans deux centres de données, et sauvegardée chaque nuit pendant 30 jours (une copie par nuit, gardée 30 jours). Quel espace occupe-t-elle au bout d’un mois ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

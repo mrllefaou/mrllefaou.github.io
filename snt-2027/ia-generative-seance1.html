@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deviner le mot suivant : le modèle bigramme · L’IA générative et la confiance · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 1 : Le jeu du mot suivant ; construire une table des successeurs et générer du texte au hasard, à la main puis en Python.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 1 : IA générative, jetons et probabilités ; le jeu du mot suivant ; construire une table des successeurs et générer du texte au hasard, à la main puis en Python.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -30,26 +30,35 @@
     <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
       <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 1</p>
       <h1>Deviner le mot suivant : le modèle bigramme</h1>
-      <p class="meta">Séance 1 · Jeton · vraisemblance · modèle bigramme</p>
-      <div class="page-tabs"><a href="#act1">Mot suivant</a><a href="#act2">Bigramme</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 1 · Jeton · probabilité · vraisemblance · modèle bigramme</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Mot suivant</a><a href="#act2">Bigramme</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Deviner le mot suivant (25 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Comment une IA générative écrit-elle ? (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Comment une IA générative écrit-elle ?</h2>
+      <div class="cours-block">
+<p>Une <b>IA générative</b> produit un contenu nouveau (texte, image, son, vidéo) à partir d’une demande, appelée <b>prompt</b>. Pour le texte, on parle de <b>modèle de langue</b>.</p><p>Un modèle de langue ne manipule pas des lettres ni des idées, mais des <b>jetons</b> (<i>tokens</i>) : des morceaux de texte qui peuvent être un mot entier, une partie de mot ou un signe de ponctuation. Chaque jeton est remplacé par un numéro.</p><figure><img src="img/ch4/jetons.svg" alt="La phrase « Les élèves révisent l’informatique. » découpée en jetons colorés : Les, élèves, rév, isent, l’, inform, atique, point ; chaque jeton porte un numéro" loading="lazy" style="width:min(100%,640px)"><figcaption>Une phrase découpée en jetons : un mot long est coupé en plusieurs morceaux.</figcaption></figure><p>Le modèle a lu un très grand ensemble de textes, le <b>corpus</b>. Il en a tiré, pour chaque début de texte, les jetons qui viennent <b>le plus souvent</b> ensuite. Pour écrire, il répète une seule opération : <b>prédire le jeton suivant</b>, l’ajouter au texte, recommencer.</p><figure><img src="img/ch4/proba-suivant.svg" alt="Après « Le soleil se lève à l’ », le modèle estime les probabilités des jetons suivants : est 80 %, aube 10 %, horizon 6 %, autres 4 % ; il tire un jeton selon ces probabilités" loading="lazy" style="width:min(100%,600px)"><figcaption>Le modèle donne une probabilité à chaque jeton possible, puis en tire un.</figcaption></figure><div class="note"><strong class="title">Exemple guidé · calculer une probabilité</strong><p>Dans un corpus, le mot « bonne » est suivi 6 fois de « nuit », 3 fois de « journée » et 1 fois de « chance ». En tout, 10 cas. Probabilité de tirer « journée » après « bonne » : 3 ÷ 10 = <b>0,3</b>, soit 30 %.</p></div>
+<p>Le modèle cherche un texte <b>vraisemblable</b>, c’est-à-dire qui ressemble à ce qu’il a lu. Il ne vérifie pas que ce texte est <b>vrai</b>.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Deviner le mot suivant (15 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Tu es un modèle de langue</h2>
       <div class="consigne"><span class="icon" aria-hidden="true">✏️</span><p><b>Consigne :</b> pour chaque début de phrase, écris dans ton cahier le mot qui te paraît le plus probable. Le professeur affiche ensuite les réponses les plus fréquentes de la classe.</p></div>
-      <ol><li>« Il pleut, je prends mon … »</li><li>« Le chat dort sur le … »</li><li>« Ce matin, j’ai oublié mon … »</li></ol>
+      <ol><li>« Il pleut, je prends mon … »</li><li>« Le chat dort sur le … »</li><li>« Ce matin, j’ai oublié mon … »</li><li>« Mon plat préféré, c’est … »</li></ol>
       <div class="tp-question"><span class="label">Question 1</span><p>Pourquoi certaines phrases donnent-elles presque toutes la même réponse, et d’autres des réponses variées ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Toute la classe a joué le rôle du corpus. Pour la phrase 1, calcule la probabilité du mot le plus choisi (nombre d’élèves qui l’ont choisi ÷ nombre d’élèves).</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · La table des successeurs (50 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · La table des successeurs (40 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Un modèle bigramme</h2>
       <p>Un <b>modèle bigramme</b> ne regarde que le mot précédent. Il lit un texte (le <b>corpus</b>) et note, pour chaque mot, la liste des mots qui le suivent. Pour écrire, il tire au hasard dans cette liste.</p>
       <p>Corpus : « le chat mange la souris . le chien mange le chat . la souris mange le fromage . »</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Mot</th><th>Mots qui le suivent dans le corpus</th></tr></thead><tbody><tr><td>le</td><td>chat, chien, chat, fromage</td></tr><tr><td>chat</td><td></td></tr><tr><td>mange</td><td></td></tr><tr><td>la</td><td></td></tr><tr><td>souris</td><td></td></tr><tr><td>chien</td><td></td></tr><tr><td>fromage</td><td></td></tr><tr><td>.</td><td></td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Complète la table. Après « le », quelle est la probabilité de tirer « chat » ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>En partant de « le », écris à la main une phrase de 8 mots en suivant la table (choisis au hasard quand il y a plusieurs mots).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Complète la table. Après « le », quelle est la probabilité de tirer « chat » ? Après « mange », quelle est la probabilité de tirer « le » ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>En partant de « le », écris à la main une phrase de 8 mots en suivant la table (choisis au hasard quand il y a plusieurs mots).</p><div class="answer-lines" aria-hidden="true"></div></div>
       <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> le programme ci-dessous construit la table puis génère un texte. Complète les deux trous et exécute-le plusieurs fois.</p></div>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">import random
 
@@ -74,14 +83,44 @@ for etape in range(.....):          # trou 1 : nombre de mots à ajouter
     texte = texte + " " + mot
 print(texte)</textarea></div>
       <details class="solution"><summary>Voir la réponse des deux trous</summary><div class="sol-body" style="padding:0 .9rem .8rem"><p>Trou 1 : un nombre, par exemple <code>12</code>. Trou 2 : <code>suivants[mot]</code>, la liste des mots qui suivent le mot actuel.</p></div></details>
-      <div class="tp-question"><span class="label">Question 4</span><p>Pourquoi le texte change-t-il à chaque exécution ? Le texte produit a-t-il un sens ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Pourquoi le texte change-t-il à chaque exécution ? Le texte produit a-t-il un sens ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Le programme peut produire « le chat mange le chien ». Cette phrase est-elle dans le corpus ? Est-elle vraie ? Qu’en conclus-tu ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Découpe à ta façon la phrase « Les dinosaures étaient gigantesques. » en jetons, sachant qu’un mot long ou rare est coupé en morceaux.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Dans un corpus, « il fait » est suivi 12 fois de « beau », 5 fois de « froid », 2 fois de « nuit » et 1 fois de « peur ». Calcule la probabilité de chaque mot. Lequel le modèle choisira-t-il le plus souvent ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Avec le corpus de l’activité 2, combien de phrases différentes de 3 mots commençant par « le » le modèle bigramme peut-il produire ? Écris-les toutes.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Générer du texte jeton par jeton</h2>
       <div class="cours-block">
-<ul><li>Un <b>modèle de langue</b> produit un texte <b>jeton par jeton</b> : à chaque étape, il choisit le jeton suivant parmi les plus <b>vraisemblables</b> d’après ce qu’il a lu.</li><li>Un <b>jeton</b> (<i>token</i>) est un morceau de texte : un mot, une partie de mot ou un signe.</li><li>Le <b>modèle bigramme</b> ne regarde qu’un mot en arrière ; un grand modèle de langue (LLM) en regarde des milliers et a été entraîné sur d’immenses corpus. Le principe reste le même : prolonger un texte de façon vraisemblable, pas dire le vrai.</li></ul>      </div>
+<ul><li>Une <b>IA générative</b> produit un contenu nouveau à partir d’une demande (<b>prompt</b>).</li><li>Un <b>modèle de langue</b> produit un texte <b>jeton par jeton</b> : à chaque étape, il choisit le jeton suivant parmi les plus <b>vraisemblables</b> d’après son <b>corpus</b>.</li><li>Un <b>jeton</b> (<i>token</i>) est un morceau de texte : un mot, une partie de mot ou un signe.</li><li>Le <b>modèle bigramme</b> ne regarde qu’un mot en arrière. Un grand modèle de langue (LLM) en regarde des milliers et a été entraîné sur d’immenses corpus. Le principe reste le même : prolonger un texte de façon vraisemblable, pas dire le vrai.</li></ul><figure><img src="img/ch4/generation.svg" alt="Boucle de génération : partir du mot actuel, chercher la liste de ses successeurs, tirer un mot au hasard, l’ajouter au texte, et recommencer avec ce nouveau mot" loading="lazy" style="width:min(100%,620px)"><figcaption>La boucle de génération d’un modèle de langue.</figcaption></figure>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Exécute le programme ci-dessous, qui affiche les successeurs de « le ». Modifie-le pour afficher ceux de « mange », puis ceux de « . ».</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">corpus = "le chat mange la souris . le chien mange le chat . la souris mange le fromage ."
+mots = corpus.split()
+
+suivants = {}
+for i in range(len(mots) - 1):
+    mot = mots[i]
+    if mot not in suivants:
+        suivants[mot] = []
+    suivants[mot].append(mots[i + 1])
+
+print(suivants["le"])
+print(len(suivants["le"]), "successeurs pour « le »")</textarea></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Ajoute au corpus de l’activité 2 la phrase « le chien dort . ». Quels mots peuvent maintenant suivre « chien » ? Quelle est la nouvelle probabilité de « chat » après « le » ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
