@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le neurone artificiel · L’IA prédictive et ses biais · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 4 : Calculer la sortie d’un neurone (somme pondérée et seuil), ajuster ses poids ; principe d’un réseau de neurones.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 4 : Somme pondérée et seuil, poids et paramètres ; calculer la sortie d’un neurone, le voir apprendre en Python ; principe d’un réseau de neurones.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -31,17 +31,24 @@
       <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 4</p>
       <h1>Le neurone artificiel</h1>
       <p class="meta">Séance 4 · Neurone · somme pondérée · seuil · paramètres</p>
-      <div class="page-tabs"><a href="#act1">Le neurone</a><a href="#act2">Ajuster</a><a href="#cours">Je retiens</a></div>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Le neurone</a><a href="#act2">Apprendre</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Le neurone qui décide (35 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Le neurone artificiel (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Le neurone artificiel</h2>
+      <div class="cours-block">
+<p>Les grands systèmes d’IA actuels (reconnaissance d’images, traduction, assistants conversationnels) reposent sur des <b>réseaux de neurones artificiels</b>. Leur brique de base est très simple.</p><p>Un <b>neurone artificiel</b> reçoit des <b>entrées</b> (des nombres). Il multiplie chaque entrée par un <b>poids</b>, qui dit à quel point cette entrée compte, puis il fait la <b>somme</b> : c’est la <b>somme pondérée</b>. Si la somme atteint un <b>seuil</b>, la sortie vaut 1, sinon 0.</p><figure><img src="img/ch3/neurone.svg" alt="Schéma d’un neurone : trois entrées x1, x2, x3 multipliées par les poids w1, w2, w3, additionnées, comparées au seuil, puis une sortie 0 ou 1" loading="lazy" style="width:min(100%,640px)"><figcaption>Un neurone : entrées, poids, somme pondérée, seuil, sortie.</figcaption></figure><div class="note"><strong class="title">Exemple guidé · deux entrées</strong><p>Entrées 1 et 1, poids 3 et −1, seuil 2 : somme = 3 × 1 + (−1) × 1 = 2. La somme atteint le seuil : la sortie vaut <b>1</b>.</p></div>
+<p>Les poids et le seuil sont les <b>paramètres</b> du neurone. <b>Apprendre</b>, c’est ajuster ces paramètres à partir d’exemples : quand le neurone se trompe, on modifie un peu les poids pour qu’il se trompe moins.</p><p>Un <b>réseau de neurones</b> relie de nombreux neurones en <b>couches</b> : les sorties d’une couche servent d’entrées à la suivante. Un petit réseau a quelques dizaines de paramètres ; les grands modèles d’aujourd’hui en ont des <b>milliards</b>, ajustés pendant des semaines sur d’énormes quantités de données.</p><figure><img src="img/ch3/reseau.svg" alt="Réseau de neurones en trois couches : une couche d’entrée, une couche cachée et une couche de sortie, chaque neurone relié à tous ceux de la couche suivante" loading="lazy" style="width:min(100%,520px)"><figcaption>Un petit réseau de neurones en couches.</figcaption></figure>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Le neurone qui décide (25 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Aller au cinéma ou pas ?</h2>
-      <p>Un <b>neurone artificiel</b> reçoit des entrées (0 ou 1), multiplie chacune par un <b>poids</b>, fait la <b>somme</b>, puis compare au <b>seuil</b> : si la somme atteint le seuil, la sortie vaut 1, sinon 0.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Entrée</th><th>Signification</th><th>Poids</th></tr></thead><tbody><tr><td>x1</td><td>Le film me plaît</td><td>4</td></tr><tr><td>x2</td><td>Un ami vient avec moi</td><td>2</td></tr><tr><td>x3</td><td>Il fait beau dehors</td><td>−1</td></tr></tbody></table></div>
       <p>Seuil : <b>4</b>. Calcul : somme = 4 × x1 + 2 × x2 + (−1) × x3.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>x1</th><th>x2</th><th>x3</th><th>Somme</th><th>Sortie (1 = j’y vais)</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td></td><td></td></tr><tr><td>0</td><td>1</td><td>0</td><td></td><td></td></tr><tr><td>1</td><td>0</td><td>1</td><td></td><td></td></tr><tr><td>0</td><td>1</td><td>1</td><td></td><td></td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 1</span><p>Complète le tableau à la main, puis vérifie avec le programme ci-dessous.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Complète le tableau à la main, puis vérifie avec le programme ci-dessous en changeant x1, x2 et x3.</p><div class="answer-lines" aria-hidden="true"></div></div>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">x1 = 1   # le film me plaît
 x2 = 0   # un ami vient
 x3 = 1   # il fait beau
@@ -56,20 +63,61 @@ if somme &gt;= seuil:
     print("Somme =", somme, "→ sortie 1 : j’y vais")
 else:
     print("Somme =", somme, "→ sortie 0 : je reste")</textarea></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Que signifie le poids négatif de x3 ? Quel poids faudrait-il donner à x2 pour que « un ami vient » suffise à me faire sortir ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Ajuster les poids (25 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Ajuster les poids (20 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Apprendre, c’est ajuster les poids</h2>
-      <div class="tp-question"><span class="label">Question 2</span><p>On veut que le neurone réponde « j’y vais » <b>seulement si</b> le film plaît <b>et</b> qu’un ami vient. Trouve des poids et un seuil qui marchent pour les 4 cas où x3 = 0. Teste dans le programme.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Lors de l’entraînement, la machine ajuste elle-même les poids à partir de milliers d’exemples. Qui choisit les exemples ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>On veut que le neurone réponde « j’y vais » <b>seulement si</b> le film plaît <b>et</b> qu’un ami vient. Trouve des poids et un seuil qui marchent pour les 4 cas où x3 = 0. Teste dans le programme.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">🤖</span><p><b>Consigne :</b> le programme ci-dessous fait apprendre ce même « et » à un neurone. Les poids partent de 0 ; à chaque erreur, on ajoute (ou on retire) l’entrée au poids. Exécute-le et observe.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python"># Exemples : [x1, x2] et la sortie attendue (1 seulement si x1 ET x2 valent 1)
+exemples = [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 1]]
+w1 = 0
+w2 = 0
+seuil = 2
+
+for tour in range(3):
+    print("--- Tour", tour + 1)
+    for ex in exemples:
+        x1 = ex[0]
+        x2 = ex[1]
+        attendu = ex[2]
+        somme = w1 * x1 + w2 * x2
+        if somme &gt;= seuil:
+            sortie = 1
+        else:
+            sortie = 0
+        erreur = attendu - sortie
+        w1 = w1 + erreur * x1
+        w2 = w2 + erreur * x2
+        print(x1, x2, "→ sortie", sortie, "attendu", attendu, "| poids :", w1, w2)</textarea></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Au bout de combien d’exemples le neurone ne se trompe-t-il plus ? Quels poids a-t-il trouvés ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Lors de l’entraînement d’un vrai modèle, la machine ajuste elle-même les poids à partir de milliers d’exemples. Qui choisit les exemples et la sortie attendue ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Entrées 1, 0, 1 ; poids 2, 5, 1 ; seuil 4. Calcule la somme et la sortie.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Trouve des poids et un seuil pour un neurone à deux entrées qui répond 1 si <b>au moins une</b> entrée vaut 1 (le « ou »).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Un réseau a 3 couches : 4 neurones, puis 5, puis 2. Chaque neurone est relié à tous ceux de la couche suivante, et chaque liaison a un poids. Combien de poids en tout ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Le neurone artificiel</h2>
       <div class="cours-block">
-<ul><li>Un <b>neurone artificiel</b> calcule une <b>somme pondérée</b> de ses entrées et la compare à un <b>seuil</b> pour produire sa sortie.</li><li>Les <b>poids</b> et le seuil sont les <b>paramètres</b> du modèle ; apprendre, c’est les ajuster à partir d’exemples.</li><li>Un <b>réseau de neurones</b> relie de nombreux neurones en couches : la sortie des uns sert d’entrée aux autres. Les grands réseaux ont des milliards de paramètres.</li></ul>      </div>
+<ul><li>Un <b>neurone artificiel</b> calcule une <b>somme pondérée</b> de ses entrées et la compare à un <b>seuil</b> pour produire sa sortie.</li><li>Les <b>poids</b> et le seuil sont les <b>paramètres</b> du modèle ; apprendre, c’est les ajuster à partir d’exemples.</li><li>Un <b>réseau de neurones</b> relie de nombreux neurones en couches. Les grands réseaux ont des milliards de paramètres.</li><li>Ce sont des personnes qui choisissent les exemples et les sorties attendues.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Modifie le programme d’apprentissage pour qu’il apprenne le « ou » (sortie attendue 1 dès qu’une entrée vaut 1). Garde le seuil 2. Quels poids trouve-t-il ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Essaie de lui faire apprendre le « ou exclusif » (1 si une seule des deux entrées vaut 1). Que se passe-t-il ? Pourquoi un seul neurone n’y arrive-t-il pas ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

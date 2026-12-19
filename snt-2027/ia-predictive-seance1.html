@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Règle écrite ou modèle appris ? · L’IA prédictive et ses biais · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 1 : QCM du chapitre précédent ; trier des fruits avec une règle écrite puis avec un seuil appris ; entraînement et test.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 1 : QCM du chapitre précédent ; IA prédictive, caractéristiques et étiquettes ; trier des fruits avec une règle écrite puis avec un seuil appris en Python ; entraînement et test.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -30,15 +31,23 @@
       <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 1</p>
       <h1>Règle écrite ou modèle appris ?</h1>
       <p class="meta">Séance 1 · IA prédictive · caractéristique · étiquette · entraînement · test</p>
-      <div class="page-tabs"><a href="#qcm">QCM</a><a href="#act1">Trier des fruits</a><a href="#cours">Je retiens</a></div>
+      <div class="page-tabs"><a href="#qcm">QCM</a><a href="#lecon">Cours</a><a href="#act1">Trier des fruits</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
     <section class="card" id="qcm" aria-labelledby="t-qcm">
       <h2 id="t-qcm"><span class="num tp">✅</span> QCM du chapitre précédent (25 min)</h2>
-      <div class="todo"><strong class="title">Évaluation</strong><p>QCM papier sur le chapitre « Algorithmes et recommandation » : lire un programme, état des variables, boucles, recommandation.</p></div>
+      <div class="todo"><strong class="title">Évaluation</strong><p>QCM papier sur le chapitre « Algorithmes et recommandation » : lire un programme, état des variables, conditions, boucles, recommandation.</p></div>
 
     </section>
-    <div class="part-sep"><h3>Activité · Règle écrite ou modèle appris ? (55 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Qu’est-ce qu’une IA prédictive ? (10 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Qu’est-ce qu’une IA prédictive ?</h2>
+      <div class="cours-block">
+<p>Un système d’<b>intelligence artificielle prédictive</b> reçoit une donnée et donne une <b>prédiction</b> : ce SMS est-il une arnaque ? Cette photo montre-t-elle un chat ? Ce fruit est-il une pomme ou une poire ? Quand la prédiction est une catégorie, on parle de <b>classifieur</b>.</p><p>La donnée est décrite par des <b>caractéristiques</b> (masse, hauteur, présence d’un lien…). La catégorie à trouver s’appelle l’<b>étiquette</b>.</p><div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Règle formalisée</th><th>Modèle appris</th></tr></thead><tbody><tr><td>Qui fixe la décision ?</td><td>une personne écrit la règle</td><td>un programme ajuste des <b>paramètres</b> à partir d’exemples</td></tr><tr><td>De quoi a-t-on besoin ?</td><td>d’un expert</td><td>d’exemples <b>déjà étiquetés</b> par des humains</td></tr><tr><td>Exemple</td><td>« si hauteur &gt; 9 cm alors poire »</td><td>le programme cherche lui-même le meilleur seuil</td></tr></tbody></table></div>
+<p>Apprendre à partir d’exemples étiquetés s’appelle l’<b>apprentissage supervisé</b>. On découpe le <b>jeu de données</b> en deux : les <b>données d’entraînement</b> servent à apprendre, les <b>données de test</b>, jamais vues pendant l’apprentissage, servent à vérifier.</p><figure><img src="img/ch3/entrainement-test.svg" alt="Un jeu de données étiquetées est séparé en données d’entraînement, qui servent à ajuster le modèle, et données de test, qui servent à mesurer ses erreurs" loading="lazy" style="width:min(100%,640px)"><figcaption>Le jeu de données est coupé en deux : on apprend sur l’un, on vérifie sur l’autre.</figcaption></figure>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité · Règle écrite ou modèle appris ? (35 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Trier des fruits</h2>
       <p>Une coopérative veut trier automatiquement pommes et poires sur un tapis roulant. Un capteur mesure deux <b>caractéristiques</b> : la masse (g) et la hauteur (cm).</p>
@@ -46,15 +55,47 @@
       <p><b>Méthode 2 · Modèle appris</b> : on donne à un programme des fruits déjà triés par des humains (les <b>étiquettes</b>) et il cherche lui-même le meilleur seuil.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Fruit</th><th>Masse (g)</th><th>Hauteur (cm)</th><th>Étiquette</th></tr></thead><tbody><tr><td>1</td><td>150</td><td>7,5</td><td>pomme</td></tr><tr><td>2</td><td>180</td><td>10,5</td><td>poire</td></tr><tr><td>3</td><td>170</td><td>8,0</td><td>pomme</td></tr><tr><td>4</td><td>160</td><td>9,5</td><td>poire</td></tr><tr><td>5</td><td>200</td><td>8,5</td><td>pomme</td></tr><tr><td>6</td><td>140</td><td>9,0</td><td>poire</td></tr><tr><td>7</td><td>190</td><td>11,0</td><td>poire</td></tr><tr><td>8</td><td>130</td><td>7,0</td><td>pomme</td></tr></tbody></table></div>
       <div class="tp-question"><span class="label">Question 1</span><p>Applique la règle du technicien aux 8 fruits. Combien d’erreurs fait-elle ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Cherche un seuil de hauteur qui ne fait aucune erreur sur ces 8 fruits. C’est ce que fait l’apprentissage : il <b>ajuste un paramètre</b> à partir des exemples.</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>On garde les fruits 1 à 6 pour <b>apprendre</b> le seuil et les fruits 7 et 8 pour le <b>tester</b>. Pourquoi ne faut-il pas tester sur les mêmes fruits que ceux qui ont servi à apprendre ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Cherche à la main un seuil de hauteur qui ne fait aucune erreur sur ces 8 fruits.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">🤖</span><p><b>Consigne :</b> le programme ci-dessous fait ce que fait l’apprentissage : il essaie plusieurs seuils et compte les erreurs de chacun. Exécute-le.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">hauteurs = [7.5, 10.5, 8.0, 9.5, 8.5, 9.0, 11.0, 7.0]
+etiquettes = ["pomme", "poire", "pomme", "poire", "pomme", "poire", "poire", "pomme"]
+
+for seuil in [8.0, 8.5, 8.75, 9.0, 9.5]:
+    erreurs = 0
+    for i in range(len(hauteurs)):
+        if hauteurs[i] &gt; seuil:
+            prediction = "poire"
+        else:
+            prediction = "pomme"
+        if prediction != etiquettes[i]:
+            erreurs = erreurs + 1
+    print("Seuil", seuil, ":", erreurs, "erreur(s)")</textarea></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Quel seuil le programme retiendrait-il ? Ajoute 10.0 à la liste des seuils essayés : combien d’erreurs fait-il ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>On garde les fruits 1 à 6 pour <b>apprendre</b> le seuil et les fruits 7 et 8 pour le <b>tester</b>. Pourquoi ne faut-il pas tester sur les mêmes fruits que ceux qui ont servi à apprendre ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (10 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">2</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Pour un détecteur de SMS d’arnaque, cite deux <b>caractéristiques</b> possibles et les deux <b>étiquettes</b>.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Un nouveau fruit mesure 8,8 cm. Que prédit la règle du technicien ? Que prédit un modèle qui a appris le seuil 8,75 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Un modèle fait 0 erreur sur ses données d’entraînement mais 40 % d’erreurs sur les données de test. Que s’est-il passé, à ton avis ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Apprendre à partir d’exemples</h2>
       <div class="cours-block">
-<ul><li>Un <b>système d’IA prédictive</b> associe une prédiction (une <b>étiquette</b>) à une donnée d’entrée décrite par des <b>caractéristiques</b>.</li><li><b>Règle formalisée</b> : écrite par une personne. <b>Modèle appris</b> : ses <b>paramètres</b> sont ajustés automatiquement à partir d’exemples étiquetés (<b>apprentissage supervisé</b>).</li><li>Le <b>jeu de données</b> est découpé : <b>données d’entraînement</b> pour apprendre, <b>données de test</b> pour vérifier sur des exemples jamais vus.</li><li>Un modèle qui range les données en catégories s’appelle un <b>classifieur</b>.</li></ul>      </div>
+<ul><li>Un <b>système d’IA prédictive</b> associe une prédiction (une <b>étiquette</b>) à une donnée d’entrée décrite par des <b>caractéristiques</b>. S’il range en catégories, c’est un <b>classifieur</b>.</li><li><b>Règle formalisée</b> : écrite par une personne. <b>Modèle appris</b> : ses <b>paramètres</b> sont ajustés automatiquement à partir d’exemples étiquetés (<b>apprentissage supervisé</b>).</li><li>Le <b>jeu de données</b> est découpé : <b>données d’entraînement</b> pour apprendre, <b>données de test</b> pour vérifier sur des exemples jamais vus.</li></ul><figure><img src="img/ch3/fruits.svg" alt="Nuage de points des 8 fruits : hauteur en abscisse, masse en ordonnée ; les poires sont à droite, les pommes à gauche ; une ligne verticale marque le seuil de 9 cm du technicien" loading="lazy" style="width:min(100%,600px)"><figcaption>Les 8 fruits placés selon leur hauteur et leur masse, avec le seuil du technicien.</figcaption></figure>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Sur le graphique du « Je retiens », la masse aide-t-elle à séparer pommes et poires ? Justifie.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Modifie le programme pour essayer tous les seuils de 7 à 11 par pas de 0,25 (aide : <code>for k in range(28, 45):</code> puis <code>seuil = k / 4</code>). Combien de seuils font 0 erreur ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
