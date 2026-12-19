@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Correction – Fichiers, métadonnées et tables · SNT 2027</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../../commun/acces.js"></script>
+  <script src="../../commun/theme.js"></script>
+  <script src="../../commun/impression.js"></script>
+  <script src="../../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../../commun/fond.css">
+  <link rel="stylesheet" href="../../commun/cahier.css">
+  <script src="../../commun/cahier.js" defer></script>
+  <script src="../../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="../donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span>
+        <a href="../donnees-traces-seance5.html">Séance 5</a><span class="sep">›</span>
+        <span>Correction</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Réservé à l’enseignant</p>
+      <h1>Correction – Fichiers, métadonnées et tables</h1>
+      <p class="meta">Séance 5 · Fichier · format · métadonnées · table · CSV</p>
+    </section>
+
+    <section class="card lock" id="lock" aria-labelledby="t-lock">
+      <h2 id="t-lock"><span class="num tp">🔒</span> Accès réservé à l’enseignant</h2>
+      <p>Cette correction est chiffrée. Saisis le mot de passe enseignant pour l’afficher.</p>
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <label for="pw" class="lock-label">Mot de passe</label>
+        <div class="lock-row">
+          <input type="password" id="pw" name="pw" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn" id="lock-btn">Déverrouiller</button>
+        </div>
+        <p class="lock-msg" id="lock-msg" role="alert"></p>
+      </form>
+      <noscript><p class="lock-msg">JavaScript est nécessaire pour déverrouiller cette page.</p></noscript>
+    </section>
+
+    <div id="content" hidden></div>
+
+  </main>
+
+  <footer>SNT 2027 · Seconde · Correction réservée à l’enseignant · à ne pas publier
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <!-- Le contenu de la correction est chiffré (AES-256-GCM, clé dérivée du mot de passe par PBKDF2) :
+       il ne devient lisible qu'avec le mot de passe enseignant. -->
+  <script>
+  (function () {
+    var SALT = "vYzuehHCA0kwppXG7v8VlA==", ITER = 600000;
+    var PAYLOAD = "MvFUVMgZuPoO45E2N4p4bpEe/7ubdFVaiaR+3EL+pNIgGJ71j7rJg026ZLmK+swtzomYiTuk64TXs6Fc8U5f7pvE7qypka/U0c6/KC0ZQo5hJCz+amq9XDV8fj8JCookx9dw0xZ7l0H227+8Y6N5dJMfI+qBToo2wsD9J9Zvti5TLYHPSAtq/1cEBRuOJazeOupbcjZYG+sNSWlwRWeB3xpY9TaaPowxCln65+4dC1e25ZMsiUPXe1hAYiYC0kvDjw3omUgzz4CmOIp2sn06cabDgBAgIL3GCGLx+olSbPzFd+wI0ldKWl6in/V/MqGclb6+ph+KEWH972VRjvsuZIaR0269COeNv1rppiAjYhLGlrL6nirwQKqOeCoqNCFeqvBmtllWmu61d0Pa4u6ptrIM1WfKwj+LQ3MnWeeIibHsqnt3PgqFRdM598R0qsoI5K3VoRmTrIL6KsjDVPWu2l2yliVFOVOdOu5wgo8VWpfPqvFnFzDajlxKtyWOqP9iSkzEH3pMpUhfzUAgcOekTEc61CQH2zMvclOKDvsFcM1feqTEta1PQGLzBWAtK3UBIFZWosvLzG/Vs5x3MXQoCc2HRQAnk5zB6sQxXxPl3vLZ3yJ27sFAq3FtbK0Hlf6eoa2tRWlQmw2GINNkuju+nfCPmBsWIs7KLWR92GDDoZ0w6rHpWrfKDK07Oco0mo5tFvN8ulTbsQ4we3WH9ocK2Pg+hE1IdAydbB2HA9Xow4Do3FguSxrr30gXLMiS35jg7bEuGifh5ODO6J2KgGp4HvqkAaZyOUSwdLbywkJIoH3fQoN2AwWPYLHbJ0BFxh3Kqh3gYoG5LZUIHa4EjJMZsNQJ6yS4ek3s6RdxeKb/joiz4bQJ8+TSyu6tXSWh/vy0UxpXJlsRfxSGhWFLa5PBptTC6pjtZS2xL1gFOfgOCfltK6auCdjl26uhw4uj1GLIplpl4QCX6MRvek4tGTl2xfopC6Eoj7URg7XTyJKWilrwnt6PIQkz0K07xUn4qu1jDMA6BYM5laB5z0Ztd/0fkX4fwpebfinlsTVZdkCrlcPigW5MOh5fl2BRjdJyEvIAjmS9lZ+qK1hJFnZBSLYFqYOEffZ102rAvp+cq2f2OjUm66AFnMrBpP9QvL16Y1NDPZGhxSLdBK5UIfQ2tRDByVvB7nEc6UR/KqKyKpiO+fMxy0wOIAVUfG/I8+XmxCWhFpWJ5iomS4gcCV5Nw5JEjUTZ820lIwU=";
+    var CLE = "corrections-mdp"; /* mot de passe gardé le temps de l'onglet, pour ouvrir les autres corrections */
+    var form = document.getElementById("lock-form"), msg = document.getElementById("lock-msg");
+    var btn = document.getElementById("lock-btn"), pwEl = document.getElementById("pw");
+    function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+    function ouvrir(mdp) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(mdp), "PBKDF2", false, ["deriveKey"])
+        .then(function (km) {
+          return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: ITER, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        })
+        .then(function (key) { var d = b64(PAYLOAD); return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, key, d.slice(12)); })
+        .then(function (buf) {
+          var box = document.getElementById("content");
+          box.innerHTML = new TextDecoder().decode(buf); box.hidden = false;
+          document.getElementById("lock").hidden = true;
+          try { sessionStorage.setItem(CLE, mdp); } catch (e) {}
+        });
+    }
+    if (!window.crypto || !crypto.subtle) { msg.textContent = "Ce navigateur ne permet pas le déverrouillage (page non sécurisée ?)."; return; }
+    var memo = null; try { memo = sessionStorage.getItem(CLE); } catch (e) {}
+    if (memo) ouvrir(memo).catch(function () { try { sessionStorage.removeItem(CLE); } catch (e) {} });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      msg.textContent = ""; btn.disabled = true; btn.textContent = "Vérification…";
+      ouvrir(pwEl.value).catch(function () {
+        msg.textContent = "Mot de passe incorrect.";
+        btn.disabled = false; btn.textContent = "Déverrouiller"; pwEl.select();
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

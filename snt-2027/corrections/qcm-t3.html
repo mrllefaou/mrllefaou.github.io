@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>QCM du T3 · IA générative, infrastructures, sécurité, sobriété · SNT 2027</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../../commun/acces.js"></script>
+  <script src="../../commun/theme.js"></script>
+  <script src="../../commun/impression.js"></script>
+  <script src="../../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../../commun/fond.css">
+  <link rel="stylesheet" href="../../commun/cahier.css">
+  <script src="../../commun/cahier.js" defer></script>
+  <script src="../../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="../infrastructures.html">Chapitre 5 – Infrastructures, sécurité et sobriété</a><span class="sep">›</span>
+        <a href="../infrastructures-seance3.html">Séance 3</a><span class="sep">›</span>
+        <span>Correction</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
+      <p class="eyebrow">Réservé à l’enseignant</p>
+      <h1>QCM du T3 · IA générative, infrastructures, sécurité, sobriété</h1>
+      <p class="meta">Infrastructures, séance 3 · 12 questions · 20 min · Q2 et Q9 à 2,5 pts, les autres à 1,5 pt</p>
+    </section>
+
+    <section class="card lock" id="lock" aria-labelledby="t-lock">
+      <h2 id="t-lock"><span class="num tp">🔒</span> Accès réservé à l’enseignant</h2>
+      <p>Cette correction est chiffrée. Saisis le mot de passe enseignant pour l’afficher.</p>
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <label for="pw" class="lock-label">Mot de passe</label>
+        <div class="lock-row">
+          <input type="password" id="pw" name="pw" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn" id="lock-btn">Déverrouiller</button>
+        </div>
+        <p class="lock-msg" id="lock-msg" role="alert"></p>
+      </form>
+      <noscript><p class="lock-msg">JavaScript est nécessaire pour déverrouiller cette page.</p></noscript>
+    </section>
+
+    <div id="content" hidden></div>
+
+  </main>
+
+  <footer>SNT 2027 · Seconde · Correction réservée à l’enseignant · à ne pas publier
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <!-- Le contenu de la correction est chiffré (AES-256-GCM, clé dérivée du mot de passe par PBKDF2) :
+       il ne devient lisible qu'avec le mot de passe enseignant. -->
+  <script>
+  (function () {
+    var SALT = "c5dQPmqXWW70vPVtk0G76w==", ITER = 600000;
+    var PAYLOAD = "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";
+    var CLE = "corrections-mdp"; /* mot de passe gardé le temps de l'onglet, pour ouvrir les autres corrections */
+    var form = document.getElementById("lock-form"), msg = document.getElementById("lock-msg");
+    var btn = document.getElementById("lock-btn"), pwEl = document.getElementById("pw");
+    function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+    function ouvrir(mdp) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(mdp), "PBKDF2", false, ["deriveKey"])
+        .then(function (km) {
+          return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: ITER, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        })
+        .then(function (key) { var d = b64(PAYLOAD); return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, key, d.slice(12)); })
+        .then(function (buf) {
+          var box = document.getElementById("content");
+          box.innerHTML = new TextDecoder().decode(buf); box.hidden = false;
+          document.getElementById("lock").hidden = true;
+          try { sessionStorage.setItem(CLE, mdp); } catch (e) {}
+        });
+    }
+    if (!window.crypto || !crypto.subtle) { msg.textContent = "Ce navigateur ne permet pas le déverrouillage (page non sécurisée ?)."; return; }
+    var memo = null; try { memo = sessionStorage.getItem(CLE); } catch (e) {}
+    if (memo) ouvrir(memo).catch(function () { try { sessionStorage.removeItem(CLE); } catch (e) {} });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      msg.textContent = ""; btn.disabled = true; btn.textContent = "Vérification…";
+      ouvrir(pwEl.value).catch(function () {
+        msg.textContent = "Mot de passe incorrect.";
+        btn.disabled = false; btn.textContent = "Déverrouiller"; pwEl.select();
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>
