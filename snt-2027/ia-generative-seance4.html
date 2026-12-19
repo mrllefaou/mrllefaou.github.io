@@ -70,8 +70,19 @@ for etape in range(.....):          # trou 1 : nombre de mots à ajouter
     texte = texte + " " + mot
 print(texte)</textarea></div>
       <h3>Étape 2 · Changer de corpus (20 min)</h3>
-      <p>Remplace le corpus par la fable « Le Corbeau et le Renard » de La Fontaine, déjà préparée ci-dessous (minuscules, signes séparés par des espaces). Remplace aussi le mot de départ <code>"le"</code> par <code>"maître"</code>. Génère trois textes de 20 mots et recopie-les. Relève une suite de mots plausible et une suite absurde.</p>
-      <pre class="extrait"><code>corpus = "maître corbeau sur un arbre perché tenait en son bec un fromage . maître renard par l'odeur alléché lui tint à peu près ce langage : hé bonjour monsieur du corbeau . que vous êtes joli ! que vous me semblez beau ! sans mentir si votre ramage se rapporte à votre plumage vous êtes le phénix des hôtes de ces bois . à ces mots le corbeau ne se sent pas de joie et pour montrer sa belle voix il ouvre un large bec laisse tomber sa proie . le renard s'en saisit et dit : mon bon monsieur apprenez que tout flatteur vit aux dépens de celui qui l'écoute . cette leçon vaut bien un fromage sans doute . le corbeau honteux et confus jura mais un peu tard qu'on ne l'y prendrait plus ."</code></pre>
+      <p>Remplace le corpus par la fable « Le Corbeau et le Renard » de La Fontaine, déjà préparée ci-dessous (minuscules, signes séparés par des espaces ; les parenthèses permettent d’écrire le texte sur plusieurs lignes). Remplace aussi le mot de départ <code>"le"</code> par <code>"maître"</code>. Génère trois textes de 20 mots et recopie-les. Relève une suite de mots plausible et une suite absurde.</p>
+      <pre class="extrait"><code>corpus = ("maître corbeau sur un arbre perché tenait en son bec un "
+          "fromage . maître renard par l'odeur alléché lui tint à peu "
+          "près ce langage : hé bonjour monsieur du corbeau . que vous "
+          "êtes joli ! que vous me semblez beau ! sans mentir si votre "
+          "ramage se rapporte à votre plumage vous êtes le phénix des "
+          "hôtes de ces bois . à ces mots le corbeau ne se sent pas de "
+          "joie et pour montrer sa belle voix il ouvre un large bec "
+          "laisse tomber sa proie . le renard s'en saisit et dit : mon "
+          "bon monsieur apprenez que tout flatteur vit aux dépens de "
+          "celui qui l'écoute . cette leçon vaut bien un fromage sans "
+          "doute . le corbeau honteux et confus jura mais un peu tard "
+          "qu'on ne l'y prendrait plus . ")</code></pre>
       <h3>Étape 3 · Expliquer (15 min)</h3>
       <p>En trois lignes : pourquoi le texte est-il correct mot à mot mais absurde dans l’ensemble ? Que fait un grand modèle de langue de plus que ton perroquet ?</p>
       <h3>Étape 4 · Les instructions cachées (15 min)</h3>
