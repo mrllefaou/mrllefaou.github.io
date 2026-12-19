@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’essentiel – L’IA prédictive et ses biais · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais : l’essentiel à retenir.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <link rel="stylesheet" href="essentiel.css">
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-predictive.html">Chapitre 3 – L’IA prédictive et ses biais</a><span class="sep">›</span><span>L’essentiel</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">SNT 2027 · Chapitre 3</p>
+      <h1>L’essentiel – L’IA prédictive et ses biais</h1>
+      <p class="meta">Ce qu’il faut retenir du chapitre, sur une fiche à relire ou à imprimer.</p>
+      <div class="ess-actions"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button></div>
+    </section>
+
+    <div class="note ess-avert" role="note"><strong class="title">⚠️ À savoir</strong><p>Cette fiche <strong>ne remplace pas le cours</strong>. Il est important de <strong>réviser le cours</strong> lui-même (séances, activités, exercices et TP) : la fiche « L’essentiel » est un <strong>support complémentaire</strong> de révision.</p></div>
+
+    <p class="ess-lead">Un système d’<b>IA prédictive</b> associe une <b>prédiction</b> à une donnée. Ses <b>paramètres</b> sont ajustés à partir d’<b>exemples étiquetés</b> par des humains. Il se trompe toujours un peu, et il reproduit les <b>biais</b> de ses données.</p>
+
+    <div class="ess-grille">
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🏷️</span> Vocabulaire</h2>
+        <ul class="ess-liste"><li><b>Caractéristiques</b> : ce qui décrit la donnée (masse, présence d’un lien…).</li><li><b>Étiquette</b> : la catégorie à prédire. Un modèle qui range en catégories est un <b>classifieur</b>.</li><li><b>Règle formalisée</b> (écrite par une personne) ou <b>modèle appris</b> (paramètres ajustés sur des exemples : apprentissage supervisé).</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">✂️</span> Entraînement et test</h2>
+        <ul class="ess-liste"><li>Le <b>jeu de données</b> est coupé en deux.</li><li><b>Entraînement</b> : pour ajuster les paramètres.</li><li><b>Test</b> : exemples jamais vus, pour mesurer les erreurs.</li><li>Tester sur l’entraînement ne mesure que la mémorisation.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🌳</span> Arbre de décision</h2>
+        <ul class="ess-liste"><li>Racine, branches, feuilles : une suite de questions.</li><li>On choisit la question qui <b>sépare le mieux</b> les étiquettes (le moins d’erreurs).</li><li>Une feuille prédit l’étiquette la plus fréquente de sa branche.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">❌</span> Mesurer les erreurs</h2>
+        <ul class="ess-liste"><li><b>Tableau croisé des erreurs</b> : vraie étiquette contre prédiction.</li><li><b>Faux positif</b> : « oui » à tort ; <b>faux négatif</b> : « non » à tort.</li><li>Taux de réussite = bonnes réponses ÷ total.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">🧠</span> Neurone artificiel</h2>
+        <ul class="ess-liste"><li><b>Somme pondérée</b> des entrées (entrée × poids), comparée à un <b>seuil</b> : sortie 1 ou 0.</li><li>Poids et seuil = <b>paramètres</b> ; apprendre, c’est les ajuster.</li><li><b>Réseau de neurones</b> : des couches de neurones, jusqu’à des milliards de paramètres.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">⚖️</span> Biais</h2>
+        <ul class="ess-liste"><li><b>Représentativité</b> : un groupe peu présent dans les données subit plus d’erreurs.</li><li><b>Biais historique</b> : le modèle reproduit des décisions passées injustes.</li><li><b>Date de coupure</b> : le modèle ignore ce qui est arrivé après.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🏭</span> Chaîne de fabrication</h2>
+        <ul class="ess-liste"><li>Collecte → <b>étiquetage</b> → entraînement → test → mise en service.</li><li>Des <b>personnes</b> font des choix à chaque étape.</li><li>Règlement européen sur l’IA (2024) : contrôles pour les systèmes à haut risque.</li></ul>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-predictive.html">← Retour au chapitre</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
+</html>

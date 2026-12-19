@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biais et chaîne de fabrication · L’IA prédictive et ses biais · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 5 : Représentativité des données et taux d’erreur par groupe, date de coupure ; schématiser la fabrication d’un système d’IA.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 5 : Biais de représentativité et biais historique, date de coupure ; détecteur de visages et taux d’erreur par groupe ; chaîne de fabrication d’un système d’IA.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -30,32 +30,58 @@
       <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 5</p>
       <h1>Biais et chaîne de fabrication</h1>
       <p class="meta">Séance 5 · Biais · représentativité · date de coupure · étiquetage</p>
-      <div class="page-tabs"><a href="#act1">Biais</a><a href="#act2">Fabrication</a><a href="#cours">Je retiens</a></div>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Biais</a><a href="#act2">Fabrication</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Qui est dans les données ? (35 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · D’où viennent les biais ? (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> D’où viennent les biais ?</h2>
+      <div class="cours-block">
+<p>Un modèle appris ne fait que reproduire ce qu’il a trouvé dans ses données d’entraînement. Si ces données sont déséquilibrées ou reflètent des injustices passées, le modèle le sera aussi : on dit qu’il a un <b>biais</b>. Le modèle n’a aucune intention : le biais vient des <b>données</b> et des <b>choix humains</b>.</p><ul><li><b>Biais de représentativité</b> : un groupe est peu présent dans les données, le modèle se trompe plus souvent pour ce groupe.</li><li><b>Biais historique</b> : les données reflètent des décisions passées injustes. En 2018, une grande entreprise a abandonné un outil de tri de CV qui défavorisait les candidatures féminines : il avait appris sur dix ans de recrutements majoritairement masculins.</li><li><b>Date de coupure</b> : le modèle ignore tout ce qui s’est passé après la date de ses données les plus récentes.</li></ul><p>Un système d’IA est fabriqué en plusieurs étapes, et des <b>personnes</b> font des choix à chacune :</p><figure><img src="img/ch3/chaine.svg" alt="Chaîne de fabrication d’un système d’IA : collecte des données, étiquetage par des humains, entraînement du modèle, test, mise en service ; des personnes interviennent à chaque étape" loading="lazy" style="width:min(100%,700px)"><figcaption>La chaîne de fabrication d’un système d’IA.</figcaption></figure><p>L’<b>étiquetage</b> est souvent fait par des milliers de travailleurs payés à la tâche, parfois très peu. En Europe, le <b>règlement sur l’intelligence artificielle</b> (2024) impose des contrôles renforcés aux systèmes « à haut risque », comme ceux qui servent à recruter, à noter des élèves ou à accorder un crédit.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Qui est dans les données ? (25 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Un détecteur de visages qui se trompe</h2>
-      <p>Un détecteur de visages a été entraîné sur 10 000 photos. Voici la composition de ses données d’entraînement et son taux d’erreur sur des photos de test.</p>
+      <p>Un détecteur de visages fictif a été entraîné sur 10 000 photos. Voici la composition de ses données d’entraînement et son taux d’erreur sur des photos de test.</p>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Groupe de photos</th><th>Part des données d’entraînement</th><th>Taux d’erreur au test</th></tr></thead><tbody><tr><td>Adultes, peau claire</td><td>70 %</td><td>2 %</td></tr><tr><td>Adultes, peau foncée</td><td>15 %</td><td>12 %</td></tr><tr><td>Enfants</td><td>10 %</td><td>15 %</td></tr><tr><td>Personnes âgées</td><td>5 %</td><td>20 %</td></tr></tbody></table></div>
+      <figure><img src="img/ch3/barres-biais.svg" alt="Diagramme en barres : pour chaque groupe, la part dans les données d’entraînement et le taux d’erreur au test" loading="lazy" style="width:min(100%,640px)"><figcaption>Les mêmes données en barres : part dans l’entraînement et taux d’erreur, groupe par groupe.</figcaption></figure>
       <div class="tp-question"><span class="label">Question 1</span><p>Quel lien vois-tu entre la part d’un groupe dans les données et le taux d’erreur ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Le modèle « fait-il exprès » de se tromper ? D’où vient ce <b>biais</b> ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Le jeu de données a été collecté en 2022. Qu’est-ce que la <b>date de coupure</b> peut changer pour un modèle utilisé en 2027 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Combien de photos de personnes âgées le modèle a-t-il vues ? Et d’adultes à peau claire ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Le modèle « fait-il exprès » de se tromper ? D’où vient ce <b>biais</b> ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Le jeu de données a été collecté en 2022. Qu’est-ce que la <b>date de coupure</b> peut changer pour un modèle utilisé en 2027 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · La chaîne de fabrication (40 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · La chaîne de fabrication (25 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Des humains à chaque étape</h2>
-      <p>Derrière un système d’IA, il y a des personnes : celles qui <b>collectent</b> les données, celles qui les <b>étiquettent</b> (souvent payées à la tâche), celles qui <b>entraînent</b> et <b>testent</b> le modèle, celles qui décident de le <b>mettre en service</b>.</p>
-      <div class="tp-question"><span class="label">Question 4</span><p>Schématise la chaîne de fabrication du filtre anti-arnaque du mini-projet. À chaque étape, indique qui intervient et une erreur possible.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Propose deux actions pour réduire le biais du détecteur de visages.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Pour le filtre anti-arnaque du mini-projet, indique pour chaque étape de la chaîne qui intervient et une erreur possible.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Étape</th><th>Qui intervient ?</th><th>Une erreur possible</th></tr></thead><tbody><tr><td>Collecte</td><td></td><td></td></tr><tr><td>Étiquetage</td><td></td><td></td></tr><tr><td>Entraînement</td><td></td><td></td></tr><tr><td>Test</td><td></td><td></td></tr><tr><td>Mise en service</td><td></td><td></td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Propose deux actions pour réduire le biais du détecteur de visages.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (10 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Explique en une phrase ce qu’est un biais de représentativité.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Une banque entraîne un modèle sur ses décisions de prêt des trente dernières années. Pourquoi ce modèle risque-t-il de reproduire des inégalités passées ? Comment s’appelle ce biais ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Le jeu de données contient 7 000 photos d’adultes à peau claire et 500 photos de personnes âgées. Combien de photos de personnes âgées faut-il ajouter pour qu’il y en ait autant ? Est-ce toujours facile ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Biais et fabrication d’un système d’IA</h2>
       <div class="cours-block">
-<ul><li>Un modèle reproduit ce qu’il y a dans ses données : un groupe <b>peu représenté</b> sera moins bien traité. C’est un problème de <b>représentativité</b>, source de <b>biais</b>.</li><li>La <b>date de coupure</b> est la date des données les plus récentes : le modèle ignore ce qui s’est passé après.</li><li>Étapes de fabrication : collecte, <b>étiquetage</b>, entraînement, test, mise en service. Des personnes font des choix à chaque étape.</li></ul>      </div>
+<ul><li>Un modèle reproduit ce qu’il y a dans ses données : un groupe <b>peu représenté</b> sera moins bien traité (<b>biais de représentativité</b>) ; des décisions passées injustes seront reproduites (<b>biais historique</b>).</li><li>La <b>date de coupure</b> est la date des données les plus récentes : le modèle ignore ce qui s’est passé après.</li><li>Étapes de fabrication : collecte, <b>étiquetage</b>, entraînement, test, mise en service. Des personnes font des choix à chaque étape.</li><li>Pour limiter les biais : rééquilibrer les données, mesurer les erreurs groupe par groupe, contrôler les systèmes à haut risque.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Cite un usage de l’IA prédictive dans ta vie quotidienne (applications, sites, services). Quelle erreur pourrait-il faire, et pour qui serait-elle grave ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Pourquoi un taux d’erreur global de 4 % peut-il cacher un taux de 20 % pour un groupe ? Calcule le taux global du détecteur de visages (moyenne des taux pondérée par la part de chaque groupe).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
