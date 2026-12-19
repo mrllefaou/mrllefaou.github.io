@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Variables et affectation · Algorithmes et recommandation · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 1 : Le modèle des boîtes, l’état d’un programme ligne par ligne ; lire, modifier et compléter de courts programmes Python.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 1 : Algorithme, programme, séquence ; le modèle des boîtes et l’état d’un programme ; lire, modifier et compléter de courts programmes Python.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -30,14 +30,22 @@
     <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
       <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 1</p>
       <h1>Variables et affectation</h1>
-      <p class="meta">Séance 1 · Variable · affectation · état · séquence</p>
-      <div class="page-tabs"><a href="#act1">Les boîtes</a><a href="#act2">Exercices</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 1 · Algorithme · variable · affectation · état</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Les boîtes</a><a href="#act2">Prix</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Les boîtes étiquetées (25 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Algorithmes, programmes et variables (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Algorithmes, programmes et variables</h2>
+      <div class="cours-block">
+<p>Un <b>algorithme</b> est une suite finie d’instructions précises qui permet de résoudre un problème : une recette de cuisine, un itinéraire, une méthode de calcul. Un <b>programme</b> est un algorithme écrit dans un <b>langage</b> que l’ordinateur peut exécuter, comme <b>Python</b>.</p><p>Les instructions sont exécutées <b>dans l’ordre</b>, de haut en bas : c’est la <b>séquence</b>.</p><p>Une <b>variable</b> est une boîte qui porte un <b>nom</b> et contient une <b>valeur</b>. L’instruction <code>a = 5</code> est une <b>affectation</b> : on range 5 dans la boîte <code>a</code>. Si on affecte une nouvelle valeur, l’ancienne est <b>perdue</b>.</p><figure><img src="img/ch2/boites.svg" alt="Deux boîtes étiquetées a et b contenant 5 et 3 ; l’instruction a = a + b remplace le contenu de a par 8" loading="lazy" style="width:min(100%,640px)"><figcaption>L’affectation a = a + b : on calcule avec les valeurs actuelles, puis on range le résultat dans a.</figcaption></figure><p>Une valeur a un <b>type</b> : un nombre entier (<code>12</code>), un nombre à virgule, écrit avec un point (<code>12.5</code>), ou un texte entre guillemets (<code>"Bonjour"</code>). L’instruction <code>print(...)</code> affiche une ou plusieurs valeurs.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Opération</th><th>Python</th><th>Exemple</th><th>Résultat</th></tr></thead><tbody><tr><td>addition, soustraction</td><td>+  -</td><td>7 - 2</td><td>5</td></tr><tr><td>multiplication</td><td>*</td><td>4 * 3</td><td>12</td></tr><tr><td>division</td><td>/</td><td>7 / 2</td><td>3.5</td></tr><tr><td>coller deux textes</td><td>+</td><td>"Bon" + "jour"</td><td>"Bonjour"</td></tr></tbody></table></div>
+      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Suivre l’état d’un programme (20 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Une variable, c’est une boîte avec un nom</h2>
-      <p>Une <b>variable</b> est une boîte qui porte un nom et contient une valeur. L’instruction <code>a = 5</code> s’appelle une <b>affectation</b> : on met 5 dans la boîte <code>a</code>. Si on affecte une nouvelle valeur, l’ancienne est <b>remplacée</b>.</p>
+      <h2 id="t-act1"><span class="num tp">1</span> Les boîtes, ligne par ligne</h2>
+      <div class="note"><strong class="title">Exemple guidé · x = 2, puis x = x * 3</strong><p>Après la ligne 1, la boîte x contient 2. À la ligne 2, on calcule x * 3 = 6 avec la valeur actuelle, puis on range 6 dans x : 2 est perdu.</p></div>
       <div class="consigne"><span class="icon" aria-hidden="true">📦</span><p><b>Consigne :</b> sans ordinateur d’abord, suis le programme ligne par ligne et complète le tableau : il indique le contenu de chaque boîte <b>après</b> chaque ligne. C’est l’<b>état</b> du programme.</p></div>
       <pre class="extrait"><code>a = 5
 b = 3
@@ -45,7 +53,8 @@ a = a + b
 b = a - b
 a = a * 2</code></pre>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Après la ligne</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>—</td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr></tbody></table></div>
-      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> vérifie ensuite tes réponses en exécutant le programme ci-dessous. Le professeur montre aussi l’exécution pas à pas avec Python Tutor.</p></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> vérifie ensuite tes réponses : clique sur <b>Exécuter</b> sous le programme. Le professeur montre aussi l’exécution pas à pas avec Python Tutor.</p></div>
+      <figure><img src="img/ch2/capture-editeur.jpg" alt="Capture de l’éditeur Python du site : le programme, le bouton Exécuter et la zone où s’affiche le résultat" loading="lazy" style="width:min(100%,640px)"><figcaption>L’éditeur Python intégré au site : on modifie le programme, on clique sur Exécuter, le résultat s’affiche dessous.</figcaption></figure>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">a = 5
 b = 3
 a = a + b
@@ -55,7 +64,7 @@ print(a, b)</textarea></div>
       <a class="lien-carte" href="https://pythontutor.com/visualize.html" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">Python Tutor : voir l’état du programme pas à pas</span><span class="lien-info">Démonstration au tableau · site en anglais</span></span></a>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Lire, modifier, compléter (45 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Lire, modifier, compléter (25 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Calculer un prix</h2>
       <div class="tp-question"><span class="label">Exercice 1 · Lire</span><p>Avant de l’exécuter, écris ce que va afficher ce programme. Puis exécute-le pour vérifier.</p><div class="answer-lines" aria-hidden="true"></div></div>
@@ -79,11 +88,44 @@ moyenne = somme / 3
 print("Moyenne :", moyenne)</textarea></div></div></details>
 
     </section>
+    <div class="part-sep"><h3>Exercices (20 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 4</span><p>Que contient <code>x</code> à la fin ? <code>x = 4</code>, puis <code>x = x + 1</code>, puis <code>x = x * x</code>.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★ Exercice 5</span><p>Complète le programme qui affiche un message de bienvenue avec le prénom.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">prenom = "Lina"
+message = "Bonjour " + .....
+print(message)</textarea></div>
+      <div class="tp-question"><span class="label">★★ Exercice 6</span><p>Tu passes 2 h 30 par jour sur ton téléphone. Complète le programme pour afficher le nombre d’heures par semaine, puis par an.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">par_jour = 2.5
+par_semaine = .....
+par_an = .....
+print(par_semaine, "h par semaine,", par_an, "h par an")</textarea></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 7</span><p>On veut <b>échanger</b> les contenus de <code>a</code> et <code>b</code>. Pourquoi le programme ci-dessous ne marche-t-il pas ? Corrige-le avec une troisième variable <code>c</code>.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">a = 7
+b = 2
+a = b
+b = a
+print(a, b)</textarea></div>
+
+    </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Variables et affectation</h2>
       <div class="cours-block">
-<ul><li>Une <b>variable</b> a un nom et contient une valeur (un nombre, un texte…).</li><li>L’<b>affectation</b> <code>x = valeur</code> range une valeur dans la variable ; l’ancienne valeur est perdue.</li><li><code>a = a + b</code> se lit : « calcule a + b avec les valeurs actuelles, puis range le résultat dans a ».</li><li>L’<b>état</b> d’un programme est l’ensemble des valeurs de ses variables à un instant donné.</li><li>Un <b>programme</b> est une suite d’<b>instructions</b> exécutées dans l’ordre (une <b>séquence</b>).</li></ul>      </div>
+<ul><li>Un <b>algorithme</b> est une suite finie d’instructions ; un <b>programme</b> l’écrit dans un langage comme Python. Les instructions s’exécutent dans l’ordre (<b>séquence</b>).</li><li>Une <b>variable</b> a un nom et contient une valeur (un nombre entier, un nombre à virgule, un texte).</li><li>L’<b>affectation</b> <code>x = valeur</code> range une valeur dans la variable ; l’ancienne valeur est perdue.</li><li><code>a = a + b</code> se lit : « calcule a + b avec les valeurs actuelles, puis range le résultat dans a ».</li><li>L’<b>état</b> d’un programme est l’ensemble des valeurs de ses variables à un instant donné.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Un article coûte 80 €. Écris un programme qui calcule son prix après une réduction de 15 %.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">prix = 80
+# à toi
+</textarea></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Échange <code>a</code> et <code>b</code> <b>sans</b> troisième variable, seulement avec des additions et des soustractions. (Aide : relis le programme de l’activité 1.)</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

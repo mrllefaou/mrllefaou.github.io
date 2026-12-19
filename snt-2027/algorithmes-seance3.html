@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les boucles et le nombre d’opérations · Algorithmes et recommandation · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 3 : Algorithme de doublement à la main, boucles while et for, moyenne d’une liste ; comment le nombre d’opérations évolue avec la taille des données.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 3 : Boucles for et while, compteur et accumulateur ; algorithme de doublement, moyenne et maximum d’une liste ; comment le nombre d’opérations évolue avec la taille des données.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -31,10 +31,17 @@
       <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 3</p>
       <h1>Les boucles et le nombre d’opérations</h1>
       <p class="meta">Séance 3 · Boucle pour · boucle tant que · nombre d’opérations</p>
-      <div class="page-tabs"><a href="#act1">Doublement</a><a href="#act2">Boucles</a><a href="#act3">Opérations</a><a href="#cours">Je retiens</a></div>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Doublement</a><a href="#act2">Boucles</a><a href="#act3">Opérations</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Le doublement, à la main (20 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Répéter : les boucles (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Répéter : les boucles</h2>
+      <div class="cours-block">
+<p>Pour répéter des instructions, on n’écrit pas dix fois la même ligne : on utilise une <b>boucle</b>.</p><p>La boucle <b>pour</b> (<code>for</code>) répète un nombre de fois <b>connu à l’avance</b> : <code>for i in range(5):</code> répète 5 fois, avec <code>i</code> qui vaut 0, 1, 2, 3, puis 4. <code>for note in notes:</code> répète une fois pour chaque élément de la liste <code>notes</code>.</p><p>La boucle <b>tant que</b> (<code>while</code>) répète <b>tant qu’une condition est vraie</b>, quand on ne sait pas à l’avance combien de tours il faudra. Il faut que la condition finisse par devenir fausse, sinon la boucle ne s’arrête jamais.</p><figure><img src="img/ch2/boucle-tant-que.svg" alt="Schéma d’une boucle tant que : on teste la condition n < 1000 ; si elle est vraie on exécute n = n * 2 et on revient au test ; si elle est fausse on sort de la boucle" loading="lazy" style="width:min(100%,560px)"><figcaption>Une boucle tant que : tester, exécuter, revenir au test.</figcaption></figure><p>Deux variables reviennent souvent dans les boucles : un <b>compteur</b> (<code>compteur = compteur + 1</code>), qui compte les tours ou les cas, et un <b>accumulateur</b> (<code>somme = somme + note</code>), qui additionne des valeurs.</p><p>Le <b>nombre d’opérations</b> d’un algorithme dépend de la <b>taille des données</b>. Calculer une moyenne demande une addition par note : deux fois plus de notes, deux fois plus d’opérations. Comparer chaque élève avec tous les autres demande bien plus : deux fois plus d’élèves, <b>quatre fois</b> plus de comparaisons.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Le doublement, à la main (15 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Combien de fois faut-il doubler ?</h2>
       <div class="consigne"><span class="icon" aria-hidden="true">✍️</span><p><b>Consigne :</b> on part de 1 et on double tant que le nombre ne dépasse pas 1 000. Exécute cet algorithme à la main et complète le tableau.</p></div>
@@ -47,10 +54,9 @@ tant que n &lt; 1000 :
       <div class="tp-question"><span class="label">Question 1</span><p>Combien d’étapes faut-il pour dépasser 1 000 ? Et pour dépasser 1 000 000, sans tout recalculer ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Les boucles en Python (35 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Les boucles en Python (25 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Pour et tant que</h2>
-      <p>La boucle <b>tant que</b> (<code>while</code>) répète tant qu’une condition est vraie. La boucle <b>pour</b> (<code>for</code>) répète un nombre de fois connu à l’avance, ou pour chaque élément d’une liste.</p>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">n = 1
 etapes = 0
 while n &lt; 1000:
@@ -73,18 +79,61 @@ for note in notes:
 print(compteur, "notes au-dessus de la moyenne")</textarea></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 3 · Combien d’opérations ? (20 min)</h3></div>
+    <div class="part-sep"><h3>Activité 3 · Combien d’opérations ? (15 min)</h3></div>
     <section class="card" id="act3" aria-labelledby="t-act3">
       <h2 id="t-act3"><span class="num tp">3</span> Quand les données grossissent</h2>
+      <figure><img src="img/ch2/operations.svg" alt="Graphique : en abscisse le nombre d’éléments, en ordonnée le nombre d’opérations ; la moyenne suit une droite, la comparaison de chacun avec tous suit une courbe qui monte beaucoup plus vite" loading="lazy" style="width:min(100%,600px)"><figcaption>Moyenne : les opérations augmentent comme la taille. Comparer chacun avec tous : elles augmentent bien plus vite.</figcaption></figure>
       <div class="tp-question"><span class="label">Question 2</span><p>Pour calculer la moyenne de 5 notes, la boucle fait 5 additions. Combien pour 1 000 notes ? Pour 1 000 000 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
       <div class="tp-question"><span class="label">Question 3</span><p>Un programme compare chaque élève avec tous les autres élèves d’une liste. Pour 10 élèves, cela fait environ 100 comparaisons. Si le nombre d’élèves double, le nombre de comparaisons double-t-il ? Explique.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 4</span><p>Combien de fois le message s’affiche-t-il ? Vérifie.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">for i in range(4):
+    print("Bonjour")</textarea></div>
+      <div class="tp-question"><span class="label">★ Exercice 5</span><p>Complète le programme pour afficher la table de multiplication de 7 (de 7 × 0 à 7 × 10).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">for i in range(11):
+    print(7, "x", i, "=", .....)</textarea></div>
+      <div class="tp-question"><span class="label">★★ Exercice 6</span><p>Complète le programme pour calculer la somme 1 + 2 + 3 + … + 100.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">somme = 0
+for i in range(1, 101):
+    somme = .....
+print(somme)</textarea></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 7</span><p>Complète le programme qui cherche la plus grande note de la liste.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">notes = [12, 8, 15, 9, 17, 6, 10]
+maxi = notes[0]
+for note in notes:
+    if .....:
+        maxi = .....
+print("Meilleure note :", maxi)</textarea></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Les boucles</h2>
       <div class="cours-block">
-<ul><li><code>while condition:</code> répète le bloc <b>tant que</b> la condition est vraie. Attention à la boucle qui ne s’arrête jamais.</li><li><code>for element in liste:</code> répète le bloc <b>pour</b> chaque élément ; <code>for i in range(10):</code> répète 10 fois.</li><li>Le <b>nombre d’opérations</b> d’un algorithme dépend de la <b>taille des données</b> : il peut grandir comme la taille (moyenne), ou bien plus vite (comparer chacun avec tous).</li></ul>      </div>
+<ul><li><code>for i in range(n):</code> répète le bloc n fois ; <code>for element in liste:</code> répète pour chaque élément.</li><li><code>while condition:</code> répète le bloc <b>tant que</b> la condition est vraie. Attention à la boucle qui ne s’arrête jamais.</li><li>Un <b>compteur</b> compte (<code>c = c + 1</code>) ; un <b>accumulateur</b> additionne (<code>s = s + x</code>).</li><li>Le <b>nombre d’opérations</b> d’un algorithme dépend de la <b>taille des données</b> : il peut grandir comme la taille (moyenne), ou bien plus vite (comparer chacun avec tous).</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Tu places 100 € à 5 % par an : chaque année, ton épargne est multipliée par 1,05. Avec une boucle <code>while</code>, trouve en combien d’années elle dépasse 200 €.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">epargne = 100
+annees = 0
+# à toi
+</textarea></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Complète le programme qui compte les voyelles d’un mot.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">mot = "algorithme"
+voyelles = 0
+for lettre in mot:
+    if lettre in "aeiouy":
+        voyelles = .....
+print(voyelles, "voyelles")</textarea></div>
 
     </section>
 
