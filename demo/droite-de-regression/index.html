@@ -40,24 +40,18 @@
       <h1>✍️ La droite des moindres carrés</h1>
       <p class="meta">La démonstration du cours, étape par étape.</p>
     </section>
-    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Pour une série <span class="m">(x_i;y_i)_{1\leqslant i\leqslant n}</span>, la droite qui rend minimale la somme <span class="m">S(a;b)=\displaystyle\sum_{i=1}^n\big(y_i-(ax_i+b)\big)^2</span> a pour équation <span class="m">y=a(x-\overline{x})+\overline{y}</span> avec <span class="m">a=\dfrac{cov(x;y)}{Var(x)}</span>.</div>
-    <section class="etape"><h3><span>1</span>À a fixé, on cherche le meilleur b</h3>
-      On pose <span class="m">e_i=y_i-ax_i</span> ; leur moyenne est <span class="m">\overline{e}=\overline{y}-a\overline{x}</span>. Alors <span class="m">S=\sum(e_i-b)^2</span> et, en développant :
-   <div class="md">S=\sum e_i^2-2b\sum e_i+nb^2=nb^2-2n\overline{e}\,b+\sum e_i^2.</div>
-   C'est un polynôme du second degré en <span class="m">b</span> (coefficient <span class="m">n>0</span>), minimal pour <span class="m">b=\dfrac{2n\overline{e}}{2n}=\overline{e}</span>, soit :
-   <div class="md">b=\overline{y}-a\overline{x}.</div>
-   La droite passe donc par le point moyen <span class="m">G(\overline{x};\overline{y})</span> : son équation est <span class="m">y=a(x-\overline{x})+\overline{y}</span>.
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>La droite des moindres carrés est la droite d'équation <span class="m">y=a(x-\overline{x})+\overline{y}</span> avec <span class="m">a=\dfrac{cov(x;y)}{Var(X)}</span> et <span class="m">Var(X)=\dfrac{(x_1-\overline{x})^2+\dots+(x_n-\overline{x})^2}{n}</span>.</div>
+    <section class="etape"><h3><span>1</span>La somme à minimiser</h3>
+      Les points <span class="m">M_i(x_i;y_i)</span> sont ceux du nuage et les points <span class="m">P_i</span> ceux de la droite <span class="m">y=ax+b</span> de même abscisse : <span class="m">P_i(x_i;ax_i+b)</span>. Donc <span class="m">M_iP_i=\sqrt{(x_i-x_i)^2+(y_i-ax_i-b)^2}</span> et <span class="m">M_iP_i^2=(y_i-ax_i-b)^2</span>. On cherche à minimiser :<div class="md">\begin{aligned}S=\sum_{i=1}^n M_iP_i^2&=\sum_{i=1}^n\big((y_i-ax_i)-b\big)^2\\&=nb^2-2b\sum_{i=1}^n(y_i-ax_i)+\sum_{i=1}^n(y_i-ax_i)^2.\end{aligned}</div>
     </section>
-    <section class="etape"><h3><span>2</span>On cherche le meilleur a</h3>
-      Avec cette valeur de <span class="m">b</span>, chaque terme devient <span class="m">y_i-ax_i-\overline{y}+a\overline{x}=(y_i-\overline{y})-a(x_i-\overline{x})</span>. Donc :
-   <div class="md">\begin{aligned}S&=\sum\big((y_i-\overline{y})-a(x_i-\overline{x})\big)^2\\&=\sum(y_i-\overline{y})^2-2a\sum(x_i-\overline{x})(y_i-\overline{y})+a^2\sum(x_i-\overline{x})^2.\end{aligned}</div>
-   En divisant par <span class="m">n</span> on reconnaît la variance et la covariance :
-   <div class="md">\dfrac{S}{n}=Var(x)\,a^2-2\,cov(x;y)\,a+Var(y).</div>
+    <section class="etape"><h3><span>2</span>À a fixé, le meilleur b</h3>
+      À <span class="m">a</span> fixé, c'est un polynôme du second degré en <span class="m">b</span>. On pose <span class="m">f(b)=nb^2-2b\sum(y_i-ax_i)+\sum(y_i-ax_i)^2</span>, dérivable sur <span class="m">\mathbb{R}</span>, avec <span class="m">f'(b)=2nb-2\sum(y_i-ax_i)</span>. Le coefficient de <span class="m">b^2</span> est <span class="m">n>0</span> : <span class="m">f</span> admet un minimum là où <span class="m">f'(b)=0</span> :<div class="md">2nb=2\sum_{i=1}^n(y_i-ax_i)\iff b=\dfrac1n\sum_{i=1}^n y_i-a\,\dfrac1n\sum_{i=1}^n x_i=\overline{y}-a\overline{x}.</div>
     </section>
-    <section class="etape"><h3><span>3</span>Conclusion</h3>
-      C'est un polynôme du second degré en <span class="m">a</span>, de coefficient <span class="m">Var(x)>0</span> : il est minimal pour
-   <div class="md">a=\dfrac{2\,cov(x;y)}{2\,Var(x)}=\dfrac{cov(x;y)}{Var(x)}.</div>
-   La droite des moindres carrés a donc pour équation <span class="m">y=a(x-\overline{x})+\overline{y}</span> avec <span class="m">a=\dfrac{cov(x;y)}{Var(x)}</span>.
+    <section class="etape"><h3><span>3</span>On remplace b</h3>
+      <div class="md">\begin{aligned}S&=\sum_{i=1}^n\big((y_i-\overline{y})-a(x_i-\overline{x})\big)^2\\&=a^2\sum_{i=1}^n(x_i-\overline{x})^2-2a\sum_{i=1}^n(x_i-\overline{x})(y_i-\overline{y})+\sum_{i=1}^n(y_i-\overline{y})^2\\&=a^2\,n\,Var(X)-2a\,n\,cov(x;y)+n\,Var(Y).\end{aligned}</div>
+    </section>
+    <section class="etape"><h3><span>4</span>Le meilleur a</h3>
+      C'est un polynôme du second degré en <span class="m">a</span>. On pose <span class="m">g(a)=a^2nVar(X)-2a\,n\,cov(x;y)+nVar(Y)</span>, avec <span class="m">g'(a)=2anVar(X)-2n\,cov(x;y)</span>. Le coefficient de <span class="m">a^2</span> est strictement positif, donc le minimum est atteint quand <span class="m">g'(a)=0</span> :<div class="md">2anVar(X)=2n\,cov(x;y)\iff a=\dfrac{cov(x;y)}{Var(X)}.</div>La droite de régression a donc pour équation <span class="m">y=ax+\overline{y}-a\overline{x}=a(x-\overline{x})+\overline{y}</span>, avec <span class="m">a=\dfrac{cov(x;y)}{Var(X)}</span>.
     </section>
     <p class="cqfd">∎ CQFD</p>
     <nav class="pager" aria-label="Navigation">

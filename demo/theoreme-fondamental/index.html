@@ -40,25 +40,21 @@
       <h1>✍️ Théorème fondamental de l'analyse</h1>
       <p class="meta">La démonstration du cours, étape par étape.</p>
     </section>
-    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soit <span class="m">f</span> une fonction positive et continue sur <span class="m">[a;b]</span>. La fonction <span class="m">F</span> définie sur <span class="m">[a;b]</span> par <span class="m">F(x)=\displaystyle\int_a^x f(t)\,dt</span> est dérivable et <span class="m">F'(x)=f(x)</span>.<br><em>On fait la démonstration dans le cas où <span class="m">f</span> est de plus croissante (comme au programme) ; le cas général est admis.</em></div>
-    <section class="etape"><h3><span>1</span>Le taux d&#x27;accroissement est une aire</h3>
-      Soit <span class="m">x\in[a;b]</span> et <span class="m">h>0</span> tel que <span class="m">x+h\in[a;b]</span>. Par la relation de Chasles,
-   <div class="md">F(x+h)-F(x)=\int_a^{x+h}f(t)\,dt-\int_a^{x}f(t)\,dt=\int_x^{x+h}f(t)\,dt.</div>
-   C'est l'aire sous la courbe entre les abscisses <span class="m">x</span> et <span class="m">x+h</span>.
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soit <span class="m">f</span> une fonction positive et continue sur <span class="m">[a;b]</span>. La fonction <span class="m">F</span> définie sur <span class="m">[a;b]</span> par <span class="m">F(x)=\displaystyle\int_a^x f(t)\,dt</span> a pour dérivée la fonction <span class="m">f</span> (c'est-à-dire <span class="m">F'(x)=f(x)</span>).</div>
+    <section class="etape"><h3><span>1</span>Le cadre</h3>
+      On étudie le cas où <span class="m">f</span> est croissante sur <span class="m">[a;b]</span>. Soient <span class="m">x_0</span> et <span class="m">x_0+h</span>, avec <span class="m">h\neq0</span>, deux réels de <span class="m">[a;b]</span>.
     </section>
-    <section class="etape"><h3><span>2</span>On encadre cette aire par deux rectangles</h3>
-      Comme <span class="m">f</span> est croissante, pour tout <span class="m">t\in[x;x+h]</span>, <span class="m">f(x)\leqslant f(t)\leqslant f(x+h)</span>. L'aire est donc comprise entre celle du rectangle de hauteur <span class="m">f(x)</span> et celle du rectangle de hauteur <span class="m">f(x+h)</span>, tous deux de largeur <span class="m">h</span> :
-   <div class="md">h\,f(x)\leqslant F(x+h)-F(x)\leqslant h\,f(x+h).</div>
-   En divisant par <span class="m">h>0</span> :
-   <div class="md">f(x)\leqslant \dfrac{F(x+h)-F(x)}{h}\leqslant f(x+h).</div>
+    <section class="etape"><h3><span>2</span>Si h &gt; 0</h3>
+      D'après la relation de Chasles :<div class="md">\int_a^{x_0+h}f(x)\,dx=\int_a^{x_0}f(x)\,dx+\int_{x_0}^{x_0+h}f(x)\,dx,\quad\text{donc}\quad\int_{x_0}^{x_0+h}f(x)\,dx=F(x_0+h)-F(x_0).</div><span class="m">f</span> est croissante : on encadre cette aire par les aires des rectangles de largeur <span class="m">h</span> et de hauteurs <span class="m">f(x_0)</span> et <span class="m">f(x_0+h)</span> :<div class="md">h\,f(x_0)\leqslant F(x_0+h)-F(x_0)\leqslant h\,f(x_0+h)\iff f(x_0)\leqslant\dfrac{F(x_0+h)-F(x_0)}{h}\leqslant f(x_0+h).</div>
     </section>
-    <section class="etape"><h3><span>3</span>On fait tendre h vers 0</h3>
-      <span class="m">f</span> est continue en <span class="m">x</span>, donc <span class="m">\lim\limits_{h\to0}f(x+h)=f(x)</span>. D'après le théorème des gendarmes :
-   <div class="md">\lim_{h\to0^+}\dfrac{F(x+h)-F(x)}{h}=f(x).</div>
-   Pour <span class="m">h<0</span>, le même raisonnement sur <span class="m">[x+h;x]</span> donne <span class="m">f(x+h)\leqslant \dfrac{F(x+h)-F(x)}{h}\leqslant f(x)</span>, et la même limite.
+    <section class="etape"><h3><span>3</span>Si h &lt; 0</h3>
+      On obtient de la même manière l'encadrement :<div class="md">f(x_0+h)\leqslant\dfrac{F(x_0+h)-F(x_0)}{h}\leqslant f(x_0).</div>
     </section>
-    <section class="etape"><h3><span>4</span>Conclusion</h3>
-      Le taux d'accroissement de <span class="m">F</span> en <span class="m">x</span> a pour limite <span class="m">f(x)</span> : <span class="m">F</span> est dérivable en <span class="m">x</span> et <span class="m">F'(x)=f(x)</span>.
+    <section class="etape"><h3><span>4</span>On fait tendre h vers 0</h3>
+      <span class="m">\lim\limits_{h\to0}f(x_0)=f(x_0)</span> et, par continuité de <span class="m">f</span>, <span class="m">\lim\limits_{h\to0}f(x_0+h)=f(x_0)</span>. D'après le théorème des gendarmes :<div class="md">\lim_{h\to0}\dfrac{F(x_0+h)-F(x_0)}{h}=f(x_0),\quad\text{donc}\quad F'(x_0)=f(x_0).</div>Le nombre dérivé de <span class="m">F</span> en <span class="m">x_0</span> est <span class="m">f(x_0)</span>, et ceci pour tout <span class="m">x_0\in[a;b]</span>. De plus <span class="m">F(a)=\int_a^a f(t)\,dt=0</span>.
+    </section>
+    <section class="etape"><h3><span>5</span>Généralisation</h3>
+      On applique le même raisonnement aux fonctions décroissantes sur <span class="m">[a;b]</span>. En découpant l'intervalle en morceaux où <span class="m">f</span> est monotone, on généralise le théorème quelles que soient les variations de <span class="m">f</span>.
     </section>
     <p class="cqfd">∎ CQFD</p>
     <nav class="pager" aria-label="Navigation">

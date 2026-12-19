@@ -40,18 +40,18 @@
       <h1>✍️ Solutions de y′ = ay + b</h1>
       <p class="meta">La démonstration du cours, étape par étape.</p>
     </section>
-    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soient <span class="m">a\in\mathbb{R}^*</span> et <span class="m">b\in\mathbb{R}</span>. Les solutions de l'équation différentielle <span class="m">y'=ay+b</span> sont les fonctions <span class="m">f</span> définies sur <span class="m">\mathbb{R}</span> par <span class="m">f(x)=Ce^{ax}-\dfrac{b}{a}</span>, avec <span class="m">C\in\mathbb{R}</span>.</div>
-    <section class="etape"><h3><span>1</span>Une solution particulière constante</h3>
-      On cherche une fonction constante <span class="m">g(x)=k</span> solution. Comme <span class="m">g'(x)=0</span>, il faut <span class="m">0=ak+b</span>, soit <span class="m">k=-\dfrac{b}{a}</span> (possible car <span class="m">a\neq0</span>).
-   <div class="md">g(x)=-\dfrac{b}{a}\quad\text{est solution : }\ g'(x)=0=a\times\left(-\dfrac{b}{a}\right)+b.</div>
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soient <span class="m">a\in\mathbb{R}^*</span> et <span class="m">b\in\mathbb{R}</span>. Les solutions de l'équation différentielle <span class="m">(E) : y'=ay+b</span> sont les fonctions <span class="m">f</span> de la forme <span class="m">f(x)=Ce^{ax}-\dfrac{b}{a}</span>, avec <span class="m">C\in\mathbb{R}</span> une constante.</div>
+    <section class="etape"><h3><span>1</span>La solution constante</h3>
+      On cherche la solution constante <span class="m">\varphi : x\mapsto k</span> de <span class="m">(E)</span>, avec <span class="m">k\in\mathbb{R}</span>. La fonction <span class="m">\varphi</span> est dérivable sur <span class="m">\mathbb{R}</span> et <span class="m">\varphi'(x)=0</span>. Donc <span class="m">\varphi</span> est solution de <span class="m">(E)</span> si et seulement si :<div class="md">\begin{aligned}\varphi'(x)=a\varphi(x)+b&\iff 0=ak+b\\&\iff k=-\dfrac{b}{a}\end{aligned}</div>Donc pour tout <span class="m">x\in\mathbb{R}</span>, <span class="m">\varphi(x)=-\dfrac{b}{a}</span>.
     </section>
-    <section class="etape"><h3><span>2</span>On se ramène à y′ = ay</h3>
-      Soit <span class="m">f</span> une fonction dérivable sur <span class="m">\mathbb{R}</span>. On pose <span class="m">h=f-g</span>, c'est-à-dire <span class="m">h(x)=f(x)+\dfrac{b}{a}</span>. Alors <span class="m">h'=f'</span> et :
-   <div class="md">f'=af+b \iff h'=a\left(h-\dfrac{b}{a}\right)+b \iff h'=ah-b+b \iff h'=ah.</div>
+    <section class="etape"><h3><span>2</span>Si f est solution de (E), alors f − φ est solution de y′ = ay</h3>
+      Soit <span class="m">f</span> une fonction dérivable sur <span class="m">\mathbb{R}</span>, solution de <span class="m">(E)</span> : <span class="m">f'(x)=af(x)+b</span>. La fonction <span class="m">f-\varphi</span> est dérivable, de dérivée <span class="m">f'-\varphi'</span>, et :<div class="md">f'(x)-\varphi'(x)=af(x)+b-0=a\left(f(x)+\dfrac{b}{a}\right)=a\big(f(x)-\varphi(x)\big).</div><span class="m">f-\varphi</span> est donc solution de l'équation différentielle <span class="m">(E_0) : y'=ay</span>.
     </section>
-    <section class="etape"><h3><span>3</span>On utilise les solutions de y′ = ay</h3>
-      D'après le cours, les solutions de <span class="m">y'=ay</span> sont les fonctions <span class="m">x\mapsto Ce^{ax}</span>, <span class="m">C\in\mathbb{R}</span>. Donc <span class="m">f</span> est solution si et seulement si <span class="m">h(x)=Ce^{ax}</span>, c'est-à-dire :
-   <div class="md">f(x)=h(x)-\dfrac{b}{a}=Ce^{ax}-\dfrac{b}{a},\quad C\in\mathbb{R}.</div>
+    <section class="etape"><h3><span>3</span>Réciproquement</h3>
+      Si <span class="m">f-\varphi</span> est solution de <span class="m">(E_0)</span>, alors pour tout <span class="m">x\in\mathbb{R}</span> :<div class="md">\begin{aligned}f'(x)-\varphi'(x)&=a\big(f(x)-\varphi(x)\big)\\\iff f'(x)-0&=af(x)-a\times\left(-\dfrac{b}{a}\right)\\\iff f'(x)&=af(x)+b\end{aligned}</div><span class="m">f</span> est donc solution de <span class="m">(E)</span>.
+    </section>
+    <section class="etape"><h3><span>4</span>Conclusion</h3>
+      Les solutions de <span class="m">(E_0) : y'=ay</span> sont les fonctions <span class="m">x\mapsto Ce^{ax}</span>, avec <span class="m">C\in\mathbb{R}</span>. Donc <span class="m">f</span> est solution de <span class="m">(E)</span> si et seulement si :<div class="md">\begin{aligned}f(x)-\varphi(x)&=Ce^{ax}\\f(x)&=Ce^{ax}+\varphi(x)\\f(x)&=Ce^{ax}-\dfrac{b}{a}\end{aligned}</div>Les solutions de <span class="m">(E)</span> sont les fonctions <span class="m">x\mapsto Ce^{ax}-\dfrac{b}{a}</span>.
     </section>
     <p class="cqfd">∎ CQFD</p>
     <nav class="pager" aria-label="Navigation">

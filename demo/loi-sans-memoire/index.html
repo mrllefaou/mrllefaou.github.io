@@ -40,18 +40,12 @@
       <h1>✍️ La loi exponentielle est sans mémoire</h1>
       <p class="meta">La démonstration du cours, étape par étape.</p>
     </section>
-    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Si <span class="m">X</span> suit la loi exponentielle de paramètre <span class="m">\lambda>0</span>, alors pour tous <span class="m">s</span> et <span class="m">h</span> positifs : <span class="m">P_{X>s}(X>s+h)=P(X>h)</span>.</div>
+    <div class="enonce"><h2>Ce qu'on veut démontrer</h2>Soit <span class="m">X</span> une variable aléatoire qui suit la loi exponentielle de paramètre <span class="m">\lambda>0</span>. Pour tous <span class="m">s</span> et <span class="m">h</span> positifs : <span class="m">P_{X>s}(X>s+h)=P(X>h)</span>.</div>
     <section class="etape"><h3><span>1</span>Calcul de P(X &gt; t)</h3>
-      La densité est <span class="m">f(x)=\lambda e^{-\lambda x}</span> sur <span class="m">[0;+\infty[</span>. Pour <span class="m">t\geqslant0</span> :
-   <div class="md">P(X\leqslant t)=\int_0^t\lambda e^{-\lambda x}\,dx=\left[-e^{-\lambda x}\right]_0^t=1-e^{-\lambda t},\quad\text{donc}\quad P(X>t)=e^{-\lambda t}.</div>
+      Pour tout <span class="m">t>0</span> :<div class="md">P(X>t)=\int_t^{+\infty}\lambda e^{-\lambda x}\,dx=\lim_{k\to+\infty}\left[-e^{-\lambda x}\right]_t^k=\lim_{k\to+\infty}\left(e^{-\lambda t}-e^{-\lambda k}\right)=e^{-\lambda t}</div>car <span class="m">\lim\limits_{k\to+\infty}e^{-\lambda k}=0</span>.
     </section>
     <section class="etape"><h3><span>2</span>La probabilité conditionnelle</h3>
-      Si <span class="m">X>s+h</span>, alors <span class="m">X>s</span> : l'événement <span class="m">\{X>s+h\}</span> est inclus dans <span class="m">\{X>s\}</span>, donc <span class="m">\{X>s\}\cap\{X>s+h\}=\{X>s+h\}</span>. Ainsi :
-   <div class="md">P_{X>s}(X>s+h)=\dfrac{P\big(\{X>s\}\cap\{X>s+h\}\big)}{P(X>s)}=\dfrac{P(X>s+h)}{P(X>s)}.</div>
-    </section>
-    <section class="etape"><h3><span>3</span>Conclusion</h3>
-      <div class="md">P_{X>s}(X>s+h)=\dfrac{e^{-\lambda(s+h)}}{e^{-\lambda s}}=e^{-\lambda s-\lambda h+\lambda s}=e^{-\lambda h}=P(X>h).</div>
-   Savoir que le composant a déjà fonctionné pendant une durée <span class="m">s</span> ne change pas la probabilité qu'il fonctionne encore pendant une durée <span class="m">h</span> : il ne « vieillit » pas.
+      Si <span class="m">X>s+h</span>, alors <span class="m">X>s</span> : <span class="m">\{X>s\}\cap\{X>s+h\}=\{X>s+h\}</span>. Donc :<div class="md">\begin{aligned}P_{X>s}(X>s+h)&=\dfrac{P\big(\{X>s\}\cap\{X>s+h\}\big)}{P(X>s)}=\dfrac{P(X>s+h)}{P(X>s)}\\&=\dfrac{e^{-\lambda(s+h)}}{e^{-\lambda s}}=e^{-\lambda s-\lambda h+\lambda s}=e^{-\lambda h}=P(X>h).\end{aligned}</div>
     </section>
     <p class="cqfd">∎ CQFD</p>
     <nav class="pager" aria-label="Navigation">
