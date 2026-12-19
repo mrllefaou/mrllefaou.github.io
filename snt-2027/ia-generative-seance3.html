@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fiabilité et cadre de l’IA générative · L’IA générative et la confiance · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 3 : Hypertrucages ; fournisseur, déployeur et règlement européen ; données personnelles dans un prompt ; usage qui soutient ou remplace ; déclaration d’usage.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 3 : Crédible ou fiable ; hypertrucages et « slop » ; fournisseur, déployeur et niveaux de risque du règlement européen ; données personnelles ; aide ou remplacement ; déclaration d’usage.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -29,39 +29,66 @@
     <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
       <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 3</p>
       <h1>Fiabilité et cadre de l’IA générative</h1>
-      <p class="meta">Séance 3 · Hypertrucage · fournisseur · déployeur · déclaration d’usage</p>
-      <div class="page-tabs"><a href="#act1">Hypertrucages</a><a href="#act2">Responsables</a><a href="#act3">Aide ou remplacement</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 3 · Hypertrucage · fournisseur · déployeur · niveaux de risque · déclaration d’usage</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Hypertrucages</a><a href="#act2">Responsables</a><a href="#act3">Aide ou remplacement</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Vrai ou fabriqué ? (25 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Peut-on faire confiance à un contenu généré ? (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Peut-on faire confiance à un contenu généré ?</h2>
+      <div class="cours-block">
+<p>Un contenu peut être <b>crédible</b> (il en a l’air : bien écrit, réaliste, sûr de lui) sans être <b>fiable</b> (vrai, vérifiable). Les IA génératives produisent des contenus très crédibles, y compris quand ils sont faux.</p><p>Un <b>hypertrucage</b> (<i>deepfake</i>) est une image, une vidéo ou un son fabriqué par une IA pour imiter une vraie personne ou une vraie scène. Les indices visuels (mains, textes illisibles, reflets) disparaissent peu à peu : le meilleur réflexe est de <b>vérifier la source</b>.</p><figure><img src="img/ch4/verifier.svg" alt="Quatre réflexes avant de croire ou de partager : qui publie, d’où vient le contenu, est-ce repris par des sources fiables, quelle est la date" loading="lazy" style="width:min(100%,680px)"><figcaption>Quatre réflexes pour vérifier un contenu.</figcaption></figure><p><b>Qui est responsable ?</b> Le <b>fournisseur</b> crée et entraîne le modèle. Le <b>déployeur</b> l’intègre dans un service (une application, un site, un établissement) et écrit souvent ses instructions cachées. Le <b>règlement européen sur l’IA</b> (2024) classe les usages selon leur niveau de risque :</p><figure><img src="img/ch4/pyramide-risques.svg" alt="Pyramide des risques du règlement européen sur l’IA : au sommet les usages interdits comme la notation sociale, puis les usages à haut risque comme le recrutement ou la notation des élèves, puis les usages soumis à transparence comme les agents conversationnels et les hypertrucages, et à la base les usages à risque minimal comme les filtres anti-spam" loading="lazy" style="width:min(100%,620px)"><figcaption>Les quatre niveaux de risque du règlement européen sur l’IA.</figcaption></figure><p><b>Protéger ses données.</b> Ce que l’on écrit dans une demande peut être conservé et réutilisé par le service. On n’y met donc pas de <b>données personnelles</b> (nom, adresse, photos, santé), ni les siennes ni celles des autres.</p><p><b>Apprendre ou faire faire ?</b> Confier une tâche à un outil, c’est faire du <b>délestage cognitif</b>. C’est utile quand on sait déjà faire (la calculatrice pour un calcul maîtrisé), mais si l’outil fait à notre place ce que l’on doit apprendre, on n’apprend plus. Quand l’IA est autorisée, une <b>déclaration d’usage</b> indique l’outil utilisé, pour quoi faire, et ce que l’on a vérifié soi-même.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Vrai ou fabriqué ? (20 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Les hypertrucages</h2>
-      <p>Un <b>hypertrucage</b> (<i>deepfake</i>) est une image, une vidéo ou un son fabriqué par une IA pour imiter une vraie personne ou une vraie scène.</p>
+      <h2 id="t-act1"><span class="num tp">1</span> Les hypertrucages et le « slop »</h2>
       <div class="tp-question"><span class="label">Question 1</span><p>Le professeur projette quatre images. Pour chacune, dis si elle te paraît réelle ou générée, et sur quel indice tu t’appuies.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Une vidéo montre un ministre annonçant la fermeture des lycées demain. Quelles vérifications fais-tu avant de la partager ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <a class="video-lien" href="https://www.youtube.com/watch?v=mqEnhLnGffQ" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Vidéo sur le « slop »</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a>
+      <div class="tp-question"><span class="label">Question 2</span><p>D’après la vidéo, qu’appelle-t-on le « slop » ? Pourquoi en produit-on, et qui y gagne ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Une vidéo montre un ministre annonçant la fermeture des lycées demain. Applique les quatre réflexes du cours : que vérifies-tu, et comment ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Qui est responsable ? (25 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Qui est responsable ? (20 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Fournisseur, déployeur et règlement européen</h2>
-      <p>Le <b>fournisseur</b> crée et entraîne le modèle. Le <b>déployeur</b> l’intègre dans un service (une application, un site, un établissement) et écrit souvent ses instructions cachées. Le <b>règlement européen sur l’IA</b> fixe des obligations à chacun, plus fortes quand le risque est élevé, et impose de signaler les contenus générés comme les hypertrucages.</p>
-      <div class="tp-question"><span class="label">Question 3</span><p>Une application de révision utilise un modèle créé par une autre entreprise. Qui est le fournisseur ? Qui est le déployeur ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 4</span><p>Réécris cette demande pour qu’elle ne contienne plus de données personnelles : « Je m’appelle Emma Durand, j’habite 12 rue des Lilas à Quimper, aide-moi à écrire une lettre à mon propriétaire. »</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Une application de révision utilise un modèle créé par une autre entreprise. Qui est le fournisseur ? Qui est le déployeur ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Place chaque usage dans un niveau de la pyramide des risques : un filtre anti-spam · un logiciel qui trie les CV des candidats · un agent conversationnel sur le site d’une mairie · un système qui note les citoyens selon leur comportement.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Réécris cette demande pour qu’elle ne contienne plus de données personnelles : « Je m’appelle Emma Durand, j’habite 12 rue des Lilas à Quimper, aide-moi à écrire une lettre à mon propriétaire. »</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 3 · Aide ou remplacement ? (25 min)</h3></div>
+    <div class="part-sep"><h3>Activité 3 · Aide ou remplacement ? (20 min)</h3></div>
     <section class="card" id="act3" aria-labelledby="t-act3">
       <h2 id="t-act3"><span class="num tp">3</span> Un usage qui soutient ou qui remplace la réflexion</h2>
+      <a class="video-lien" href="https://www.youtube.com/watch?v=4xq6bVbS-Pw" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Les effets cognitifs de l’IA</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>Soutient ou remplace ?</th></tr></thead><tbody><tr><td>Demander à l’IA de rédiger toute sa rédaction</td><td></td></tr><tr><td>Demander d’expliquer une notion du cours d’une autre façon</td><td></td></tr><tr><td>Demander les réponses d’un exercice avant de l’avoir cherché</td><td></td></tr><tr><td>Demander des questions pour s’entraîner avant un contrôle</td><td></td></tr><tr><td>Faire résumer un livre au lieu de le lire</td><td></td></tr><tr><td>Faire relever ses fautes, puis les corriger soi-même</td><td></td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Un élève a demandé à un agent de reformuler son introduction et de corriger son orthographe. Rédige sa <b>déclaration d’usage</b> : outil utilisé, pour quoi faire, ce qu’il a vérifié lui-même.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>D’après la vidéo, quel est le risque d’un usage systématique de l’IA pour apprendre ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 8</span><p>Un élève a demandé à un agent de reformuler son introduction et de corriger son orthographe. Rédige sa <b>déclaration d’usage</b> : outil utilisé, pour quoi faire, ce qu’il a vérifié lui-même.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
       <div class="todo"><strong class="title">Rappel</strong><p>Dans cet enseignement, l’usage de l’IA est interdit dans tes productions, sauf quand la consigne le demande. Cette déclaration est un exercice sur un cas fictif.</p></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Explique la différence entre un contenu crédible et un contenu fiable, avec un exemple.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Un agent conversationnel cite un article scientifique avec un titre, des auteurs et une date. Comment vérifier que cet article existe vraiment ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Le règlement européen impose de signaler les hypertrucages. Pourquoi cette obligation est-elle utile ? Suffit-elle à empêcher la désinformation ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Fiabilité et cadre</h2>
       <div class="cours-block">
-<ul><li>Un contenu généré peut être <b>crédible</b> (il en a l’air) sans être <b>fiable</b> (vrai). On vérifie la source avant de croire ou de partager.</li><li><b>Fournisseur</b> : crée le modèle. <b>Déployeur</b> : l’utilise dans un service. Le <b>règlement européen sur l’IA</b> encadre leurs obligations.</li><li>On évite de mettre des <b>données personnelles</b> dans une demande à une IA.</li><li>Une <b>déclaration d’usage</b> indique quel outil a été utilisé, pour quoi faire, et ce qui a été vérifié.</li></ul>      </div>
+<ul><li>Un contenu généré peut être <b>crédible</b> sans être <b>fiable</b>. On vérifie la source avant de croire ou de partager.</li><li>Un <b>hypertrucage</b> imite une vraie personne ou une vraie scène.</li><li><b>Fournisseur</b> : crée le modèle. <b>Déployeur</b> : l’utilise dans un service. Le <b>règlement européen sur l’IA</b> classe les usages selon leur risque : interdit, haut risque, transparence, minimal.</li><li>On ne met pas de <b>données personnelles</b> dans une demande à une IA.</li><li>Un usage peut <b>soutenir</b> ou <b>remplacer</b> la réflexion. Une <b>déclaration d’usage</b> indique l’outil, ce qu’il a fait, et ce qui a été vérifié.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Cherche un exemple d’usage d’IA que tu croises dans ta vie (application, site, réseau social). Qui est le fournisseur du modèle ? Qui est le déployeur ? Dans quel niveau de risque le classerais-tu ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Propose trois règles que tu pourrais te fixer pour utiliser une IA générative en dehors du lycée sans nuire à ton apprentissage.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

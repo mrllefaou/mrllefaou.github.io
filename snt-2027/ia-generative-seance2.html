@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les modèles de langue · L’IA générative et la confiance · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 2 : Démonstrations : jetons, hasard, instructions cachées, erreurs assurées ; les quatre ingrédients d’une réponse.">
+  <title>Les grands modèles de langue · L’IA générative et la confiance · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 2 : Contexte, pré-entraînement, ajustement, instructions cachées ; démonstrations au tableau ; un modèle sans hasard qui tourne en rond ; hallucinations.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -28,35 +29,90 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
       <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 2</p>
-      <h1>Les modèles de langue</h1>
-      <p class="meta">Séance 2 · LLM · agent conversationnel · prompt système · ajustement</p>
-      <div class="page-tabs"><a href="#act1">Expériences</a><a href="#act2">Ingrédients</a><a href="#cours">Je retiens</a></div>
+      <h1>Les grands modèles de langue</h1>
+      <p class="meta">Séance 2 · LLM · contexte · ajustement · prompt système · hallucination</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Expériences</a><a href="#act2">Ingrédients</a><a href="#act3">Sans hasard</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Ce que montre le professeur (45 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Du perroquet au grand modèle de langue (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Du perroquet au grand modèle de langue</h2>
+      <div class="cours-block">
+<p>Un <b>grand modèle de langue</b> (LLM, <i>Large Language Model</i>) fonctionne comme le modèle bigramme, avec trois différences énormes :</p><ul><li>il regarde tout le <b>contexte</b> : la demande et toute la conversation, soit des milliers de jetons, et pas seulement le dernier mot ;</li><li>il est construit avec un <b>réseau de neurones</b> de plusieurs milliards de <b>paramètres</b>, comme ceux vus au chapitre précédent ;</li><li>il est entraîné sur une partie gigantesque des textes disponibles (sites web, livres, code…).</li></ul><figure><img src="img/ch4/contexte.svg" alt="Comparaison : le modèle bigramme ne regarde que le dernier mot pour prédire le suivant, alors que le grand modèle de langue regarde toute la phrase et toute la conversation" loading="lazy" style="width:min(100%,700px)"><figcaption>Le bigramme regarde un mot en arrière ; un LLM regarde tout le contexte.</figcaption></figure><p>Un LLM est fabriqué en plusieurs étapes, et chacune laisse une trace dans les réponses :</p><figure><img src="img/ch4/fabrication-llm.svg" alt="Les quatre ingrédients d’une réponse : pré-entraînement sur un immense corpus avec une date de coupure, ajustement par des humains qui notent des réponses, instructions cachées écrites par le déployeur, et la demande de l’utilisateur" loading="lazy" style="width:min(100%,700px)"><figcaption>Quatre ingrédients façonnent chaque réponse.</figcaption></figure><ol><li><b>Pré-entraînement</b> : le modèle apprend à prédire le jeton suivant sur un immense corpus. Ses connaissances s’arrêtent à la <b>date de coupure</b> des données.</li><li><b>Ajustement</b> (ou alignement) : des humains notent des milliers de réponses pour le rendre plus utile, plus poli et plus prudent.</li><li><b>Instructions cachées</b> (<i>prompt système</i>) : l’entreprise qui propose le service, le <b>déployeur</b>, écrit des consignes que l’utilisateur ne voit pas.</li><li><b>Demande</b> de l’utilisateur (le prompt).</li></ol><p>Un <b>agent conversationnel</b> (<i>chatbot</i>) est une application construite autour d’un LLM. Comme le modèle tire ses jetons avec une part de <b>hasard</b>, la même question peut donner des réponses différentes. Et comme il cherche le vraisemblable, il peut affirmer avec assurance une information fausse : on parle d’<b>hallucination</b>.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Ce que montre le professeur (30 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Dans les coulisses d’un agent conversationnel</h2>
       <div class="consigne"><span class="icon" aria-hidden="true">🖥️</span><p><b>Consigne :</b> le professeur mène quatre expériences au tableau avec un agent conversationnel (démonstration, aucun compte élève). Note tes observations.</p></div>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Expérience</th><th>Ce que fait le professeur</th><th>Ce que j’observe</th></tr></thead><tbody><tr><td>A · Les jetons</td><td>Découpe en jetons la phrase « anticonstitutionnellement, c’est long »</td><td></td></tr><tr><td>B · Le hasard</td><td>Pose trois fois la même question</td><td></td></tr><tr><td>C · Les instructions cachées</td><td>Pose la même question avec deux instructions cachées : « Réponds comme un pirate » puis « Réponds en une phrase »</td><td></td></tr><tr><td>D · L’erreur assurée</td><td>Demande la biographie d’une personne inventée</td><td></td></tr></tbody></table></div>
-      <a class="lien-carte" href="https://fr.vittascience.com" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">Vittascience</span><span class="lien-info">Outils d’IA pour l’école utilisés en démonstration · nouvel onglet</span></span></a>
-      <div class="tp-question"><span class="label">Question 1</span><p>Pourquoi la même question donne-t-elle des réponses différentes ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Qui écrit les instructions cachées (le <i>prompt système</i>) d’une application ? L’utilisateur les voit-il ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Pourquoi l’agent invente-t-il une biographie au lieu de dire qu’il ne sait pas ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <a class="lien-carte" href="https://fr.vittascience.com/ia/" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">Vittascience · IA</span><span class="lien-info">Outils d’IA pour l’école utilisés en démonstration · nouvel onglet</span></span></a>
+      <div class="tp-question"><span class="label">Question 1</span><p>Combien de jetons compte la phrase de l’expérience A ? Pourquoi le mot long est-il coupé en plusieurs jetons ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Pourquoi la même question donne-t-elle des réponses différentes ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Qui écrit les instructions cachées d’une application ? L’utilisateur les voit-il ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Pourquoi l’agent invente-t-il une biographie au lieu de dire qu’il ne sait pas ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Ce qui façonne une réponse (30 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Ce qui façonne une réponse (15 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Quatre ingrédients</h2>
-      <p>Une réponse dépend de quatre choses : les <b>données d’entraînement</b> (et leur date de coupure), l’<b>ajustement</b> (des humains ont noté des réponses pour rendre le modèle plus utile et plus prudent), les <b>instructions cachées</b> du déployeur, et la <b>demande</b> de l’utilisateur.</p>
-      <div class="tp-question"><span class="label">Question 4</span><p>Pour chaque expérience de l’activité 1, indique lequel des quatre ingrédients est en jeu.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Un agent répond « je ne peux pas vous aider pour cela ». Lequel des ingrédients peut l’expliquer ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Pour chaque expérience de l’activité 1, indique lequel des quatre ingrédients est en jeu.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Un agent répond « je ne peux pas vous aider pour cela ». Lequel des ingrédients peut l’expliquer ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Un agent dont les données s’arrêtent en 2025 donne le résultat d’une compétition de 2026. D’où peut venir l’erreur ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 3 · Et sans hasard ? (15 min)</h3></div>
+    <section class="card" id="act3" aria-labelledby="t-act3">
+      <h2 id="t-act3"><span class="num tp">3</span> Le modèle qui tourne en rond</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> ce programme reprend le modèle bigramme de la séance précédente, mais sans hasard : il prend toujours le successeur le plus fréquent. Exécute-le.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">corpus = "le chat mange la souris . le chien mange le chat . la souris mange le fromage ."
+mots = corpus.split()
+
+suivants = {}
+for i in range(len(mots) - 1):
+    mot = mots[i]
+    if mot not in suivants:
+        suivants[mot] = []
+    suivants[mot].append(mots[i + 1])
+
+# Sans hasard : on prend toujours le successeur le plus fréquent
+mot = "le"
+texte = mot
+for etape in range(12):
+    liste = suivants[mot]
+    meilleur = liste[0]
+    for m in liste:
+        if liste.count(m) &gt; liste.count(meilleur):
+            meilleur = m
+    mot = meilleur
+    texte = texte + " " + mot
+print(texte)</textarea></div>
+      <div class="tp-question"><span class="label">Question 8</span><p>Que remarques-tu dans le texte produit ? Pourquoi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 9</span><p>Explique pourquoi les modèles de langue gardent une part de hasard dans leurs choix.</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Vrai ou faux ? Justifie. a) Un LLM lit Internet en direct pour chaque réponse. b) L’utilisateur peut lire les instructions cachées. c) Deux élèves qui posent la même question obtiennent toujours la même réponse.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Un agent génère environ 40 jetons par seconde. Combien de temps lui faut-il pour une réponse de 600 jetons ? Pour une rédaction de 2 000 jetons ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Une application d’aide aux devoirs contient l’instruction cachée « Ne donne jamais la réponse finale, pose des questions pour guider l’élève ». Explique pourquoi deux applications construites sur le même modèle peuvent se comporter très différemment.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Les modèles de langue</h2>
       <div class="cours-block">
-<ul><li>Un <b>LLM</b> (grand modèle de langue) génère du texte jeton par jeton, en tirant parmi les jetons vraisemblables : la même question peut donner des réponses différentes.</li><li>Un <b>agent conversationnel</b> est une application construite autour d’un LLM.</li><li>La réponse dépend des données d’entraînement, de l’<b>ajustement</b> (alignement), des <b>instructions cachées</b> (prompt système) et de la demande (prompt).</li><li>Un texte vraisemblable n’est pas forcément vrai : le modèle peut affirmer avec assurance une information fausse.</li></ul>      </div>
+<ul><li>Un <b>LLM</b> (grand modèle de langue) génère du texte jeton par jeton en regardant tout le <b>contexte</b> ; il repose sur un réseau de neurones de milliards de paramètres.</li><li>Un <b>agent conversationnel</b> est une application construite autour d’un LLM.</li><li>La réponse dépend des <b>données d’entraînement</b> (et de leur <b>date de coupure</b>), de l’<b>ajustement</b>, des <b>instructions cachées</b> du déployeur et de la <b>demande</b>.</li><li>Une part de <b>hasard</b> rend les réponses variées : la même question peut donner des réponses différentes.</li><li>Un texte vraisemblable n’est pas forcément vrai : le modèle peut <b>halluciner</b>, c’est-à-dire affirmer avec assurance une information fausse.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Dans le programme de l’activité 3, remplace le mot de départ « le » par « la ». Le texte tourne-t-il encore en rond ? Explique pourquoi.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Un LLM a une « fenêtre de contexte » de 100 000 jetons. Si une page de roman fait environ 400 jetons, combien de pages peut-il prendre en compte d’un coup ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

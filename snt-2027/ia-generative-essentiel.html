@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’essentiel – L’IA générative et la confiance · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance : l’essentiel à retenir.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <link rel="stylesheet" href="essentiel.css">
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-generative.html">Chapitre 4 – L’IA générative et la confiance</a><span class="sep">›</span><span>L’essentiel</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">SNT 2027 · Chapitre 4</p>
+      <h1>L’essentiel – L’IA générative et la confiance</h1>
+      <p class="meta">Ce qu’il faut retenir du chapitre, sur une fiche à relire ou à imprimer.</p>
+      <div class="ess-actions"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button></div>
+    </section>
+
+    <div class="note ess-avert" role="note"><strong class="title">⚠️ À savoir</strong><p>Cette fiche <strong>ne remplace pas le cours</strong>. Il est important de <strong>réviser le cours</strong> lui-même (séances, activités, exercices et TP) : la fiche « L’essentiel » est un <strong>support complémentaire</strong> de révision.</p></div>
+
+    <p class="ess-lead">Une <b>IA générative</b> produit un texte <b>jeton par jeton</b> en choisissant à chaque fois un jeton <b>vraisemblable</b>. Vraisemblable ne veut pas dire vrai : on <b>vérifie</b> ce qu’elle produit, on protège ses données, et on sait qui est responsable.</p>
+
+    <div class="ess-grille">
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🧩</span> Jetons et probabilités</h2>
+        <ul class="ess-liste"><li>Un <b>jeton</b> : un mot, un morceau de mot ou un signe.</li><li>Le modèle prédit le <b>jeton suivant</b> d’après son <b>corpus</b>, puis recommence.</li><li>Probabilité = nombre de fois où le jeton suit ÷ nombre total de cas.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🦜</span> Le modèle bigramme</h2>
+        <ul class="ess-liste"><li>Ne regarde que le <b>mot précédent</b>.</li><li>Table des successeurs, puis tirage au hasard.</li><li>Correct mot à mot, absurde dans l’ensemble.</li><li>Sans hasard, le texte tourne en rond.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">🏗️</span> Les quatre ingrédients d’une réponse</h2>
+        <ul class="ess-liste"><li><b>Pré-entraînement</b> sur un immense corpus (avec une <b>date de coupure</b>).</li><li><b>Ajustement</b> : des humains notent des réponses.</li><li><b>Instructions cachées</b> (prompt système) écrites par le déployeur.</li><li>La <b>demande</b> de l’utilisateur (prompt).</li><li>Un <b>LLM</b> regarde tout le <b>contexte</b> ; il repose sur un réseau de neurones de milliards de paramètres. Une part de <b>hasard</b> rend les réponses variées.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🔎</span> Crédible ou fiable ?</h2>
+        <ul class="ess-liste"><li><b>Crédible</b> : en a l’air. <b>Fiable</b> : vrai et vérifiable.</li><li><b>Hallucination</b> : une erreur affirmée avec assurance.</li><li>Réflexes : qui publie, d’où ça vient, repris ailleurs, quelle date.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🎭</span> Hypertrucages</h2>
+        <ul class="ess-liste"><li>Image, vidéo ou son fabriqué pour imiter le réel (<i>deepfake</i>).</li><li>Les indices visuels disparaissent : on vérifie la <b>source</b>.</li><li>Le règlement européen impose de les <b>signaler</b>.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">⚖️</span> Qui est responsable ?</h2>
+        <ul class="ess-liste"><li><b>Fournisseur</b> : crée et entraîne le modèle.</li><li><b>Déployeur</b> : l’intègre dans un service et écrit les instructions cachées.</li><li><b>Règlement européen sur l’IA</b> (2024) : usages interdits, à haut risque, soumis à transparence, à risque minimal.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🔒</span> Données personnelles</h2>
+        <ul class="ess-liste"><li>Une demande peut être conservée et réutilisée.</li><li>On n’y met ni nom, ni adresse, ni photo, ni données de santé, les siennes comme celles des autres.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">✍️</span> Usage et déclaration</h2>
+        <ul class="ess-liste"><li>Un usage peut <b>soutenir</b> ou <b>remplacer</b> la réflexion (délestage cognitif).</li><li><b>Déclaration d’usage</b> : quel outil, pour quoi faire, ce qu’on a vérifié soi-même.</li></ul>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-generative.html">← Retour au chapitre</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
+</html>

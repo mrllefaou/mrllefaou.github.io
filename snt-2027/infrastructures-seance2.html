@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Se protéger · Infrastructures, sécurité et sobriété · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 2 : Chiffrement et https ; huit messages à trier entre vrais et pièges ; mots de passe et double authentification.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 2 : Chiffrement par décalage avec l’outil et en Python, force brute, https ; huit messages à trier entre vrais et pièges ; mots de passe et double authentification.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -29,20 +30,45 @@
     <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
       <p class="eyebrow">Chapitre 5 – Infrastructures, sécurité et sobriété · Séance 2</p>
       <h1>Se protéger</h1>
-      <p class="meta">Séance 2 · Chiffrement · authentification à deux facteurs · hameçonnage</p>
-      <div class="page-tabs"><a href="#act1">Chiffrement</a><a href="#act2">Hameçonnage</a><a href="#act3">Protections</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 2 · Chiffrement · clé · force brute · authentification à deux facteurs · hameçonnage</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Chiffrement</a><a href="#act2">Hameçonnage</a><a href="#act3">Protections</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
+    <div class="part-sep"><h3>Le cours · Chiffrer et s’authentifier (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Chiffrer et s’authentifier</h2>
+      <div class="cours-block">
+<p><b>Chiffrer</b> un message, c’est le transformer avec une <b>clé</b> pour qu’il soit illisible par ceux qui ne la connaissent pas. <b>Déchiffrer</b>, c’est retrouver le message en clair avec la clé.</p><figure><img src="img/ch5/chiffrement.svg" alt="Alice chiffre le message BONJOUR avec la clé et obtient ERQMRXU ; le message chiffré traverse Internet, un espion le voit mais ne peut pas le lire ; Bob le déchiffre avec la même clé et retrouve BONJOUR" loading="lazy" style="width:min(100%,680px)"><figcaption>Chiffrement : seul celui qui a la clé peut lire le message.</figcaption></figure><p>Le <b>chiffrement par décalage</b> (utilisé par Jules César) remplace chaque lettre par celle située un certain nombre de rangs plus loin dans l’alphabet. La clé est ce nombre. Il n’y a que 25 clés utiles : on peut toutes les essayer, c’est l’attaque par <b>force brute</b>.</p><div class="note"><strong class="title">Exemple guidé · décalage de 3</strong><p>A → D, B → E, … X → A, Y → B, Z → C (on revient au début après Z). « CHAT » devient « FKDW ».</p></div>
+<p>Les chiffrements actuels utilisent des clés de 128 bits ou plus : il y a 2<sup>128</sup> clés possibles, un nombre de 39 chiffres. Même en essayant des milliards de clés par seconde, il faudrait bien plus que l’âge de l’Univers. Le cadenas et le <b>https</b> dans la barre d’adresse indiquent que les échanges avec le site sont chiffrés.</p><p>Pour <b>s’authentifier</b> (prouver qui l’on est), le mot de passe est la première protection. Sa force dépend du nombre de combinaisons possibles : plus il est <b>long</b> et varié, plus la force brute est longue.</p><figure><img src="img/ch5/force-brute.svg" alt="Temps pour essayer toutes les combinaisons à 10 milliards d’essais par seconde : code à 4 chiffres, instantané ; 8 lettres minuscules, environ 20 secondes ; 12 caractères variés, environ 900 000 ans" loading="lazy" style="width:min(100%,640px)"><figcaption>Plus un mot de passe est long et varié, plus il résiste.</figcaption></figure><p>L’<b>authentification à deux facteurs</b> demande en plus une preuve que l’on <b>possède</b> (un code reçu, une application, une clé) : un mot de passe volé ne suffit plus. Enfin, l’<b>hameçonnage</b> (<i>phishing</i>) imite un organisme connu pour voler des codes ou de l’argent.</p>      </div>
+
+    </section>
     <div class="part-sep"><h3>Activité 1 · Chiffrer pour protéger (25 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Le chiffrement par décalage</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🔐</span><p><b>Consigne :</b> ouvre l’outil de chiffrement : chiffre un message, puis essaie de casser le code d’un autre message par force brute.</p></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">🔐</span><p><b>Consigne :</b> ouvre l’outil de chiffrement : chiffre un message de ton choix, puis essaie de casser le code d’un autre message par force brute.</p></div>
       <a class="lien-carte" href="outil-chiffrement.html"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : le chiffrement par décalage</span><span class="lien-info">Ouvre dans cette fenêtre</span></span></a>
+      <figure><img src="img/ch5/capture-chiffrement.jpg" alt="Capture de l’outil de chiffrement : une zone pour écrire le message, un curseur pour choisir la clé, le message chiffré, et une roue de deux alphabets décalés de 3 rangs" loading="lazy" style="width:min(100%,640px)"><figcaption>L’outil de chiffrement par décalage.</figcaption></figure>
       <div class="tp-question"><span class="label">Question 1</span><p>Combien d’essais faut-il au maximum pour casser un décalage ? Pourquoi les chiffrements actuels sont-ils impossibles à casser ainsi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Que signifie le cadenas et le « https » dans la barre d’adresse ? Qu’est-ce que cela protège ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> le programme ci-dessous chiffre un message par décalage. <code>% 26</code> fait revenir au début de l’alphabet après Z. Complète le trou et exécute-le.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+message = "LE CODE EST SECRET"
+cle = 3
+
+chiffre = ""
+for lettre in message:
+    if lettre in alphabet:
+        position = alphabet.index(lettre)      # A → 0, B → 1, … Z → 25
+        nouvelle = (position + .....) % 26     # trou : de combien décaler ?
+        chiffre = chiffre + alphabet[nouvelle]
+    else:
+        chiffre = chiffre + lettre             # les espaces restent des espaces
+print(chiffre)</textarea></div>
+      <details class="solution"><summary>Voir la réponse du trou</summary><div class="sol-body" style="padding:0 .9rem .8rem"><p>On décale de la clé : <code>(position + cle) % 26</code>.</p></div></details>
+      <div class="tp-question"><span class="label">Question 2</span><p>Quel message chiffré obtiens-tu ? Que faut-il changer dans le programme pour <b>déchiffrer</b> ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Que signifient le cadenas et le « https » dans la barre d’adresse ? Qu’est-ce que cela protège, et qu’est-ce que cela ne garantit pas ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Vrai ou piège ? (30 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Vrai ou piège ? (20 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Repérer l’hameçonnage</h2>
       <div class="consigne"><span class="icon" aria-hidden="true">🎣</span><p><b>Consigne :</b> pour chaque message, décide s’il est vrai ou s’il s’agit d’un piège, et relève l’indice qui te décide.</p></div>
@@ -50,19 +76,49 @@
       <details class="solution"><summary>Voir la correction</summary><div class="sol-body" style="padding:0 .9rem .8rem"><ol><li>Piège : adresse imitant un transporteur, petite somme, urgence.</li><li>Vrai : aucun lien, aucune demande, information vérifiable sur l’ENT.</li><li>Piège : une banque ne demande jamais vos codes, urgence, adresse inconnue.</li><li>Piège : gain inattendu, urgence.</li><li>Vrai : contact connu, aucune demande sensible.</li><li>Piège : fausse adresse, la carte Vitale ne se renouvelle pas ainsi.</li><li>Probablement vrai : pas de lien ; on vérifie en ouvrant soi-même le site habituel.</li><li>Piège : arnaque au faux proche, urgence, argent.</li></ol><p>Un SMS frauduleux se signale en le transférant au <b>33700</b>.</p></div></details>
 
     </section>
-    <div class="part-sep"><h3>Activité 3 · Mots de passe et double authentification (20 min)</h3></div>
+    <div class="part-sep"><h3>Activité 3 · Mots de passe et double authentification (15 min)</h3></div>
     <section class="card" id="act3" aria-labelledby="t-act3">
       <h2 id="t-act3"><span class="num tp">3</span> Choisir la bonne protection</h2>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Menace</th><th>Protection adaptée</th></tr></thead><tbody><tr><td>Quelqu’un devine mon mot de passe « lea2010 »</td><td></td></tr><tr><td>Mon mot de passe a fuité lors du piratage d’un site</td><td></td></tr><tr><td>Quelqu’un intercepte ce que j’envoie sur un Wi-Fi public</td><td></td></tr><tr><td>Je reçois un lien inquiétant par SMS</td><td></td></tr></tbody></table></div>
       <p>Protections possibles : mot de passe long et différent pour chaque site (gestionnaire de mots de passe) · double authentification · site en https · ne pas cliquer et vérifier par un autre moyen.</p>
-      <div class="tp-question"><span class="label">Question 3</span><p>Pourquoi la <b>double authentification</b> protège-t-elle un compte même si le mot de passe a fuité ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Pourquoi la <b>double authentification</b> protège-t-elle un compte même si le mot de passe a fuité ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Pourquoi ne faut-il pas utiliser le même mot de passe sur plusieurs sites ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Chiffre le mot « SNT » avec un décalage de 3, puis déchiffre « YLPRR » sachant que la clé est 13.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Combien de combinaisons pour un code de téléphone à 4 chiffres ? Pour un code à 6 chiffres ? Combien de fois plus ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Un ordinateur ordinaire essaie 1 milliard de mots de passe par seconde. Il y a 26<sup>8</sup> ≈ 209 milliards de mots de 8 lettres minuscules. Combien de temps lui faut-il pour tous les essayer ? Et pour 9 lettres minuscules ? Pourquoi « J’aime-le-SNT-en-2027 ! » est-il bien plus sûr ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Se protéger</h2>
       <div class="cours-block">
-<ul><li>Le <b>chiffrement</b> rend un message illisible sans la clé. Il protège les données stockées et les <b>flux</b> (https).</li><li>L’<b>authentification à deux facteurs</b> demande, en plus du mot de passe, une preuve que l’on possède (code reçu, application) : un mot de passe volé ne suffit plus.</li><li>L’<b>hameçonnage</b> imite un organisme connu pour voler des codes ou de l’argent : urgence, adresse étrange, demande inhabituelle. On ne clique pas, on vérifie par un autre moyen.</li></ul>      </div>
+<ul><li>Le <b>chiffrement</b> rend un message illisible sans la <b>clé</b>. Il protège les données stockées et les échanges (<b>https</b>).</li><li>Le décalage n’a que 25 clés utiles : la <b>force brute</b> le casse. Les chiffrements actuels ont tant de clés que c’est impossible.</li><li>Un bon mot de passe est <b>long</b>, varié et <b>différent</b> pour chaque site.</li><li>L’<b>authentification à deux facteurs</b> demande, en plus du mot de passe, une preuve que l’on possède : un mot de passe volé ne suffit plus.</li><li>L’<b>hameçonnage</b> imite un organisme connu : urgence, adresse étrange, demande inhabituelle. On ne clique pas, on vérifie par un autre moyen.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Le programme ci-dessous essaie les 26 clés sur un message secret. Exécute-le : quelle est la clé, et que dit le message ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+secret = "MCLGZ EF LD NLDDP WP NZOP"
+
+for cle in range(26):
+    clair = ""
+    for lettre in secret:
+        if lettre in alphabet:
+            position = alphabet.index(lettre)
+            clair = clair + alphabet[(position - cle) % 26]
+        else:
+            clair = clair + lettre
+    print(cle, clair)</textarea></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Dans un texte français, la lettre la plus fréquente est le E. Explique comment un espion pourrait trouver la clé d’un long message chiffré par décalage sans essayer les 26 clés.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
