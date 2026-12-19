@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classer les traces · Outil · SNT 2027</title>
+  <meta name="description" content="Outil interactif : classer des traces numériques en déclarées, enregistrées ou déduites.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .traces { list-style:none; padding:0; display:grid; gap:.5rem; }
+    .traces li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; padding:.55rem .7rem; border:1px solid var(--border,#dde3ef); border-radius:10px; background:var(--surface,#fff); }
+    .traces select { font:inherit; padding:.25rem .4rem; border-radius:8px; }
+    .traces li.ok { border-color:#16a34a; box-shadow:inset 4px 0 0 #16a34a; }
+    .traces li.ko { border-color:#dc2626; box-shadow:inset 4px 0 0 #dc2626; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span><span>Classer les traces</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Outil interactif · Chapitre 1</p>
+      <h1>Classer les traces</h1>
+      <p class="meta">Déclarée, enregistrée ou déduite ?</p>
+    </section>
+    <section class="card" id="classer" aria-labelledby="t-classer">
+      <h2 id="t-classer"><span class="num tp">1</span> Range chaque trace</h2>
+      <p><b>Déclarée</b> : je l’ai saisie moi-même. <b>Enregistrée</b> : le service l’a notée pendant que j’utilisais l’application. <b>Déduite</b> : le service l’a calculée à partir des autres traces.</p>
+      <ul class="traces" id="liste"><li data-r="x"><span>« Probablement en couple »</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="d"><span>La photo de profil que tu as choisie</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="e"><span>Les contacts de ton carnet d’adresses, importés par l’application</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="x"><span>« Sensible aux promotions »</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="e"><span>Ta position GPS au moment d’une photo</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="d"><span>Ton prénom saisi à l’inscription</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="x"><span>« Aime le foot », calculé d’après tes vidéos</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="e"><span>Le temps passé sur chaque vidéo</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="e"><span>Le modèle de ton téléphone</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="d"><span>Ta date de naissance</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="e"><span>L’heure de chaque connexion</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li><li data-r="d"><span>La ville indiquée dans ton profil</span><select aria-label="Type de trace"><option value="">— choisir —</option><option value="d">déclarée</option><option value="e">enregistrée</option><option value="x">déduite</option></select></li></ul>
+      <p style="text-align:center"><button class="btn" id="verif" type="button">Vérifier</button></p><p id="msg" style="text-align:center" aria-live="polite"></p>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="donnees-traces-seance6.html">← Retour à la séance 6</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  document.getElementById('verif').addEventListener('click', function () {
+    var ok = 0, vide = 0, items = document.querySelectorAll('#liste li');
+    items.forEach(function (li) {
+      var v = li.querySelector('select').value; li.classList.remove('ok', 'ko');
+      if (!v) { vide++; return; }
+      if (v === li.dataset.r) { ok++; li.classList.add('ok'); } else li.classList.add('ko');
+    });
+    document.getElementById('msg').textContent = ok + ' bonne(s) réponse(s) sur ' + items.length + (vide ? ' · ' + vide + ' trace(s) pas encore classée(s)' : '') + (ok === items.length ? ' · Bravo !' : '');
+  });
+  </script>
+</body>
+</html>

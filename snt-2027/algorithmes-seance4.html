@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommandation et économie de l’attention · Algorithmes et recommandation · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 4 : Deux règles de recommandation sur un tableau de goûts ; diversité ou temps d’écran ; modèle économique et conception persuasive.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="algorithmes.html">Chapitre 2 – Algorithmes et recommandation</a><span class="sep">›</span><span>Séance 4</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
+      <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 4</p>
+      <h1>Recommandation et économie de l’attention</h1>
+      <p class="meta">Séance 4 · Recommandation · modèle économique · conception persuasive</p>
+      <div class="page-tabs"><a href="#act1">Recommander</a><a href="#act2">Objectif</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Deux façons de recommander (40 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Que recommander à Sam ?</h2>
+      <p>Une plateforme de vidéos connaît les notes (de 1 à 5) données par cinq élèves. Une case vide signifie « pas encore vu ». Il faut recommander une vidéo à Sam.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Foot (sport)</th><th>Basket (sport)</th><th>Cuisine (loisirs)</th><th>Jeu vidéo (loisirs)</th><th>Science (découverte)</th><th>Voyage (découverte)</th><th>Rugby (sport)</th></tr></thead><tbody><tr><td><b>Sam</b></td><td>5</td><td>4</td><td></td><td>2</td><td></td><td></td><td></td></tr><tr><td>Inès</td><td>5</td><td>5</td><td>1</td><td></td><td>2</td><td>4</td><td>3</td></tr><tr><td>Malo</td><td>4</td><td>5</td><td></td><td>1</td><td></td><td>5</td><td></td></tr><tr><td>Lou</td><td>1</td><td></td><td>5</td><td>5</td><td>4</td><td></td><td></td></tr><tr><td>Nils</td><td></td><td>2</td><td>5</td><td>4</td><td>5</td><td>1</td><td>1</td></tr></tbody></table></div>
+      <p><b>Règle A · « Les gens comme toi ont aimé »</b> : on cherche les élèves qui ont noté comme Sam les vidéos qu’ils ont en commun, puis on recommande ce qu’<i>eux</i> ont bien noté.</p>
+      <p><b>Règle B · « Ça ressemble à ce que tu as aimé »</b> : on recommande une vidéo de la même catégorie que celles que Sam a bien notées.</p>
+      <div class="tp-question"><span class="label">Question 1</span><p>Quels élèves ressemblent le plus à Sam ? Quelle vidéo la règle A recommande-t-elle ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Que recommande la règle B ? Quel problème pose-t-elle si on l’applique pendant des mois ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Diversité ou temps d’écran ? (35 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Qui fixe l’objectif ?</h2>
+      <p>La plateforme hésite entre deux réglages : <b>réglage 1</b>, recommander ce qui fait rester le plus longtemps (la vidéo la plus regardée jusqu’au bout) ; <b>réglage 2</b>, garantir au moins une vidéo d’une catégorie jamais vue sur cinq.</p>
+      <div class="tp-question"><span class="label">Question 3</span><p>Quel réglage rapporte le plus d’argent à une plateforme financée par la publicité ? Pourquoi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Choisis une application que tu utilises. Relève trois choix de conception qui te font rester (lecture automatique, défilement sans fin, notifications, séries de jours…).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Qui décide de l’objectif d’un algorithme de recommandation : l’algorithme lui-même, ou l’entreprise qui le conçoit ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Recommandation et économie de l’attention</h2>
+      <div class="cours-block">
+<ul><li>Un <b>algorithme de recommandation</b> choisit les contenus à montrer. Deux principes : recommander ce qu’ont aimé des <b>utilisateurs qui te ressemblent</b> ; recommander des contenus <b>qui ressemblent</b> à ceux que tu as aimés.</li><li>Les réseaux sociaux et les plateformes gratuites sont souvent financés par la <b>publicité</b> : leur <b>modèle économique</b> repose sur le temps passé (l’<b>économie de l’attention</b>).</li><li>La <b>conception persuasive</b> regroupe les choix d’interface faits pour nous retenir : lecture automatique, défilement infini, notifications.</li><li>L’objectif d’un algorithme est fixé par des <b>personnes</b>, selon les intérêts de l’entreprise.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="algorithmes-seance3.html">← Séance 3</a><a class="btn secondary" href="algorithmes.html">Retour au chapitre →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Correction – Données personnelles et RGPD · SNT 2027</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../../commun/acces.js"></script>
+  <script src="../../commun/theme.js"></script>
+  <script src="../../commun/impression.js"></script>
+  <script src="../../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../../commun/fond.css">
+  <link rel="stylesheet" href="../../commun/cahier.css">
+  <script src="../../commun/cahier.js" defer></script>
+  <script src="../../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="../donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span>
+        <a href="../donnees-traces-seance7.html">Séance 7</a><span class="sep">›</span>
+        <span>Correction</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Réservé à l’enseignant</p>
+      <h1>Correction – Données personnelles et RGPD</h1>
+      <p class="meta">Séance 7 · Donnée personnelle · RGPD · CNIL</p>
+    </section>
+
+    <section class="card lock" id="lock" aria-labelledby="t-lock">
+      <h2 id="t-lock"><span class="num tp">🔒</span> Accès réservé à l’enseignant</h2>
+      <p>Cette correction est chiffrée. Saisis le mot de passe enseignant pour l’afficher.</p>
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <label for="pw" class="lock-label">Mot de passe</label>
+        <div class="lock-row">
+          <input type="password" id="pw" name="pw" required autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn" id="lock-btn">Déverrouiller</button>
+        </div>
+        <p class="lock-msg" id="lock-msg" role="alert"></p>
+      </form>
+      <noscript><p class="lock-msg">JavaScript est nécessaire pour déverrouiller cette page.</p></noscript>
+    </section>
+
+    <div id="content" hidden></div>
+
+  </main>
+
+  <footer>SNT 2027 · Seconde · Correction réservée à l’enseignant · à ne pas publier
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <!-- Le contenu de la correction est chiffré (AES-256-GCM, clé dérivée du mot de passe par PBKDF2) :
+       il ne devient lisible qu'avec le mot de passe enseignant. -->
+  <script>
+  (function () {
+    var SALT = "vQRqtPnKOhqmJItZi9rk2g==", ITER = 600000;
+    var PAYLOAD = "CIjeAwfAVLuaCq7hqFc7yRBNB3vIzGq1Xykrl5H44P6EkewW3Ps3O+PIeMdPiIY7PKcQEDqoyJonx2OmPYiW7+D10KAiLTqF95lYmavHgp81tUSJWRqY/baFFn5kcT2trD7RGSmkMByrF6nCgxwMpQ1czesHfTD+CVxnwTj6zvP/7QW5qKS0dKIW0m/5lx4SQ0hwSdOPuLoe8+J9paPsM0mMUckPrqcW28kLwCCrsvSo9T+FH0Cn+bKyQrWU3P9fXeCBHRj1OaDL54jViPlbEVJUrjXAh98WZYX3IaMqMW+HuHB2PT7HC2aNlsqwEZq1UKgc90EgMRE4y5LHu0imtEHV8x4IOVdo36HENowL/sPfZ6vEpIjzgiqRfZoODbUpX2jnOG+v1r4eWCW0ioGkDVpqiVLDzm57ubRs25vxdk5Xn+RDdlQuqjP9qwD8x86fuIDKNbZhqjkLYuqYRFZatUm+Cu0e4LNA8QS8lkt2MkRP73QFCEn5g9IkBxBbuuezIdF+MD7OkyNIDNKrEkmLiAH74AgzNLcr6KlS7/VEjp3D/QfV+voEtLZo7z+iCYIUiuhLFWV91oVxJjGIkEr1jhuIoYFHdIyBG/dFcwpZHdWwVpg0EZlCcElpa+M1Z7AbkBYuLQplCp/oPkLF51rBIBCN9GAkE29gOzxXWNYtb0MvFWmZ7gvBcnqgnmtaUwPM7lcvYWU3Q6si8MHMC3VrL+BG/sYufrQt+zZqSRySlZrqvLsYBy0Ky9fEpDwrfWtb/L6qkSzUMUSJANYm7AhUCPUVxhB+N7bmz9J+2/XqU5AXqgmPZ4BNqsXSvxMMYI3ViYHLj/Ke3H7RdVTB/qMwQxeiRdhTZHbPS4dJZ84zocCt9i5dVBvUJcFiS9LUwPHdw5TBQC7HFrL6jSRAjtzfv1Bvm4HMzBFLyme6EO6dg9iGvIWupZVKnBZduAs1gDDX1e/iHbqzYc+kF52ZK/bmRdNgfUbX1b4WtWWIUW6hgNZF8sgKW0DS0mGniGq+dI0rQ4u08R1k4RxpfRvqlpRmfOJnyb69IuTJ/IiDFjwmQV9EJzGYewK48HAaSyc3EbBPAW8etm32NQOy4AMzbm1j0mgD/vZrj2j/W/IKjZ+Ex8pyu22/g/2A6scDFeClK/LWp4PD";
+    var CLE = "corrections-mdp"; /* mot de passe gardé le temps de l'onglet, pour ouvrir les autres corrections */
+    var form = document.getElementById("lock-form"), msg = document.getElementById("lock-msg");
+    var btn = document.getElementById("lock-btn"), pwEl = document.getElementById("pw");
+    function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+    function ouvrir(mdp) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(mdp), "PBKDF2", false, ["deriveKey"])
+        .then(function (km) {
+          return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SALT), iterations: ITER, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        })
+        .then(function (key) { var d = b64(PAYLOAD); return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, key, d.slice(12)); })
+        .then(function (buf) {
+          var box = document.getElementById("content");
+          box.innerHTML = new TextDecoder().decode(buf); box.hidden = false;
+          document.getElementById("lock").hidden = true;
+          try { sessionStorage.setItem(CLE, mdp); } catch (e) {}
+        });
+    }
+    if (!window.crypto || !crypto.subtle) { msg.textContent = "Ce navigateur ne permet pas le déverrouillage (page non sécurisée ?)."; return; }
+    var memo = null; try { memo = sessionStorage.getItem(CLE); } catch (e) {}
+    if (memo) ouvrir(memo).catch(function () { try { sessionStorage.removeItem(CLE); } catch (e) {} });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      msg.textContent = ""; btn.disabled = true; btn.textContent = "Vérification…";
+      ouvrir(pwEl.value).catch(function () {
+        msg.textContent = "Mot de passe incorrect.";
+        btn.disabled = false; btn.textContent = "Déverrouiller"; pwEl.select();
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

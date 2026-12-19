@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours Pix · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 2 : Parcours Pix de rentrée des secondes.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span><span>Séance 2</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 2</p>
+      <h1>Parcours Pix</h1>
+      <p class="meta">Séance 2 · Positionnement sur les compétences numériques</p>
+    </section>
+
+    <section class="card" id="pix" aria-labelledby="t-pix">
+      <h2 id="t-pix"><span class="num tp">🎯</span> Le parcours Pix de rentrée</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🎯</span><p><b>Consigne :</b> connecte-toi à Pix avec le code de parcours donné par le professeur et réalise le parcours de rentrée en entier, sans aide extérieure. Tes résultats servent à faire le point sur tes compétences numériques.</p></div>
+      <a class="video-lien" href="https://pix.fr" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Pix</span><span class="video-info">Site officiel · nouvel onglet</span></a>
+      <div class="note"><strong class="title">À savoir</strong><p>Pix n’est pas noté dans cet enseignement. Fais-le sérieusement : il te montre ce que tu sais déjà et ce que nous travaillerons cette année.</p></div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="donnees-traces-seance1.html">← Séance 1</a><a class="btn secondary" href="donnees-traces-seance3.html">Séance 3 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

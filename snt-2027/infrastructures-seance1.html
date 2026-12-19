@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le voyage d’une donnée · Infrastructures, sécurité et sobriété · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 1 : Transit en paquets avec le simulateur ; stockage dans les centres de données, réplication et sauvegardes ; souveraineté numérique.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="infrastructures.html">Chapitre 5 – Infrastructures, sécurité et sobriété</a><span class="sep">›</span><span>Séance 1</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
+      <p class="eyebrow">Chapitre 5 – Infrastructures, sécurité et sobriété · Séance 1</p>
+      <h1>Le voyage d’une donnée</h1>
+      <p class="meta">Séance 1 · Paquet · routeur · centre de données · copies · souveraineté</p>
+      <div class="page-tabs"><a href="#act1">Transit</a><a href="#act2">Stockage</a><a href="#act3">Souveraineté</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Le transit : des paquets et des routeurs (30 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Envoyer une photo</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">📦</span><p><b>Consigne :</b> ouvre le simulateur de paquets. Envoie un message, observe son découpage en paquets et le chemin de chacun à travers les routeurs.</p></div>
+      <a class="video-lien" href="outil-paquets.html"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Outil : le simulateur de paquets</span><span class="video-info">Ouvre dans cette fenêtre</span></a>
+      <div class="tp-question"><span class="label">Question 1</span><p>Pourquoi le message est-il découpé en paquets ? Les paquets prennent-ils tous le même chemin ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Quel est le rôle d’un <b>routeur</b> ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Le stockage : où est ma photo ? (35 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Combien de copies ?</h2>
+      <p>Tu envoies une photo dans un groupe de messagerie de 3 amis. La photo part de ton téléphone, traverse la box ou l’antenne, plusieurs routeurs, et arrive sur un <b>serveur</b> dans un <b>centre de données</b> (<i>data center</i>). Le service garde une <b>réplication</b> dans un deuxième centre de données, pour ne rien perdre en cas de panne, et une <b>sauvegarde</b> chaque nuit. Chaque ami télécharge ensuite la photo.</p>
+      <div class="tp-question"><span class="label">Question 3</span><p>Fais la liste de toutes les copies complètes de la photo qui existent à la fin. Combien y en a-t-il au minimum ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Tu supprimes la photo de ton téléphone. Combien de copies restent-elles ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>La photo fait 3 Mo. Quelle place occupe-t-elle en tout, toutes copies comprises ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 3 · Quel droit s’applique ? (15 min)</h3></div>
+    <section class="card" id="act3" aria-labelledby="t-act3">
+      <h2 id="t-act3"><span class="num tp">3</span> Souveraineté numérique</h2>
+      <div class="tp-question"><span class="label">Question 6</span><p>Les serveurs de la messagerie sont aux États-Unis, la sauvegarde en Irlande, et tu vis en France. Le RGPD protège-t-il tes données ? Les lois américaines peuvent-elles aussi s’appliquer ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Pourquoi un pays ou une administration peut-il vouloir stocker ses données sur des serveurs situés chez lui, gérés par des entreprises de chez lui ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Le parcours d’une donnée</h2>
+      <div class="cours-block">
+<ul><li>Sur Internet, une donnée est découpée en <b>paquets</b> qui passent de <b>routeur</b> en routeur jusqu’à un <b>serveur</b>.</li><li>Les serveurs sont rassemblés dans des <b>centres de données</b>. Une donnée y existe en plusieurs <b>copies</b> : copies en transit, <b>réplication</b> dans un autre centre, <b>sauvegardes</b>.</li><li>Supprimer une donnée sur son appareil ne supprime pas les autres copies.</li><li>Le droit qui s’applique dépend du pays des serveurs et de l’entreprise : c’est l’enjeu de la <b>souveraineté numérique</b> et de la <b>dépendance</b> à quelques grandes entreprises.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="infrastructures.html">← Retour au chapitre</a><a class="btn secondary" href="infrastructures-seance2.html">Séance 2 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octets et caractères · Outil · SNT 2027</title>
+  <meta name="description" content="Outil interactif : convertir ko, Mo, Go, To et coder un texte avec la table ASCII.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .conv { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:center; margin:.8rem 0; }
+    .conv input, .conv select, .ascii input, .ascii textarea { font:inherit; padding:.35rem .5rem; border:1px solid var(--border,#dde3ef); border-radius:8px; background:var(--surface,#fff); color:inherit; }
+    .conv input { width:10rem; }
+    .codes { font-family:ui-monospace,monospace; font-size:1.1rem; text-align:center; letter-spacing:.05em; padding:.6rem; border-radius:10px; background:var(--surface-2,#f1f5f9); word-break:break-word; }
+    .ascii textarea { width:100%; min-height:3rem; }
+    .mini-ascii { display:grid; grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr)); gap:.3rem; font-family:ui-monospace,monospace; font-size:.9rem; }
+    .mini-ascii span { border:1px solid var(--border,#dde3ef); border-radius:6px; padding:.2rem .3rem; text-align:center; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span><span>Octets et caractères</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Outil interactif · Chapitre 1</p>
+      <h1>Octets et caractères</h1>
+      <p class="meta">Convertir des unités · coder et décoder un message</p>
+    </section>
+    <section class="card" id="conversion" aria-labelledby="t-conversion">
+      <h2 id="t-conversion"><span class="num tp">A</span> Convertir des unités</h2>
+      <p>Écris une taille et choisis son unité : l’outil l’écrit dans toutes les unités (1 ko = 1 000 octets, puissances de 10).</p>
+      <div class="conv"><input id="val" type="number" min="0" step="any" value="128" aria-label="Taille"><select id="unite" aria-label="Unité"><option value="0">octets</option><option value="1">ko</option><option value="2">Mo</option><option value="3" selected>Go</option><option value="4">To</option></select></div>
+      <div class="table-wrap"><table class="data-table"><tbody id="res"></tbody></table></div>
+      <p>Combien de fichiers ? Taille d’un fichier : <input id="fich" type="number" min="0" step="any" value="3" style="width:6rem;font:inherit"> Mo → <b id="nb"></b> fichiers.</p>
+
+    </section>
+    <section class="card" id="ascii" aria-labelledby="t-ascii">
+      <h2 id="t-ascii"><span class="num tp">B</span> Le message secret</h2>
+      <p>Chaque caractère a un numéro dans la table ASCII. L’espace vaut 32.</p>
+      <div class="mini-ascii" id="table"></div>
+      <h3>Décode ce message</h3>
+      <p class="codes" id="secret"></p>
+      <div class="ascii conv"><input id="rep" type="text" aria-label="Ma réponse" placeholder="Ta réponse"><button class="btn" id="verif" type="button">Vérifier</button></div><p id="msg" style="text-align:center" aria-live="polite"></p>
+      <h3>Code ton propre texte</h3>
+      <div class="ascii"><textarea id="txt" aria-label="Texte à coder">Bonjour</textarea></div>
+      <p class="codes" id="out"></p>
+      <p id="taille" style="text-align:center"></p>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="donnees-traces-seance3.html">← Retour à la séance 3</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var U = ['octets', 'ko', 'Mo', 'Go', 'To'];
+    function fmt(x) { return x.toLocaleString('fr-FR', { maximumFractionDigits: 6 }); }
+    function conv() {
+      var o = (+document.getElementById('val').value || 0) * Math.pow(1000, +document.getElementById('unite').value), h = '';
+      for (var i = 0; i < U.length; i++) h += '<tr><th scope="row">' + U[i] + '</th><td>' + fmt(o / Math.pow(1000, i)) + '</td></tr>';
+      document.getElementById('res').innerHTML = h;
+      var f = (+document.getElementById('fich').value || 0) * 1e6;
+      document.getElementById('nb').textContent = f > 0 ? fmt(Math.floor(o / f)) : '—';
+    }
+    ['val', 'unite', 'fich'].forEach(function (id) { document.getElementById(id).addEventListener('input', conv); });
+    conv();
+    var t = '<span>32 = ␣</span>';
+    for (var c = 65; c <= 90; c++) t += '<span>' + c + ' = ' + String.fromCharCode(c) + '</span>';
+    document.getElementById('table').innerHTML = t;
+    var MESSAGES = ['BRAVO DETECTIVE', 'LES DONNEES PARLENT', 'VIVE LE CODE', 'UN OCTET VAUT HUIT BITS'];
+    var m = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
+    document.getElementById('secret').textContent = m.split('').map(function (ch) { return ch.charCodeAt(0); }).join(' ');
+    document.getElementById('verif').addEventListener('click', function () {
+      var r = document.getElementById('rep').value.trim().toUpperCase().replace(/\s+/g, ' ');
+      document.getElementById('msg').textContent = r === m ? 'Bravo, message décodé !' : 'Pas encore : vérifie chaque nombre avec la table.';
+    });
+    function coder() {
+      var s = document.getElementById('txt').value;
+      document.getElementById('out').textContent = s.split('').map(function (ch) { return ch.charCodeAt(0); }).join(' ');
+      document.getElementById('taille').textContent = s.length + ' caractère(s), soit ' + s.length + ' octet(s) si chaque caractère tient sur un octet.';
+    }
+    document.getElementById('txt').addEventListener('input', coder); coder();
+  })();
+  </script>
+</body>
+</html>

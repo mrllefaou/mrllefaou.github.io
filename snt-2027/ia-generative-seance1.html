@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deviner le mot suivant : le modèle bigramme · L’IA générative et la confiance · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 1 : Le jeu du mot suivant ; construire une table des successeurs et générer du texte au hasard, à la main puis en Python.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-generative.html">Chapitre 4 – L’IA générative et la confiance</a><span class="sep">›</span><span>Séance 1</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 1</p>
+      <h1>Deviner le mot suivant : le modèle bigramme</h1>
+      <p class="meta">Séance 1 · Jeton · vraisemblance · modèle bigramme</p>
+      <div class="page-tabs"><a href="#act1">Mot suivant</a><a href="#act2">Bigramme</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Deviner le mot suivant (25 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Tu es un modèle de langue</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">✏️</span><p><b>Consigne :</b> pour chaque début de phrase, écris dans ton cahier le mot qui te paraît le plus probable. Le professeur affiche ensuite les réponses les plus fréquentes de la classe.</p></div>
+      <ol><li>« Il pleut, je prends mon … »</li><li>« Le chat dort sur le … »</li><li>« Ce matin, j’ai oublié mon … »</li></ol>
+      <div class="tp-question"><span class="label">Question 1</span><p>Pourquoi certaines phrases donnent-elles presque toutes la même réponse, et d’autres des réponses variées ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · La table des successeurs (50 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Un modèle bigramme</h2>
+      <p>Un <b>modèle bigramme</b> ne regarde que le mot précédent. Il lit un texte (le <b>corpus</b>) et note, pour chaque mot, la liste des mots qui le suivent. Pour écrire, il tire au hasard dans cette liste.</p>
+      <p>Corpus : « le chat mange la souris . le chien mange le chat . la souris mange le fromage . »</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Mot</th><th>Mots qui le suivent dans le corpus</th></tr></thead><tbody><tr><td>le</td><td>chat, chien, chat, fromage</td></tr><tr><td>chat</td><td></td></tr><tr><td>mange</td><td></td></tr><tr><td>la</td><td></td></tr><tr><td>souris</td><td></td></tr><tr><td>chien</td><td></td></tr><tr><td>fromage</td><td></td></tr><tr><td>.</td><td></td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Complète la table. Après « le », quelle est la probabilité de tirer « chat » ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>En partant de « le », écris à la main une phrase de 8 mots en suivant la table (choisis au hasard quand il y a plusieurs mots).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> le programme ci-dessous construit la table puis génère un texte. Complète les deux trous et exécute-le plusieurs fois.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">import random
+
+corpus = "le chat mange la souris . le chien mange le chat . la souris mange le fromage ."
+mots = corpus.split()
+
+# 1. Pour chaque mot, la liste des mots qui le suivent (déjà écrit)
+suivants = {}
+for i in range(len(mots) - 1):
+    mot = mots[i]
+    if mot not in suivants:
+        suivants[mot] = []
+    suivants[mot].append(mots[i + 1])
+
+# 2. Générer un texte jeton par jeton
+mot = "le"
+texte = mot
+for etape in range(.....):          # trou 1 : nombre de mots à ajouter
+    if mot not in suivants:
+        break
+    mot = random.choice(.....)       # trou 2 : parmi quels mots tirer ?
+    texte = texte + " " + mot
+print(texte)</textarea></div>
+      <details class="solution"><summary>Voir la réponse des deux trous</summary><div class="sol-body" style="padding:0 .9rem .8rem"><p>Trou 1 : un nombre, par exemple <code>12</code>. Trou 2 : <code>suivants[mot]</code>, la liste des mots qui suivent le mot actuel.</p></div></details>
+      <div class="tp-question"><span class="label">Question 4</span><p>Pourquoi le texte change-t-il à chaque exécution ? Le texte produit a-t-il un sens ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Générer du texte jeton par jeton</h2>
+      <div class="cours-block">
+<ul><li>Un <b>modèle de langue</b> produit un texte <b>jeton par jeton</b> : à chaque étape, il choisit le jeton suivant parmi les plus <b>vraisemblables</b> d’après ce qu’il a lu.</li><li>Un <b>jeton</b> (<i>token</i>) est un morceau de texte : un mot, une partie de mot ou un signe.</li><li>Le <b>modèle bigramme</b> ne regarde qu’un mot en arrière ; un grand modèle de langue (LLM) en regarde des milliers et a été entraîné sur d’immenses corpus. Le principe reste le même : prolonger un texte de façon vraisemblable, pas dire le vrai.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-generative.html">← Retour au chapitre</a><a class="btn secondary" href="ia-generative-seance2.html">Séance 2 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-projet : le filtre anti-arnaque · L’IA prédictive et ses biais · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 3 : Construire un arbre de décision à deux niveaux sur des SMS, le tester, analyser ses erreurs et un biais de représentativité. Noté sur 20.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-predictive.html">Chapitre 3 – L’IA prédictive et ses biais</a><span class="sep">›</span><span>Séance 3</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 3</p>
+      <h1>Mini-projet : le filtre anti-arnaque</h1>
+      <p class="meta">Séance 3 · Mini-projet noté · arbre de décision · biais</p>
+    </section>
+
+    <section class="card" id="projet" aria-labelledby="t-projet">
+      <h2 id="t-projet"><span class="num tp">🛠️</span> Le filtre anti-arnaque</h2>
+      <div class="todo"><strong class="title">Règles du mini-projet</strong><p>Travail individuel ou en binôme, en classe, sans IA. Livrable : un document déposé sur l’ENT avec ton arbre, ton tableau des erreurs et tes réponses. Les réponses argumentées (étapes 3 et 4) peuvent être rendues en texte court ou en audio dans Pronote.</p></div>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/sms.csv" download>Télécharger sms.csv</a></div>
+      <h3>Étape 1 · Choisir la première question (25 min)</h3>
+      <p>Sur les 30 SMS d’entraînement, pour chacune des 4 caractéristiques, filtre « oui » puis « non » et compte arnaques et SMS normaux. Choisis la caractéristique qui sépare le mieux les deux étiquettes : elle devient la racine de ton arbre.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Caractéristique</th><th>oui : arnaques / normaux</th><th>non : arnaques / normaux</th></tr></thead><tbody><tr><td>Lien</td><td></td><td></td></tr><tr><td>Argent</td><td></td><td></td></tr><tr><td>Urgence</td><td></td><td></td></tr><tr><td>Contact connu</td><td></td><td></td></tr></tbody></table></div>
+      <h3>Étape 2 · Compléter l’arbre (20 min)</h3>
+      <p>Dans chaque branche, recommence avec les caractéristiques restantes pour ajouter une deuxième question. Écris ton arbre sous forme de texte indenté, par exemple :</p>
+      <pre class="extrait"><code>Question 1 ?
+├─ oui → Question 2 ?
+│        ├─ oui → ...
+│        └─ non → ...
+└─ non → ...</code></pre>
+      <h3>Étape 3 · Tester (20 min)</h3>
+      <p>Applique ton arbre aux 10 SMS de test et remplis le tableau des erreurs. Quelle erreur ton filtre fait-il le plus ? Est-ce grave, et pour qui ?</p>
+      <h3>Étape 4 · Le biais (15 min)</h3>
+      <p>Certains SMS de test sont des arnaques d’un type qui n’existe pas dans l’entraînement. Retrouve-les. Que fait ton arbre avec eux ? Pourquoi ? Que faudrait-il changer dans les données d’entraînement ?</p>
+      <h3>Étape 5 · La chaîne de fabrication (10 min)</h3>
+      <p>Remets dans l’ordre et explique en une phrase chaque étape : test · mise en service · collecte des SMS · construction de l’arbre · étiquetage par des humains.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Critère</th><th>Points</th></tr></thead><tbody><tr><td>Première question justifiée par les comptes</td><td>4</td></tr><tr><td>Arbre complet et cohérent avec les données</td><td>4</td></tr><tr><td>Tableau des erreurs juste</td><td>4</td></tr><tr><td>Faux positifs et faux négatifs interprétés</td><td>3</td></tr><tr><td>Biais expliqué et remède proposé</td><td>3</td></tr><tr><td>Chaîne de fabrication complète</td><td>2</td></tr></tbody></table></div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-predictive-seance2.html">← Séance 2</a><a class="btn secondary" href="ia-predictive-seance4.html">Séance 4 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

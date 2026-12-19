@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-projet : le perroquet statistique · L’IA générative et la confiance · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 4 – L’IA générative et la confiance, séance 4 : Compléter un générateur bigramme, l’appliquer à une fable de La Fontaine, comparer deux instructions cachées, rédiger une déclaration d’usage. Noté sur 20.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-generative.html">Chapitre 4 – L’IA générative et la confiance</a><span class="sep">›</span><span>Séance 4</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#db2777,#1c2333)">
+      <p class="eyebrow">Chapitre 4 – L’IA générative et la confiance · Séance 4</p>
+      <h1>Mini-projet : le perroquet statistique</h1>
+      <p class="meta">Séance 4 · Mini-projet noté · modèle bigramme · instructions cachées</p>
+    </section>
+
+    <section class="card" id="projet" aria-labelledby="t-projet">
+      <h2 id="t-projet"><span class="num tp">🦜</span> Le perroquet statistique</h2>
+      <div class="todo"><strong class="title">Règles du mini-projet</strong><p>Travail individuel ou en binôme, en classe, sans IA. Livrable : ton programme complété (copié depuis la page) et tes réponses, dans un document déposé sur l’ENT. Les réponses argumentées peuvent être rendues en texte court ou en audio dans Pronote.</p></div>
+      <h3>Étape 1 · Compléter et exécuter (20 min)</h3>
+      <p>Complète les deux trous du programme, puis exécute-le trois fois. Explique pourquoi le texte change à chaque fois.</p>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">import random
+
+corpus = "le chat mange la souris . le chien mange le chat . la souris mange le fromage ."
+mots = corpus.split()
+
+# 1. Pour chaque mot, la liste des mots qui le suivent (déjà écrit)
+suivants = {}
+for i in range(len(mots) - 1):
+    mot = mots[i]
+    if mot not in suivants:
+        suivants[mot] = []
+    suivants[mot].append(mots[i + 1])
+
+# 2. Générer un texte jeton par jeton
+mot = "le"
+texte = mot
+for etape in range(.....):          # trou 1 : nombre de mots à ajouter
+    if mot not in suivants:
+        break
+    mot = random.choice(.....)       # trou 2 : parmi quels mots tirer ?
+    texte = texte + " " + mot
+print(texte)</textarea></div>
+      <h3>Étape 2 · Changer de corpus (20 min)</h3>
+      <p>Remplace le corpus par la fable « Le Corbeau et le Renard » de La Fontaine, déjà préparée ci-dessous (minuscules, signes séparés par des espaces). Remplace aussi le mot de départ <code>"le"</code> par <code>"maître"</code>. Génère trois textes de 20 mots et recopie-les. Relève une suite de mots plausible et une suite absurde.</p>
+      <pre class="extrait"><code>corpus = "maître corbeau sur un arbre perché tenait en son bec un fromage . maître renard par l'odeur alléché lui tint à peu près ce langage : hé bonjour monsieur du corbeau . que vous êtes joli ! que vous me semblez beau ! sans mentir si votre ramage se rapporte à votre plumage vous êtes le phénix des hôtes de ces bois . à ces mots le corbeau ne se sent pas de joie et pour montrer sa belle voix il ouvre un large bec laisse tomber sa proie . le renard s'en saisit et dit : mon bon monsieur apprenez que tout flatteur vit aux dépens de celui qui l'écoute . cette leçon vaut bien un fromage sans doute . le corbeau honteux et confus jura mais un peu tard qu'on ne l'y prendrait plus ."</code></pre>
+      <h3>Étape 3 · Expliquer (15 min)</h3>
+      <p>En trois lignes : pourquoi le texte est-il correct mot à mot mais absurde dans l’ensemble ? Que fait un grand modèle de langue de plus que ton perroquet ?</p>
+      <h3>Étape 4 · Les instructions cachées (15 min)</h3>
+      <p>Le professeur projette les réponses d’un même agent à la même question, avec deux instructions cachées différentes : « Tu es un tuteur qui ne donne jamais la réponse » et « Réponds en une phrase ». Qu’est-ce qui change ? Qui a écrit ces instructions : le fournisseur ou le déployeur ?</p>
+      <h3>Étape 5 · Déclaration d’usage (10 min)</h3>
+      <p>Cas fictif : un élève a utilisé un agent pour trouver des idées de titre pour son exposé, puis a choisi et modifié lui-même un titre. Rédige sa déclaration d’usage.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Critère</th><th>Points</th></tr></thead><tbody><tr><td>Programme complété et fonctionnel</td><td>4</td></tr><tr><td>Tirage au hasard expliqué</td><td>4</td></tr><tr><td>Trois textes générés et analysés</td><td>4</td></tr><tr><td>Comparaison des instructions cachées, fournisseur et déployeur</td><td>4</td></tr><tr><td>Déclaration d’usage du cas fictif précise</td><td>2</td></tr><tr><td>Clarté de la rédaction</td><td>2</td></tr></tbody></table></div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-generative-seance3.html">← Séance 3</a><a class="btn secondary" href="ia-generative.html">Retour au chapitre →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>
