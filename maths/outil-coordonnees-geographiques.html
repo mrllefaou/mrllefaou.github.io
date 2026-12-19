@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se repérer sur la Terre · 3ème · Maths</title>
+  <meta name="description" content="Maths 3ème – Outil interactif : un globe en 3D pour comprendre la latitude et la longitude, voir les angles depuis le centre de la Terre, placer et lire des coordonnées géographiques.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/recherche.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; align-items: start; }
+    @media (max-width: 820px) { .lab { grid-template-columns: 1fr; } }
+    canvas.globe { width: 100%; aspect-ratio: 1 / 1; display: block; border: 1px solid var(--border); border-radius: 12px; background: #0f1b33; touch-action: none; user-select: none; cursor: grab; }
+    canvas.globe:active { cursor: grabbing; }
+    .tool-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; font: inherit; font-size: .9rem; margin: .15rem .1rem; }
+    .tool-btn:hover { border-color: var(--primary); }
+    .tool-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tool-btn.main { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .ctrl { margin: .55rem 0; }
+    .ctrl > .lbl { display: block; font-weight: 700; font-size: .9rem; margin-bottom: .2rem; }
+    .slider-row { display: grid; grid-template-columns: 1fr 5.5rem; gap: .5rem; align-items: center; }
+    .slider-row output { font-family: var(--mono); text-align: right; font-weight: 700; }
+    .coord { font-size: 1.35rem; font-weight: 800; margin: .2rem 0 .4rem; }
+    .info { background: var(--primary-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .95rem; margin-top: .6rem; }
+    .info .line { margin: .25rem 0; }
+    .hint { font-size: .86rem; color: var(--muted); }
+    .chk { display: block; font-size: .92rem; margin: .3rem 0; }
+    select, .defi input[type=text] { font: inherit; padding: .3rem .45rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+    .defi input[type=text] { width: 4.5rem; }
+    .defi { border: 1px dashed var(--accent); border-radius: 10px; padding: .8rem 1rem; background: var(--accent-soft); }
+    .defi .qtxt { font-size: 1.05rem; margin: .2rem 0 .6rem; }
+    .ok-t { color: var(--ok); font-weight: 700; } .ko-t { color: #dc2626; font-weight: 700; }
+    .score { font-weight: 700; float: right; }
+    .sw { display: inline-block; width: 1.1rem; height: .3rem; border-radius: 2px; vertical-align: middle; margin-right: .25rem; }
+    .legende { display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="maths.html">Maths</a><span class="sep">›</span><a href="3eme.html">3ème</a><span class="sep">›</span><span>Se repérer sur la Terre</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#0e7490,#1c2333)">
+      <p class="eyebrow">3ème · Géométrie dans l’espace · Outil interactif</p>
+      <h1>🌍 Se repérer sur la Terre</h1>
+      <p class="meta">Latitude et longitude sur un globe que l’on fait tourner : rends le globe transparent pour voir les deux angles depuis le centre de la Terre.</p>
+      <div class="page-tabs"><a href="#globe">Le globe</a><a href="#retenir">À retenir</a><a href="#defi">Défi</a></div>
+    </section>
+
+    <!-- ======== GLOBE ======== -->
+    <section class="card" id="globe">
+      <h2><span class="num">1</span> Le globe</h2>
+      <div class="lab">
+        <div>
+          <canvas class="globe" id="g1" aria-label="Globe terrestre avec le point P. Glisser pour faire tourner, cliquer pour placer P."></canvas>
+          <div class="legende">
+            <span><i class="sw" style="background:#ef4444"></i>équateur</span>
+            <span><i class="sw" style="background:#f59e0b"></i>méridien de Greenwich</span>
+            <span><i class="sw" style="background:#60a5fa"></i>parallèle de P</span>
+            <span><i class="sw" style="background:#4ade80"></i>méridien de P</span>
+          </div>
+          <p class="hint" style="margin:.3rem 0 0">🖱️ Glisse pour faire tourner le globe, clique pour placer le point P.</p>
+        </div>
+        <div>
+          <div class="coord" id="coord"></div>
+          <div class="ctrl"><span class="lbl">Latitude (Nord ↑ / Sud ↓)</span><div class="slider-row"><input type="range" id="lat" min="-90" max="90" step="1" value="48" aria-label="Latitude"><output id="lat-o"></output></div></div>
+          <div class="ctrl"><span class="lbl">Longitude (Ouest ← / Est →)</span><div class="slider-row"><input type="range" id="lon" min="-180" max="180" step="1" value="2" aria-label="Longitude"><output id="lon-o"></output></div></div>
+          <div class="ctrl"><span class="lbl">Aller à une ville</span><select id="ville" aria-label="Choisir une ville"><option value="">— choisir —</option></select> <button class="tool-btn" type="button" id="centrer">Tourner vers P</button></div>
+          <label class="chk"><input type="checkbox" id="transp"> <b>Globe transparent</b> : voir les angles depuis le centre O</label>
+          <div class="ctrl"><span class="lbl">Grille</span><span id="b-grille"></span></div>
+          <div class="info" id="info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== A RETENIR ======== -->
+    <section class="card" id="retenir">
+      <h2><span class="num">2</span> À retenir</h2>
+      <ul>
+        <li>La Terre est assimilée à une <b>sphère</b> de centre O et de rayon environ 6 371 km. L’axe des pôles passe par le pôle Nord, O et le pôle Sud.</li>
+        <li>Les <b>parallèles</b> sont des cercles parallèles à l’<b>équateur</b> (ce sont des sections de la sphère par des plans perpendiculaires à l’axe des pôles). Les <b>méridiens</b> sont des demi-cercles qui vont d’un pôle à l’autre. Le méridien de référence est celui de <b>Greenwich</b>.</li>
+        <li>La <b>latitude</b> d’un point est l’angle, mesuré depuis O, entre le plan de l’équateur et ce point. Elle va de 0° (équateur) à 90° Nord ou 90° Sud (pôles).</li>
+        <li>La <b>longitude</b> d’un point est l’angle entre le méridien de Greenwich et le méridien de ce point. Elle va de 0° à 180° Est ou 180° Ouest.</li>
+        <li>On écrit d’abord la latitude, puis la longitude : Paris ≈ (49° N ; 2° E).</li>
+      </ul>
+    </section>
+
+    <!-- ======== DEFI ======== -->
+    <section class="card" id="defi">
+      <h2><span class="num">3</span> Défi</h2>
+      <p><button class="tool-btn on" type="button" id="m-lire">Lire les coordonnées</button> <button class="tool-btn" type="button" id="m-placer">Placer un point</button></p>
+      <div class="lab">
+        <canvas class="globe" id="g2" aria-label="Globe du défi"></canvas>
+        <div class="defi">
+          <span class="score" id="score">0 / 0</span>
+          <div class="qtxt" id="q"></div>
+          <div id="rep"></div>
+          <div id="fb" style="margin-top:.6rem"></div>
+          <p style="margin:.6rem 0 0"><button class="tool-btn main" type="button" id="suiv">Nouvelle question</button></p>
+          <p class="hint">Les points du défi sont sur la grille, tous les 15°. Tu peux faire tourner le globe.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" style="margin:2rem 0;text-align:center"><a class="btn secondary" href="3eme.html">← Retour à la page 3ème</a> <a class="btn secondary" href="../3e/6/">Chapitre 6 : géométrie dans l’espace</a></nav>
+  </main>
+
+<script>
+(function () {
+"use strict";
+const $ = id => document.getElementById(id);
+const D = Math.PI / 180;
+/* ---------- villes (latitude, longitude en degrés : N et E positifs) ---------- */
+const CITIES=[
+ ["Londres",51.5,-0.1,"eu"],["Paris",48.9,2.4,"eu"],["Madrid",40.4,-3.7,"eu"],["Lisbonne",38.7,-9.1,"eu"],["Rome",41.9,12.5,"eu"],["Berlin",52.5,13.4,"eu"],
+ ["Oslo",59.9,10.8,"eu"],["Bergen",60.4,5.3,"eu"],["Reykjavik",64.1,-21.9,"eu"],["Athènes",38.0,23.7,"eu"],["Moscou",55.8,37.6,"eu"],["Stockholm",59.3,18.1,"eu"],["Dublin",53.3,-6.3,"eu"],
+ ["Le Caire",30.0,31.2,"af"],["Dakar",14.7,-17.4,"af"],["Nairobi",-1.3,36.8,"af"],["Kinshasa",-4.3,15.3,"af"],["Le Cap",-33.9,18.4,"af"],["Libreville",0.4,9.5,"af"],
+ ["Lagos",6.5,3.4,"af"],["Addis-Abeba",9.0,38.7,"af"],["Alger",36.8,3.1,"af"],["Casablanca",33.6,-7.6,"af"],["Johannesburg",-26.2,28.0,"af"],["Antananarivo",-18.9,47.5,"af"],
+ ["Tokyo",35.7,139.7,"as"],["Pékin",39.9,116.4,"as"],["New Delhi",28.6,77.2,"as"],["Singapour",1.3,103.8,"as"],["Bangkok",13.8,100.5,"as"],["Oulan-Bator",47.9,106.9,"as"],
+ ["Dubaï",25.2,55.3,"as"],["Séoul",37.6,127.0,"as"],["Jakarta",-6.2,106.8,"as"],["Manille",14.6,121.0,"as"],
+ ["Sydney",-33.9,151.2,"oc"],["Wellington",-41.3,174.8,"oc"],["Perth",-32.0,115.9,"oc"],["Nouméa",-22.3,166.5,"oc"],["Auckland",-36.8,174.8,"oc"],["Papeete",-17.5,-149.6,"oc"],
+ ["Quito",-0.2,-78.5,"sa"],["Buenos Aires",-34.6,-58.4,"sa"],["Rio de Janeiro",-22.9,-43.2,"sa"],["Lima",-12.0,-77.0,"sa"],["Santiago",-33.4,-70.7,"sa"],["Bogota",4.7,-74.1,"sa"],["Cayenne",4.9,-52.3,"sa"],["La Paz",-16.5,-68.1,"sa"],
+ ["Mexico",19.4,-99.1,"na"],["New York",40.7,-74.0,"na"],["Montréal",45.5,-73.6,"na"],["Los Angeles",34.1,-118.2,"na"],["Anchorage",61.2,-149.9,"na"],["Vancouver",49.3,-123.1,"na"],
+ ["La Havane",23.1,-82.4,"na"],["Chicago",41.9,-87.6,"na"],["Fort-de-France",14.6,-61.1,"na"]
+].map(([n,la,lo,z])=>({n,la,lo,z}));
+/* ---------- contours simplifiés des continents (longitude, latitude), d'après Natural Earth (domaine public), très simplifiés ---------- */
+const LAND=[
+ // Afrique
+ [[-17,15],[-17,21],[-13,27],[-10,30],[-9.5,32],[-6,35.8],[-2,35.1],[3,36.9],[10,37.2],[11,33.5],[15,32.3],[20,31],[25,32],[29,31],[32.3,31.2],[32.6,29.9],[34.3,27.5],[35.6,23.9],[37.4,18.5],[39.5,15.5],[43.3,12.5],[45,10.5],[51.2,11.8],[51,10.4],[48.5,5.5],[44,1.5],[41.5,-1.8],[39.3,-6],[39.6,-10],[40.5,-15],[37,-18],[35,-21.5],[35.5,-24],[32.9,-26],[32.4,-29],[30,-31.4],[27,-33.8],[22,-34.2],[20,-34.8],[18.4,-33.9],[18,-31.3],[16.4,-28.6],[15,-26.5],[14.4,-22.5],[12,-18],[11.8,-16],[13.5,-12],[12.2,-6],[11.9,-4],[9.2,-0.7],[9.6,3.2],[8.5,4.5],[6,4.3],[4.5,6.3],[1.5,6.1],[-2,4.7],[-4.5,5.2],[-7.5,4.4],[-9.5,5.4],[-12.5,7.5],[-13.3,9.5],[-15,11],[-16.7,12.5],[-17,15]],
+ // Madagascar
+ [[44,-25],[47,-25.2],[48.5,-20],[50.3,-15.5],[49.3,-12],[47.5,-14],[44.3,-16.5],[43.3,-21.5]],
+ // Eurasie
+ [[-9,37],[-8.9,41],[-9.3,43],[-8,43.7],[-1.8,43.4],[-1.2,46],[-2.2,47.2],[-4.5,48.4],[-1.6,48.7],[-1.3,49.7],[1.5,50],[2.5,51],[4,51.6],[4.8,53],[8,53.6],[8.5,55.5],[8.2,56.9],[10.5,57.6],[10.5,56.2],[10.3,54.5],[14,54],[19,54.4],[21.2,55.2],[21,57],[23.5,57.2],[24.4,58.5],[23.5,59.2],[28,59.6],[29.5,60.1],[26,60.4],[22.5,60.2],[21.4,61.5],[21.4,63.2],[23.5,64.3],[25.4,65.2],[24.5,65.8],[22,65.5],[21.2,64.7],[19.5,63.5],[17.5,62.3],[17.3,60.6],[18.9,60],[18.5,59.3],[16.6,57.5],[15.9,56.1],[14.4,55.6],[12.9,55.5],[12.6,56.5],[11.8,58.2],[11.2,59.3],[10.4,59.5],[9,58.8],[7.3,58],[5.6,58.6],[5,60.3],[5.2,62.3],[7,63],[9,63.7],[11,64.7],[12.6,66.2],[14.5,67.6],[15.6,68.6],[18,69.4],[20.4,69.9],[24,70.7],[26.5,71],[28.5,70.9],[31,70.2],[33.5,69.3],[36.5,69],[41,67.7],[40.3,66.4],[44,66.2],[44,68.4],[46,68.5],[53.6,68.9],[59.5,68.5],[60.8,69.8],[66,69.5],[68.5,68.2],[67,70.5],[69,73],[72.7,72.8],[72.4,71.2],[74.6,72.8],[79,72.3],[81,71.7],[83.5,70.5],[87,73.9],[86.5,74.8],[96,76.1],[104,77.6],[113,76.2],[112,73.6],[118,73.6],[126,73.4],[129,71],[132,71.5],[140,72.4],[146,72.3],[150,71.6],[159,70.9],[160.5,69.6],[168,69.8],[170.5,70],[176,69.5],[180,68.9],[180,65],[178.3,64.2],[178.5,62.5],[173,61.6],[170,60],[166,59.8],[163.5,59.6],[163,57.8],[162,56.2],[163.2,55.9],[161.7,54.5],[160,53],[158.3,51.8],[156.7,51.1],[156,53.2],[155.6,56.2],[156.7,57.6],[160.1,59.3],[163.7,61.1],[159.7,61.6],[156.6,61.4],[154,59.4],[149.7,59.6],[145.5,59.3],[142.2,58.9],[137.5,56],[135.2,54.7],[136.8,54],[139,54.2],[141.4,52.2],[140.5,50],[140.1,48.4],[138.2,46.3],[135.5,43.9],[133,42.8],[131.1,42.9],[130.6,42.4],[129.7,40.9],[129.2,37.5],[129.4,36],[128.4,35],[126.5,34.4],[126.2,35.2],[126.6,37.8],[125.3,37.7],[125,38.6],[125.2,39.6],[124.2,39.9],[122.9,39.6],[121.4,39.3],[121.8,40.9],[120.6,40.2],[118.9,39.1],[117.9,38.6],[118.9,37.4],[120.8,37.8],[122.5,37.1],[120.6,36.1],[119.2,34.9],[120.8,32.6],[121.9,30.9],[121.9,29],[120.6,27.1],[119.6,25.7],[117.3,23.6],[115.9,22.8],[114.2,22.2],[113.3,22.1],[111.8,21.6],[110.8,20.4],[109.9,21.5],[108,21.5],[106.7,20.7],[105.7,19.1],[106.4,18],[107.4,16.7],[108.9,15.3],[109.3,13.4],[109.2,11.7],[108.4,11],[106.4,9.5],[105,8.6],[104.8,10.5],[103.5,10.6],[102.6,12.2],[100.9,12.6],[100.1,13.4],[99.2,10.4],[99.9,9.2],[100.5,7.4],[102.1,6.2],[103.4,4.9],[103.4,3.4],[104.2,1.4],[103.5,1.2],[101.4,2.8],[100.1,6.5],[98.3,7.8],[98.5,13.1],[97.6,16.1],[96.5,16.4],[94.2,16],[94.3,18.2],[93.1,19.9],[92.1,21.2],[91.4,22.8],[90.3,21.8],[88.9,21.7],[86.9,21.3],[86.5,20.2],[84.8,19.3],[82.2,16.6],[80.3,15.9],[80,12.4],[79.9,10.3],[78.3,8.9],[77.5,8],[76.6,8.9],[75.7,11.3],[74.5,14.6],[73.4,16],[72.8,19.2],[72.6,21.4],[70.5,20.9],[69.2,22.1],[68.2,23.7],[66.4,25.4],[61.5,25.1],[57.4,25.7],[56.5,27.1],[54.7,26.5],[51.5,27.9],[50.1,30.1],[48,30],[48.6,28.1],[50,26.7],[50.7,24.9],[51.6,24.2],[54,24.1],[56,26.1],[56.4,24.9],[57.4,23.9],[58.7,23.6],[59.8,22.5],[58.5,20.4],[57.8,19],[55.3,17.6],[52.4,16.4],[49.6,14.7],[45.6,13.3],[43.5,12.6],[42.8,15.3],[42.6,16.8],[41.2,18.7],[39.1,21.3],[38.5,23.7],[37.5,24.9],[35.7,27.4],[34.9,29.5],[34.3,31.2],[34.9,32.8],[35.5,33.9],[36,34.6],[35.9,35.4],[36.1,36.7],[35.6,36.6],[34,36.2],[32.5,36.1],[30.6,36.7],[29.7,36.1],[27.6,36.7],[26.4,38.2],[26.8,39],[26.2,39.5],[26.6,40.2],[26.1,40.8],[24,40.9],[22.6,40.3],[23.4,39.2],[22.8,37.3],[21.7,36.9],[21.3,37.6],[21.1,38.3],[20.2,39.3],[19.4,40.3],[19.4,41.7],[18.5,42.5],[17.5,43],[16,43.5],[15.2,44.2],[13.7,45.1],[13.6,45.7],[12.3,45.4],[12.4,44.9],[12.4,44.2],[13.5,43.6],[14,42.8],[15.1,41.9],[16.1,41.7],[15.9,41.5],[17.5,40.9],[18.5,40.2],[18.3,39.8],[17,39],[17.1,38.9],[16.6,38.4],[16.1,38],[15.7,38.2],[15.9,39],[15.4,40],[14.9,40.2],[14.1,40.8],[13.6,41.2],[12.1,41.7],[11.2,42.4],[10.5,42.9],[10.2,43.9],[8.9,44.4],[7.9,43.8],[6.5,43.1],[4.6,43.4],[3.1,43.1],[3.2,41.9],[2.1,41.2],[0.8,41],[0,39.9],[-0.3,39.3],[0.1,38.7],[-0.5,38.3],[-0.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.4,35.9],[-6.2,36.4],[-6.5,36.9],[-7.5,37.1],[-8.9,36.9]],
+ // Grande-Bretagne, Irlande, Islande
+ [[-5.7,50.1],[-3.4,50.4],[0.3,50.8],[1.4,51.2],[1.6,52.7],[0.3,53],[-0.2,54.5],[-1.4,55],[-1.9,56],[-2.2,57.6],[-3.5,57.7],[-3,58.6],[-5,58.6],[-5.6,57.2],[-6,56.5],[-5,55.6],[-4.9,54.8],[-3.4,54.9],[-3,53.9],[-3.1,53.3],[-4.6,53.2],[-4.2,52.3],[-5.1,51.8],[-3.5,51.4],[-4.2,51.2]],
+ [[-6,52.1],[-6.1,53.6],[-5.7,54.5],[-7,55.3],[-8.3,55.2],[-10,54.2],[-9.9,53.5],[-10.4,52],[-9.5,51.6],[-8.2,51.7]],
+ [[-24,65.4],[-22.2,66.3],[-18,66.2],[-14.5,66.3],[-13.6,65.1],[-14.9,64.4],[-18.6,63.4],[-22.7,63.9],[-21.8,64.5]],
+ // Sri Lanka, Japon, Taïwan, Philippines
+ [[79.8,6.4],[81.2,6.2],[81.9,7.5],[80.8,9.3],[80,9.8],[79.8,8.1]],
+ [[130.2,31.3],[131.4,31.4],[132,33.1],[133.9,33.5],[135.1,33.8],[136.7,34.3],[138.2,34.6],[139.8,34.9],[140.9,36.9],[141,38.3],[141.9,39.2],[141.4,41.4],[140.2,41.2],[139.9,40],[140,39],[139.4,38.2],[138.2,37],[136.8,37.3],[135.8,35.6],[133,35.5],[131.5,34.6],[130.9,34]],
+ [[140.1,41.6],[141.3,41.4],[143.2,41.9],[145.5,43.3],[144.4,44.1],[141.9,45.5],[141.6,44.8],[141.4,43.4],[140.4,43.3]],
+ [[120.1,23],[121.4,22.6],[121.9,24.6],[121.5,25.3],[120.7,24.6]],
+ [[120,16.2],[120.6,18.5],[122.3,18.5],[122.5,17],[121.6,15.9],[122.2,14.2],[124.1,13],[123.3,13.8],[121.8,13.9],[120.6,14.4]],
+ [[122,7.1],[123.6,7.8],[125.4,6.1],[126.5,7.1],[126.2,9],[125.3,9.8],[123.8,8.5],[122.9,8.1]],
+ // Indonésie, Nouvelle-Guinée
+ [[95.3,5.6],[97.5,5.2],[100.4,2.2],[102.5,0.2],[104,-1.1],[105.8,-4.2],[105.9,-5.8],[104.7,-5.9],[102.6,-4.2],[101.4,-2.8],[100.3,-1],[98.6,1.8],[97.2,3.3]],
+ [[105.4,-6.9],[106.6,-6],[108.6,-6.7],[110.5,-6.9],[112.6,-6.9],[114.5,-7.8],[114.6,-8.7],[111.8,-8.3],[108.7,-7.6],[106.4,-7.4]],
+ [[109.6,1.9],[111.2,2.7],[113,3.1],[115.4,5],[116.7,6.9],[117.7,6.4],[119.2,5.4],[117.9,4.1],[118.1,1.5],[119,0.9],[117.5,-0.8],[116.6,-2.4],[116,-3.7],[114.6,-3.5],[113.3,-3.1],[111.2,-3],[110.2,-2.9],[110.1,-1.6],[109,-0.5],[109.1,1]],
+ [[119.4,-5.4],[120.5,-5.5],[120.3,-2.9],[121.5,-1.9],[123.2,-0.9],[121.3,0.6],[124.4,0.4],[125.2,1.4],[122.9,0.9],[120.2,0.2],[119.8,-0.8],[118.8,-2.8]],
+ [[131,-1],[132.4,-0.4],[134.2,-1.2],[135.5,-3.4],[137.4,-1.5],[141,-2.6],[144.6,-3.9],[146,-5.5],[147.6,-6.1],[148.1,-8],[150.8,-10.3],[149.3,-10.4],[147.1,-9.5],[146,-8.1],[144.7,-7.6],[143.3,-8.2],[142.6,-9.3],[141,-9.1],[139.1,-8.1],[138.1,-8.4],[137.9,-6.2],[134.4,-3.9],[132.8,-4.1],[132,-2.8]],
+ // Australie, Tasmanie, Nouvelle-Zélande
+ [[113.7,-22.3],[114.2,-26.3],[115.2,-30.6],[115,-33.6],[117.9,-35.1],[122,-33.8],[124,-33.5],[126,-32.3],[129,-31.7],[131.3,-31.5],[134.3,-32.6],[135.9,-34.9],[137.7,-35.5],[138.4,-35.1],[138.2,-34.4],[137.4,-34.7],[137.8,-33.6],[136.4,-34.1],[137.9,-32.6],[140,-37.4],[141.5,-38.4],[143.9,-38.8],[146.3,-39],[147.7,-38],[149.9,-37.5],[150.1,-36.1],[151.2,-34],[152.9,-31.6],[153.6,-28.3],[153.1,-25.4],[151.4,-24.3],[150.5,-22.6],[149.2,-21.2],[148.2,-20.1],[146.4,-18.9],[145.9,-16.9],[145.3,-14.9],[144.6,-14.2],[143.6,-13.8],[143,-11.2],[142.5,-10.7],[141.7,-12.5],[141.7,-15],[141.1,-17.7],[139.6,-17.4],[137.1,-15.9],[135.4,-14.7],[135.9,-13.2],[136.6,-11.9],[135.6,-12.3],[132.6,-11.4],[131.8,-11.3],[130.1,-13],[129.4,-14.9],[127.8,-14.3],[126.1,-14.1],[124.3,-16.3],[122.2,-18.2],[121.1,-19.6],[118.8,-20.3],[116.7,-20.6],[114.6,-21.8]],
+ [[144.7,-40.7],[148.3,-40.9],[148,-43.2],[146.9,-43.6],[145.4,-42.9]],
+ [[172.6,-34.4],[174.3,-35.3],[175.9,-37.6],[178.5,-37.7],[177.9,-39.3],[176.9,-40],[175.2,-41.7],[174.6,-41.3],[175.2,-40.4],[173.8,-39.2],[174.6,-38],[174.7,-37],[173.1,-35.2]],
+ [[172.6,-40.5],[174.2,-41.3],[174.2,-42],[172.7,-43.6],[171.2,-44.5],[169.3,-46.6],[166.5,-46.2],[166.7,-45.1],[168.3,-44.1],[170.6,-43],[171.8,-41.5]],
+ // Amérique du Nord
+ [[-166,68.8],[-163,69.9],[-156.6,71.3],[-152,70.8],[-145,70],[-141,69.7],[-136.5,68.9],[-130.6,70],[-127.5,70.4],[-124,69.4],[-117.5,69],[-111,68.1],[-106.5,68.8],[-101.4,67.7],[-96.3,68.2],[-94.2,69.1],[-95.5,71.9],[-92.9,71.5],[-90.5,69.6],[-88.6,68.1],[-85.6,68.8],[-81.4,69.3],[-81.4,67.4],[-83.3,66.4],[-86,66.1],[-87.5,64.7],[-90.7,63.6],[-94.1,61],[-94.6,58.9],[-92.3,57.1],[-88.6,56.6],[-85,55.3],[-82.3,55.1],[-82.1,53.3],[-80.6,51.7],[-79,51.5],[-78.6,52.6],[-79.1,54.1],[-76.6,56.5],[-77.3,58],[-78.5,58.8],[-77.3,60.1],[-77.8,62.3],[-74.3,62.3],[-71.5,61.1],[-69.6,61.1],[-69.6,58.9],[-67.7,58.2],[-66.2,58.8],[-64.6,60.3],[-61.4,56.9],[-61.8,56.3],[-58.3,54.1],[-56.1,52.3],[-55.7,51.2],[-58.8,51.1],[-60.5,50.2],[-66.4,50.2],[-71.1,46.8],[-69.1,48.2],[-65.2,49.2],[-64.2,48.5],[-65.2,47.9],[-64.5,46.2],[-61.4,45.6],[-63.4,44.7],[-65.7,43.9],[-66.2,44.6],[-67.8,44.5],[-70.1,43.7],[-70.8,42.3],[-70,41.7],[-73.7,40.6],[-74,39.5],[-75.5,38.9],[-76,37.2],[-75.9,35.6],[-76.6,34.7],[-77.9,33.9],[-79.3,33.1],[-81.2,31.5],[-81.4,30],[-80.5,28.1],[-80,26.4],[-80.4,25.2],[-81.2,25.2],[-81.7,26.6],[-82.8,28.1],[-82.7,29.1],[-84.1,30.1],[-85.3,29.7],[-86.4,30.4],[-88.4,30.4],[-89.6,30.2],[-89.4,29],[-91.6,29.7],[-93.8,29.7],[-95,29.3],[-96.6,28.3],[-97.4,27.3],[-97.4,25.8],[-97.7,24.2],[-97.7,22],[-97.2,20.6],[-96.3,19.3],[-95,18.6],[-94.4,18.1],[-92.6,18.6],[-91.4,18.9],[-90.7,19.7],[-90.4,21],[-88.5,21.5],[-87,21.5],[-87.4,20],[-87.8,18.3],[-88.3,17.1],[-88.4,15.9],[-86.2,15.8],[-84,15.6],[-83.4,15.2],[-83.7,13.6],[-83.6,11.3],[-83.1,10],[-81.4,8.8],[-79.6,9.6],[-77.4,8.7],[-77.9,7.2],[-79.1,8.9],[-80.4,8.2],[-81.5,7.7],[-83.5,8.4],[-85.6,9.7],[-85.8,11.1],[-87.4,12.9],[-89,13.4],[-91.2,13.9],[-93.6,15.8],[-96.5,15.7],[-98.6,16.4],[-101.6,17.6],[-103.5,18.3],[-105.3,19.9],[-105.7,22.2],[-106.4,23.4],[-108,25.1],[-109.4,26],[-110.6,27.9],[-112.2,29.2],[-113.1,31.1],[-114.8,31.8],[-114.5,30.2],[-112.8,28.4],[-112.3,26.9],[-110.6,24.3],[-109.4,23.2],[-110.3,23.3],[-112.2,24.7],[-112.3,26.3],[-114.4,27.8],[-115.1,29.6],[-116.7,31.7],[-117.2,32.7],[-118.4,33.8],[-120.6,34.6],[-121.9,36.4],[-122.5,37.8],[-123.7,39],[-124.4,40.4],[-124.4,42.4],[-124.1,44.6],[-124,46.3],[-124.7,48.4],[-123.1,48.9],[-123.8,49.6],[-125.8,50.5],[-127.6,51.4],[-128.4,52.8],[-130.4,54.4],[-131.9,55.8],[-133.4,57.5],[-135.5,58.9],[-137.9,59],[-140,59.7],[-144.6,60.2],[-147.1,60.9],[-148.5,60.2],[-151.4,59.2],[-150.3,61.2],[-152.6,60],[-154.2,58.8],[-156.3,57.4],[-158.4,56],[-161.6,55.4],[-164.8,54.5],[-162.4,55.6],[-159.6,56.8],[-157.4,58.5],[-158.9,58.6],[-161.9,59],[-162.5,60],[-164.6,60.8],[-165.4,61.7],[-164.4,63],[-161.2,64.4],[-161,64.9],[-164.5,64.6],[-166.4,64.7],[-168,65.6],[-164.4,66.5],[-163.7,67.1],[-165.4,68]],
+ // Groenland, îles arctiques canadiennes
+ [[-73,78.4],[-66,80.4],[-60,82],[-46,82.5],[-32,83.6],[-21,82.5],[-18,80.3],[-19.5,77.5],[-18.5,75.5],[-21.7,72.5],[-22.5,70],[-26,68.4],[-33.5,66.5],[-38.5,65.5],[-41,63.5],[-43,60],[-46,60.8],[-48.5,61.8],[-50.6,63.7],[-52.5,66],[-53.7,67.4],[-51,69.2],[-54,70.8],[-55.5,72.7],[-58,75.5],[-62,76.2],[-68.5,76.1],[-71.5,77.2]],
+ [[-80.5,73.7],[-76,72.8],[-71,70.8],[-68.6,70],[-66.5,68.2],[-64,67.1],[-61.9,66.6],[-63.9,65],[-65.2,64.5],[-65.7,62.9],[-68.7,63.4],[-71.5,63.3],[-73.9,64.6],[-77.9,64.4],[-74.8,66.6],[-72.7,67.4],[-74,68.6],[-77,69.6],[-80.4,69.9],[-85.6,69.9],[-88.5,71.2],[-89.9,72.7],[-85.6,73.4]],
+ [[-92,76.6],[-86,76.3],[-79.6,76.5],[-76.7,77.6],[-75.8,78.4],[-75,79.4],[-70,80.2],[-63,81.7],[-62.2,82.6],[-70,83],[-84,82.7],[-92.3,81.3],[-90,80.4],[-87,79.6],[-88,78.1],[-93,77.8]],
+ [[-122,71.5],[-118,72.4],[-111,72.7],[-105,73],[-101.8,71.4],[-105,69.2],[-113,68.4],[-117.4,69.3],[-118.5,70.1],[-117,70.9]],
+ // Cuba, Hispaniola
+ [[-84.9,21.9],[-82.6,22.7],[-81,23.1],[-79.3,22.4],[-77.1,21.1],[-75.7,20.7],[-74.2,20.2],[-75.6,19.9],[-77.7,19.9],[-78.7,21.6],[-80.5,22],[-82.2,22.1],[-83.9,21.8]],
+ [[-74.4,18.4],[-72.8,19.9],[-70.8,19.9],[-69,19.6],[-68.3,18.6],[-70,18.2],[-71.7,17.8],[-72.4,18.2]],
+ // Amérique du Sud
+ [[-77.4,8.7],[-76.2,9.5],[-75.6,10.6],[-74.2,11.3],[-72.2,11.9],[-71.4,11],[-71.7,9.1],[-71.3,10.4],[-70,12.2],[-68.2,10.6],[-66.2,10.6],[-64.3,10.4],[-61.9,10.7],[-62.7,10.4],[-60.8,9.4],[-60,8.6],[-58.6,7.3],[-57.1,5.9],[-55,6],[-52.9,5.4],[-51.3,4.2],[-50,1.7],[-49.9,1],[-51,-0.2],[-48.6,-0.8],[-48,-0.7],[-44.9,-1.6],[-44.1,-2.6],[-41.5,-2.9],[-39.2,-3.6],[-37.2,-4.8],[-35.4,-5.5],[-34.9,-7.3],[-35.1,-9],[-37,-11.1],[-38.4,-12.9],[-39.1,-17.2],[-39.6,-18.3],[-40.8,-21.9],[-41.9,-22.9],[-44.6,-23.4],[-46.5,-24.1],[-48.5,-25.9],[-48.6,-28.2],[-49.6,-29.2],[-50.7,-31],[-52.3,-32.2],[-53.8,-34.4],[-54.9,-34.9],[-57.1,-34.4],[-58.4,-33.9],[-58.5,-34.4],[-57.2,-35.3],[-57.4,-36.9],[-58.4,-38.1],[-61.2,-39],[-62.3,-38.8],[-62.1,-40.7],[-65.1,-41.1],[-64.5,-42.4],[-65.3,-44.5],[-67.6,-46.3],[-66,-48.1],[-68.1,-50.1],[-69.1,-51.7],[-68.4,-52.3],[-69.5,-52.1],[-71.1,-53.8],[-73.7,-52.8],[-74.9,-52.3],[-75.3,-48.7],[-74.1,-46.9],[-75.6,-46.6],[-74.4,-44.1],[-73.2,-41.8],[-73.7,-39.9],[-73.6,-37.2],[-72.6,-35.5],[-71.5,-33.9],[-71.4,-32.4],[-71.6,-30.9],[-71.4,-28.9],[-70.9,-27.6],[-70.7,-25.7],[-70.4,-23.6],[-70.2,-21.4],[-70.3,-18.4],[-71.4,-17.8],[-75.2,-15.3],[-76.4,-13.8],[-77.1,-12.2],[-78.1,-10.4],[-79.4,-7.9],[-81.2,-6.1],[-80.9,-5.7],[-81.4,-4.7],[-80.3,-3.4],[-79.8,-2.7],[-80.9,-2.2],[-80.6,-0.9],[-80,0.4],[-80.1,0.8],[-79,1.7],[-78.8,1.4],[-77.5,3.3],[-77.1,3.8],[-77.5,4.1],[-77.3,6.7],[-77.9,7.2]],
+ [[-68.6,-52.6],[-66.5,-54.5],[-68.6,-55],[-71.5,-54.7],[-74.5,-52.9],[-70.7,-53.8]],
+ // Antarctique
+ [[-180,-84],[-170,-78],[-158,-77.5],[-150,-77.5],[-140,-75.5],[-130,-74.3],[-120,-74],[-110,-74.5],[-100,-73.5],[-90,-73],[-80,-73],[-75,-72],[-68,-70],[-63,-66],[-57,-63.4],[-59,-64.5],[-62,-67],[-61,-70.5],[-62,-74],[-58,-76.5],[-46,-77.8],[-35,-78],[-28,-76],[-20,-73.5],[-12,-71.5],[0,-70.5],[10,-70],[20,-70],[30,-69.5],[40,-69],[50,-67],[60,-67.5],[70,-68],[77,-69],[85,-66.5],[95,-66],[105,-66],[115,-66.5],[125,-66],[135,-66],[145,-67.5],[155,-69],[163,-70.5],[170,-71.8],[166,-75],[164,-78],[175,-79],[180,-84],[180,-90],[90,-90],[0,-90],[-90,-90],[-180,-90]]
+];
+// mers intérieures (dessinées par-dessus les terres)
+const SEAS=[
+ [[27.5,41.2],[28,43.4],[29.6,45.3],[31,46.6],[33.6,46],[35,45.4],[36.6,45.4],[38,47],[39.3,47.1],[38.3,46.1],[37.6,44.7],[39.7,43.4],[41.6,41.6],[40,41],[37,41.1],[35,42],[33.3,42],[31.2,41.1],[29.1,41.2]],
+ [[46.7,44.6],[47.6,45.6],[49.2,46.4],[51.2,47],[53,46.8],[53.2,45.3],[51.3,44.5],[50.3,44.5],[51.4,43.1],[52.7,42],[52.9,41],[53.9,40.4],[53.8,38.9],[53.9,37.3],[51.6,36.8],[49.2,37.6],[48.8,38.8],[49.1,40.2],[49.5,40.6],[48.6,41.8],[47.5,43]]
+];
+
+const fmtLa = la => la === 0 ? "0°" : Math.abs(la) + "° " + (la > 0 ? "N" : "S");
+const fmtLo = lo => lo === 0 ? "0°" : Math.abs(lo) === 180 ? "180°" : Math.abs(lo) + "° " + (lo > 0 ? "E" : "O");
+const frn = (x, d) => String(Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).replace(".", ",");
+function angDist(a, b, c, d) { const x = Math.sin(a * D) * Math.sin(c * D) + Math.cos(a * D) * Math.cos(c * D) * Math.cos((d - b) * D); return Math.acos(Math.max(-1, Math.min(1, x))) / D; }
+function densify(poly) { const out = []; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; out.push(a); const n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 2); for (let k = 1; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return out; }
+const LANDD = LAND.map(densify), SEASD = SEAS.map(densify);
+
+/* ---------- globe réutilisable ---------- */
+function Globe(cv) {
+  const G = { cv, ctx: cv.getContext("2d"), la0: 25, lo0: 0, step: 15, transp: false, P: null, extra: [], showP: true, onClick: null, labels: true };
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(200, r.width), h = Math.max(200, r.height); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } G.W = w; G.H = h; G.dpr = dpr; G.R = Math.min(w, h) * 0.4; G.cx = w / 2; G.cy = h / 2; }
+  // coordonnées dans le repère de la vue (x vers la droite, y vers le haut, z vers nous)
+  function v3(la, lo, rho) { rho = rho === undefined ? 1 : rho; const a = la * D, b = (lo - G.lo0) * D, p = G.la0 * D; const x = Math.cos(a) * Math.sin(b), y = Math.cos(p) * Math.sin(a) - Math.sin(p) * Math.cos(a) * Math.cos(b), z = Math.sin(p) * Math.sin(a) + Math.cos(p) * Math.cos(a) * Math.cos(b); return [G.cx + G.R * rho * x, G.cy - G.R * rho * y, z, x, y]; }
+  G.v3 = v3;
+  function inv(X, Y) { const x = (X - G.cx) / G.R, y = -(Y - G.cy) / G.R, r2 = x * x + y * y; if (r2 > 1) return null; const z = Math.sqrt(1 - r2), p = G.la0 * D; const la = Math.asin(y * Math.cos(p) + z * Math.sin(p)) / D; let lo = G.lo0 + Math.atan2(x, z * Math.cos(p) - y * Math.sin(p)) / D; lo = ((lo + 540) % 360) - 180; return { la, lo }; }
+  function pathPoly(ctx, poly) {
+    const P = poly.map(([lo, la]) => v3(la, lo));
+    if (!P.some(p => p[2] >= 0)) return false;
+    const it = [];
+    for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length];
+      if (a[2] >= 0) it.push({ X: a[0], Y: a[1] });
+      if ((a[2] >= 0) !== (b[2] >= 0)) { const t = a[2] / (a[2] - b[2]); let x = a[3] + (b[3] - a[3]) * t, y = a[4] + (b[4] - a[4]) * t; const l = Math.hypot(x, y) || 1; x /= l; y /= l; it.push({ X: G.cx + G.R * x, Y: G.cy - G.R * y, lim: a[2] >= 0 ? "exit" : "entry", ang: Math.atan2(-y, x) }); } }
+    if (it.length < 2) return false;
+    let k = it.findIndex(p => p.lim === "entry"); if (k < 0) k = 0; const L = it.slice(k).concat(it.slice(0, k));
+    const arc = (a, b) => { let d = b.ang - a.ang; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; ctx.arc(G.cx, G.cy, G.R, a.ang, a.ang + d, d < 0); };
+    ctx.beginPath(); ctx.moveTo(L[0].X, L[0].Y);
+    for (let i = 1; i < L.length; i++) { const p = L[i], q = L[i - 1]; if (q.lim === "exit" && p.lim === "entry") arc(q, p); ctx.lineTo(p.X, p.Y); }
+    const last = L[L.length - 1]; if (last.lim === "exit" && L[0].lim === "entry") arc(last, L[0]);
+    ctx.closePath(); return true;
+  }
+  // trace une ligne (liste [la, lo]) ; partie cachée en pointillés si "back" est fourni
+  function line(pts, col, w, back) {
+    const ctx = G.ctx; const segs = [[], []];
+    let cur = null, curSide = null;
+    pts.forEach(([la, lo]) => { const p = v3(la, lo), side = p[2] >= -0.01 ? 0 : 1; if (side !== curSide) { if (cur && cur.length) segs[curSide].push(cur); cur = cur && cur.length ? [cur[cur.length - 1]] : []; curSide = side; } cur.push(p); });
+    if (cur && cur.length) segs[curSide].push(cur);
+    const strokeS = (list, dash, c, ww) => { ctx.strokeStyle = c; ctx.lineWidth = ww; ctx.setLineDash(dash); ctx.beginPath(); list.forEach(s => s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke(); ctx.setLineDash([]); };
+    if (back) strokeS(segs[1], [5, 5], back, Math.max(1, w * 0.6));
+    strokeS(segs[0], [], col, w);
+  }
+  const parallel = la => { const a = []; for (let lo = -180; lo <= 180; lo += 2) a.push([la, lo]); return a; };
+  const meridian = lo => { const a = []; for (let la = -90; la <= 90; la += 2) a.push([la, lo]); return a; };
+  const fullMeridian = lo => meridian(lo).concat(meridian(lo + 180).reverse());
+  G.parallel = parallel; G.meridian = meridian;
+  function label(txt, X, Y, col, bg, size) { const ctx = G.ctx; ctx.font = "700 " + (size || 12) + "px system-ui, sans-serif"; const w = ctx.measureText(txt).width + 8; ctx.fillStyle = bg || "rgba(255,255,255,.9)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X - w / 2, Y - 9, w, 18, 6); else ctx.rect(X - w / 2, Y - 9, w, 18); ctx.fill(); ctx.fillStyle = col || "#0f172a"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, X, Y + 1); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; }
+  G.label = label;
+  function pin(la, lo, col, txt) {
+    const ctx = G.ctx, p = v3(la, lo), vis = p[2] >= 0;
+    ctx.globalAlpha = vis ? 1 : (G.transp ? 0.75 : 0.35);
+    ctx.fillStyle = vis ? col : "rgba(255,255,255,.2)"; ctx.strokeStyle = vis ? "#fff" : col; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill(); ctx.stroke();
+    if (txt) label(txt, p[0] + 16, p[1] - 14, col, "rgba(255,255,255,.95)", 13);
+    ctx.globalAlpha = 1;
+  }
+  G.pin = pin;
+  // arc d'angle à l'intérieur de la sphère (rayon rho)
+  function arcIn(pts, col, w) { const ctx = G.ctx; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([la, lo, r], i) => { const p = v3(la, lo, r); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke(); }
+  function segIn(a, b, col, w, dash) { const ctx = G.ctx; const A = v3(a[0], a[1], a[2]), B = v3(b[0], b[1], b[2]); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.setLineDash([]); }
+
+  function draw() {
+    size(); const ctx = G.ctx, { cx, cy, R } = G, T = G.transp;
+    ctx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); ctx.clearRect(0, 0, G.W, G.H);
+    // étoiles discrètes
+    ctx.fillStyle = "rgba(255,255,255,.35)"; for (let i = 0; i < 40; i++) { const x = (i * 97.3) % G.W, y = (i * 57.7 + 13) % G.H; ctx.fillRect(x, y, 1.5, 1.5); }
+    // océan
+    ctx.globalAlpha = T ? 0.28 : 1;
+    const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); g.addColorStop(0, "#4fb3e0"); g.addColorStop(1, "#1d6a9a");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+    ctx.fillStyle = "#e9c98a"; for (const p of LANDD) if (pathPoly(ctx, p)) ctx.fill();
+    ctx.fillStyle = "#3a93c4"; for (const p of SEASD) if (pathPoly(ctx, p)) ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+    // grille
+    const st = G.step, gridCol = T ? "rgba(255,255,255,.45)" : "rgba(255,255,255,.4)", gridBack = T ? "rgba(255,255,255,.18)" : null;
+    for (let la = -90 + st; la < 90; la += st) if (la !== 0) line(parallel(la), gridCol, 1, gridBack);
+    for (let lo = -180; lo < 180; lo += st) if (lo !== 0) line(meridian(lo), gridCol, 1, gridBack);
+    // axe des pôles
+    if (T) { segIn([90, 0, 1.18], [-90, 0, 1.18], "rgba(255,255,255,.7)", 1.5, [6, 4]); }
+    // plan de l'équateur
+    if (T) { ctx.fillStyle = "rgba(239,68,68,.13)"; ctx.beginPath(); for (let lo = -180; lo <= 180; lo += 4) { const p = v3(0, lo); lo === -180 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.closePath(); ctx.fill(); }
+    line(parallel(0), "#ef4444", 3, T ? "rgba(239,68,68,.6)" : null);
+    line(meridian(0), "#f59e0b", 3, T ? "rgba(245,158,11,.6)" : null);
+    // point P, son parallèle et son méridien
+    const P = G.P;
+    if (P && G.showP) {
+      if (Math.abs(P.la) < 90) line(parallel(P.la), "#60a5fa", 3, T ? "rgba(96,165,250,.6)" : null);
+      line(meridian(P.lo), "#4ade80", 3, T ? "rgba(74,222,128,.6)" : null);
+      if (T) {
+        const O = [0, 0, 0];
+        // longitude : dans le plan de l'équateur, de Greenwich au méridien de P
+        segIn(O, [0, 0, 1], "#f59e0b", 2.2); segIn(O, [0, P.lo, 1], "#4ade80", 2.2);
+        const rl = 0.42, A = []; for (let k = 0; k <= 40; k++) A.push([0, P.lo * k / 40, rl]);
+        if (P.lo !== 0) { arcIn(A, "#22d3ee", 4); const m = v3(0, P.lo / 2, rl + 0.17); label("long. " + fmtLo(P.lo), m[0], m[1], "#0e7490", "rgba(255,255,255,.95)", 13); }
+        // latitude : dans le plan du méridien de P, de l'équateur à P
+        segIn(O, [P.la, P.lo, 1], "#ffffff", 2.2);
+        const rb = 0.62, B = []; for (let k = 0; k <= 40; k++) B.push([P.la * k / 40, P.lo, rb]);
+        if (P.la !== 0) { arcIn(B, "#c084fc", 4); const m = v3(P.la / 2, P.lo, rb + 0.17); label("lat. " + fmtLa(P.la), m[0], m[1], "#6d28d9", "rgba(255,255,255,.95)", 13); }
+        const o = v3(0, 0, 0); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o[0], o[1], 4, 0, 7); ctx.fill(); label("O", o[0] - 14, o[1] + 14, "#0f172a");
+      }
+      pin(P.la, P.lo, "#dc2626", "P");
+    }
+    G.extra.forEach(m => pin(m.la, m.lo, m.col, m.txt));
+    // contour
+    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    // étiquettes de la grille
+    if (G.labels && !T) {
+      const lab = Math.max(G.step, 15) === 15 ? (G.step === 10 ? 30 : 15) : G.step;
+      const lab2 = G.step === 10 ? 20 : lab;
+      const loC = Math.round(G.lo0 / lab2) * lab2 + lab2 / 2;
+      for (let la = -90 + lab2; la < 90; la += lab2) { const p = v3(la, loC); if (p[2] > 0.25) label(fmtLa(la), p[0], p[1], la === 0 ? "#b91c1c" : "#0f172a", "rgba(255,255,255,.8)", 11); }
+      const laC = Math.abs(G.la0) > 40 ? Math.sign(G.la0) * 30 : 0;
+      for (let lo = -180; lo < 180; lo += lab2) { const p = v3(laC - lab2 / 3, lo); if (p[2] > 0.3) label(fmtLo(lo), p[0], p[1], lo === 0 ? "#b45309" : "#0f172a", "rgba(255,255,255,.8)", 11); }
+    }
+    {
+      const pn = v3(90, 0), ps = v3(-90, 0);
+      if (pn[2] > -0.2 || T) label("Pôle Nord", pn[0], pn[1] - 14, "#0f172a", "rgba(255,255,255,.9)", 12);
+      if (ps[2] > -0.2 || T) label("Pôle Sud", ps[0], ps[1] + 14, "#0f172a", "rgba(255,255,255,.9)", 12);
+    }
+  }
+  G.draw = draw;
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; const k = 90 / G.R; G.lo0 -= (e.clientX - drag.x) * k; G.la0 = Math.max(-85, Math.min(85, G.la0 + (e.clientY - drag.y) * k)); G.lo0 = ((G.lo0 + 540) % 360) - 180; drag.x = e.clientX; drag.y = e.clientY; draw(); });
+  cv.addEventListener("pointerup", e => { if (drag && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5 && G.onClick) { const r = cv.getBoundingClientRect(); const q = inv(e.clientX - r.left, e.clientY - r.top); if (q) G.onClick(q); } drag = null; });
+  cv.addEventListener("pointercancel", () => { drag = null; });
+  window.addEventListener("resize", draw);
+  G.turnTo = (la, lo) => { const la1 = Math.max(-60, Math.min(60, la * 0.7)), lo1 = lo; const la0 = G.la0, lo0 = G.lo0; let dl = ((lo1 - lo0 + 540) % 360) - 180; let t0 = null; const go = ts => { if (!t0) t0 = ts; const k = Math.min(1, (ts - t0) / 600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; G.la0 = la0 + (la1 - la0) * e; G.lo0 = lo0 + dl * e; draw(); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+  return G;
+}
+
+/* ---------- 1. globe principal ---------- */
+const G1 = Globe($("g1"));
+G1.la0 = 30; G1.lo0 = 10;
+const sel = $("ville");
+CITIES.slice().sort((a, b) => a.n.localeCompare(b.n, "fr")).forEach(c => { const o = document.createElement("option"); o.value = c.n; o.textContent = c.n; sel.appendChild(o); });
+function majP() {
+  const la = +$("lat").value, lo = +$("lon").value;
+  G1.P = { la, lo };
+  $("lat-o").textContent = fmtLa(la); $("lon-o").textContent = fmtLo(lo);
+  $("coord").textContent = "P (" + fmtLa(la) + " ; " + fmtLo(lo) + ")";
+  const L = [];
+  if (Math.abs(la) === 90) L.push("P est au <b>pôle " + (la > 0 ? "Nord" : "Sud") + "</b> : tous les méridiens s’y rejoignent, la longitude n’a plus de sens.");
+  L.push('<b style="color:#7c3aed">Latitude ' + fmtLa(la) + "</b> : " + (la === 0 ? "P est sur l’<b>équateur</b>." : "l’angle entre le plan de l’équateur et la droite (OP) mesure " + Math.abs(la) + "°, côté " + (la > 0 ? "<b>Nord</b>" : "<b>Sud</b>") + ".") + " Tous les points du <span style=\"color:#2563eb;font-weight:700\">parallèle bleu</span> ont cette latitude.");
+  if (Math.abs(la) < 90) L.push('<b style="color:#0e7490">Longitude ' + fmtLo(lo) + "</b> : " + (lo === 0 ? "P est sur le <b>méridien de Greenwich</b>." : Math.abs(lo) === 180 ? "P est sur le méridien opposé à Greenwich (180°)." : "l’angle entre le méridien de Greenwich et le méridien de P mesure " + Math.abs(lo) + "°, vers l’" + (lo > 0 ? "<b>Est</b>" : "<b>Ouest</b>") + ".") + " Tous les points du <span style=\"color:#16a34a;font-weight:700\">méridien vert</span> ont cette longitude.");
+  let best = null, bd = 4;
+  CITIES.forEach(c => { const d = angDist(la, lo, c.la, c.lo); if (d < bd) { bd = d; best = c; } });
+  if (best) L.push("📍 Tout près de <b>" + best.n + "</b> (" + frn(Math.abs(best.la), 1) + "° " + (best.la >= 0 ? "N" : "S") + " ; " + frn(Math.abs(best.lo), 1) + "° " + (best.lo >= 0 ? "E" : "O") + ").");
+  if (!G1.transp) L.push('<span class="hint">Coche « Globe transparent » pour voir les deux angles depuis le centre O.</span>');
+  $("info").innerHTML = L.map(l => '<div class="line">' + l + "</div>").join("");
+  G1.draw();
+}
+$("lat").addEventListener("input", () => { sel.value = ""; majP(); });
+$("lon").addEventListener("input", () => { sel.value = ""; majP(); });
+sel.addEventListener("change", () => { const c = CITIES.find(x => x.n === sel.value); if (!c) return; $("lat").value = Math.round(c.la); $("lon").value = Math.round(c.lo); majP(); $("centrer").click(); });
+$("centrer").onclick = () => G1.transp ? G1.turnTo(30 / 0.7, +$("lon").value + 60) : G1.turnTo(+$("lat").value, +$("lon").value);
+$("transp").addEventListener("change", () => { G1.transp = $("transp").checked; majP(); if (G1.transp) G1.turnTo(30 / 0.7, +$("lon").value + 60); });
+G1.onClick = q => { $("lat").value = Math.round(q.la); $("lon").value = Math.round(q.lo); sel.value = ""; majP(); };
+function grilleBtns() { const div = $("b-grille"); div.innerHTML = ""; [10, 15, 30].forEach(s => { const b = document.createElement("button"); b.type = "button"; b.className = "tool-btn" + (G1.step === s ? " on" : ""); b.textContent = "tous les " + s + "°"; b.onclick = () => { G1.step = s; grilleBtns(); G1.draw(); }; div.appendChild(b); }); }
+grilleBtns();
+majP();
+
+/* ---------- 2. défi ---------- */
+const G2 = Globe($("g2"));
+G2.showP = false; G2.step = 15;
+let mode = "lire", Q = null, score = [0, 0];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function poser() {
+  const la = ri(-5, 5) * 15, lo = ri(-11, 12) * 15;
+  Q = { la, lo, done: false, clic: null };
+  $("fb").innerHTML = "";
+  if (mode === "lire") {
+    G2.extra = [{ la, lo, col: "#dc2626", txt: "A" }];
+    $("q").innerHTML = "Quelles sont les coordonnées géographiques du point <b>A</b> ?";
+    $("rep").innerHTML = '<div style="margin:.3rem 0">Latitude : <input type="text" id="r-la" inputmode="numeric" aria-label="Latitude en degrés"> ° <select id="r-ns" aria-label="Nord ou Sud"><option>N</option><option>S</option></select></div>' +
+      '<div style="margin:.3rem 0">Longitude : <input type="text" id="r-lo" inputmode="numeric" aria-label="Longitude en degrés"> ° <select id="r-eo" aria-label="Est ou Ouest"><option>E</option><option>O</option></select></div>' +
+      '<button class="tool-btn main" type="button" id="ok">Valider</button>';
+    $("ok").onclick = corriger;
+    G2.la0 = Math.max(-50, Math.min(50, la * 0.6 + ri(-10, 10))); G2.lo0 = lo + ri(-25, 25);
+  } else {
+    G2.extra = [];
+    $("q").innerHTML = "Clique sur le globe pour placer le point <b>B (" + fmtLa(la) + " ; " + fmtLo(lo) + ")</b>, puis valide.";
+    $("rep").innerHTML = '<div id="clic-o" class="hint">Pas encore de point placé.</div><button class="tool-btn main" type="button" id="ok" style="margin-top:.3rem">Valider</button>';
+    $("ok").onclick = corriger;
+    G2.la0 = 20; G2.lo0 = ri(-180, 180);
+  }
+  G2.draw();
+}
+G2.onClick = q => {
+  if (mode !== "placer" || !Q || Q.done) return;
+  const la = Math.round(q.la / 15) * 15, lo = ((Math.round(q.lo / 15) * 15 + 540) % 360) - 180;
+  Q.clic = { la, lo };
+  G2.extra = [{ la, lo, col: "#2563eb", txt: "ton point" }];
+  $("clic-o").innerHTML = "Ton point : (" + fmtLa(la) + " ; " + fmtLo(lo) + ") <span class=\"hint\">(accroché au croisement le plus proche)</span>";
+  G2.draw();
+};
+const normLo = lo => (lo === -180 ? 180 : lo);
+function corriger() {
+  if (!Q || Q.done) return;
+  let juste, detail = "";
+  if (mode === "lire") {
+    const a = parseInt($("r-la").value, 10), b = parseInt($("r-lo").value, 10);
+    if (isNaN(a) || isNaN(b)) { $("fb").innerHTML = '<span class="ko-t">Remplis les deux cases.</span>'; return; }
+    const la = a === 0 ? 0 : a * ($("r-ns").value === "N" ? 1 : -1), lo = b === 0 ? 0 : b * ($("r-eo").value === "E" ? 1 : -1);
+    const okLa = la === Q.la, okLo = normLo(lo) === normLo(Q.lo) || (Math.abs(b) === 180 && Math.abs(Q.lo) === 180);
+    juste = okLa && okLo;
+    if (!juste) { if (!okLa) detail += Math.abs(la) === Math.abs(Q.la) ? " Regarde si A est au nord ou au sud de l’équateur (rouge)." : " Compte les parallèles depuis l’équateur (rouge)."; if (!okLo) detail += Math.abs(lo) === Math.abs(Q.lo) ? " Regarde si A est à l’est ou à l’ouest de Greenwich (orange)." : " Compte les méridiens depuis Greenwich (orange)."; }
+  } else {
+    if (!Q.clic) { $("fb").innerHTML = '<span class="ko-t">Clique d’abord sur le globe.</span>'; return; }
+    juste = Q.clic.la === Q.la && (normLo(Q.clic.lo) === normLo(Q.lo));
+    G2.extra.push({ la: Q.la, lo: Q.lo, col: "#16a34a", txt: "B" });
+    if (!juste) detail = " Le bon point B est en vert.";
+  }
+  Q.done = true; score[1]++; if (juste) score[0]++;
+  $("score").textContent = score[0] + " / " + score[1];
+  $("fb").innerHTML = juste ? '<span class="ok-t">✅ Bravo ! (' + fmtLa(Q.la) + " ; " + fmtLo(Q.lo) + ")</span>" : '<span class="ko-t">❌ Pas tout à fait.</span> La réponse était (' + fmtLa(Q.la) + " ; " + fmtLo(Q.lo) + ")." + detail;
+  G2.showP = true; G2.P = null; G2.draw();
+}
+$("suiv").onclick = poser;
+function setMode(m) { mode = m; $("m-lire").classList.toggle("on", m === "lire"); $("m-placer").classList.toggle("on", m === "placer"); poser(); }
+$("m-lire").onclick = () => setMode("lire"); $("m-placer").onclick = () => setMode("placer");
+poser();
+})();
+</script>
+</body>
+</html>
