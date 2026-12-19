@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Règle écrite ou modèle appris ? · L’IA prédictive et ses biais · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 1 : QCM du chapitre précédent ; trier des fruits avec une règle écrite puis avec un seuil appris ; entraînement et test.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-predictive.html">Chapitre 3 – L’IA prédictive et ses biais</a><span class="sep">›</span><span>Séance 1</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 1</p>
+      <h1>Règle écrite ou modèle appris ?</h1>
+      <p class="meta">Séance 1 · IA prédictive · caractéristique · étiquette · entraînement · test</p>
+      <div class="page-tabs"><a href="#qcm">QCM</a><a href="#act1">Trier des fruits</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <section class="card" id="qcm" aria-labelledby="t-qcm">
+      <h2 id="t-qcm"><span class="num tp">✅</span> QCM du chapitre précédent (25 min)</h2>
+      <div class="todo"><strong class="title">Évaluation</strong><p>QCM papier sur le chapitre « Algorithmes et recommandation » : lire un programme, état des variables, boucles, recommandation.</p></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité · Règle écrite ou modèle appris ? (55 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Trier des fruits</h2>
+      <p>Une coopérative veut trier automatiquement pommes et poires sur un tapis roulant. Un capteur mesure deux <b>caractéristiques</b> : la masse (g) et la hauteur (cm).</p>
+      <p><b>Méthode 1 · Règle écrite</b> : un technicien écrit « si hauteur &gt; 9 cm alors poire, sinon pomme ».</p>
+      <p><b>Méthode 2 · Modèle appris</b> : on donne à un programme des fruits déjà triés par des humains (les <b>étiquettes</b>) et il cherche lui-même le meilleur seuil.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Fruit</th><th>Masse (g)</th><th>Hauteur (cm)</th><th>Étiquette</th></tr></thead><tbody><tr><td>1</td><td>150</td><td>7,5</td><td>pomme</td></tr><tr><td>2</td><td>180</td><td>10,5</td><td>poire</td></tr><tr><td>3</td><td>170</td><td>8,0</td><td>pomme</td></tr><tr><td>4</td><td>160</td><td>9,5</td><td>poire</td></tr><tr><td>5</td><td>200</td><td>8,5</td><td>pomme</td></tr><tr><td>6</td><td>140</td><td>9,0</td><td>poire</td></tr><tr><td>7</td><td>190</td><td>11,0</td><td>poire</td></tr><tr><td>8</td><td>130</td><td>7,0</td><td>pomme</td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Applique la règle du technicien aux 8 fruits. Combien d’erreurs fait-elle ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Cherche un seuil de hauteur qui ne fait aucune erreur sur ces 8 fruits. C’est ce que fait l’apprentissage : il <b>ajuste un paramètre</b> à partir des exemples.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>On garde les fruits 1 à 6 pour <b>apprendre</b> le seuil et les fruits 7 et 8 pour le <b>tester</b>. Pourquoi ne faut-il pas tester sur les mêmes fruits que ceux qui ont servi à apprendre ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Apprendre à partir d’exemples</h2>
+      <div class="cours-block">
+<ul><li>Un <b>système d’IA prédictive</b> associe une prédiction (une <b>étiquette</b>) à une donnée d’entrée décrite par des <b>caractéristiques</b>.</li><li><b>Règle formalisée</b> : écrite par une personne. <b>Modèle appris</b> : ses <b>paramètres</b> sont ajustés automatiquement à partir d’exemples étiquetés (<b>apprentissage supervisé</b>).</li><li>Le <b>jeu de données</b> est découpé : <b>données d’entraînement</b> pour apprendre, <b>données de test</b> pour vérifier sur des exemples jamais vus.</li><li>Un modèle qui range les données en catégories s’appelle un <b>classifieur</b>.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-predictive.html">← Retour au chapitre</a><a class="btn secondary" href="ia-predictive-seance2.html">Séance 2 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

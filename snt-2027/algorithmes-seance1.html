@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables et affectation · Algorithmes et recommandation · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 1 : Le modèle des boîtes, l’état d’un programme ligne par ligne ; lire, modifier et compléter de courts programmes Python.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="algorithmes.html">Chapitre 2 – Algorithmes et recommandation</a><span class="sep">›</span><span>Séance 1</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
+      <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 1</p>
+      <h1>Variables et affectation</h1>
+      <p class="meta">Séance 1 · Variable · affectation · état · séquence</p>
+      <div class="page-tabs"><a href="#act1">Les boîtes</a><a href="#act2">Exercices</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Les boîtes étiquetées (25 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Une variable, c’est une boîte avec un nom</h2>
+      <p>Une <b>variable</b> est une boîte qui porte un nom et contient une valeur. L’instruction <code>a = 5</code> s’appelle une <b>affectation</b> : on met 5 dans la boîte <code>a</code>. Si on affecte une nouvelle valeur, l’ancienne est <b>remplacée</b>.</p>
+      <div class="consigne"><span class="icon" aria-hidden="true">📦</span><p><b>Consigne :</b> sans ordinateur d’abord, suis le programme ligne par ligne et complète le tableau : il indique le contenu de chaque boîte <b>après</b> chaque ligne. C’est l’<b>état</b> du programme.</p></div>
+      <pre class="extrait"><code>a = 5
+b = 3
+a = a + b
+b = a - b
+a = a * 2</code></pre>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Après la ligne</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>—</td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr></tbody></table></div>
+      <div class="consigne"><span class="icon" aria-hidden="true">▶️</span><p><b>Consigne :</b> vérifie ensuite tes réponses en exécutant le programme ci-dessous. Le professeur montre aussi l’exécution pas à pas avec Python Tutor.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">a = 5
+b = 3
+a = a + b
+b = a - b
+a = a * 2
+print(a, b)</textarea></div>
+      <a class="video-lien" href="https://pythontutor.com/visualize.html" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Python Tutor : voir l’état du programme pas à pas</span><span class="video-info">Démonstration au tableau · site en anglais</span></a>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Lire, modifier, compléter (45 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Calculer un prix</h2>
+      <div class="tp-question"><span class="label">Exercice 1 · Lire</span><p>Avant de l’exécuter, écris ce que va afficher ce programme. Puis exécute-le pour vérifier.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">prix = 12
+quantite = 3
+total = prix * quantite
+print("Total :", total)</textarea></div>
+      <div class="tp-question"><span class="label">Exercice 2 · Modifier</span><p>Modifie le programme pour appliquer une réduction de 5 € sur le total, à l’aide d’une nouvelle affectation <code>total = total - 5</code>.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Exercice 3 · Compléter</span><p>Complète le programme pour qu’il affiche la moyenne des trois notes.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">note1 = 12
+note2 = 15
+note3 = 9
+somme = .....
+moyenne = .....
+print("Moyenne :", moyenne)</textarea></div>
+      <details class="solution"><summary>Voir une correction de l’exercice 3</summary><div class="sol-body" style="padding:0 .9rem .8rem"><div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">note1 = 12
+note2 = 15
+note3 = 9
+somme = note1 + note2 + note3
+moyenne = somme / 3
+print("Moyenne :", moyenne)</textarea></div></div></details>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Variables et affectation</h2>
+      <div class="cours-block">
+<ul><li>Une <b>variable</b> a un nom et contient une valeur (un nombre, un texte…).</li><li>L’<b>affectation</b> <code>x = valeur</code> range une valeur dans la variable ; l’ancienne valeur est perdue.</li><li><code>a = a + b</code> se lit : « calcule a + b avec les valeurs actuelles, puis range le résultat dans a ».</li><li>L’<b>état</b> d’un programme est l’ensemble des valeurs de ses variables à un instant donné.</li><li>Un <b>programme</b> est une suite d’<b>instructions</b> exécutées dans l’ordre (une <b>séquence</b>).</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="algorithmes.html">← Retour au chapitre</a><a class="btn secondary" href="algorithmes-seance2.html">Séance 2 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

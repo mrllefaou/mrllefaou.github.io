@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbre de décision et tableau des erreurs · L’IA prédictive et ses biais · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 3 – L’IA prédictive et ses biais, séance 2 : Construire un arbre à une question sur des SMS étiquetés, puis compter faux positifs et faux négatifs sur des SMS de test.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="ia-predictive.html">Chapitre 3 – L’IA prédictive et ses biais</a><span class="sep">›</span><span>Séance 2</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#7c3aed,#1c2333)">
+      <p class="eyebrow">Chapitre 3 – L’IA prédictive et ses biais · Séance 2</p>
+      <h1>Arbre de décision et tableau des erreurs</h1>
+      <p class="meta">Séance 2 · Arbre de décision · faux positif · faux négatif</p>
+      <div class="page-tabs"><a href="#act1">Arbre</a><a href="#act2">Erreurs</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Un arbre à une question (40 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Repérer les SMS d’arnaque</h2>
+      <p>Une messagerie veut détecter les SMS d’arnaque. Elle dispose de 30 SMS déjà étiquetés (« arnaque » ou « normal ») et décrits par 4 caractéristiques oui/non : contient un <b>lien</b>, parle d’<b>argent</b>, crée une <b>urgence</b>, vient d’un <b>contact connu</b>.</p>
+      <div class="consigne"><span class="icon" aria-hidden="true">📊</span><p><b>Consigne :</b> télécharge le fichier et ouvre-le dans le tableur. Garde seulement les lignes « entrainement ». Pour la caractéristique <b>Lien</b>, filtre « oui » puis « non » et compte les arnaques et les SMS normaux.</p></div>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/sms.csv" download>Télécharger sms.csv</a></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Lien</th><th>Nombre d’arnaques</th><th>Nombre de SMS normaux</th><th>Prédiction de l’arbre</th></tr></thead><tbody><tr><td>oui</td><td></td><td></td><td></td></tr><tr><td>non</td><td></td><td></td><td></td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Dans chaque branche, l’arbre prédit l’étiquette la plus fréquente. Écris les prédictions dans la dernière colonne. Combien de SMS d’entraînement sont mal classés ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Le tableau des erreurs (35 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Faux positifs et faux négatifs</h2>
+      <p>On applique l’arbre aux 10 SMS de test, que l’arbre n’a jamais vus. On compare sa prédiction à la vraie étiquette dans un <b>tableau croisé des erreurs</b>.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>L’arbre prédit « arnaque »</th><th>L’arbre prédit « normal »</th></tr></thead><tbody><tr><td><b>Vraie arnaque</b></td><td>arnaque détectée</td><td><b>faux négatif</b> : arnaque laissée passer</td></tr><tr><td><b>Vrai SMS normal</b></td><td><b>faux positif</b> : SMS normal bloqué</td><td>SMS normal accepté</td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Remplis ce tableau avec des nombres pour les 10 SMS de test (lignes « test » du fichier).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Dans un filtre anti-arnaque, quelle erreur est la plus grave : un faux positif ou un faux négatif ? Et pour un test médical qui détecte une maladie ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Arbre de décision et erreurs</h2>
+      <div class="cours-block">
+<ul><li>Un <b>arbre de décision</b> pose une suite de questions sur les caractéristiques ; chaque feuille donne une prédiction.</li><li>Pour construire l’arbre, on choisit la question qui <b>sépare le mieux</b> les étiquettes, en comptant sur les données d’entraînement.</li><li>Le <b>tableau croisé des erreurs</b> compare prédictions et vraies étiquettes : <b>faux positif</b> = prédit « oui » à tort ; <b>faux négatif</b> = prédit « non » à tort.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="ia-predictive-seance1.html">← Séance 1</a><a class="btn secondary" href="ia-predictive-seance3.html">Séance 3 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>

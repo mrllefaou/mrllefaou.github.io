@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les cartes binaires · Outil · SNT 2027</title>
+  <meta name="description" content="Outil interactif : écrire des nombres en binaire avec des cartes à points.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <style>
+    .cartes { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin:1rem 0; }
+    .carte { width:5.2rem; min-height:7rem; border-radius:12px; border:2px solid var(--border,#dde3ef); background:var(--surface,#fff); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; font:inherit; color:inherit; padding:.4rem; }
+    .carte .pts { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; max-width:4.2rem; }
+    .carte .pts i { width:8px; height:8px; border-radius:50%; background:#059669; display:block; }
+    .carte .v { font-weight:700; font-size:1.1rem; }
+    .carte.cachee { background:#1c2333; border-color:#1c2333; color:#fff; }
+    .carte.cachee .pts { visibility:hidden; }
+    .resultat { text-align:center; font-size:1.2rem; margin:.6rem 0; }
+    .resultat b { font-size:1.6rem; }
+    .defi { text-align:center; }
+    .defi input { width:6rem; font:inherit; padding:.3rem; }
+  </style>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span><span>Les cartes binaires</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">Outil interactif · Chapitre 1</p>
+      <h1>Les cartes binaires</h1>
+      <p class="meta">Une carte visible vaut 1, une carte retournée vaut 0</p>
+    </section>
+    <section class="card" id="manip" aria-labelledby="t-manip">
+      <h2 id="t-manip"><span class="num tp">1</span> Montre et cache les cartes</h2>
+      <p>Clique sur une carte pour la retourner. Le total des points visibles s’affiche, avec le code binaire : 1 pour une carte visible, 0 pour une carte cachée.</p>
+      <p style="text-align:center"><label><input type="checkbox" id="octet"> Utiliser 8 cartes (un octet)</label></p>
+      <div class="cartes" id="cartes"></div>
+      <p class="resultat">Code : <b id="code"></b> · Total : <b id="total"></b></p>
+      <p style="text-align:center"><button class="btn secondary" id="tout0" type="button">Tout cacher</button></p>
+
+    </section>
+    <section class="card" id="defi" aria-labelledby="t-defi">
+      <h2 id="t-defi"><span class="num tp">2</span> Défi : écris ce nombre</h2>
+      <div class="defi"><p>Montre les bonnes cartes pour écrire le nombre <b id="cible"></b>, puis clique sur Vérifier.</p><p><button class="btn" id="verif" type="button">Vérifier</button> <button class="btn secondary" id="autre" type="button">Autre nombre</button></p><p id="msg" aria-live="polite"></p></div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="donnees-traces-seance1.html">← Retour à la séance 1</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var zone = document.getElementById('cartes'), etat = [], n = 5, cible = 0;
+    function construire() {
+      n = document.getElementById('octet').checked ? 8 : 5; etat = []; zone.innerHTML = '';
+      for (var i = n - 1; i >= 0; i--) {
+        var v = Math.pow(2, i), b = document.createElement('button');
+        b.type = 'button'; b.className = 'carte cachee'; b.dataset.v = v;
+        var pts = '<span class="pts">'; for (var k = 0; k < Math.min(v, 32); k++) pts += '<i></i>'; pts += '</span>';
+        b.innerHTML = pts + '<span class="v">' + v + '</span>';
+        b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Carte ' + v);
+        b.addEventListener('click', function () { this.classList.toggle('cachee'); this.setAttribute('aria-pressed', this.classList.contains('cachee') ? 'false' : 'true'); maj(); });
+        zone.appendChild(b);
+      }
+      nouveau(); maj();
+    }
+    function maj() {
+      var code = '', total = 0;
+      zone.querySelectorAll('.carte').forEach(function (c) { var on = !c.classList.contains('cachee'); code += on ? '1' : '0'; if (on) total += +c.dataset.v; });
+      document.getElementById('code').textContent = code; document.getElementById('total').textContent = total; return total;
+    }
+    function nouveau() { cible = 1 + Math.floor(Math.random() * (Math.pow(2, n) - 1)); document.getElementById('cible').textContent = cible; document.getElementById('msg').textContent = ''; }
+    document.getElementById('octet').addEventListener('change', construire);
+    document.getElementById('tout0').addEventListener('click', function () { zone.querySelectorAll('.carte').forEach(function (c) { c.classList.add('cachee'); c.setAttribute('aria-pressed', 'false'); }); maj(); });
+    document.getElementById('autre').addEventListener('click', nouveau);
+    document.getElementById('verif').addEventListener('click', function () {
+      var t = maj(); document.getElementById('msg').textContent = t === cible ? 'Bravo : ' + cible + ' s’écrit ' + document.getElementById('code').textContent + ' en binaire.' : 'Pas encore : tes cartes font ' + t + '.';
+    });
+    construire();
+  })();
+  </script>
+</body>
+</html>

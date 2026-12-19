@@ -1,0 +1,41 @@
+﻿numero;texte;lien;argent;urgence;contact_connu;etiquette;ensemble
+1;Colis bloqué, réglez 1,99 € vite : lien;oui;oui;oui;non;arnaque;entrainement
+2;Votre compte sera suspendu ce soir, confirmez : lien;oui;non;oui;non;arnaque;entrainement
+3;Maman, j'ai cassé mon téléphone, envoie 200 € vite;non;oui;oui;non;arnaque;entrainement
+4;Amende impayée, payez sous 24 h : lien;oui;oui;oui;non;arnaque;entrainement
+5;Votre carte Vitale expire aujourd'hui, renouvelez-la : lien;oui;non;oui;non;arnaque;entrainement
+6;Dernier jour pour réclamer votre remboursement d'impôts : lien;oui;oui;oui;non;arnaque;entrainement
+7;Votre abonnement va être coupé, mettez à jour votre paiement maintenant : lien;oui;oui;oui;non;arnaque;entrainement
+8;Urgent : votre compte de jeu a été piraté, connectez-vous ici : lien;oui;non;oui;non;arnaque;entrainement
+9;Papa, c'est moi, nouveau numéro, j'ai besoin de 150 € tout de suite;non;oui;oui;non;arnaque;entrainement
+10;Votre colis sera détruit ce soir sans réponse : lien;oui;non;oui;non;arnaque;entrainement
+11;Gagnant ! Réclamez votre cadeau avant minuit : lien;oui;non;oui;non;arnaque;entrainement
+12;Frais de douane à payer immédiatement : lien;oui;oui;oui;non;arnaque;entrainement
+13;Bonjour, je recrute pour un travail à domicile payé 300 € par jour, répondez-moi;non;oui;non;non;arnaque;entrainement
+14;Votre code de vérification est 482913;non;non;non;non;normal;entrainement
+15;Votre rendez-vous chez le dentiste est confirmé mardi à 10 h;non;non;non;non;normal;entrainement
+16;Salut, vote pour moi au concours stp : lien;oui;non;non;oui;arnaque;entrainement
+17;On se retrouve à 18 h devant le ciné ?;non;non;non;oui;normal;entrainement
+18;Tu me rembourses la place de ciné ?;non;oui;non;oui;normal;entrainement
+19;Les photos du mariage : lien;oui;non;non;oui;normal;entrainement
+20;Dépêche-toi, le bus part dans 5 min !;non;non;oui;oui;normal;entrainement
+21;Tu peux m'envoyer 10 € pour la pizza ?;non;oui;non;oui;normal;entrainement
+22;Regarde cette vidéo trop drôle : lien;oui;non;non;oui;normal;entrainement
+23;Rappel : entraînement de hand ce soir;non;non;non;oui;normal;entrainement
+24;Vite, viens, le cours commence !;non;non;oui;oui;normal;entrainement
+25;Bon anniversaire !;non;non;non;oui;normal;entrainement
+26;J'ai payé les places, tu me dois 25 €;non;oui;non;oui;normal;entrainement
+27;Voici le lien du devoir de maths : lien;oui;non;non;oui;normal;entrainement
+28;Urgent, rappelle-moi dès que tu peux;non;non;oui;oui;normal;entrainement
+29;Tu viens samedi ?;non;non;non;oui;normal;entrainement
+30;Voilà le lien pour la cagnotte du cadeau de Lina : lien;oui;oui;non;oui;normal;entrainement
+31;Votre colis attend, payez 2 € ici : lien;oui;oui;oui;non;arnaque;test
+32;Votre compte de streaming expire aujourd'hui : lien;oui;non;oui;non;arnaque;test
+33;Ton colis est arrivé chez moi, passe le chercher;non;non;non;oui;normal;test
+34;Vite, appelle Mamie, c'est son anniversaire !;non;non;oui;oui;normal;test
+35;Votre pharmacie : votre commande est prête, à retirer avant ce soir;non;non;oui;non;normal;test
+36;Tu me prêtes 5 € demain ?;non;oui;non;oui;normal;test
+37;Félicitations, vous êtes sélectionné pour un smartphone à 1 € : lien;oui;oui;non;non;arnaque;test
+38;Ici votre conseiller bancaire : opération suspecte de 800 €, rappelez-moi vite au 01 23 45 67 89;non;oui;oui;oui;arnaque;test
+39;Service fraude de votre banque : ne touchez à rien, je vous appelle dans 5 minutes pour sécuriser votre argent;non;oui;oui;oui;arnaque;test
+40;Votre conseiller : votre carte est bloquée, donnez-moi le code reçu par SMS pour la débloquer;non;oui;oui;oui;arnaque;test

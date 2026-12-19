@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se protéger · Infrastructures, sécurité et sobriété · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 5 – Infrastructures, sécurité et sobriété, séance 2 : Chiffrement et https ; huit messages à trier entre vrais et pièges ; mots de passe et double authentification.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="infrastructures.html">Chapitre 5 – Infrastructures, sécurité et sobriété</a><span class="sep">›</span><span>Séance 2</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#2563eb,#1c2333)">
+      <p class="eyebrow">Chapitre 5 – Infrastructures, sécurité et sobriété · Séance 2</p>
+      <h1>Se protéger</h1>
+      <p class="meta">Séance 2 · Chiffrement · authentification à deux facteurs · hameçonnage</p>
+      <div class="page-tabs"><a href="#act1">Chiffrement</a><a href="#act2">Hameçonnage</a><a href="#act3">Protections</a><a href="#cours">Je retiens</a></div>
+    </section>
+
+    <div class="part-sep"><h3>Activité 1 · Chiffrer pour protéger (25 min)</h3></div>
+    <section class="card" id="act1" aria-labelledby="t-act1">
+      <h2 id="t-act1"><span class="num tp">1</span> Le chiffrement par décalage</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🔐</span><p><b>Consigne :</b> ouvre l’outil de chiffrement : chiffre un message, puis essaie de casser le code d’un autre message par force brute.</p></div>
+      <a class="video-lien" href="outil-chiffrement.html"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Outil : le chiffrement par décalage</span><span class="video-info">Ouvre dans cette fenêtre</span></a>
+      <div class="tp-question"><span class="label">Question 1</span><p>Combien d’essais faut-il au maximum pour casser un décalage ? Pourquoi les chiffrements actuels sont-ils impossibles à casser ainsi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Que signifie le cadenas et le « https » dans la barre d’adresse ? Qu’est-ce que cela protège ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 2 · Vrai ou piège ? (30 min)</h3></div>
+    <section class="card" id="act2" aria-labelledby="t-act2">
+      <h2 id="t-act2"><span class="num tp">2</span> Repérer l’hameçonnage</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🎣</span><p><b>Consigne :</b> pour chaque message, décide s’il est vrai ou s’il s’agit d’un piège, et relève l’indice qui te décide.</p></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>N°</th><th>Message reçu</th><th>Vrai ou piège ? Indice</th></tr></thead><tbody><tr><td>1</td><td>SMS · « Votre colis est bloqué. Réglez 1,99 € de frais ici : colis-livr4ison.co »</td><td></td></tr><tr><td>2</td><td>E-mail du lycée · « La réunion parents-professeurs a lieu jeudi à 18 h, salle B12. »</td><td></td></tr><tr><td>3</td><td>SMS · « Votre compte bancaire sera suspendu ce soir. Confirmez vos codes : banque-secure-verif.com »</td><td></td></tr><tr><td>4</td><td>E-mail · « Bravo, vous avez gagné un téléphone ! Cliquez avant minuit. »</td><td></td></tr><tr><td>5</td><td>Message d’un ami · « On se retrouve au CDI à la pause ? »</td><td></td></tr><tr><td>6</td><td>SMS · « Ici l’Assurance maladie : votre carte Vitale expire, renouvelez-la sur ameli-carte-renouv.fr »</td><td></td></tr><tr><td>7</td><td>E-mail · « Votre mot de passe a été modifié. Si ce n’est pas vous, connectez-vous à votre compte. » (sans lien)</td><td></td></tr><tr><td>8</td><td>Message · « Maman, j’ai cassé mon téléphone, c’est mon nouveau numéro, envoie-moi 200 € vite »</td><td></td></tr></tbody></table></div>
+      <details class="solution"><summary>Voir la correction</summary><div class="sol-body" style="padding:0 .9rem .8rem"><ol><li>Piège : adresse imitant un transporteur, petite somme, urgence.</li><li>Vrai : aucun lien, aucune demande, information vérifiable sur l’ENT.</li><li>Piège : une banque ne demande jamais vos codes, urgence, adresse inconnue.</li><li>Piège : gain inattendu, urgence.</li><li>Vrai : contact connu, aucune demande sensible.</li><li>Piège : fausse adresse, la carte Vitale ne se renouvelle pas ainsi.</li><li>Probablement vrai : pas de lien ; on vérifie en ouvrant soi-même le site habituel.</li><li>Piège : arnaque au faux proche, urgence, argent.</li></ol><p>Un SMS frauduleux se signale en le transférant au <b>33700</b>.</p></div></details>
+
+    </section>
+    <div class="part-sep"><h3>Activité 3 · Mots de passe et double authentification (20 min)</h3></div>
+    <section class="card" id="act3" aria-labelledby="t-act3">
+      <h2 id="t-act3"><span class="num tp">3</span> Choisir la bonne protection</h2>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Menace</th><th>Protection adaptée</th></tr></thead><tbody><tr><td>Quelqu’un devine mon mot de passe « lea2010 »</td><td></td></tr><tr><td>Mon mot de passe a fuité lors du piratage d’un site</td><td></td></tr><tr><td>Quelqu’un intercepte ce que j’envoie sur un Wi-Fi public</td><td></td></tr><tr><td>Je reçois un lien inquiétant par SMS</td><td></td></tr></tbody></table></div>
+      <p>Protections possibles : mot de passe long et différent pour chaque site (gestionnaire de mots de passe) · double authentification · site en https · ne pas cliquer et vérifier par un autre moyen.</p>
+      <div class="tp-question"><span class="label">Question 3</span><p>Pourquoi la <b>double authentification</b> protège-t-elle un compte même si le mot de passe a fuité ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Je retiens</h3></div>
+    <section class="card" id="cours" aria-labelledby="t-cours">
+      <h2 id="t-cours"><span class="num ">📘</span> Se protéger</h2>
+      <div class="cours-block">
+<ul><li>Le <b>chiffrement</b> rend un message illisible sans la clé. Il protège les données stockées et les <b>flux</b> (https).</li><li>L’<b>authentification à deux facteurs</b> demande, en plus du mot de passe, une preuve que l’on possède (code reçu, application) : un mot de passe volé ne suffit plus.</li><li>L’<b>hameçonnage</b> imite un organisme connu pour voler des codes ou de l’argent : urgence, adresse étrange, demande inhabituelle. On ne clique pas, on vérifie par un autre moyen.</li></ul>      </div>
+
+    </section>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="infrastructures-seance1.html">← Séance 1</a><a class="btn secondary" href="infrastructures-seance3.html">Séance 3 →</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+  <script>
+  /* Garde la page en haut au chargement : les éditeurs intégrés peuvent prendre le focus et faire défiler la page. */
+  (function () {
+    if (location.hash) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var touched = false, n = 0;
+    ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true }); });
+    var t = setInterval(function () {
+      if (touched || ++n > 24) { clearInterval(t); return; }
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+    }, 250);
+  })();
+  </script>
+</body>
+</html>
