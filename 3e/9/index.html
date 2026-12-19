@@ -1,12 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/maths/3eme.html#chapitres">
-<link rel="canonical" href="/maths/3eme.html#chapitres">
-<title>Redirection…</title>
-<script>location.replace("/maths/3eme.html#chapitres");</script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 9 · Fonctions linéaires et affines · 3ème</title>
+  <meta name="description" content="3ème – Chapitre 9 : Fonctions linéaires et affines. L’essentiel du cours, la carte mentale, les vidéos, les jeux et le quiz.">
+  <link rel="canonical" href="https://cours-lefaou.fr/3e/9/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/maths/style.css">
+  <script src="/commun/acces.js"></script>
+  <script src="/commun/theme.js"></script>
+  <script src="/commun/impression.js"></script>
+  <script src="/commun/recherche.js"></script>
+  <link rel="stylesheet" href="/commun/fond.css">
+  <link rel="stylesheet" href="/commun/cahier.css">
+  <script src="/commun/cahier.js" defer></script>
+  <script src="/commun/fond.js" defer></script>
+  <style>
+    .essentiel { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+    .essentiel li { position: relative; padding: .7rem 1rem .7rem 2.6rem; border-radius: 12px; background: var(--card, rgba(127,127,127,.08)); border: 1px solid var(--border, rgba(127,127,127,.25)); border-left: 4px solid #0d9488; line-height: 1.45; }
+    .essentiel li::before { content: "☐"; position: absolute; left: .9rem; top: .62rem; color: #0d9488; font-weight: 700; }
+    .essentiel .m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+  </style>
 </head>
-<body><p><a href="/maths/3eme.html#chapitres">Continuer vers la page</a></p></body>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/maths/maths.html">Maths<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/maths/maths.html">Maths</a><span class="sep">›</span><a href="/maths/3eme.html#chapitres">3ème</a><span class="sep">›</span><span>Chapitre 9</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#0d9488,#1c2333)">
+      <p class="eyebrow">3ème · Chapitre 9</p>
+      <h1>📉 Fonctions linéaires et affines</h1>
+      <p class="meta">Tout le chapitre au même endroit : l’essentiel du cours, la carte mentale, les vidéos méthode, les jeux et le quiz.</p>
+    </section>
+
+    <h2 style="margin-top:1.5rem">🎯 L’essentiel du cours</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">À la fin du chapitre, je sais :</p>
+    <ul class="essentiel">
+        <li>reconnaître une fonction linéaire ou affine et donner <span class="m">m</span> et <span class="m">p</span></li>
+        <li>calculer une image et un antécédent</li>
+        <li>tracer la droite représentant une fonction linéaire ou affine</li>
+        <li>lire <span class="m">m</span> et <span class="m">p</span> sur un graphique et retrouver l’expression</li>
+        <li>relier fonction linéaire et proportionnalité</li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🧠 Réviser</h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">La carte mentale résume le cours ; elle ne le remplace pas. Le quiz permet de vérifier que c’est su.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/maths/3eme-carte-chapitre9.html" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Fiche A4</span><span class="ch-icon" aria-hidden="true">🧠</span></span>
+          <span class="ch-title">Carte mentale</span>
+          <span class="ch-desc">L’essentiel du cours sur une fiche à télécharger ou imprimer.</span>
+          <span class="ch-foot"><span class="status ok">🧠 Carte mentale</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/maths/3eme-qcm-chapitre9.html" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">QCM</span><span class="ch-icon" aria-hidden="true">✅</span></span>
+          <span class="ch-title">Quiz du chapitre</span>
+          <span class="ch-desc">Des QCM corrigés pour vérifier que tu as compris, avec ton score.</span>
+          <span class="ch-foot"><span class="status ok">✅ Quiz</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎬 Les vidéos <small style="color:var(--muted);font-weight:600">(6)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Les méthodes du cours expliquées en vidéo courte, à revoir autant de fois que nécessaire.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.4" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.4</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Lire m et p sur un graphique</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (34 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.5" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.5</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Tracer une fonction affine</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (44 s).</span>
+          <span class="ch-foot"><span class="status ok">🎬 Méthode du cours</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.1" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.1</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Reconnaître une fonction linéaire ou affine</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (42 s).</span>
+          <span class="ch-foot"><span class="status ok">▶ 42 s</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.2" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.2</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer le coefficient directeur</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (32 s).</span>
+          <span class="ch-foot"><span class="status ok">▶ 32 s</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.3" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.3</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Calculer l&#x27;ordonnée à l&#x27;origine</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (32 s).</span>
+          <span class="ch-foot"><span class="status ok">▶ 32 s</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/video/video.html#v9.6" style="--c:#0d9488">
+          <span class="ch-top"><span class="ch-num">Vidéo 9.6</span><span class="ch-icon" aria-hidden="true">▶</span></span>
+          <span class="ch-title">Tracer une fonction linéaire</span>
+          <span class="ch-desc">Prof Pi t’explique la méthode en moins d’une minute (29 s).</span>
+          <span class="ch-foot"><span class="status ok">▶ 29 s</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:2.5rem">🎮 Les jeux <small style="color:var(--muted);font-weight:600">(2)</small></h2>
+    <p style="color:var(--muted);margin:.25rem 0 0">Pour s’entraîner en jouant, et ne pas oublier au fil de l’année.</p>
+    <ul class="chapter-grid fiches">
+      <li>
+        <a class="chapter-card" href="/jeu/function-kitchen/" style="--c:#e07a5f">
+          <span class="ch-top"><span class="ch-num">Fonctions</span><span class="ch-icon" aria-hidden="true">🍳</span></span>
+          <span class="ch-title">Function Kitchen</span>
+          <span class="ch-desc">Cheffe Domaine s'est cassé le poignet : c'est toi qui cuisines ! Chaque poste est une fonction. Calcule des images et des antécédents pour servir les commandes avant que le chrono tombe, et remporte la Toque d'Or. Linéaires et affines, carré, cube, racine, inverse, second degré, exp et ln.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="chapter-card" href="/jeu/graph-wars/" style="--c:#2f6fe0">
+          <span class="ch-top"><span class="ch-num">Fonctions</span><span class="ch-icon" aria-hidden="true">⚓</span></span>
+          <span class="ch-title">Graph Wars</span>
+          <span class="ch-desc">Général, lis les courbes ! Trouve des images pour guider tes bombardiers et des antécédents pour mettre ta flotte à l'abri de l'Amiral Asymptote. 8 jours, 16 missions.</span>
+          <span class="ch-foot"><span class="status ok">🎮 Jouer</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <nav class="pager" aria-label="Navigation entre chapitres">
+      <a class="btn secondary" href="/3e/8/">← Chapitre 8</a>
+      <a class="btn secondary" href="/maths/3eme.html#chapitres">Tous les chapitres</a>
+      <a class="btn" href="/3e/10/">Chapitre 10 →</a>
+    </nav>
+  </main>
+
+  <footer>Mathématiques · Cours et activités
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="/mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
 </html>
