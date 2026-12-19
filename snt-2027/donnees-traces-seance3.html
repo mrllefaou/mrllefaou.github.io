@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Octets, unités et texte · Les données et les traces · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 3 : Octet, ko, Mo, Go, To ; poids des fichiers d’un téléphone ; coder et décoder un message avec la table ASCII.">
+  <title>Images, capteurs et compression · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 3 : Pixels et couleurs RVB, calcul de la taille d’une image ; capteur, échantillonnage et quantification avec l’émulateur micro:bit ; compression avec ou sans perte.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -28,45 +28,83 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
       <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 3</p>
-      <h1>Octets, unités et texte</h1>
-      <p class="meta">Séance 3 · Octet · unités · table de caractères</p>
-      <div class="page-tabs"><a href="#act1">Unités</a><a href="#act2">Message secret</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a></div>
+      <h1>Images, capteurs et compression</h1>
+      <p class="meta">Séance 3 · Pixel · RVB · capteur · échantillonnage · compression</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#calc">Calculer</a><a href="#act1">Pixels</a><a href="#act2">Capteur</a><a href="#act3">Compression</a><a href="#exos">Exercices</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Combien pèse mon téléphone ? (25 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Images, sons et mesures (20 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Images, sons et mesures</h2>
+      <div class="cours-block">
+<p><b>L’image.</b> Une image numérique est une grille de petits carrés de couleur, les <b>pixels</b>. La <b>définition</b> est le nombre de pixels : largeur × hauteur (par exemple 1 920 × 1 080).</p><p>Chaque pixel est codé par trois nombres de 0 à 255 : la quantité de <b>Rouge</b>, de <b>Vert</b> et de <b>Bleu</b> (synthèse RVB). Trois nombres de 0 à 255, ce sont <b>3 octets</b> par pixel.</p><div class="note"><strong class="title">Retenir la formule</strong><p>Taille brute d’une image = largeur × hauteur × 3 octets.</p></div>
+<p><b>La mesure.</b> Un <b>capteur</b> transforme une grandeur physique (lumière, son, température) en nombres. Il mesure à intervalle régulier : c’est l’<b>échantillonnage</b>. Chaque mesure est arrondie à une valeur possible : c’est la <b>quantification</b>. Un son de CD est mesuré 44 100 fois par seconde, et chaque mesure tient sur 2 octets.</p><p><b>La compression.</b> Les fichiers bruts sont énormes. Les compresser réduit leur taille. Sans perte (PNG, ZIP), on retrouve exactement les données. Avec perte (JPEG, MP3, MP4), on supprime des détails que l’œil ou l’oreille remarquent peu, et ils ne reviennent jamais.</p>      </div>
+
+    </section>
+    <section class="card" id="calc" aria-labelledby="t-calc">
+      <h2 id="t-calc"><span class="num tp">1</span> Calculer la taille d’une image</h2>
+      <div class="note"><strong class="title">Exemple guidé · une image de 800 × 600 pixels</strong><p>800 × 600 = 480 000 pixels. 480 000 × 3 = 1 440 000 octets, soit environ <b>1,4 Mo</b>.</p></div>
+      <div class="tp-question"><span class="label">Question 1</span><p>Calcule la taille brute d’une image de <b>1 920 × 1 080</b> pixels (un écran Full HD).</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Une photo fait <b>4 000 × 3 000</b> pixels. Calcule sa taille brute en octets, puis en Mo.</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Au cœur des pixels (20 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Octets, kilo, méga, giga</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">📱</span><p><b>Consigne :</b> ouvre l’outil de conversion (partie A). Utilise-le pour répondre aux questions. Tu peux regarder la capacité de ton téléphone dans ses réglages, ou utiliser 128 Go.</p></div>
-      <a class="video-lien" href="outil-octets.html#conversion"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Outil : convertir des unités</span><span class="video-info">Partie A de l’outil Octets et caractères</span></a>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Unité</th><th>Symbole</th><th>Nombre d’octets</th></tr></thead><tbody><tr><td>kilooctet</td><td>ko</td><td>1 000</td></tr><tr><td>mégaoctet</td><td>Mo</td><td>1 000 000</td></tr><tr><td>gigaoctet</td><td>Go</td><td>1 000 000 000</td></tr><tr><td>téraoctet</td><td>To</td><td>1 000 000 000 000</td></tr></tbody></table></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier (ordre de grandeur)</th><th>Taille</th></tr></thead><tbody><tr><td>Une photo prise avec un téléphone</td><td>3 Mo</td></tr><tr><td>Une chanson au format MP3</td><td>4 Mo</td></tr><tr><td>Une minute de vidéo en haute définition</td><td>100 Mo</td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 1</span><p>Combien de <b>photos</b> peut contenir un téléphone de 128 Go, s’il ne contient que des photos ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Combien de <b>minutes de vidéo</b> ? Combien d’heures environ ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Un fichier fait 2 500 000 octets. Écris sa taille en ko, puis en Mo.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act1"><span class="num tp">2</span> Pixels et couleurs</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🎨</span><p><b>Consigne :</b> ouvre le Labo pixels et fais les parties A (mélangeur RVB), B (au cœur des pixels) et D (combien pèse une image).</p></div>
+      <a class="lien-carte" href="outil-pixels.html"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : le Labo pixels</span><span class="lien-info">Parties A, B et D</span></span></a>
+      <div class="tp-question"><span class="label">Question 3</span><p>Quelles valeurs de Rouge, Vert, Bleu donnent du <b>jaune</b> ? du <b>blanc</b> ? du <b>noir</b> ? un <b>gris</b> ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Combien de couleurs différentes peut-on obtenir (256 × 256 × 256) ? La couleur codée est-elle exacte ou approchée par rapport à la réalité ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Le message secret (30 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Un capteur qui mesure (15 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
-      <h2 id="t-act2"><span class="num tp">2</span> Coder un texte avec la table ASCII</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🔐</span><p><b>Consigne :</b> dans la partie B de l’outil, une table associe un nombre à chaque caractère : A = 65, B = 66… Décode le message secret, vérifie ta réponse dans l’outil, puis code ton prénom.</p></div>
-      <a class="video-lien" href="outil-octets.html#ascii"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Outil : le message secret</span><span class="video-info">Partie B de l’outil Octets et caractères</span></a>
-      <div class="tp-question"><span class="label">Question 4</span><p>Écris ton prénom en codes ASCII. Combien d’octets faut-il pour le stocker (1 caractère = 1 octet) ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Le code de « a » minuscule est 97. Quelle différence y a-t-il entre le code d’une majuscule et celui de la minuscule correspondante ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act2"><span class="num tp">3</span> Le capteur de température de la carte micro:bit</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🌡️</span><p><b>Consigne :</b> ouvre l’éditeur MakeCode de la carte micro:bit. Recopie le programme en blocs : « toujours : afficher nombre (température °C), pause 1000 ms ». Dans le simulateur, déplace le curseur du thermomètre et relève 10 valeurs, une par seconde.</p></div>
+      <a class="lien-carte" href="https://makecode.microbit.org" target="_blank" rel="noopener"><span class="lien-ico" aria-hidden="true">↗</span><span class="lien-texte"><span class="lien-titre">MakeCode micro:bit (simulateur intégré)</span><span class="lien-info">Site officiel · nouvel onglet</span></span></a>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Seconde</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>Température (°C)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Combien de mesures le programme fait-il par seconde ? Comment appelle-t-on le fait de mesurer à intervalle régulier ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Les valeurs affichées sont des nombres entiers. Que perd-on par rapport à la vraie température ? Comment s’appelle cet arrondi ?</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Exercices (20 min)</h3></div>
+    <div class="part-sep"><h3>Activité 3 · Compresser une image (15 min)</h3></div>
+    <section class="card" id="act3" aria-labelledby="t-act3">
+      <h2 id="t-act3"><span class="num tp">4</span> Avec ou sans perte ?</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🗜️</span><p><b>Consigne :</b> télécharge les trois versions d’une même image. Compare leur taille (clic droit, Propriétés), puis ouvre-les et zoome fortement sur la même zone.</p></div>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/image.png" download>image.png</a><a class="btn dl" href="fichiers/image-q90.jpg" download>image-q90.jpg</a><a class="btn dl" href="fichiers/image-q30.jpg" download>image-q30.jpg</a></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier</th><th>Taille</th><th>Ce que je vois au zoom</th></tr></thead><tbody><tr><td>image.png</td><td></td><td></td></tr><tr><td>image-q90.jpg</td><td></td><td></td></tr><tr><td>image-q30.jpg</td><td></td><td></td></tr></tbody></table></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Laquelle de ces images est compressée <b>sans perte</b> ? Lesquelles <b>avec perte</b> ? Justifie.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 8</span><p>Par combien la taille a-t-elle été divisée entre image.png et image-q30.jpg ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h3>Pour réviser</h3>
+      <a class="video-lien" href="https://www.youtube.com/watch?v=UnNPNc-F9ks" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Résumé : la photographie numérique</span><span class="video-info">Regarder sur YouTube · nouvel onglet</span></a>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (15 min)</h3></div>
     <section class="card" id="exos" aria-labelledby="t-exos">
-      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
-      <div class="tp-question"><span class="label">Exercice 1</span><p>Classe du plus petit au plus grand : 2 Go · 900 Mo · 1 To · 3 000 000 ko.</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Exercice 2</span><p>Une clé USB de 32 Go contient déjà 20 Go. Combien de chansons de 4 Mo peut-on encore y mettre ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Exercice 3</span><p>Un SMS de 160 caractères occupe combien d’octets ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-exos"><span class="num tp">5</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Une icône fait 32 × 32 pixels. Combien d’octets occupe-t-elle sans compression ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★ Exercice 2</span><p>Une photo de 12 Mo est compressée en JPEG à 2 Mo. Par combien sa taille a-t-elle été divisée ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 3</span><p>Un son de CD : 44 100 mesures par seconde, 2 octets par mesure, 2 canaux (gauche et droite). Combien d’octets pour <b>1 seconde</b> ? Pour <b>1 minute</b> (en Mo) ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 4</span><p>Pourquoi envoie-t-on les photos en JPEG plutôt qu’en PNG ? Dans quel cas vaut-il mieux garder le PNG ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 5</span><p>Une vidéo Full HD affiche 25 images de 1 920 × 1 080 pixels par seconde. Calcule la taille brute d’<b>une minute</b>. Compare avec les 100 Mo réels : par combien la compression divise-t-elle la taille ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
-      <h2 id="t-cours"><span class="num ">📘</span> Octets et caractères</h2>
+      <h2 id="t-cours"><span class="num ">📘</span> Images, capteurs, compression</h2>
       <div class="cours-block">
-<ul><li><b>1 octet = 8 bits.</b></li><li>1 ko = 1 000 octets ; 1 Mo = 1 000 ko ; 1 Go = 1 000 Mo ; 1 To = 1 000 Go (puissances de 10).</li><li>Un texte est codé grâce à une <b>table de caractères</b> : chaque caractère correspond à un nombre (A = 65 dans la table ASCII), lui-même écrit en binaire sur un octet.</li><li>Le codage d’un texte est <b>exact</b> : on retrouve exactement le texte de départ.</li></ul>      </div>
+<ul><li>Une image numérique est une grille de <b>pixels</b>. La <b>définition</b> est le nombre de pixels (largeur × hauteur).</li><li>Chaque pixel est codé par 3 nombres de 0 à 255 (Rouge, Vert, Bleu), soit <b>3 octets</b>. Taille brute = largeur × hauteur × 3 octets.</li><li>Un <b>capteur</b> transforme une grandeur physique en nombres. Mesurer à intervalle régulier s’appelle l’<b>échantillonnage</b> ; arrondir chaque mesure s’appelle la <b>quantification</b>.</li><li>Mesurer plus souvent ou plus précisément donne un résultat <b>plus fidèle</b> mais <b>plus volumineux</b>.</li><li>La <b>compression</b> réduit la taille d’un fichier : <b>sans perte</b> (PNG, ZIP), on retrouve tout ; <b>avec perte</b> (JPEG, MP3), une partie de l’information est supprimée définitivement.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <p>Une idée simple de compression sans perte : au lieu d’écrire chaque pixel, on écrit <b>combien de fois</b> une couleur se répète. La ligne BBBBBNNNBB (B = blanc, N = noir) devient <b>5B3N2B</b>.</p>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Compresse la ligne <b>NNNNNNNNBBBBNNNN</b>. Combien de caractères as-tu gagnés ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Décompresse <b>2B6N2B</b>.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 3</span><p>Compresse <b>BNBNBNBN</b>. Que remarques-tu ? Pour quelles images cette méthode marche-t-elle bien ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’essentiel – Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces : l’essentiel à retenir.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <link rel="stylesheet" href="essentiel.css">
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="donnees-traces.html">Chapitre 1 – Les données et les traces</a><span class="sep">›</span><span>L’essentiel</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
+      <p class="eyebrow">SNT 2027 · Chapitre 1</p>
+      <h1>L’essentiel – Les données et les traces</h1>
+      <p class="meta">Ce qu’il faut retenir du chapitre, sur une fiche à relire ou à imprimer.</p>
+      <div class="ess-actions"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button></div>
+    </section>
+
+    <div class="note ess-avert" role="note"><strong class="title">⚠️ À savoir</strong><p>Cette fiche <strong>ne remplace pas le cours</strong>. Il est important de <strong>réviser le cours</strong> lui-même (séances, activités, exercices et TP) : la fiche « L’essentiel » est un <strong>support complémentaire</strong> de révision.</p></div>
+
+    <p class="ess-lead">Tout ce qu’un ordinateur manipule est codé en <b>0 et 1</b>. Textes, images, sons et mesures deviennent des <b>données</b>, rangées dans des <b>fichiers</b> et des <b>tables</b>. Nos usages laissent des <b>traces</b>, et le <b>RGPD</b> protège nos données personnelles.</p>
+
+    <div class="ess-grille">
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">0️⃣</span> Bits et binaire</h2>
+        <ul class="ess-liste"><li>Un <b>bit</b> vaut 0 ou 1. Avec n bits : 2<sup>n</sup> valeurs ; chaque bit ajouté double le nombre de valeurs.</li><li>Poids des rangs : 128, 64, 32, 16, 8, 4, 2, 1. Exemple : 01001101 = 64 + 8 + 4 + 1 = 77.</li><li>Pour convertir 77 en binaire : on retire les plus grands poids possibles (64, puis 8, 4, 1).</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">📦</span> Octets et unités</h2>
+        <ul class="ess-liste"><li><b>1 octet = 8 bits</b> : 256 valeurs, de 0 à 255.</li><li>1 ko = 1 000 octets ; 1 Mo = 1 000 ko ; 1 Go = 1 000 Mo ; 1 To = 1 000 Go.</li><li>Ordres de grandeur : photo 3 Mo, chanson 4 Mo, minute de vidéo HD 100 Mo.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🔤</span> Le texte</h2>
+        <ul class="ess-liste"><li>Une <b>table de caractères</b> associe un nombre à chaque caractère : en ASCII, A = 65, a = 97, espace = 32.</li><li>Unicode (UTF-8) code tous les caractères du monde, sur 1 à 4 octets (é : 2 octets).</li><li>Le codage d’un texte est <b>exact</b>.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">📄</span> Fichiers et métadonnées</h2>
+        <ul class="ess-liste"><li>Un fichier : nom, <b>extension</b>, <b>format</b>, taille ; rangé dans une <b>arborescence</b>, retrouvé par son <b>chemin</b>.</li><li>Les <b>métadonnées</b> décrivent les données : date, appareil, position GPS d’une photo (EXIF).</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">🖼️</span> Images, capteurs, compression</h2>
+        <ul class="ess-liste"><li>Image = grille de <b>pixels</b> ; définition = largeur × hauteur. Un pixel = 3 octets (Rouge, Vert, Bleu de 0 à 255).</li><li>Taille brute = largeur × hauteur × 3 octets.</li><li>Capteur : <b>échantillonnage</b> (mesurer à intervalle régulier) et <b>quantification</b> (arrondir) ; plus fidèle = plus lourd.</li><li>Compression <b>sans perte</b> (PNG, ZIP) ou <b>avec perte</b> (JPEG, MP3).</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">📊</span> Les tables</h2>
+        <ul class="ess-liste"><li>Une ligne = un <b>enregistrement</b> ; une colonne = un <b>descripteur</b>.</li><li><b>CSV</b> : fichier texte, valeurs séparées par une virgule ou un point-virgule.</li><li>Au tableur : <b>filtrer</b> (garder les lignes qui vérifient une condition) et <b>trier</b>.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">👣</span> Les traces</h2>
+        <ul class="ess-liste"><li><b>Déclarées</b> (je les saisis), <b>enregistrées</b> (notées automatiquement), <b>déduites</b> (calculées par le service).</li><li>Les <b>cookies tiers</b> servent à suivre d’un site à l’autre ; on peut les refuser.</li><li>La navigation privée n’efface que l’historique de l’appareil.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">🔐</span> Données personnelles et RGPD</h2>
+        <ul class="ess-liste"><li>Une <b>donnée personnelle</b> identifie une personne, directement ou par recoupement ; certaines sont <b>sensibles</b>.</li><li><b>RGPD</b> (2018) : but précis, données nécessaires, durée limitée, sécurité, consentement (seul dès 15 ans en France).</li><li>Droits : accès, rectification, <b>effacement</b> (article 17), opposition ; réponse en un mois ; recours à la <b>CNIL</b>.</li></ul>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="donnees-traces.html">← Retour au chapitre</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
+</html>

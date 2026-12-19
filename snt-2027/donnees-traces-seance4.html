@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Images, capteurs et compression · Les données et les traces · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 4 : Pixels et couleurs RVB, taille d’une image ; capteur, échantillonnage et quantification avec l’émulateur micro:bit ; compression avec ou sans perte.">
+  <title>Fichiers, métadonnées et tables · Les données et les traces · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 1 – Les données et les traces, séance 4 : Fichier, format, arborescence ; enquête sur les métadonnées d’une photo ; entraînement au tableur : filtrer et trier une table.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -28,46 +28,60 @@
   <main>
     <section class="hero" style="background:linear-gradient(135deg,#059669,#1c2333)">
       <p class="eyebrow">Chapitre 1 – Les données et les traces · Séance 4</p>
-      <h1>Images, capteurs et compression</h1>
-      <p class="meta">Séance 4 · Pixel · RVB · capteur · échantillonnage · compression</p>
-      <div class="page-tabs"><a href="#act1">Pixels</a><a href="#act2">Capteur</a><a href="#act3">Compression</a><a href="#cours">Je retiens</a></div>
+      <h1>Fichiers, métadonnées et tables</h1>
+      <p class="meta">Séance 4 · Fichier · format · métadonnées · table · CSV</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Métadonnées</a><a href="#act2">Tableur</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Au cœur des pixels (35 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Fichiers, métadonnées et tables (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Fichiers, métadonnées et tables</h2>
+      <div class="cours-block">
+<p><b>Le fichier.</b> Tout ce qui est enregistré l’est dans un <b>fichier</b> : un nom, une <b>extension</b> (.jpg, .csv, .docx…), une taille et un <b>format</b>, c’est-à-dire la façon dont les octets sont rangés à l’intérieur. L’extension indique au système quel logiciel utiliser, mais elle ne change pas le contenu.</p><p>Les fichiers sont rangés dans des <b>dossiers</b>, eux-mêmes rangés dans d’autres dossiers : c’est l’<b>arborescence</b>. Le <b>chemin</b> d’un fichier décrit la suite de dossiers pour l’atteindre, par exemple Documents › SNT › chapitre1 › tp.xlsx.</p><p><b>Les métadonnées.</b> Ce sont des <b>données sur les données</b>. Une photo contient, en plus des pixels, la date, le modèle du téléphone et parfois la position GPS (données EXIF). Elles ne se voient pas sur l’image, mais n’importe qui peut les lire.</p><p><b>Les tables.</b> Une table range des données : une ligne par objet, c’est un <b>enregistrement</b> ; une colonne par caractéristique, c’est un <b>descripteur</b>. Le format <b>CSV</b> est un simple fichier texte : une ligne par enregistrement, les valeurs séparées par un séparateur (virgule ou point-virgule). Le tableur permet de <b>filtrer</b> (garder les lignes qui vérifient une condition) et de <b>trier</b> (ranger les lignes dans un ordre).</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Ce que dit un fichier (30 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
-      <h2 id="t-act1"><span class="num tp">1</span> Pixels et couleurs</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🎨</span><p><b>Consigne :</b> ouvre le Labo pixels et fais les parties A (mélangeur RVB), B (au cœur des pixels) et D (combien pèse une image).</p></div>
-      <a class="video-lien" href="outil-pixels.html"><span class="video-play" aria-hidden="true"></span><span class="video-titre">Outil : le Labo pixels</span><span class="video-info">Parties A, B et D</span></a>
-      <div class="tp-question"><span class="label">Question 1</span><p>Quelles valeurs de Rouge, Vert, Bleu donnent du <b>jaune</b> ? du <b>blanc</b> ? du <b>noir</b> ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 2</span><p>Une couleur est codée sur 3 octets. Combien de nuances différentes peut-on obtenir (256 × 256 × 256) ? Cette couleur est-elle exacte ou approchée par rapport à la réalité ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 3</span><p>Une photo fait 4 000 × 3 000 pixels. Calcule sa taille <b>non compressée</b> en octets (3 octets par pixel), puis en Mo.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act1"><span class="num tp">1</span> L’enquête de la photo</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">🔎</span><p><b>Consigne :</b> télécharge la photo ci-dessous. Sur ton poste, renomme une copie en <code>photo.txt</code> et essaie de l’ouvrir. Puis mène l’enquête avec la partie E du Labo pixels.</p></div>
+      <figure class="native"><img src="img/photo_kidnapping_apercu.jpg" style="width:min(100%,320px);height:auto" width="900" height="1200" loading="lazy" alt="Un moulin à vent au bord d’un canal, vu depuis un bateau"><figcaption>Avis de recherche (scénario fictif) : un couple de touristes a envoyé cette photo du lieu où il est retenu. Retrouve l’adresse.</figcaption></figure>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/photo_kidnapping.jpg" download>Télécharger photo_kidnapping.jpg</a></div>
+      <a class="lien-carte" href="outil-pixels.html#exif"><span class="lien-ico" aria-hidden="true">→</span><span class="lien-texte"><span class="lien-titre">Outil : lire les métadonnées (partie E)</span><span class="lien-info">La photo reste sur ton ordinateur, rien n’est envoyé</span></span></a>
+      <div class="tp-question"><span class="label">Question 1</span><p>Que se passe-t-il quand tu ouvres <code>photo.txt</code> ? Changer l’extension a-t-il changé le contenu du fichier ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 2</span><p>Relève trois métadonnées de la photo : date, appareil, position. Quelle est l’adresse du lieu ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Quelles informations sur toi une photo publiée telle quelle pourrait-elle révéler ? Comment l’éviter ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Un capteur qui mesure (20 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Filtrer et trier une table (35 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
-      <h2 id="t-act2"><span class="num tp">2</span> Le capteur de température de la carte micro:bit</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🌡️</span><p><b>Consigne :</b> ouvre l’éditeur MakeCode de la carte micro:bit (ou celui de Vittascience). Recopie le programme ci-dessous en blocs : « toujours : afficher nombre (température °C), pause 1000 ms ». Dans le simulateur, déplace le curseur du thermomètre et relève 10 valeurs, une par seconde.</p></div>
-      <a class="video-lien" href="https://makecode.microbit.org" target="_blank" rel="noopener"><span class="video-play" aria-hidden="true"></span><span class="video-titre">MakeCode micro:bit (simulateur intégré)</span><span class="video-info">Site officiel · nouvel onglet</span></a>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Seconde</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>Température (°C)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 4</span><p>Combien de mesures le programme fait-il par seconde ? Comment appelle-t-on le fait de mesurer à intervalle régulier ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Les valeurs affichées sont des nombres entiers. Que perd-on par rapport à la vraie température ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 6</span><p>Si on mesurait 10 fois par seconde avec un chiffre après la virgule, que deviendrait le volume de données ?</p><div class="answer-lines" aria-hidden="true"></div></div>
-
-    </section>
-    <div class="part-sep"><h3>Activité 3 · Compresser une image (25 min)</h3></div>
-    <section class="card" id="act3" aria-labelledby="t-act3">
-      <h2 id="t-act3"><span class="num tp">3</span> Avec ou sans perte ?</h2>
-      <div class="consigne"><span class="icon" aria-hidden="true">🗜️</span><p><b>Consigne :</b> télécharge les trois versions d’une même image. Compare leur taille (clic droit, Propriétés), puis ouvre-les et zoome fortement sur la même zone.</p></div>
-      <div class="dl-grid"><a class="btn dl" href="fichiers/image.png" download>image.png</a><a class="btn dl" href="fichiers/image-q90.jpg" download>image-q90.jpg</a><a class="btn dl" href="fichiers/image-q30.jpg" download>image-q30.jpg</a></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier</th><th>Taille</th><th>Ce que je vois au zoom</th></tr></thead><tbody><tr><td>image.png</td><td></td><td></td></tr><tr><td>image-q90.jpg</td><td></td><td></td></tr><tr><td>image-q30.jpg</td><td></td><td></td></tr></tbody></table></div>
-      <div class="tp-question"><span class="label">Question 7</span><p>Laquelle de ces images est compressée <b>sans perte</b> ? Lesquelles <b>avec perte</b> ? Justifie.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <h2 id="t-act2"><span class="num tp">2</span> Entraînement au tableur</h2>
+      <div class="consigne"><span class="icon" aria-hidden="true">📊</span><p><b>Consigne :</b> télécharge le fichier <code>jeux-video.csv</code>. Ouvre-le d’abord avec le Bloc-notes pour voir son contenu brut, puis avec le tableur (Excel). Active le filtre (Données › Filtrer), puis réponds aux questions. La séance suivante, un TP noté individuel te demandera les mêmes gestes sur un autre fichier.</p></div>
+      <div class="dl-grid"><a class="btn dl" href="fichiers/jeux-video.csv" download>Télécharger jeux-video.csv</a></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Dans le Bloc-notes, quel caractère sépare les valeurs ? Que contient la première ligne ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Combien la table compte-t-elle d’<b>enregistrements</b> (lignes) et de <b>descripteurs</b> (colonnes) ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Trie par <b>année</b> croissante. Quel est le jeu le plus ancien ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Filtre le genre <b>sport</b>. Combien y en a-t-il ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 8</span><p>Trie par <b>note</b> décroissante. Quels sont les 3 jeux les mieux notés ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 9</span><p>Combien de jeux de <b>plateforme</b> sont sortis <b>après 2018</b> ? (deux filtres)</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 10</span><p>Quel est le jeu d’<b>aventure</b> le plus récent ? (un filtre et un tri)</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 11</span><p>Combien de jeux ont une note d’<b>au moins 15</b> et coûtent <b>20 € ou moins</b> ? (filtres numériques)</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
-      <h2 id="t-cours"><span class="num ">📘</span> Images, capteurs, compression</h2>
+      <h2 id="t-cours"><span class="num ">📘</span> Fichiers, métadonnées, tables</h2>
       <div class="cours-block">
-<ul><li>Une image numérique est une grille de <b>pixels</b>. La <b>définition</b> est le nombre de pixels (largeur × hauteur).</li><li>Chaque pixel est codé par 3 nombres de 0 à 255 (Rouge, Vert, Bleu), soit <b>3 octets</b>. Taille brute = largeur × hauteur × 3 octets.</li><li>Un <b>capteur</b> transforme une grandeur physique (lumière, température, son) en nombres. Mesurer à intervalle régulier s’appelle l’<b>échantillonnage</b> ; arrondir chaque mesure s’appelle la <b>quantification</b>.</li><li>Mesurer plus souvent ou plus précisément donne un résultat <b>plus fidèle</b> mais <b>plus volumineux</b>.</li><li>La <b>compression</b> réduit la taille d’un fichier : <b>sans perte</b> (PNG, ZIP), on retrouve tout ; <b>avec perte</b> (JPEG, MP3), une partie de l’information est supprimée définitivement.</li></ul>      </div>
+<ul><li>Un <b>fichier</b> a un nom, une <b>extension</b>, un <b>format</b> et une taille. L’extension indique le format mais ne le garantit pas.</li><li>Les fichiers sont rangés dans une <b>arborescence</b> de dossiers ; le <b>chemin</b> permet de les retrouver.</li><li>Les <b>métadonnées</b> sont des données sur les données : date, appareil, position GPS…</li><li>Une <b>table</b> range des <b>enregistrements</b> (lignes) décrits par des <b>descripteurs</b> (colonnes). Le <b>CSV</b> est un fichier texte où les valeurs sont séparées par un séparateur.</li><li><b>Filtrer</b> garde les lignes qui vérifient une condition ; <b>trier</b> les range dans un ordre.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <p>Le tableur sait aussi <b>calculer</b> sur une table. Dans une case vide, tape par exemple <code>=NB.SI(C:C;"sport")</code> pour compter les jeux de sport, ou <code>=MOYENNE(E:E)</code> pour la note moyenne.</p>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Avec <code>NB.SI</code>, compte les jeux d’<b>aventure</b>. Vérifie avec un filtre.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Avec <code>MOYENNE.SI(C:C;"réflexion";E:E)</code>, calcule la note moyenne des jeux de réflexion. Quel genre a la meilleure note moyenne ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 3</span><p>Calcule le prix moyen d’un jeu.</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
