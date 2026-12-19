@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les instructions conditionnelles · Algorithmes et recommandation · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 2 : Si… sinon, plusieurs cas avec elif ; lire, modifier et compléter des programmes qui prennent une décision.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 2 : Conditions, comparaisons, and et or ; si… sinon, plusieurs cas avec elif ; lire, modifier et compléter des programmes qui prennent une décision.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -30,14 +30,22 @@
     <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
       <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 2</p>
       <h1>Les instructions conditionnelles</h1>
-      <p class="meta">Séance 2 · Condition · if · else · elif</p>
-      <div class="page-tabs"><a href="#act1">Si… sinon</a><a href="#act2">Plusieurs cas</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 2 · Condition · if · else · elif · and · or</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Si… sinon</a><a href="#act2">Plusieurs cas</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Si… sinon (40 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Les instructions conditionnelles (15 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Les instructions conditionnelles</h2>
+      <div class="cours-block">
+<p>Un programme doit souvent <b>prendre une décision</b> : afficher un message différent selon l’âge, appliquer un tarif selon la quantité… On utilise une <b>instruction conditionnelle</b> : <i>si</i> une condition est vraie, on fait quelque chose ; <i>sinon</i>, on fait autre chose.</p><figure><img src="img/ch2/organigramme-si.svg" alt="Organigramme : la condition note >= 10 est testée ; si elle est vraie on affiche Validé, sinon À retravailler ; puis le programme continue" loading="lazy" style="width:min(100%,560px)"><figcaption>Un si… sinon : une seule des deux branches est exécutée.</figcaption></figure><p>Une <b>condition</b> est une expression qui vaut <b>vrai</b> (<code>True</code>) ou <b>faux</b> (<code>False</code>). On l’écrit avec des comparaisons :</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Signe</th><th>Signification</th><th>Exemple vrai</th></tr></thead><tbody><tr><td>==</td><td>égal à</td><td>3 == 3</td></tr><tr><td>!=</td><td>différent de</td><td>3 != 4</td></tr><tr><td>&lt;  &lt;=</td><td>inférieur, inférieur ou égal</td><td>2 &lt;= 2</td></tr><tr><td>&gt;  &gt;=</td><td>supérieur, supérieur ou égal</td><td>5 &gt; 1</td></tr></tbody></table></div>
+<p>On peut combiner deux conditions : <code>and</code> (les deux doivent être vraies) et <code>or</code> (au moins une doit être vraie).</p><p>En Python, la ligne du <code>if</code> se termine par <b>deux-points</b>, et les instructions qui dépendent de la condition sont <b>décalées</b> de 4 espaces (on dit <b>indentées</b>). <code>elif</code> (« sinon si ») permet d’enchaîner plusieurs cas, testés <b>dans l’ordre</b>.</p><div class="note"><strong class="title">Piège classique</strong><p><code>=</code> range une valeur dans une variable ; <code>==</code> compare deux valeurs.</p></div>
+      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Si… sinon (25 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Prendre une décision</h2>
-      <p>Une <b>instruction conditionnelle</b> exécute des instructions seulement si une condition est vraie. En Python, les lignes qui dépendent de la condition sont <b>décalées</b> (indentées).</p>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">age = 15
 if age &gt;= 18:
     print("Tu peux voter.")
@@ -54,7 +62,7 @@ else:
 print("Prix du forfait :", prix, "€")</textarea></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Plusieurs cas (35 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Plusieurs cas (20 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
       <h2 id="t-act2"><span class="num tp">2</span> Si… sinon si… sinon</h2>
       <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">note = 13
@@ -66,15 +74,52 @@ elif note &gt;= 12:
     print("Assez bien")
 else:
     print("Pas de mention")</textarea></div>
-      <div class="tp-question"><span class="label">Exercice 4</span><p>Pour quelles valeurs de <code>note</code> le programme affiche-t-il « Bien » ? Teste avec 14, 15,5 et 16.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Exercice 4</span><p>Pour quelles valeurs de <code>note</code> le programme affiche-t-il « Bien » ? Teste avec 14, 15.5 et 16.</p><div class="answer-lines" aria-hidden="true"></div></div>
       <div class="tp-question"><span class="label">Exercice 5</span><p>Que se passe-t-il si on échange l’ordre des deux premiers tests ? Essaie avec <code>note = 17</code> et explique.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (20 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">3</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 6</span><p>Pour chaque condition, dis si elle est vraie ou fausse quand <code>x = 7</code> : <code>x &gt; 5</code> · <code>x == 5</code> · <code>x != 7</code> · <code>x &gt;= 7</code>.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 7</span><p>Au cinéma, la place coûte 6 € pour les moins de 18 ans <b>ou</b> les étudiants, 10 € sinon. Complète la condition.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">age = 19
+etudiant = True
+if .....:
+    prix = 6
+else:
+    prix = 10
+print("Prix :", prix, "€")</textarea></div>
+      <div class="tp-question"><span class="label">★★ Exercice 8</span><p>L’opération <code>n % 2</code> donne le reste de la division de n par 2. Complète le programme qui affiche si un nombre est pair ou impair.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">n = 14
+if ..... == 0:
+    print(n, "est pair")
+else:
+    print(n, "est impair")</textarea></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 9</span><p>Une appli affiche une alerte si le temps d’écran dépasse 3 h <b>et</b> s’il est plus de 22 h. Écris le programme avec deux variables <code>temps</code> et <code>heure</code>.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">temps = 3.5
+heure = 23
+# à toi
+</textarea></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Instructions conditionnelles</h2>
       <div class="cours-block">
-<ul><li><code>if condition:</code> exécute le bloc indenté seulement si la condition est vraie.</li><li><code>else:</code> exécute un autre bloc dans le cas contraire ; <code>elif</code> permet d’enchaîner plusieurs cas, testés dans l’ordre.</li><li>Comparaisons : <code>==</code> (égal), <code>!=</code> (différent), <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</li><li>Attention : <code>=</code> affecte une valeur, <code>==</code> compare deux valeurs.</li></ul>      </div>
+<ul><li><code>if condition:</code> exécute le bloc indenté seulement si la condition est vraie.</li><li><code>else:</code> exécute un autre bloc dans le cas contraire ; <code>elif</code> permet d’enchaîner plusieurs cas, testés dans l’ordre : le premier vrai l’emporte.</li><li>Comparaisons : <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> ; on combine avec <code>and</code> et <code>or</code>.</li><li>Attention : <code>=</code> affecte une valeur, <code>==</code> compare deux valeurs.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Une année est bissextile si elle est divisible par 4 mais pas par 100, ou si elle est divisible par 400. Écris le programme, puis teste 2024, 1900 et 2000.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">annee = 2024
+# à toi
+</textarea></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Écris un programme qui affiche le plus grand de trois nombres <code>a</code>, <code>b</code>, <code>c</code>.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 

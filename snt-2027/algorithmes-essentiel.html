@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’essentiel – Algorithmes et recommandation · SNT 2027</title>
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation : l’essentiel à retenir.">
+  <link rel="stylesheet" href="style.css">
+  <script src="../commun/acces.js"></script>
+  <script src="../commun/theme.js"></script>
+  <script src="../commun/impression.js"></script>
+  <script src="../commun/suivi.js"></script>
+  <link rel="stylesheet" href="../commun/fond.css">
+  <link rel="stylesheet" href="../commun/cahier.css">
+  <script src="../commun/cahier.js" defer></script>
+  <script src="../commun/fond.js" defer></script>
+  <link rel="stylesheet" href="essentiel.css">
+</head>
+<body class="cahier">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="snt.html">SNT 2027<span>.</span></a>
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="snt.html">Accueil</a><span class="sep">›</span><a href="algorithmes.html">Chapitre 2 – Algorithmes et recommandation</a><span class="sep">›</span><span>L’essentiel</span></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
+      <p class="eyebrow">SNT 2027 · Chapitre 2</p>
+      <h1>L’essentiel – Algorithmes et recommandation</h1>
+      <p class="meta">Ce qu’il faut retenir du chapitre, sur une fiche à relire ou à imprimer.</p>
+      <div class="ess-actions"><button type="button" class="btn" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button></div>
+    </section>
+
+    <div class="note ess-avert" role="note"><strong class="title">⚠️ À savoir</strong><p>Cette fiche <strong>ne remplace pas le cours</strong>. Il est important de <strong>réviser le cours</strong> lui-même (séances, activités, exercices et TP) : la fiche « L’essentiel » est un <strong>support complémentaire</strong> de révision.</p></div>
+
+    <p class="ess-lead">Un <b>algorithme</b> est une suite finie d’instructions ; écrit en <b>Python</b>, il devient un programme. Avec des <b>variables</b>, des <b>conditions</b> et des <b>boucles</b>, on décrit n’importe quel traitement. Les algorithmes de <b>recommandation</b> choisissent ce que nous voyons, selon un objectif fixé par des personnes.</p>
+
+    <div class="ess-grille">
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">📦</span> Variables et affectation</h2>
+        <ul class="ess-liste"><li>Une <b>variable</b> a un nom et une valeur (entier, nombre à virgule, texte).</li><li><code>x = 5</code> : <b>affectation</b> ; l’ancienne valeur est perdue.</li><li><code>a = a + b</code> : on calcule avec les valeurs actuelles, puis on range le résultat.</li><li>L’<b>état</b> = les valeurs de toutes les variables à un instant.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🔀</span> Conditions</h2>
+        <ul class="ess-liste"><li><code>if condition:</code> … <code>elif</code> … <code>else:</code> ; le bloc est <b>indenté</b>.</li><li>Comparaisons : <code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> ; combiner avec <code>and</code>, <code>or</code>.</li><li><code>=</code> affecte, <code>==</code> compare. Le premier cas vrai l’emporte.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">🔁</span> Boucles</h2>
+        <ul class="ess-liste"><li><code>for i in range(n):</code> répète n fois ; <code>for x in liste:</code> pour chaque élément.</li><li><code>while condition:</code> répète tant que la condition est vraie.</li><li><b>Compteur</b> : <code>c = c + 1</code> ; <b>accumulateur</b> : <code>s = s + x</code>.</li></ul>
+      </section>
+      <section class="card ess-bloc">
+        <h2><span class="ico" aria-hidden="true">📈</span> Nombre d’opérations</h2>
+        <ul class="ess-liste"><li>Il dépend de la <b>taille des données</b>.</li><li>Moyenne : une opération par élément (deux fois plus de données, deux fois plus d’opérations).</li><li>Comparer chacun avec tous : deux fois plus de données, <b>quatre fois</b> plus d’opérations.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">🎯</span> Recommandation</h2>
+        <ul class="ess-liste"><li><b>Filtrage collaboratif</b> : « les gens comme toi ont aimé ».</li><li><b>Filtrage par le contenu</b> : « ça ressemble à ce que tu as aimé ».</li><li>On mesure la ressemblance par un <b>écart</b> entre les notes : plus il est petit, plus les goûts sont proches.</li><li>Risque : la <b>bulle de filtre</b>.</li></ul>
+      </section>
+      <section class="card ess-bloc ess-large">
+        <h2><span class="ico" aria-hidden="true">💰</span> Économie de l’attention</h2>
+        <ul class="ess-liste"><li>Plateformes gratuites financées par la <b>publicité</b> : le <b>modèle économique</b> repose sur le temps passé.</li><li><b>Conception persuasive</b> : lecture automatique, défilement sans fin, notifications.</li><li>L’objectif de l’algorithme est fixé par l’<b>entreprise</b>, pas par l’algorithme.</li></ul>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="Navigation entre séances">
+      <a class="btn secondary" href="algorithmes.html">← Retour au chapitre</a>
+    </nav>
+
+  </main>
+
+  <footer>Intelligence artificielle et informatique · Seconde · Projet SNT 2027
+    <p class="mentions-donnees">Aucune donnée personnelle collectée, aucun cookie de suivi · <a href="../mentions-legales.html">Mentions légales et à propos</a></p>
+  </footer>
+
+</body>
+</html>

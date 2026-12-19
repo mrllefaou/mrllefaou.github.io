@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recommandation et économie de l’attention · Algorithmes et recommandation · SNT 2027</title>
-  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 4 : Deux règles de recommandation sur un tableau de goûts ; diversité ou temps d’écran ; modèle économique et conception persuasive.">
+  <meta name="description" content="Intelligence artificielle et informatique, seconde – Chapitre 2 – Algorithmes et recommandation, séance 4 : Filtrage collaboratif et par le contenu ; mesurer la ressemblance entre utilisateurs en Python ; bulle de filtre, modèle économique et conception persuasive.">
   <link rel="stylesheet" href="style.css">
   <script src="../commun/acces.js"></script>
   <script src="../commun/theme.js"></script>
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../commun/cahier.css">
   <script src="../commun/cahier.js" defer></script>
   <script src="../commun/fond.js" defer></script>
+  <script src="../commun/pyed.js" defer></script>
 </head>
 <body class="cahier">
 
@@ -29,11 +30,18 @@
     <section class="hero" style="background:linear-gradient(135deg,#d97706,#1c2333)">
       <p class="eyebrow">Chapitre 2 – Algorithmes et recommandation · Séance 4</p>
       <h1>Recommandation et économie de l’attention</h1>
-      <p class="meta">Séance 4 · Recommandation · modèle économique · conception persuasive</p>
-      <div class="page-tabs"><a href="#act1">Recommander</a><a href="#act2">Objectif</a><a href="#cours">Je retiens</a></div>
+      <p class="meta">Séance 4 · Recommandation · bulle de filtre · économie de l’attention</p>
+      <div class="page-tabs"><a href="#lecon">Cours</a><a href="#act1">Recommander</a><a href="#act2">Écart moyen</a><a href="#act3">Objectif</a><a href="#exos">Exercices</a><a href="#cours">Je retiens</a><a href="#bonus">Défis</a></div>
     </section>
 
-    <div class="part-sep"><h3>Activité 1 · Deux façons de recommander (40 min)</h3></div>
+    <div class="part-sep"><h3>Le cours · Comment fonctionne une recommandation (20 min)</h3></div>
+    <section class="card" id="lecon" aria-labelledby="t-lecon">
+      <h2 id="t-lecon"><span class="num ">📘</span> Comment fonctionne une recommandation</h2>
+      <div class="cours-block">
+<p>Sur une plateforme de vidéos, de musique ou un réseau social, un <b>algorithme de recommandation</b> choisit les contenus qui te sont montrés. Il s’appuie sur tes <b>traces</b> : ce que tu as regardé, aimé, partagé, combien de temps tu es resté.</p><p>Deux grands principes :</p><ul><li><b>« Les gens comme toi ont aimé »</b> (filtrage collaboratif) : on cherche les utilisateurs qui ont les mêmes goûts que toi, et on te propose ce qu’ils ont aimé.</li><li><b>« Ça ressemble à ce que tu as aimé »</b> (filtrage par le contenu) : on te propose des contenus de la même catégorie, du même artiste, sur le même sujet.</li></ul><figure><img src="img/ch2/recommandation.svg" alt="Deux principes de recommandation sur une appli de musique : à gauche, Léo et Zoé ont des goûts proches d’Alex et ont aimé un morceau de rock, on le propose à Alex ; à droite, Alex a aimé du rap, on lui propose un autre morceau de rap" loading="lazy" style="width:min(100%,680px)"><figcaption>Sur une appli de musique : filtrage collaboratif (à gauche) et filtrage par le contenu (à droite).</figcaption></figure><p>Si l’on ne te montre que ce qui ressemble à ce que tu aimes déjà, tu risques de t’enfermer dans une <b>bulle de filtre</b> : tu vois de moins en moins de contenus différents.</p><figure><img src="img/ch2/bulle.svg" alt="Boucle : je regarde du sport, l’algorithme me propose du sport, je regarde encore du sport, mes goûts semblent confirmés" loading="lazy" style="width:min(100%,560px)"><figcaption>La boucle qui crée une bulle de filtre.</figcaption></figure><p>Beaucoup de plateformes gratuites sont financées par la <b>publicité</b> : plus tu restes, plus tu vois de publicités. Leur <b>modèle économique</b> repose donc sur ton temps et ton attention : c’est l’<b>économie de l’attention</b>. Des choix d’interface sont faits pour te retenir (lecture automatique, défilement sans fin, notifications) : c’est la <b>conception persuasive</b>. En Europe, depuis le règlement sur les services numériques (2024), les très grandes plateformes doivent proposer au moins un fil qui n’est pas fondé sur ton profil.</p>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 1 · Deux façons de recommander (25 min)</h3></div>
     <section class="card" id="act1" aria-labelledby="t-act1">
       <h2 id="t-act1"><span class="num tp">1</span> Que recommander à Sam ?</h2>
       <p>Une plateforme de vidéos connaît les notes (de 1 à 5) données par cinq élèves. Une case vide signifie « pas encore vu ». Il faut recommander une vidéo à Sam.</p>
@@ -44,20 +52,62 @@
       <div class="tp-question"><span class="label">Question 2</span><p>Que recommande la règle B ? Quel problème pose-t-elle si on l’applique pendant des mois ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
-    <div class="part-sep"><h3>Activité 2 · Diversité ou temps d’écran ? (35 min)</h3></div>
+    <div class="part-sep"><h3>Activité 2 · Mesurer la ressemblance en Python (15 min)</h3></div>
     <section class="card" id="act2" aria-labelledby="t-act2">
-      <h2 id="t-act2"><span class="num tp">2</span> Qui fixe l’objectif ?</h2>
+      <h2 id="t-act2"><span class="num tp">2</span> L’écart moyen</h2>
+      <p>Pour savoir qui ressemble à Sam, le programme calcule l’<b>écart moyen</b> : pour chaque vidéo vue par les deux, on fait la différence des notes (sans tenir compte du signe), puis on divise la somme par le nombre de vidéos en commun. Plus l’écart est <b>petit</b>, plus les goûts sont <b>proches</b>.</p>
+      <div class="note"><strong class="title">Exemple guidé · Sam et Malo</strong><p>Vidéos en commun : Foot (5 et 4, écart 1), Basket (4 et 5, écart 1), Jeu vidéo (2 et 1, écart 1). Écart moyen = 3 ÷ 3 = <b>1</b>.</p></div>
+      <div class="pyed"><textarea class="pyed-src" aria-label="Programme Python">sam = {"Foot": 5, "Basket": 4, "Jeu vidéo": 2}
+autres = {
+    "Inès": {"Foot": 5, "Basket": 5, "Cuisine": 1, "Science": 2, "Voyage": 4, "Rugby": 3},
+    "Malo": {"Foot": 4, "Basket": 5, "Jeu vidéo": 1, "Voyage": 5},
+    "Lou": {"Foot": 1, "Cuisine": 5, "Jeu vidéo": 5, "Science": 4},
+    "Nils": {"Basket": 2, "Cuisine": 5, "Jeu vidéo": 4, "Science": 5, "Voyage": 1, "Rugby": 1},
+}
+for nom in autres:
+    notes = autres[nom]
+    ecart = 0
+    communs = 0
+    for video in sam:
+        if video in notes:
+            ecart = ecart + abs(sam[video] - notes[video])
+            communs = communs + 1
+    print(nom, ": écart moyen", ecart / communs)</textarea></div>
+      <div class="tp-question"><span class="label">Question 3</span><p>Exécute le programme. Classe les quatre élèves du plus proche au plus éloigné de Sam. Est-ce cohérent avec ta réponse à la question 1 ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 4</span><p>Sam note maintenant Science 5. Ajoute <code>"Science": 5</code> dans les goûts de Sam et exécute à nouveau. Qu’est-ce qui change ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Activité 3 · Diversité ou temps d’écran ? (15 min)</h3></div>
+    <section class="card" id="act3" aria-labelledby="t-act3">
+      <h2 id="t-act3"><span class="num tp">3</span> Qui fixe l’objectif ?</h2>
       <p>La plateforme hésite entre deux réglages : <b>réglage 1</b>, recommander ce qui fait rester le plus longtemps (la vidéo la plus regardée jusqu’au bout) ; <b>réglage 2</b>, garantir au moins une vidéo d’une catégorie jamais vue sur cinq.</p>
-      <div class="tp-question"><span class="label">Question 3</span><p>Quel réglage rapporte le plus d’argent à une plateforme financée par la publicité ? Pourquoi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 4</span><p>Choisis une application que tu utilises. Relève trois choix de conception qui te font rester (lecture automatique, défilement sans fin, notifications, séries de jours…).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
-      <div class="tp-question"><span class="label">Question 5</span><p>Qui décide de l’objectif d’un algorithme de recommandation : l’algorithme lui-même, ou l’entreprise qui le conçoit ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 5</span><p>Quel réglage rapporte le plus d’argent à une plateforme financée par la publicité ? Pourquoi ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 6</span><p>Choisis une application que tu utilises. Relève trois choix de conception qui te font rester (lecture automatique, défilement sans fin, notifications, séries de jours…).</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Question 7</span><p>Qui décide de l’objectif d’un algorithme de recommandation : l’algorithme lui-même, ou l’entreprise qui le conçoit ?</p><div class="answer-lines" aria-hidden="true"></div></div>
+
+    </section>
+    <div class="part-sep"><h3>Exercices (10 min)</h3></div>
+    <section class="card" id="exos" aria-labelledby="t-exos">
+      <h2 id="t-exos"><span class="num tp">4</span> S’entraîner</h2>
+      <p class="note-niveau"><b>★</b> application directe · <b>★★</b> il faut réfléchir · <b>★★★</b> difficile</p>
+      <div class="tp-question"><span class="label">★ Exercice 1</span><p>Pour chaque recommandation, dis s’il s’agit plutôt de « les gens comme toi » ou de « ça ressemble à ce que tu as aimé » : <br>a) « Les clients qui ont acheté ce livre ont aussi acheté… » <br>b) « Parce que vous avez regardé une série policière… »</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★ Exercice 2</span><p>Calcule à la main l’écart moyen entre Sam et Lou. Vérifie avec le programme.</p><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">★★★ Exercice 3</span><p>Propose une règle simple qu’une plateforme pourrait ajouter pour éviter la bulle de filtre, et explique pourquoi elle ne l’applique pas toujours.</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
     <div class="part-sep"><h3>Je retiens</h3></div>
     <section class="card" id="cours" aria-labelledby="t-cours">
       <h2 id="t-cours"><span class="num ">📘</span> Recommandation et économie de l’attention</h2>
       <div class="cours-block">
-<ul><li>Un <b>algorithme de recommandation</b> choisit les contenus à montrer. Deux principes : recommander ce qu’ont aimé des <b>utilisateurs qui te ressemblent</b> ; recommander des contenus <b>qui ressemblent</b> à ceux que tu as aimés.</li><li>Les réseaux sociaux et les plateformes gratuites sont souvent financés par la <b>publicité</b> : leur <b>modèle économique</b> repose sur le temps passé (l’<b>économie de l’attention</b>).</li><li>La <b>conception persuasive</b> regroupe les choix d’interface faits pour nous retenir : lecture automatique, défilement infini, notifications.</li><li>L’objectif d’un algorithme est fixé par des <b>personnes</b>, selon les intérêts de l’entreprise.</li></ul>      </div>
+<ul><li>Un <b>algorithme de recommandation</b> choisit les contenus à montrer à partir de nos traces. Deux principes : ce qu’ont aimé des <b>utilisateurs qui nous ressemblent</b> ; des contenus <b>qui ressemblent</b> à ceux que nous avons aimés.</li><li>Ne montrer que ce qui ressemble à nos goûts peut nous enfermer dans une <b>bulle de filtre</b>.</li><li>Les plateformes gratuites sont souvent financées par la <b>publicité</b> : leur <b>modèle économique</b> repose sur le temps passé (l’<b>économie de l’attention</b>).</li><li>La <b>conception persuasive</b> regroupe les choix d’interface faits pour nous retenir.</li><li>L’objectif d’un algorithme est fixé par des <b>personnes</b>, selon les intérêts de l’entreprise.</li></ul>      </div>
+
+    </section>
+    <div class="part-sep"><h3>Pour aller plus loin · si tu as fini</h3></div>
+    <section class="card" id="bonus" aria-labelledby="t-bonus">
+      <h2 id="t-bonus"><span class="num ">🚀</span> Défis bonus</h2>
+      <div class="lexique"><strong class="title">Pour qui ?</strong><p>Ces défis sont pour ceux qui ont terminé. Ils ne sont pas obligatoires mais ils sont corrigés.</p></div>
+      <div class="tp-question"><span class="label">Bonus 1</span><p>Modifie le programme pour qu’il affiche aussi, pour chaque élève, le nombre de vidéos en commun avec Sam. Pourquoi un écart calculé sur une seule vidéo est-il peu fiable ?</p><div class="answer-lines" aria-hidden="true"></div><div class="answer-lines" aria-hidden="true"></div></div>
+      <div class="tp-question"><span class="label">Bonus 2</span><p>Dans les réglages d’une application que tu utilises, cherche si tu peux désactiver la lecture automatique ou choisir un fil non personnalisé. Décris le chemin.</p><div class="answer-lines" aria-hidden="true"></div></div>
 
     </section>
 
