@@ -36,7 +36,8 @@ function qImage(n) {
   else if (n === 2) { a = 1; c = nz(-6, 9); x = nz(-5, 6); }
   else if (Math.random() < .5) { a = ri(2, 3); c = nz(-9, 9); x = -ri(1, 4); }
   else { a = 1; b = nz(-4, 4); c = nz(-6, 6); x = nz(-4, 4); }
-  const v = a * x * x + b * x + c, conf = [];
+  if (dur() && Math.random() < .7) { if (a) x = Math.sign(x) * (ri(0, 4) + .5); else { b = Math.sign(b) * deci(1, 5); if (Math.random() < .5) x += .5; } c = Math.sign(c) * deci(0, 9); }
+  const v = r3(a * x * x + b * x + c), conf = [];
   if (!a && (x - c) % b === 0) conf.push([(x - c) / b, `Tu as cherché un ${AN} de ${fr(x)}. Ici on veut son ${IM} : on remplace ${X} par ${fr(x)}.`]);
   if (a && x < 0) conf.push([-a * x * x + b * x + c, `Attention : ${par(x)}<sup>2</sup> = ${par(x)} × ${par(x)} = ${fr(x * x)}. Le carré d’un nombre est toujours positif.`]);
   if (a) conf.push([2 * a * x + b * x + c, `Le carré, ce n’est pas « fois 2 » : ${par(x)}<sup>2</sup> = ${par(x)} × ${par(x)}.`]);
@@ -47,18 +48,14 @@ function qImage(n) {
 /* ----- Calculer un antécédent ----- */
 function qAntecedent(n) {
   const f = nomF();
-  if (n === 3 && Math.random() < .4) {
-    const r = ri(1, 9), c = pick([0, 0, nz(-5, 5)]), k = r * r + c, L = [`${X}<sup>2</sup> = ${fr(r * r)}`]; if (c) L.unshift(`${expr(1, 0, c)} = ${fr(k)}`);
-    return { fam: 'antCalc', f, abc: [1, 0, c], k, q: `On donne <span class="mth">${fDe(f, X)} = ${expr(1, 0, c)}</span>.<br>Trouve <b>tous</b> les ${ANS} de <b>${fr(k)}</b> par <i>${f}</i>.`, reste: `${X} =`, type: 'num', multi: 1, ans: [-r, r], conf: [[k * k + c, `Tu as calculé l’${IM} de ${fr(k)}. Ici on cherche ${X} tel que ${fDe(f, X)} = ${fr(k)}.`]], dis: [],
-      indice: `On cherche ${X} tel que ${expr(1, 0, c)} = ${fr(k)}. Pense qu’un nombre négatif au carré est positif.`, sol: () => `On résout ${L.join(' ; ')}.<br>Or ${fr(r)}<sup>2</sup> = ${fr(r * r)} et (${fr(-r)})<sup>2</sup> = ${fr(r * r)}.<br>Les ${ANS} de ${fr(k)} sont <b class="an">${fr(-r)}</b> et <b class="an">${fr(r)}</b>.` };
-  }
   let b, c, x; if (n === 1) { b = ri(2, 5); c = nz(-9, 9); x = ri(1, 7); } else if (n === 2) { b = ri(2, 6); c = nz(-9, 9); x = nz(-6, 8); } else { b = nz(-6, 6); if (Math.abs(b) === 1) b *= 2; c = nz(-9, 9); x = nz(-8, 8); if (b % 2 === 0 && Math.random() < .35) x += .5; }
-  const k = b * x + c, conf = [[b * k + c, `Tu as calculé l’${IM} de ${fr(k)}. Ici on cherche un ${AN} : le nombre ${X} tel que ${fDe(f, X)} = ${fr(k)}.`], [(k + c) / b, `Pour enlever ${c < 0 ? '− ' : '+ '}${fr(Math.abs(c))}, on ${c < 0 ? 'ajoute' : 'soustrait'} ${fr(Math.abs(c))} des deux côtés.`], [k - c, `Presque ! Il reste à diviser par ${fr(b)}.`], [k - c - b, `${fr(b)}${X} veut dire ${fr(b)} <b>×</b> ${X} : on divise par ${fr(b)}, on ne soustrait pas.`], [-x, 'Vérifie les signes.']];
+  if (dur() && Math.random() < .7) { b = Math.sign(b) * pick([.5, 1.5, 2.5, .2, .4, 1.2, 3.5]); c = Math.sign(c) * deci(0, 9); }
+  const k = r3(b * x + c), conf = [[b * k + c, `Tu as calculé l’${IM} de ${fr(k)}. Ici on cherche un ${AN} : le nombre ${X} tel que ${fDe(f, X)} = ${fr(k)}.`], [(k + c) / b, `Pour enlever ${c < 0 ? '− ' : '+ '}${fr(Math.abs(c))}, on ${c < 0 ? 'ajoute' : 'soustrait'} ${fr(Math.abs(c))} des deux côtés.`], [k - c, `Presque ! Il reste à diviser par ${fr(b)}.`], [k - c - b, `${fr(b)}${X} veut dire ${fr(b)} <b>×</b> ${X} : on divise par ${fr(b)}, on ne soustrait pas.`], [-x, 'Vérifie les signes.']];
   return { fam: 'antCalc', f, abc: [0, b, c], k, q: `On donne <span class="mth">${fDe(f, X)} = ${expr(0, b, c)}</span>.<br>Calcule l’${AN} de <b>${fr(k)}</b> par <i>${f}</i>.`, reste: `${X} =`, type: 'num', ans: [x], conf, dis: [x + 1, x - 1, x + 2],
     indice: `On cherche ${X} tel que ${fDe(f, X)} = ${fr(k)}. Il faut résoudre l’équation ${expr(0, b, c)} = ${fr(k)}.`, sol: () => `On résout : ${expr(0, b, c)} = ${fr(k)}<br>${expr(0, b, 0)} = ${fr(k)} ${c < 0 ? '+' : '−'} ${fr(Math.abs(c))} = ${fr(k - c)}<br>${X} = ${frac(k - c, b)} = <b class="an">${fr(x)}</b>.<br>L’${AN} de ${fr(k)} est ${fr(x)}.` };
 }
 /* ----- Tableau de valeurs ----- */
-function tableau(nb, rep) { const xs = melange([-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]).slice(0, nb).sort((a, b) => a - b); let ys = xs.map(() => ri(-6, 9)); const n = {}; if (rep) { const [i, j] = melange(xs.map((_, i) => i)); ys[j] = ys[i]; } else { do ys = xs.map(() => ri(-6, 9)); while (new Set(ys).size < nb); } return { xs, ys }; }
+function tableau(nb, rep) { const y = () => dur() ? ri(-10, 14) / 2 : ri(-6, 9), xs = melange(dur() ? [-4, -2.5, -2, -1.5, -1, -.5, 0, .5, 1, 1.5, 2, 3.5, 4] : [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]).slice(0, nb).sort((a, b) => a - b); let ys = xs.map(y); const n = {}; if (rep) { const [i, j] = melange(xs.map((_, i) => i)); ys[j] = ys[i]; } else { do ys = xs.map(y); while (new Set(ys).size < nb); } return { xs, ys }; }
 const htmlTab = (f, t, hx, hy) => `<table class="tv"><tr><th>${X}</th>${t.xs.map(v => `<td class="${hx && hx.includes(v) ? 'han' : ''}">${fr(v)}</td>`).join('')}</tr><tr><th>${fDe(f, X)}</th>${t.ys.map((v, i) => `<td class="${hy && hy.includes(t.xs[i]) ? 'him' : ''}">${fr(v)}</td>`).join('')}</tr></table>`;
 function qTabImage(n) {
   const f = nomF(); let t, i; do { t = tableau(n > 1 ? 6 : 5, n > 1); i = t.xs.findIndex(x => t.ys.includes(x)); } while (i < 0 || t.ys[i] === t.xs[i]); const x = t.xs[i], v = t.ys[i], inv = t.xs[t.ys.indexOf(x)];
@@ -113,7 +110,7 @@ function qVocab() {
 }
 /* Transforme une question à réponse tapée en choix multiple (niveau 1) */
 function enQCM(q) {
-  if (q.type !== 'num' || q.ans.length > 1) return q; const v = q.ans[0], s = new Set([v]), o = [{ h: fr(v), ok: true }]; const put = (x, m) => { if (o.length < 4 && isFinite(x) && Number.isInteger(x - v) && !s.has(x)) { s.add(x); o.push({ h: fr(x), v: x, ok: false }); } };
+  if (q.type !== 'num' || q.ans.length > 1) return q; const v = q.ans[0], s = new Set([r3(v)]), o = [{ h: fr(v), ok: true }]; const put = x => { x = Math.round(x * 1000) / 1000; if (o.length < 4 && isFinite(x) && Math.abs(x - v - Math.round(x - v)) < 1e-6 && !s.has(x)) { s.add(x); o.push({ h: fr(x), v: x, ok: false }); } };
   q.conf.forEach(([x]) => put(x)); melange(q.dis || []).forEach(x => put(x)); for (let d = 1; o.length < 4; d++) { put(v + d); put(v - d); } return Object.assign(q, { type: 'qcm', opts: melange(o) });
 }
 const PTS = [[-4, 1], [-2, -2], [0, 1], [1, 3], [3, 1], [5, 4]], FIG_IM = { p: PTS, f: courbeDe(PTS) };
@@ -121,7 +118,7 @@ const PTS = [[-4, 1], [-2, -2], [0, 1], [1, 3], [3, 1], [5, 4]], FIG_IM = { p: P
 function courbeDe(p) { const n = p.length, s = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0])), m = p.map((_, i) => i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i])); return x => { let i = 0; while (i < n - 2 && x > p[i + 1][0]) i++; const h = p[i + 1][0] - p[i][0], t = (x - p[i][0]) / h, a = t * t, b = a * t; return (2 * b - 3 * a + 1) * p[i][1] + (b - 2 * a + t) * h * m[i] + (3 * a - 2 * b) * p[i + 1][1] + (b - a) * h * m[i + 1]; }; }
 
 const MONDE1 = {
-  familles: { vocab: 'Vocabulaire', imgCalc: 'Calculer une image', antCalc: 'Calculer un antécédent', tabImg: 'Image dans un tableau', tabAnt: 'Antécédents dans un tableau', graImg: 'Lire une image sur un graphique', graAnt: 'Lire des antécédents sur un graphique' },
+  familles: { vocab: 'Vocabulaire', imgCalc: 'Calculer une image', antCalc: 'Calculer un antécédent', tabImg: 'Image dans un tableau', tabAnt: 'Antécédents dans un tableau', graImg: 'Lire une image sur un graphique', graAnt: 'Lire des antécédents sur un graphique', prop: 'Proportionnalité' },
   gen: { vocab: qVocab, imgCalc: qImage, antCalc: qAntecedent, tabImg: qTabImage, tabAnt: qTabAnt, graImg: qGraImage, graAnt: qGraAnt },
   poids: { 1: { vocab: 1.2, imgCalc: 2, tabImg: 1.6, tabAnt: 1.4, graImg: 2, graAnt: 1 }, 2: { vocab: .5, imgCalc: 1.6, antCalc: 2.4, tabAnt: 1.4, graImg: 1.2, graAnt: 2 }, 3: { imgCalc: 2, antCalc: 2.8, tabAnt: 1, graImg: .8, graAnt: 2.4 } },
   qcm: { 1: .6, 2: .15, 3: 0 },

@@ -2,11 +2,11 @@
 /* ---------- Les barrières de maths : questions, correction, calculatrice ---------- */
 const Maths = {
   niveau: 1, last: '',
-  get monde() { return MONDES[0].m; },
+  get monde() { return mondeIci() === 2 ? MONDE2 : MONDE1; },
   /* Tire une question ; les familles ratées reviennent plus souvent */
   tire(n, force) {
     const M = this.monde, P = M.poids[n], S = G.stats || {}; let fam = force; if (!fam) { const w = Object.entries(P).map(([k, v]) => { const [ok, t] = S[k] || [0, 0]; return [k, v * (1 + (t ? 2 * (1 - ok / t) : .4)) * (k === this.last ? .12 : 1)]; }); let r = Math.random() * w.reduce((a, b) => a + b[1], 0); fam = w.find(b => (r -= b[1]) <= 0)[0]; } this.last = fam;
-    const q = M.gen[fam](n); return Math.random() < M.qcm[n] && !q.multi ? enQCM(q) : q;
+    const q = M.gen[fam](n); return Math.random() < tauxQCM(M.qcm[n]) && !q.multi ? enQCM(q) : q;
   },
   note(fam, ok) { G.stats = G.stats || {}; const s = G.stats[fam] || (G.stats[fam] = [0, 0]); s[1]++; if (ok) s[0]++; },
   /* « -2 ; 3 », « 4,5 », « 7/2 » → nombres, ou null si illisible */
@@ -28,10 +28,12 @@ const Maths = {
 /* Affiche une question. Renvoie 'ok', 'faux' ou 'fuite'. */
 Maths.pose = function (q, { fait = 0, total = 3, fuite = false, titre = 'Barrière' } = {}) {
   return new Promise(res => {
-    const w = $('maths'); let cible = 'rep', val = '', calc = '', fini = false, essaye = 0; w.className = 'win on' + (q.fig ? ' avecfig' : '');
-    w.innerHTML = `<header><b>${titre}</b><span class="pips" aria-label="${fait} sur ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < fait ? 'k' : ''}"></i>`).join('')}</span><small>${this.monde.familles[q.fam]}</small>${fuite ? '<button type="button" id="mfuite">Fuir</button>' : ''}</header><div class="feuille"><div class="fig">${q.fig || ''}</div><div class="cote"><p class="enonce">${q.q}</p><div id="mrep"></div><p id="mret" aria-live="polite"></p><div id="mact"></div></div></div>`;
+    const w = $('maths'); let cible = 'rep', val = '', calc = '', fini = false, essaye = 0, chance = facile(); w.className = 'win on' + (q.fig ? ' avecfig' : '');
+    w.innerHTML = `<header><b>${titre}</b><span class="pips" aria-label="${fait} sur ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < fait ? 'k' : ''}"></i>`).join('')}</span><small>${this.monde.familles[q.fam] || MONDE1.familles[q.fam] || MONDE2.familles[q.fam]}</small>${fuite ? '<button type="button" id="mfuite">Fuir</button>' : ''}</header><div class="feuille"><div class="fig">${q.fig || ''}</div><div class="cote"><p class="enonce">${q.q}</p><div id="mrep"></div><p id="mret" aria-live="polite"></p><div id="mact"></div></div></div>`;
     const rep = $('mrep'), ret = $('mret'), act = $('mact'), svg = w.querySelector('.rep'); if (svg) this.viseur(svg);
     const fin = v => { UI.pop(H); w.className = 'win'; w.innerHTML = ''; res(v); };
+    /* Mode facile : une première erreur donne l'indice et un deuxième essai */
+    const encore = msg => { chance = false; Son.joue('non'); ret.className = 'info'; ret.innerHTML = `<b>Pas encore.</b> ${msg || q.indice}${msg ? '<br>' + q.indice : ''}<br>Essaie une deuxième fois.`; val = ''; peint(); };
     const corrige = async (ok, msg) => {
       if (fini) return; fini = true; this.note(q.fam, ok); Son.joue(ok ? 'juste' : 'faux'); if ($('cbox')) { $('cbox').remove(); w.classList.remove('calc'); } rep.classList.add('clos'); act.innerHTML = '';
       if (ok) { ret.className = 'oui'; ret.innerHTML = pick(['Exact !', 'Bien vu !', 'C’est ça !', 'Impeccable !']); await wait(.75); fin('ok'); return; }
@@ -39,13 +41,13 @@ Maths.pose = function (q, { fait = 0, total = 3, fuite = false, titre = 'Barriè
     };
     const touches = (L, f, cls, o) => { const p = el('div', cls, '', o); L.forEach(k => { const b = el('button', k === 'OK' || k === '=' ? 'val' : '', k, p); b.type = 'button'; b.tabIndex = -1; if (k === '⌫') b.setAttribute('aria-label', 'Effacer'); b.onclick = () => f(k); }); return p; };
     const peint = () => { const a = $('mval'); if (a) { a.textContent = val; a.parentNode.classList.toggle('actif', cible === 'rep'); } const c = $('cval'); if (c) { c.textContent = calc; $('cbox').classList.toggle('actif', cible === 'calc'); } };
-    const valide = () => { const r = this.verifie(q, val); if (r.r === 'ok') corrige(true); else if (r.r === 'syntaxe' || (r.r === 'manque' && !essaye++)) { ret.className = 'info'; ret.innerHTML = r.msg; Son.joue('non'); } else corrige(false, r.r === 'manque' ? 'Il manquait un antécédent.' : r.msg); };
+    const valide = () => { const r = this.verifie(q, val); if (r.r === 'ok') corrige(true); else if (r.r === 'syntaxe' || (r.r === 'manque' && !essaye++)) { ret.className = 'info'; ret.innerHTML = r.msg; Son.joue('non'); } else if (chance) encore(r.msg); else corrige(false, r.r === 'manque' ? 'Il manquait un antécédent.' : r.msg); };
     const tapeRep = k => { if (fini) return; cible = 'rep'; if (k === 'OK') return valide(); Son.joue('curseur'); val = k === '⌫' ? val.slice(0, -1) : (val + k).slice(0, 16); peint(); };
     const tapeCalc = k => { cible = 'calc'; if (k === '=') { const v = this.calcule(calc); $('cres').textContent = v === null ? 'Erreur' : '= ' + fr(v); } else { calc = k === '⌫' ? calc.slice(0, -1) : k === 'C' ? '' : (calc + k).slice(0, 26); $('cres').textContent = ''; } Son.joue('curseur'); peint(); };
     const ouvreCalc = () => { const c = $('cbox'); if (c) { c.remove(); w.classList.remove('calc'); cible = 'rep'; peint(); return; } w.classList.add('calc'); const b = el('div', '', '<div class="ecran"><span id="cval"></span><output id="cres"></output></div>', w.querySelector('.feuille')); b.id = 'cbox'; touches(['7', '8', '9', '÷', '(', '4', '5', '6', '×', ')', '1', '2', '3', '−', '²', '0', ',', '√', '+', '⌫', 'C', '='], tapeCalc, 'pave', b); cible = 'calc'; peint(); b.scrollIntoView({ block: 'nearest' }); };
     const indice = () => { ret.className = 'info'; ret.innerHTML = q.indice; Son.joue('ok'); };
     let opts = [], sel = 0; const vise = i => { sel = (i + opts.length) % opts.length; opts.forEach((b, k) => b.classList.toggle('sel', k === sel)); };
-    const choisit = i => { if (fini) return; vise(i); const o = q.opts[i]; opts.forEach((b, k) => { if (q.opts[k].ok) b.classList.add('juste'); else if (k === i) b.classList.add('rate'); }); const c = o.v !== undefined && q.conf.find(([x]) => x === o.v); corrige(o.ok, c ? c[1] : ''); };
+    const choisit = i => { if (fini || opts[i].disabled) return; vise(i); const o = q.opts[i]; if (!o.ok && chance && q.opts.length > 2) { opts[i].disabled = true; opts[i].classList.add('rate'); const c = o.v !== undefined && q.conf.find(([x]) => x === o.v); return encore(c ? c[1] : ''); } opts.forEach((b, k) => { if (q.opts[k].ok) b.classList.add('juste'); else if (k === i) b.classList.add('rate'); }); const c = o.v !== undefined && q.conf.find(([x]) => x === o.v); corrige(o.ok, c ? c[1] : ''); };
     if (q.type === 'qcm') { const g = el('div', 'choix', '', rep); opts = q.opts.map((o, i) => { const b = el('button', '', `<span>${o.h}</span>`, g); b.type = 'button'; b.tabIndex = -1; b.onclick = () => choisit(i); b.onpointerenter = e => e.pointerType === 'mouse' && !fini && vise(i); return b; }); vise(0); }
     else { const d = el('div', 'saisie', `<span>${q.reste || ''}</span><output id="mval"></output>`, rep); d.onclick = () => { if ($('cbox') && innerWidth <= 700) ouvreCalc(); cible = 'rep'; peint(); }; if (q.multi) el('p', 'mini', 'Plusieurs réponses ? Sépare-les par « ; »', rep); touches(['1', '2', '3', '4', '5', '⌫', '6', '7', '8', '9', '0', '−', ',', '/', ';', 'OK'], tapeRep, 'clavier', rep); }
     for (const [t, f] of [['Indice', indice], ['Calculatrice', ouvreCalc]]) { const b = el('button', 'aide', t, act); b.type = 'button'; b.tabIndex = -1; b.onclick = f; } if (fuite) $('mfuite').onclick = () => { if (!fini) { fini = true; fin('fuite'); } };
@@ -61,12 +63,14 @@ Maths.viseur = function (svg) {
   const g = svg.querySelector('.viseur'), v = svg.viewBox.baseVal, f = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * v.width, y = (e.clientY - r.top) / r.height * v.height; g.innerHTML = `<path d="M${x} 0V${v.height}M0 ${y}H${v.width}"/>`; }; svg.onpointermove = svg.onpointerdown = f; svg.onpointerleave = () => g.innerHTML = '';
 };
 
-/* ----- Tutoriel : pages 0-1 avant la première barrière, 2-3 quand elle est brisée ----- */
+/* ----- Tutoriel : pages 0-1 avant la première barrière, 2-3 quand elle est brisée, 4-5 au premier combat du Monde 2 ----- */
 const TUTO = [
   ['Une barrière !', '<p>Les ennemis se cachent sous un <b>dôme magique</b>. Tant qu’il tient, impossible de les toucher.</p><p>Chaque <span class="gem"></span> qui tourne au-dessus demande <b>une bonne réponse de maths</b>. Plus de gemmes, plus de barrière !</p>'],
   ['Répondre', '<p>Prends ton temps : il n’y a <b>pas de chrono</b>.</p><p><b>Indice</b> rappelle la méthode. <b>Calculatrice</b> s’ouvre à côté de la question.</p><p>Une erreur ? La barrière riposte un peu, on te montre la correction, puis tu essaies une question du même genre.</p><p>Sans faute, ton équipe récupère des PM et attaque en premier.</p>'],
   ['Barrière brisée, à l’attaque !', '<p>Maintenant, on se bat <b>chacun son tour</b>. Les portraits en haut montrent qui joue ensuite.</p><p><b>Attaque</b> est gratuite. <b>Techniques</b> et <b>Magie</b> sont plus fortes, mais coûtent des PM.</p>'],
-  ['Tenir bon', '<p>Un ennemi prend son élan ? Choisis <b>Défense</b> pour encaisser.</p><p>PV trop bas ? Utilise un <b>objet</b> ou un sort de soin.</p><p>Sur la carte, les cristaux bleus soignent tout, et les stèles rappellent le cours.</p>']
+  ['Tenir bon', '<p>Un ennemi prend son élan ? Choisis <b>Défense</b> pour encaisser.</p><p>PV trop bas ? Utilise un <b>objet</b> ou un sort de soin.</p><p>Sur la carte, les cristaux bleus et les lits de l’hôtel soignent tout, et les stèles rappellent le cours.</p>'],
+  ['Le contre', '<p>Dans les Monts, il n’y a <b>plus de barrière</b> : tu peux attaquer dès ton tour.</p><p>Mais un ennemi entouré d’étincelles orange <b>prépare un gros coup</b>. Quand il frappe, une question arrive.</p><p><b>Bonne réponse</b> : son coup lui revient en pleine figure.</p>'],
+  ['Déséquilibré', '<p>Un ennemi qui prend son propre coup est <b>déséquilibré</b> : il passe son tour et tes attaques lui font <b>une fois et demie</b> plus mal. C’est le moment d’utiliser tes meilleures techniques.</p><p><b>Mauvaise réponse</b> : le coup passe. <b>Défense</b> le réduit de moitié.</p>']
 ];
 async function tutoriel(a, b) {
   const w = $('panel'); for (let i = a; i < b;) { const fin = i === b - 1, L = [{ html: fin ? 'C’est parti !' : 'Suite' }]; if (!fin) L.push({ html: 'Passer le tutoriel' }); w.innerHTML = `<header><h2>${TUTO[i][0]}</h2></header><div class="feuille cours">${TUTO[i][1]}</div>`; w.classList.add('on'); w.scrollTop = 0; const c = await choose(el('div', 'list', '', w), L, { cancel: false }); if (c === 1) { G.tuto = 2; break; } i++; }
@@ -100,7 +104,7 @@ Battle.barriere = async function (n, { fuite = false, intro, tuto = 0 } = {}) {
       await tween(.26, k => { for (let i = 0; i < 3; i++) this.scene.fx.add({ x: lerp(p.x, bx, k), y: 1 + rand(-.1, .1) + Math.sin(k * 3.14) * .5, z: lerp(p.z, c.z, k) + rand(-.1, .1), s: rand(.4, .8), life: .3, shape: i % 2, c: new THREE.Color(pick(col)) }); }); fait++; const s = D.S[n - fait]; const sp = new V3(); s.getWorldPosition(sp); s.visible = false; Son.joue('glace'); Son.joue('coup'); D.m.uniforms.hit.value = 1; D.m.uniforms.fel.value = fait / n * .9; this.shake = .35;
       this.scene.fx.burst(sp, { n: 18, color: ['#ffd75e', '#fff'], shape: 1, s: .5, speed: 4 }); this.scene.fx.burst(new V3(bx, 1.1, c.z), { n: 22, color: ['#8fd0ff', '#fff'], shape: 1, s: .5, speed: 5, up: 2 }); await wait(.45); u.model.pose = u.rest(); if (fait < n) await wait(.1);
     } else {
-      erreurs++; force = Maths.last; Son.joue('foudre'); D.m.uniforms.hit.value = .7; this.msg('La barrière riposte !'); for (const q of H) { const d = Math.min(q.hp - 1, Math.max(2, Math.round(q.hpMax * .07))); q.flash = 1; q.kick = .3; if (d > 0) { q.hp -= d; this.pop(q, d, 'us'); } q.model.pose = 'hurt'; } this.shake = .35; this.status(); await wait(.75); H.forEach(q => q.model.pose = q.rest()); this.msg();
+      erreurs++; force = Maths.last; Son.joue('foudre'); D.m.uniforms.hit.value = .7; this.msg('La barrière riposte !'); for (const q of H) { const d = Math.min(q.hp - 1, Math.max(2, Math.round(q.hpMax * .07 * diff().peine))); q.flash = 1; q.kick = .3; if (d > 0) { q.hp -= d; this.pop(q, d, 'us'); } q.model.pose = 'hurt'; } this.shake = .35; this.status(); await wait(.75); H.forEach(q => q.model.pose = q.rest()); this.msg();
     }
   }
   Son.joue('boum'); Son.joue('glace'); this.flash('#dff4ff', .7); this.shake = .8; const c = D.g.position; for (let i = 0; i < 60; i++) { const a = rand(0, 6.28), e = rand(0, 1.4); this.scene.fx.burst(new V3(c.x + Math.cos(a) * Math.cos(e) * rx, Math.sin(e) * D.r[1], c.z + Math.sin(a) * Math.cos(e) * rz), { n: 2, color: ['#8fd0ff', '#fff', '#c9ecff'], shape: 1, s: .6, speed: 3.5, up: 1.5, g: 5, life: .9 }); }
