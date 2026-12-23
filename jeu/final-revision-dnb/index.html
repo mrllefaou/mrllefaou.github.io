@@ -2,16 +2,18 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Final Révision DNB</title>
+<title>Final Examen DNB (maths)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Révision du brevet (DNB) : jeu de rôle 3D pour réviser les maths de 3e. Brise les barrières des monstres en répondant à des questions. Monde 1 : les fonctions.">
+<meta name="description" content="Révision du brevet (DNB) : jeu de rôle 3D pour réviser les maths de 3e en répondant à des questions en plein combat. Monde 1 : les fonctions. Monde 2 : les triangles (Pythagore, Thalès et leurs réciproques).">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../../favicon.ico">
 <script src="../../commun/acces.js"></script>
-<!-- Seul ce fichier est adapté au site (accès, polices et Three.js hébergés ici, lien de retour, titre) : js/ et style.css sont copiés tels quels du dépôt Final-Examen-DNB. -->
+<!-- Seul ce fichier est adapté au site (accès, polices et Three.js hébergés ici, lien de retour) : js/ et style.css sont copiés tels quels du dépôt Final-Examen-DNB. -->
 <style>
 @font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lilita One";src:url("../../commun/polices/lilita-one.woff2") format("woff2");font-display:swap}
+/* Le titre passe derrière les fenêtres (difficulté, code, options) : sans cette ligne, il bloque les clics et le doigt */
+#title.derriere{pointer-events:none;background:none}
 #title .retour{position:absolute;top:14px;right:max(3vw,16px);padding:10px 16px;border-radius:22px;background:rgba(27,42,120,.75);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
 #title .retour:hover,#title .retour:focus-visible{background:#1b2a78;outline:3px solid #fff}
 </style>
@@ -41,19 +43,37 @@
 <div id="flash"></div><div id="iris"></div>
 <div id="fin"></div>
 <div id="mondes"></div>
-<div id="title" class="on"><a class="retour" href="../jeu.html?classe=3e#rayon-dnb">← Retour aux jeux</a><h1><span>Final</span> <span>Révision</span> <span>DNB</span></h1><p>Révise tes maths de 3<sup>e</sup>, sauve la brioche royale</p><div id="tmenu" class="list"></div><p id="load">Le royaume se réveille…</p></div>
+<div id="title" class="on"><a class="retour" href="../jeu.html?classe=3e#rayon-dnb">← Retour aux jeux</a><h1><span>Final</span> <span>Examen</span> <span>DNB <small>(maths)</small></span></h1><p>Révise ton brevet, sauve le goûter du royaume</p><div id="tmenu" class="list"></div><p id="load">Le royaume se réveille…</p></div>
 <script>addEventListener("error",e=>{if(e.target.tagName==="SCRIPT"){const l=document.getElementById("load");if(l)l.textContent="Un fichier du jeu n’a pas pu se charger. Rechargez la page."}},true)</script>
 <script src="../../commun/three/three.min.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/models.js"></script>
+<script src="js/perso2.js"></script>
 <script src="js/world.js"></script>
+<script src="js/lieux1.js"></script>
+<script src="js/ville.js"></script>
+<script src="js/vapeur.js"></script>
+<script src="js/maisons.js"></script>
+<script src="js/monts.js"></script>
+<script src="js/haute-pente.js"></script>
+<script src="js/donjon.js"></script>
+<script src="js/quetes.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/data.js"></script>
+<script src="js/fort.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/equipement.js"></script>
 <script src="js/battle.js"></script>
 <script src="js/monde1.js"></script>
+<script src="js/monde2.js"></script>
 <script src="js/mondes.js"></script>
+<script src="js/difficulte.js"></script>
 <script src="js/barriere.js"></script>
+<script src="js/telephone.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/histoire1.js"></script>
+<script src="js/histoire2.js"></script>
+<script src="js/farfelus.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

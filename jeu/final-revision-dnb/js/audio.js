@@ -1,13 +1,20 @@
 'use strict';
 /* ---------- Musique et bruitages synthétisés (compositions originales) ---------- */
 const Son = (() => {
-  let ac, master, mus, sfx, rev, cur = '', timer, muted = false, next = 0, step = 0, noise;
+  let ac, master, mus, sfx, rev, cur = '', timer, muted = false, next = 0, step = 0, noise, volM = 1, volS = 1;
   const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = s => { const m = /^([A-G])(#|b)?(\d)$/.exec(s); return N[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] + 1) * 12; }, hz = m => 440 * Math.pow(2, (m - 69) / 12);
   const CH = { C: [48, 'M'], Em: [52, 'm'], F: [53, 'M'], G: [43, 'M'], Am: [45, 'm'], Dm: [50, 'm'], D: [50, 'M'], A: [45, 'M'], Bm: [47, 'm'], B: [47, 'M'], E: [52, 'M'], Bb: [46, 'M'], Gm: [43, 'm'] };
   const S = {
-    champ: { bpm: 116, style: 'arp', ch: 'C Em F G Am Em F G F G Em Am Dm G C C', m: 'G4.2 C5.2 E5.3 D5.1 B4.4 G4.2 B4.2 C5.2 A4.2 F4.2 A4.2 G4.3 A4.1 B4.4 C5.2 E5.2 A5.3 G5.1 E5.2 G5.2 B4.4 A4.2 C5.2 F5.2 E5.2 D5.3 E5.1 D5.4 A5.3 G5.1 F5.2 C5.2 G5.3 F5.1 D5.2 B4.2 E5.2 G5.2 E5.2 B4.2 C5.6 -.2 D5.2 F5.2 A5.2 F5.2 B4.2 D5.2 G5.3 F5.1 E5.4 C5.2 G4.2 C5.6 -.2' },
     titre: { bpm: 80, style: 'harp', ch: 'C Em F G Am Em F G F G Em Am Dm G C C', m: 'E5.6 D5.2 B4.6 -.2 A4.4 C5.4 D5.6 -.2 C5.4 E5.4 G5.6 -.2 F5.4 E5.4 D5.8 A5.6 G5.2 G5.4 D5.4 E5.6 B4.2 C5.8 D5.4 F5.4 G5.4 B4.4 C5.8 -.8' },
-    chateau: { bpm: 100, style: 'march', ch: 'D A Bm G D G A D', m: 'D5.3 D5.1 F#5.2 A5.2 G5.3 F#5.1 E5.4 D5.2 F#5.2 B5.3 A5.1 G5.2 B4.2 D5.4 F#5.3 E5.1 D5.2 A4.2 B4.2 D5.2 G5.2 B5.2 A5.3 G5.1 E5.2 C#5.2 D5.6 -.2' },
+    /* La ville : horloge, basse et contretemps d'orgue de rue. Quatre parties, chacune avec son instrument. */
+    ville: { bpm: 124, style: 'vapeur', voix: ['accordeon', 'accordeon', 'carillon', 'cuivre'], ch: 'Dm Dm Gm A Dm Bb A Dm Dm Dm Gm A Dm Gm A Dm F C Dm Bb F C A Dm Gm Dm A Dm Gm Dm E A', m: 'D5.1 F5.1 A5.2 G#5.1 A5.1 F5.2 D5.1 E5.1 F5.1 E5.1 D5.2 A4.2 G5.2 Bb5.1 A5.1 G5.2 D5.2 C#5.1 E5.1 A5.2 G5.1 E5.1 C#5.2 D5.1 F5.1 A5.2 D6.2 A5.2 Bb5.1 A5.1 G5.1 F5.1 D5.2 F5.2 E5.2 G5.1 E5.1 C#5.2 E5.2 D5.4 -.4 D5.1 F5.1 A5.2 G#5.1 A5.1 F5.2 D5.1 E5.1 F5.1 E5.1 D5.2 A4.2 G5.2 Bb5.1 A5.1 G5.2 D5.2 C#5.1 E5.1 A5.2 G5.1 E5.1 C#5.2 F5.1 E5.1 D5.1 F5.1 A5.2 F5.2 G5.1 F5.1 G5.1 Bb5.1 D6.2 Bb5.2 A5.2 G5.1 E5.1 C#5.1 E5.1 A4.2 D5.4 -.2 A4.2 C5.3 A4.1 C5.2 F5.2 E5.3 G5.1 E5.2 C5.2 F5.3 A5.1 F5.2 D5.2 D5.2 F5.2 Bb5.4 A5.3 G5.1 F5.2 C5.2 G5.2 E5.2 C5.2 E5.2 C#5.2 E5.2 G5.2 A5.2 F5.4 D5.4 G4.1 -.1 Bb4.1 -.1 D5.2 Bb4.2 F4.1 -.1 A4.1 -.1 D5.2 A4.2 E4.1 -.1 A4.1 -.1 C#5.2 E5.2 D5.6 -.2 G5.1 -.1 Bb5.1 -.1 D6.2 Bb5.2 A5.1 -.1 F5.1 -.1 D5.4 E5.2 G#5.2 B5.2 G#5.2 A5.2 G5.2 E5.2 C#5.2' },
+    foret: { bpm: 104, style: 'bois', voix: ['carillon', 'flute'], ch: 'Am D Am G C G Em Am F C Dm Em F G Am Am', m: 'A4.2 C5.1 D5.1 E5.4 F#5.3 E5.1 D5.4 C5.2 E5.2 A5.3 G5.1 G5.2 D5.2 B4.4 C5.1 D5.1 E5.2 G5.4 D5.3 B4.1 G4.4 E5.2 G5.2 F#5.1 E5.1 B4.2 A4.6 -.2 A5.3 G5.1 F5.2 C5.2 E5.3 D5.1 C5.4 D5.2 F5.2 A5.2 F5.2 B5.3 G5.1 E5.4 C5.1 F5.1 A5.2 G5.1 F5.1 C5.2 B4.1 D5.1 G5.2 F5.1 D5.1 B4.2 C5.2 E5.2 A5.4 A5.2 E5.2 A4.2 -.2' },
+    /* Les Monts Triangles : un air à trois temps feint, entre cor des Alpes et boîte à musique */
+    monts: { bpm: 108, style: 'bois', voix: ['cuivre', 'flute', 'carillon', 'accordeon'], ch: 'G C G D Em C D G G D Em Bm C G D G Em Bm C G Am Em D D C D Bm Em C D G G', m: 'G4.3 D5.1 D5.4 E5.3 D5.1 C5.2 E5.2 D5.6 -.2 F#5.3 E5.1 D5.2 A4.2 G5.3 F#5.1 E5.4 E5.2 D5.2 C5.2 E5.2 D5.3 E5.1 F#5.2 A5.2 G5.6 -.2 B5.3 A5.1 G5.4 A5.3 G5.1 F#5.4 G5.2 F#5.2 E5.2 B4.2 D5.4 F#5.4 E5.3 D5.1 C5.2 E5.2 D5.2 B4.2 G4.4 A4.2 D5.2 F#5.2 E5.2 G5.6 -.2 E5.1 G5.1 B5.2 A5.1 G5.1 E5.2 D5.1 F#5.1 B5.2 A5.1 F#5.1 D5.2 E5.1 G5.1 C6.2 B5.1 A5.1 G5.2 D5.1 G5.1 B5.2 A5.1 G5.1 D5.2 C5.1 E5.1 A5.2 G5.1 E5.1 C5.2 B4.1 E5.1 G5.2 F#5.1 E5.1 B4.2 A4.2 D5.2 F#5.2 A5.2 D5.8 E5.3 G5.1 C6.4 D6.3 C6.1 A5.4 B5.3 A5.1 F#5.4 G5.6 -.2 E5.2 G5.2 A5.2 G5.2 F#5.2 A5.2 D6.2 C6.2 B5.4 G5.4 G5.6 -.2' },
+    /* Le fort : une marche raide, au pas */
+    fort: { bpm: 96, style: 'vapeur', voix: ['clavecin', 'cuivre'], ch: 'Em Em Am B Em C Am B Em D C B Am Em B Em', m: 'E5.2 E5.2 G5.2 E5.2 B4.2 B4.2 E5.4 A5.2 A5.2 C6.2 A5.2 F#5.2 F#5.2 D#5.4 G5.2 G5.2 B5.2 G5.2 E5.2 G5.2 C6.4 A5.2 G5.2 E5.2 C5.2 B4.2 D#5.2 F#5.4 E5.4 B5.4 A5.2 F#5.2 D5.4 E5.4 G5.4 F#5.2 D#5.2 B4.4 C5.2 E5.2 A5.4 G5.2 E5.2 B4.4 F#5.2 A5.2 B5.2 D#5.2 E5.6 -.2' },
+    /* Le palais : fanfare et timbales, puis clavecin */
+    palais: { bpm: 92, style: 'royal', voix: ['cuivre', 'clavecin'], ch: 'D D G A Bm G A D G D Em A D G A D', m: 'D5.3 D5.1 D5.2 A4.2 F#5.3 E5.1 D5.4 G5.3 F#5.1 G5.2 B5.2 A5.6 -.2 B5.3 A5.1 F#5.2 D5.2 G5.2 F#5.2 E5.2 D5.2 E5.3 F#5.1 E5.2 C#5.2 D5.6 -.2 B4.1 D5.1 G5.2 F#5.1 E5.1 D5.2 A4.1 D5.1 F#5.2 E5.1 D5.1 A4.2 G4.1 B4.1 E5.2 D5.1 E5.1 G5.2 F#5.2 E5.2 C#5.4 D5.2 F#5.2 A5.4 B5.3 A5.1 G5.2 B5.2 A5.2 G5.1 F#5.1 E5.2 C#5.2 D5.6 -.2' },
     combat: { bpm: 164, style: 'drive', ch: 'Am Am F G Am Dm E E', m: 'A4.1 C5.1 E5.1 A5.3 G5.2 E5.3 D5.1 C5.2 E5.2 F5.1 E5.1 C5.1 A4.3 C5.2 D5.3 E5.1 D5.2 B4.2 C5.1 D5.1 E5.1 G5.3 A5.2 F5.3 E5.1 D5.2 F5.2 E5.2 G#5.2 B5.2 G#5.2 E5.6 -.2' },
     boss: { bpm: 178, style: 'drive', ch: 'Em C Am B Em C F B', m: 'E4.1 G4.1 B4.1 E5.3 D#5.2 C5.2 G4.2 E5.2 C5.2 A4.1 C5.1 E5.1 A5.3 G5.2 F#5.2 D#5.2 B4.4 G5.3 F#5.1 E5.2 B4.2 E5.1 D5.1 C5.1 G4.3 C5.2 F5.2 A5.2 C6.2 A5.2 B5.4 D#5.4' },
     sombre: { bpm: 84, style: 'harp', ch: 'Dm Bb Gm A Dm Bb Gm A', m: 'D5.6 F5.2 D5.4 A#4.4 A#4.6 D5.2 C#5.8 F5.6 A5.2 G5.4 F5.4 D5.6 A#4.2 A4.8' },
@@ -15,16 +22,33 @@ const Son = (() => {
   };
   for (const k in S) { const o = S[k]; o.ch = o.ch.split(' ').map(c => CH[c]); o.ev = []; let t = 0; for (const n of o.m.split(' ')) { const i = n.lastIndexOf('.'), a = n.slice(0, i), d = +n.slice(i + 1); if (a !== '-') o.ev[t] = [midi(a), d]; t += d; } o.len = o.ch.length * 8; }
   function voice(f, t, d, v, type, dest, cut = 3200, a = .012) { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = type; o.frequency.value = f; l.type = 'lowpass'; l.frequency.setValueAtTime(cut, t); l.frequency.exponentialRampToValueAtTime(cut * .45, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setTargetAtTime(v * .55, t + a, .12); g.gain.setTargetAtTime(0, t + d * .85, .05); o.connect(l); l.connect(g); g.connect(dest); o.start(t); o.stop(t + d + .35); return o; }
+  /* Instruments de la mélodie, pour les morceaux qui ont une liste « voix » : un par groupe de huit mesures */
+  const VOIX = {
+    accordeon(f, t, d) { voice(f, t, d, .05, 'square', mus, 2400, .03); voice(f * 1.007, t, d, .045, 'sawtooth', mus, 1900, .03); voice(f / 2, t, d, .025, 'square', mus, 1200, .03); },
+    carillon(f, t, d) { voice(f * 2, t, Math.max(d, .5), .05, 'sine', mus, 7000, .003); voice(f, t, d, .06, 'triangle', mus, 5000, .003); voice(f * 5.4, t, .09, .012, 'sine', mus, 9000, .002); },
+    cuivre(f, t, d) { voice(f, t, d, .06, 'sawtooth', mus, 1700, .05); voice(f * .995, t, d, .05, 'sawtooth', mus, 1400, .06); voice(f / 2, t, d, .045, 'sawtooth', mus, 1000, .05); },
+    flute(f, t, d) { voice(f, t, d, .1, 'triangle', mus, 2600, .06); voice(f * 2, t, d, .012, 'sine', mus, 5000, .08); },
+    clavecin(f, t, d) { voice(f, t, Math.min(d, .5), .05, 'sawtooth', mus, 5200, .003); voice(f * 2, t, Math.min(d, .35), .03, 'square', mus, 6000, .003); }
+  };
   function hit(t, v, f, d, type = 'highpass') { const s = ac.createBufferSource(), g = ac.createGain(), l = ac.createBiquadFilter(); s.buffer = noise; l.type = type; l.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(l); l.connect(g); g.connect(mus); s.start(t, Math.random() * .5, d + .05); }
   function tick() {
     if (!cur || !ac) return; const o = S[cur], e = 30 / o.bpm; if (next < ac.currentTime) next = ac.currentTime + .05;
     while (next < ac.currentTime + .3) {
       const i = step % o.len, [r, q] = o.ch[Math.floor(i / 8)], b = i % 8, tr = [0, q === 'm' ? 3 : 4, 7], n = o.ev[i], st = o.style;
-      if (n) { const d = n[1] * e; voice(hz(n[0]), next, d, .085, st === 'drive' ? 'sawtooth' : st === 'harp' ? 'triangle' : 'square', mus, st === 'drive' ? 2600 : 2200); voice(hz(n[0]) * 1.004, next, d, .045, 'triangle', mus); if (st === 'harp') voice(hz(n[0] + 12), next, d * .6, .02, 'sine', mus); }
+      if (n && o.voix) VOIX[o.voix[Math.floor(i / 64) % o.voix.length]](hz(n[0]), next, n[1] * e); else if (n) { const d = n[1] * e; voice(hz(n[0]), next, d, .085, st === 'drive' ? 'sawtooth' : st === 'harp' ? 'triangle' : 'square', mus, st === 'drive' ? 2600 : 2200); voice(hz(n[0]) * 1.004, next, d, .045, 'triangle', mus); if (st === 'harp') voice(hz(n[0] + 12), next, d * .6, .02, 'sine', mus); }
       const bass = (k, d, v = .16) => voice(hz(r - 12 + k), next, d * e, v, 'triangle', mus, 900);
       if (st === 'arp') { if (b === 0) bass(0, 2.5); if (b === 4) bass(7, 2.5); voice(hz(r + 12 + tr[[0, 1, 2, 1, 0, 1, 2, 1][b]]), next, e * .9, .035, 'square', mus, 1500); hit(next, b % 2 ? .02 : .035, 7000, .05); if (b === 4) hit(next, .05, 1800, .12, 'bandpass'); }
       if (st === 'harp') { if (b === 0) bass(0, 7, .13); voice(hz(r + 12 + [0, 7, 12, 12 + tr[1], 19, 12 + tr[1], 12, 7][b]), next, e * 2.4, .05, 'sine', mus, 4000); }
-      if (st === 'march') { if (b % 4 === 0) bass(b ? 7 : 0, 1.5, .2); if (b % 4 === 2) for (const k of tr) voice(hz(r + 12 + k), next, e * .9, .03, 'square', mus, 1600); if (b % 2 === 0 || b === 7) hit(next, .05, 2200, .08, 'bandpass'); }
+      if (st === 'vapeur') { // tic-tac, basse d'orgue de rue, enclume et jets de vapeur
+        const m = Math.floor(i / 8), calme = Math.floor(i / 64) % 4 === 3; if (b === 0) bass(0, 1.6, .2); if (b === 4) bass(m % 2 ? 7 : -5, 1.6, .18); if (b % 4 === 2 && !calme) for (const k of tr) voice(hz(r + 12 + k), next, e * .7, .026, 'square', mus, 1500);
+        if (calme) voice(hz(r + 12 + tr[[0, 1, 2, 1][b % 4]]), next, e * .5, .035, 'triangle', mus, 2600, .003); hit(next, b % 2 ? .022 : .045, b % 2 ? 5200 : 3600, .03, 'bandpass'); if (b === 4) hit(next, .06, 1700, .1, 'bandpass');
+        if (b === 6 && m % 2) { voice(1975, next, .16, .016, 'square', mus, 6000, .002); voice(2790, next, .12, .012, 'sine', mus, 8000, .002); } if (b === 4 && m % 8 === 7) hit(next, .05, 4200, .9);
+      }
+      if (st === 'bois') { if (b === 0) bass(0, 3, .15); if (b === 5) bass(7, 1.5, .1); voice(hz(r + 12 + [0, 7, 12, tr[1] + 12, 7, 12, tr[1] + 12, 7][b]), next, e * .6, .045, 'triangle', mus, 2400, .003); if (b % 4 === 2) hit(next, .03, 900, .05, 'bandpass'); if (b === 7) hit(next, .014, 6000, .04); }
+      if (st === 'royal') { // timbales, accords de cuivres et tambour
+        const timbale = v => { const k = voice(hz(r - 12), next, .42, v, 'sine', mus, 700, .004); k.frequency.setValueAtTime(hz(r - 12) * 1.25, next); k.frequency.exponentialRampToValueAtTime(hz(r - 12), next + .07); }; if (b === 0) { bass(0, 3.4, .15); timbale(.24); } if (b === 6 || b === 7) timbale(b === 7 ? .16 : .1); if (b === 4) bass(7, 3, .12);
+        if (b === 0 || b === 3) for (const k of tr) voice(hz(r + 12 + k), next, e * (b ? 3.6 : 2.4), .024, 'sawtooth', mus, 1300, .05); if (b % 2 === 0 || b === 5) hit(next, b === 4 ? .05 : .026, 2300, .07, 'bandpass');
+      }
       if (st === 'drive') { bass(b % 4 === 3 ? 12 : b === 6 ? 7 : 0, .85, .19); if (b === 0 || b === 3) for (const k of tr) voice(hz(r + 12 + k), next, e * 1.3, .028, 'sawtooth', mus, 1800); hit(next, .035, 8000, .04); if (b % 4 === 2) hit(next, .14, 1500, .14, 'bandpass'); if (b % 4 === 0) { const k = voice(120, next, .16, .32, 'sine', mus, 900, .003); k.frequency.exponentialRampToValueAtTime(42, next + .12); } }
       next += e; step++;
     }
@@ -37,12 +61,13 @@ const Son = (() => {
   function nz(t, v, f, d, type = 'bandpass') { const s = ac.createBufferSource(), g = ac.createGain(), l = ac.createBiquadFilter(); s.buffer = noise; l.type = type; l.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(l); l.connect(g); g.connect(sfx); s.start(t, Math.random() * .3, d + .05); }
   return {
     init() {
-      if (ac) { ac.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); master = ac.createGain(); master.gain.value = muted ? 0 : .8; const cp = ac.createDynamicsCompressor(); master.connect(cp); cp.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .62; sfx = ac.createGain(); sfx.gain.value = .85; mus.connect(master); sfx.connect(master);
+      if (ac) { ac.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); master = ac.createGain(); master.gain.value = muted ? 0 : .8; const cp = ac.createDynamicsCompressor(); master.connect(cp); cp.connect(ac.destination); mus = ac.createGain(); mus.gain.value = .62 * volM; sfx = ac.createGain(); sfx.gain.value = .85 * volS; mus.connect(master); sfx.connect(master);
       noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       rev = ac.createConvolver(); const ir = ac.createBuffer(2, ac.sampleRate * 1.6, ac.sampleRate); for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3); } rev.buffer = ir; const w = ac.createGain(); w.gain.value = .22; mus.connect(rev); sfx.connect(rev); rev.connect(w); w.connect(master); timer = setInterval(tick, 90);
     },
-    musique(n) { if (cur === n) return; cur = n; step = 0; if (ac) { mus.gain.cancelScheduledValues(ac.currentTime); mus.gain.setTargetAtTime(0, ac.currentTime, .06); mus.gain.setTargetAtTime(.62, ac.currentTime + .28, .05); next = ac.currentTime + .3; } },
+    musique(n) { if (cur === n) return; cur = n; step = 0; if (ac) { mus.gain.cancelScheduledValues(ac.currentTime); mus.gain.setTargetAtTime(0, ac.currentTime, .06); mus.gain.setTargetAtTime(.62 * volM, ac.currentTime + .28, .05); next = ac.currentTime + .3; } },
     joue(n) { if (ac && !muted && ac.state === 'running') try { FX[n](ac.currentTime); } catch (e) { } },
+    volumes(m, s) { volM = m; volS = s; if (ac) { mus.gain.cancelScheduledValues(ac.currentTime); mus.gain.setTargetAtTime(.62 * m, ac.currentTime, .05); sfx.gain.value = .85 * s; } },
     coupe(v) { muted = v; if (master) master.gain.value = v ? 0 : .8; }, get muet() { return muted; }
   };
 })();

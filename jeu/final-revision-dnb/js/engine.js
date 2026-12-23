@@ -8,7 +8,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 const dampAngle = (a, b, k, dt) => { let d = (b - a + Math.PI) % (Math.PI * 2); if (d < 0) d += Math.PI * 2; return a + (d - Math.PI) * (1 - Math.exp(-k * dt)); };
-const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CALME_SYSTEME = matchMedia('(prefers-reduced-motion: reduce)').matches; let CALM = CALME_SYSTEME; // sans secousses ; voir aussi les options (sauvegarde.js)
 function seeded(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 const TIME = { value: 0 };
@@ -21,6 +21,13 @@ const gradientMap = (() => {
     const t = i / 127, v = .38 + .34 * smooth(.47, .52, t) + .28 * smooth(.70, .75, t);
     x.fillStyle = `rgb(${v * 255 | 0},${v * 255 | 0},${v * 255 | 0})`; x.fillRect(i, 0, 1, 1);
   }
+  const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
+})();
+
+/* Même idée pour les personnages, avec un seul palier franc */
+const gradientNet = (() => {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 1; const x = c.getContext('2d');
+  for (let i = 0; i < 64; i++) { const v = 255 * smooth(.5, .54, i / 63) | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(i, 0, 1, 1); }
   const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
 })();
 
@@ -40,7 +47,7 @@ function toonMat(o = {}) {
   m.onBeforeCompile = wind ? compileWind : compileToon; return m;
 }
 /* Contour : coque inversée, d'épaisseur presque constante à l'écran */
-function outlineMat(wind, t = .03) {
+function outlineMat(wind, t = .03, trait = 'mix(vC*.32,vec3(.16,.09,.24),.55)') {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide, fog: true, defines: wind ? { WIND: 1 } : {},
     uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { uT: TIME, t: { value: t } }),
@@ -60,12 +67,37 @@ function outlineMat(wind, t = .03) {
       }`,
     fragmentShader: `varying vec3 vC;
       #include <fog_pars_fragment>
-      void main(){gl_FragColor=vec4(mix(vC*.32,vec3(.16,.09,.24),.55),1.);
+      void main(){gl_FragColor=vec4(${trait},1.);
       #include <fog_fragment>
       }`
   });
 }
+/* Personnages : deux aplats nets, ombre teintée (jamais grise), reflets dessinés.
+   aK dit de quelle matière est la pièce : 0 tissu, 1 cheveux, 2 métal, 3 peau du visage */
+const PERSO = `{
+  vec3 bC=diffuseColor.rgb;float dl=max(directionalLights[0].color.r,.001),lum=max(max(bC.r,max(bC.g,bC.b)),.001);
+  float v=clamp(max(reflectedLight.directDiffuse.r,max(reflectedLight.directDiffuse.g,reflectedLight.directDiffuse.b))/(lum*dl),0.,1.);
+  vec3 N=normalize(normal),V=normalize(vViewPosition),L=directionalLights[0].direction;
+  vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+  float lit=smoothstep(.5,.6,v);
+  if(vK>2.5)lit=smoothstep(-.34,-.29,dot(N,normalize(L+vec3(0.,0.,.55))));
+  vec3 amb=ambientLightColor+hemisphereLights[0].skyColor*.98,sh=pow(bC,vec3(1.3))*vec3(.84,.77,.93);
+  if(vK>2.5)sh=bC*vec3(.95,.79,.8);
+  vec3 c=mix(sh,bC,lit)*(amb+directionalLights[0].color*.86);
+  if(vK>.5&&vK<1.5){float h=dot(N,normalize(up*1.15+V*.75+L*.35));c+=(bC*.24+.05)*smoothstep(.955,.968,h)*(.35+.65*lit);}
+  if(vK>1.5&&vK<2.5){float h=dot(N,normalize(L+V));c+=vec3(.5)*smoothstep(.93,.945,h);c*=1.-.16*(1.-smoothstep(.02,.1,abs(dot(N,up)+.12)));}
+  float rim=1.-max(dot(N,V),0.);c+=bC*.17*smoothstep(.7,.75,rim)*lit*step(vK,2.5);
+  outgoingLight=c+totalEmissiveRadiance;
+}
+`;
+function compilePerso(s) {
+  s.vertexShader = 'attribute float aK;varying float vK;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvK=aK;');
+  s.fragmentShader = 'varying float vK;\n' + s.fragmentShader.replace('gl_FragColor = vec4( outgoingLight', PERSO + 'gl_FragColor = vec4( outgoingLight');
+}
+function persoMat() { const m = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: gradientNet }); m.onBeforeCompile = compilePerso; return m; }
+
 const TOON = toonMat(), TOONW = toonMat({ wind: true, side: THREE.DoubleSide }), OUT = outlineMat(false), OUTW = outlineMat(true);
+const OUTP = outlineMat(false, .021, 'mix(vC*vC*.42,vec3(.17,.08,.2),.5)'); // trait plus fin et teinté pour les personnages
 
 /* ---------- Primitives ---------- */
 const v2 = a => new THREE.Vector2(a[0], a[1]);
@@ -124,7 +156,7 @@ const part = (geo, color, o = {}) => ({ geo, color, o });
 const _m = new THREE.Matrix4(), _n = new THREE.Matrix3(), _c = new THREE.Color(), _c2 = new THREE.Color();
 /* Fusionne une liste de pièces colorées en une seule géométrie (1 seul draw call) */
 function merge(list) {
-  const pos = [], nor = [], col = [], sn = [], v = new V3();
+  const pos = [], nor = [], col = [], sn = [], kd = [], v = new V3();
   for (const { geo, color, o } of list) {
     const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position, N = g.attributes.normal, map = new Map(), keys = [];
     for (let i = 0; i < P.count; i++) {
@@ -137,14 +169,14 @@ function merge(list) {
     if (grad) for (let i = 0; i < P.count; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); }
     for (let i = 0; i < P.count; i++) {
       if (grad) _c.set(color[0]).lerp(_c2.set(color[1]), (P.getY(i) - y0) / (y1 - y0 || 1)); else _c.set(color);
-      col.push(_c.r, _c.g, _c.b);
+      col.push(_c.r, _c.g, _c.b); kd.push(o.k || 0);
       v.fromBufferAttribute(P, i).applyMatrix4(_m); pos.push(v.x, v.y, v.z);
       v.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); nor.push(v.x, v.y, v.z);
       const e = map.get(keys[i]); v.set(e[0], e[1], e[2]).applyMatrix3(_n).normalize(); sn.push(v.x || 0, v.y || 0, v.z || 0);
     }
   }
   const g = new THREE.BufferGeometry(), f = (n, a) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, 3));
-  f('position', pos); f('normal', nor); f('color', col); f('aSN', sn); g.computeBoundingSphere(); return g;
+  f('position', pos); f('normal', nor); f('color', col); f('aSN', sn); if (list.some(p => p.o.k)) g.setAttribute('aK', new THREE.Float32BufferAttribute(kd, 1)); g.computeBoundingSphere(); return g;
 }
 function mesh(list, { mat = TOON, outline = true, cast = true, receive = true, out = OUT } = {}) {
   const g = list.isBufferGeometry ? list : merge(list), m = new THREE.Mesh(g, mat);

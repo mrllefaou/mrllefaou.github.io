@@ -9,7 +9,7 @@ function choose(box, opts, { cols = 1, cancel = true, start = 0, focus, place } 
   return new Promise(res => {
     box.innerHTML = ''; let i = clamp(start, 0, opts.length - 1);
     const bs = opts.map((o, n) => {
-      const b = el('button', 'opt' + (o.off ? ' off' : ''), o.html, box); b.tabIndex = -1; b.type = 'button';
+      if (o.rayon) el('h3', 'rayon', o.rayon, box); const b = el('button', 'opt' + (o.off ? ' off' : ''), o.html, box); b.tabIndex = -1; b.type = 'button';
       b.onpointerenter = e => { if (e.pointerType === 'mouse' && i !== n) { set(n); Son.joue('curseur'); } }; b.onclick = e => { e.stopPropagation(); set(n); ok(); }; if (place) place(b, n); return b;
     });
     const set = n => { i = n; bs.forEach((b, k) => b.classList.toggle('sel', k === n)); bs[n] && bs[n].scrollIntoView({ block: 'nearest' }); focus && focus(n); };
@@ -19,19 +19,27 @@ function choose(box, opts, { cols = 1, cancel = true, start = 0, focus, place } 
     UI.push(h); set(i);
   });
 }
-/* Dialogue façon JRPG, lettre par lettre */
+/* L'expression d'une réplique, quand le scénario n'en précise pas */
+function humeur(t) { return /\?!|!\?/.test(t) ? 'surprise' : /[A-ZÀ-Ý]{4,}[^.]*!/.test(t) ? 'angry' : /^…|…$/.test(t) || /[^!]\?$/.test(t) ? 'doute' : null; }
+/* Dialogue façon JRPG, lettre par lettre, avec portrait animé */
 const Dlg = {
   t: 0, full: '', n: 0, on: false,
   say(who, text, mood) {
     return new Promise(res => {
-      const c = CAST[who], actor = Dlg.actors && Dlg.actors[who]; $('dlg').classList.add('on'); $('dname').textContent = c ? c.name : ''; $('dname').hidden = !c; $('dport').hidden = !PORTRAIT[who]; if (PORTRAIT[who]) $('dport').src = PORTRAIT[who];
-      Dlg.full = text; Dlg.n = 0; Dlg.on = true; Dlg.actor = actor; if (actor && mood) actor.mood = mood; $('dtext').textContent = ''; $('dnext').hidden = true;
-      const h = { key(k) { if (k !== 'ok' && k !== 'back') return; if (Dlg.n < text.length) { Dlg.n = text.length; Dlg.paint(); return; } Son.joue('curseur'); UI.pop(h); Dlg.on = false; if (actor) { actor.talkT = 0; } res(); } };
+      const c = CAST[who], actor = Dlg.actors && Dlg.actors[who]; $('dlg').classList.add('on'); $('dname').textContent = c ? c.name : ''; $('dname').hidden = !c; Dlg.portrait(who);
+      Dlg.full = text; Dlg.n = 0; Dlg.on = true; Dlg.actor = actor; if (actor && mood) actor.mood = mood;
+      const vif = Vif.cur && Vif.cur.c, line = mood || humeur(text); for (const m of [actor, vif]) if (m) { m.line = line; m.talkT = 0; } if (vif) { vif.mood = actor ? actor.mood : mood || CAST[who].mood || 'normal'; vif.pose = actor && actor.pose === 'ko' ? 'ko' : 'idle'; } $('dtext').textContent = ''; $('dnext').hidden = true;
+      const h = { key(k) { if (k !== 'ok' && k !== 'back') return; if (Dlg.n < text.length) { Dlg.n = text.length; Dlg.paint(); return; } Son.joue('curseur'); UI.pop(h); Dlg.on = false; for (const m of [actor, vif]) if (m) { m.talkT = 0; m.line = null; } res(); } };
       Dlg.h = h; UI.push(h);
     });
   },
-  paint() { $('dtext').textContent = this.full.slice(0, Math.floor(this.n)); $('dnext').hidden = this.n < this.full.length; },
-  update(dt) { if (!this.on || this.n >= this.full.length) return; const a = Math.floor(this.n); this.n = Math.min(this.full.length, this.n + dt * 52); if (this.actor) this.actor.talkT = .15; if (Math.floor(this.n / 3) !== Math.floor(a / 3)) Son.joue('voix'); this.paint(); },
+  /* Portrait vivant si une seconde vue 3D est possible, image fixe sinon */
+  portrait(who) {
+    const img = $('dport'), v = this.vue = this.vue || Object.assign(document.createElement('canvas'), { width: 264, height: 264 }), ok = Vif.ouvre(v, who); if (ok && !v.parentNode) { v.className = 'dport'; img.after(v); }
+    v.hidden = !ok; img.style.visibility = ok ? 'hidden' : ''; img.hidden = !PORTRAIT[who]; if (!ok && PORTRAIT[who]) img.src = PORTRAIT[who];
+  },
+  paint() { $('dtext').innerHTML = rouge(this.full.slice(0, Math.floor(this.n)).replace(/&/g, '&amp;').replace(/</g, '&lt;')); $('dnext').hidden = this.n < this.full.length; },
+  update(dt) { if ($('dlg').classList.contains('on')) Vif.update(dt); if (!this.on || this.n >= this.full.length) return; const a = Math.floor(this.n); this.n = Math.min(this.full.length, this.n + dt * 52 * VITESSES[OPT.texte][1]); for (const m of [this.actor, Vif.cur && Vif.cur.c]) if (m) m.talkT = .15; if (Math.floor(this.n / 3) !== Math.floor(a / 3)) Son.joue('voix'); this.paint(); },
   close() { $('dlg').classList.remove('on'); }
 };
 $('dlg').onclick = () => Dlg.on && Dlg.h.key('ok');
