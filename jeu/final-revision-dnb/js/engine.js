@@ -12,6 +12,8 @@ const CALME_SYSTEME = matchMedia('(prefers-reduced-motion: reduce)').matches; le
 function seeded(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 const TIME = { value: 0 };
+/* Téléphone ou tablette : Safari ferme la page si le jeu prend trop de mémoire */
+const LEGER = matchMedia('(pointer: coarse)').matches, OMBRE = LEGER ? 1024 : 2048;
 
 /* Dégradé à paliers doux : c'est lui qui donne le rendu « cel shading lisse » */
 const gradientMap = (() => {
@@ -153,31 +155,41 @@ function blob(r, amp, seed, det = 3) {
   return g;
 }
 const part = (geo, color, o = {}) => ({ geo, color, o });
-const _m = new THREE.Matrix4(), _n = new THREE.Matrix3(), _c = new THREE.Color(), _c2 = new THREE.Color();
-/* Fusionne une liste de pièces colorées en une seule géométrie (1 seul draw call) */
+const _m = new THREE.Matrix4(), _n = new THREE.Matrix3(), _c = new THREE.Color(), _c2 = new THREE.Color(), _cA = new THREE.Color();
+/* Fusionne une liste de pièces colorées en une seule géométrie (1 seul draw call).
+   Les sommets partagés ne sont stockés qu'une fois, et normales et couleurs sur peu d'octets : sur téléphone, la mémoire est comptée. */
 function merge(list) {
-  const pos = [], nor = [], col = [], sn = [], kd = [], v = new V3();
+  let nv = 0, ni = 0; for (const { geo } of list) { nv += geo.attributes.position.count; ni += geo.index ? geo.index.count : geo.attributes.position.count; }
+  const pos = new Float32Array(nv * 3), nor = new Int16Array(nv * 4), col = new Uint8Array(nv * 4), sn = new Int8Array(nv * 4), K = list.some(p => p.o.k), kd = K ? new Uint8Array(nv * 4) : null, idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = new V3(); let b = 0, f = 0;
   for (const { geo, color, o } of list) {
-    const g = geo.index ? geo.toNonIndexed() : geo, P = g.attributes.position, N = g.attributes.normal, map = new Map(), keys = [];
-    for (let i = 0; i < P.count; i++) {
-      const k = Math.round(P.getX(i) * 500) + '_' + Math.round(P.getY(i) * 500) + '_' + Math.round(P.getZ(i) * 500); keys.push(k);
-      const e = map.get(k) || [0, 0, 0]; e[0] += N.getX(i); e[1] += N.getY(i); e[2] += N.getZ(i); map.set(k, e);
+    const P = geo.attributes.position, N = geo.attributes.normal, I = geo.index, n = P.count, m = I ? I.count : n, map = new Map(), keys = new Array(n), use = I ? new Uint8Array(n) : null;
+    for (let i = 0; i < m; i++) idx[f++] = b + (I ? I.getX(i) : i); if (I) for (let i = 0; i < m; i++) { const k = I.getX(i); if (use[k] < 255) use[k]++; }
+    for (let i = 0; i < n; i++) {
+      const k = Math.round(P.getX(i) * 500) + '_' + Math.round(P.getY(i) * 500) + '_' + Math.round(P.getZ(i) * 500), w = I ? use[i] : 1; keys[i] = k; let e = map.get(k); if (!e) map.set(k, e = [0, 0, 0]);
+      e[0] += N.getX(i) * w; e[1] += N.getY(i) * w; e[2] += N.getZ(i) * w;
     }
     const s = o.s === undefined ? [1, 1, 1] : typeof o.s === 'number' ? [o.s, o.s, o.s] : o.s, r = o.r || [0, 0, 0], p = o.p || [0, 0, 0];
     _m.compose(new V3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new V3(...s)); _n.getNormalMatrix(_m);
-    const grad = Array.isArray(color); let y0 = 1e9, y1 = -1e9;
-    if (grad) for (let i = 0; i < P.count; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); }
-    for (let i = 0; i < P.count; i++) {
-      if (grad) _c.set(color[0]).lerp(_c2.set(color[1]), (P.getY(i) - y0) / (y1 - y0 || 1)); else _c.set(color);
-      col.push(_c.r, _c.g, _c.b); kd.push(o.k || 0);
-      v.fromBufferAttribute(P, i).applyMatrix4(_m); pos.push(v.x, v.y, v.z);
-      v.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); nor.push(v.x, v.y, v.z);
-      const e = map.get(keys[i]); v.set(e[0], e[1], e[2]).applyMatrix3(_n).normalize(); sn.push(v.x || 0, v.y || 0, v.z || 0);
+    const grad = Array.isArray(color); let y0 = 1e9, y1 = -1e9; if (grad) { _cA.set(color[0]); _c2.set(color[1]); for (let i = 0; i < n; i++) { y0 = Math.min(y0, P.getY(i)); y1 = Math.max(y1, P.getY(i)); } } else _c.set(color);
+    for (let i = 0; i < n; i++, b++) {
+      if (grad) _c.copy(_cA).lerp(_c2, (P.getY(i) - y0) / (y1 - y0 || 1));
+      col[b * 4] = Math.round(_c.r * 255); col[b * 4 + 1] = Math.round(_c.g * 255); col[b * 4 + 2] = Math.round(_c.b * 255); col[b * 4 + 3] = 255; if (K) kd[b * 4] = o.k || 0;
+      v.fromBufferAttribute(P, i).applyMatrix4(_m); pos[b * 3] = v.x; pos[b * 3 + 1] = v.y; pos[b * 3 + 2] = v.z;
+      v.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); nor[b * 4] = v.x * 32767; nor[b * 4 + 1] = v.y * 32767; nor[b * 4 + 2] = v.z * 32767;
+      const e = map.get(keys[i]); v.set(e[0], e[1], e[2]).applyMatrix3(_n).normalize(); sn[b * 4] = Math.round((v.x || 0) * 127); sn[b * 4 + 1] = Math.round((v.y || 0) * 127); sn[b * 4 + 2] = Math.round((v.z || 0) * 127);
     }
   }
-  const g = new THREE.BufferGeometry(), f = (n, a) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, 3));
-  f('position', pos); f('normal', nor); f('color', col); f('aSN', sn); if (list.some(p => p.o.k)) g.setAttribute('aK', new THREE.Float32BufferAttribute(kd, 1)); g.computeBoundingSphere(); return g;
+  const g = new THREE.BufferGeometry(), A = (n, a, k, norm) => g.setAttribute(n, new THREE.BufferAttribute(a, k, norm));
+  A('position', pos, 3); A('normal', nor, 4, true); A('color', col, 4, true); A('aSN', sn, 4, true); if (K) A('aK', kd, 4); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere(); return g;
 }
+/* Rend à la carte graphique la place d'un modèle, d'un décor ou d'une scène. S'il revient à l'écran, three.js le renvoie tout seul. */
+function libere(o, tout) { if (!o) return; o.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.isInstancedMesh) q.dispose(); if (q.isLight && q.shadow && q.shadow.map) { q.shadow.map.dispose(); q.shadow.map = null; } if (tout && q.material) [].concat(q.material).forEach(m => m.map && m.map.dispose()); }); if (tout && o.background && o.background.dispose) o.background.dispose(); }
+/* Dessine une petite scène (portrait, aperçu) avec le moteur principal, puis la recopie dans son canevas */
+function copieVue(vue, sc, c) {
+  const w = vue.width, h = vue.height, r = R3.getPixelRatio(), t = R3.getSize(new THREE.Vector2()), D = R3.domElement; R3.setViewport(0, 0, w / r, h / r); R3.setScissor(0, 0, w / r, h / r); R3.setScissorTest(true); R3.render(sc, c); R3.setScissorTest(false); R3.setViewport(0, 0, t.x, t.y); vue.getContext('2d').drawImage(D, 0, D.height - h, w, h, 0, 0, w, h);
+}
+/* Sur téléphone, les grandes cartes peintes sont réduites */
+function allege(cv, k = .5) { if (!LEGER) return cv; const c = document.createElement('canvas'); c.width = cv.width * k | 0; c.height = cv.height * k | 0; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); cv.width = cv.height = 0; return c; }
 function mesh(list, { mat = TOON, outline = true, cast = true, receive = true, out = OUT } = {}) {
   const g = list.isBufferGeometry ? list : merge(list), m = new THREE.Mesh(g, mat);
   m.castShadow = cast; m.receiveShadow = receive;
@@ -185,6 +197,7 @@ function mesh(list, { mat = TOON, outline = true, cast = true, receive = true, o
   return m;
 }
 function instanced(list, places, { wind = false, outline = true, cast = true, order = 0 } = {}) {
+  if (!places.length) return new THREE.Group();
   const g = merge(list), grp = new THREE.Group(), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
   const mk = (mat, isOut) => {
     const im = new THREE.InstancedMesh(g, mat, places.length); im.frustumCulled = false; im.renderOrder = order;
@@ -198,7 +211,7 @@ function instanced(list, places, { wind = false, outline = true, cast = true, or
   mk(wind ? TOONW : TOON, false); if (outline) mk(wind ? OUTW : OUT, true);
   return grp;
 }
-function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'), k = LEGER && Math.min(w, h) >= 900 ? .5 : 1, x = c.getContext('2d'); c.width = w * k; c.height = h * k; x.scale(k, k); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
 const skyTex = (a, b, c) => canvasTex(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(.6, b); g.addColorStop(1, c); x.fillStyle = g; x.fillRect(0, 0, w, h); });
 const glowTex = canvasTex(64, 64, x => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.4, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
 function glow(color, s, op = .8) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending })); m.scale.setScalar(s); return m; }

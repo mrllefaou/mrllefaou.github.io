@@ -11,12 +11,14 @@ const NOMS3 = ['ABC', 'RST', 'MNP', 'DEF', 'EFG', 'KLM', 'IJK', 'STU'];
 /* ----- Figures -----
    P : points { nom: [x, y] } · S : côtés [a, b, texte, classe] · D : angles droits [sommet, a, b]
    C : cotes fléchées tracées à l'extérieur [a, b, texte, écart, classe] · F : triangles remplis · ctr : point « intérieur », pour écarter les textes
+   Q : angles marqués d'un arc [sommet, a, b, texte]
    Un côté peut avoir son propre point intérieur (5e valeur), et R en donne un par sommet. main : figure pas à l'échelle */
-function figGeo({ P, S = [], D = [], C = [], F = [], R = {}, ctr, main }) {
+function figGeo({ P, S = [], D = [], C = [], F = [], Q = [], R = {}, ctr, main }) {
   const W = 380, H = 280, m = 62, K = Object.keys(P), xs = K.map(k => P[k][0]), ys = K.map(k => P[k][1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), e = Math.min((W - 2 * m) / (x1 - x0 || 1), (H - 2 * m) / (y1 - y0 || 1)), ox = (W - (x1 - x0) * e) / 2, oy = (H - (y1 - y0) * e) / 2;
   const q = {}; for (const k of K) q[k] = [ox + (P[k][0] - x0) * e, H - oy - (P[k][1] - y0) * e]; const g = ctr ? [ox + (ctr[0] - x0) * e, H - oy - (ctr[1] - y0) * e] : [K.reduce((a, k) => a + q[k][0], 0) / K.length, K.reduce((a, k) => a + q[k][1], 0) / K.length], f = v => v.toFixed(1); let s = '';
   for (const [a, b, c] of F) s += `<path class="gf" d="M${q[a].map(f)}L${q[b].map(f)}L${q[c].map(f)}z"/>`;
   for (const [o, a, b] of D) { const u = (p, l) => { const dx = q[p][0] - q[o][0], dy = q[p][1] - q[o][1], n = Math.hypot(dx, dy); return [dx / n * l, dy / n * l]; }, A = u(a, 15), B = u(b, 15); s += `<path class="gd" d="M${f(q[o][0] + A[0])} ${f(q[o][1] + A[1])}l${f(B[0])} ${f(B[1])}L${f(q[o][0] + B[0])} ${f(q[o][1] + B[1])}"/>`; }
+  for (const [o, a, b, t] of Q) { const d = p => Math.atan2(q[p][1] - q[o][1], q[p][0] - q[o][0]), A = d(a); let w = d(b) - A; w = Math.atan2(Math.sin(w), Math.cos(w)); const r = 34, l = Math.min(84, Math.max(48, 20 / Math.sin(Math.abs(w) / 2))), e2 = A + w, m = A + w / 2; s += `<path class="gq" d="M${f(q[o][0] + r * Math.cos(A))} ${f(q[o][1] + r * Math.sin(A))}A${r} ${r} 0 0 ${w > 0 ? 1 : 0} ${f(q[o][0] + r * Math.cos(e2))} ${f(q[o][1] + r * Math.sin(e2))}"/>`; if (t) s += `<text class="gl gqt" x="${f(q[o][0] + l * Math.cos(m))}" y="${f(q[o][1] + l * Math.sin(m) + 6)}" text-anchor="middle">${t}</text>`; }
   const pt = v => v ? [ox + (v[0] - x0) * e, H - oy - (v[1] - y0) * e] : g; const dehors = (a, b, d, ref) => { const g = pt(ref); const mx = (q[a][0] + q[b][0]) / 2, my = (q[a][1] + q[b][1]) / 2, dx = q[b][0] - q[a][0], dy = q[b][1] - q[a][1], n = Math.hypot(dx, dy); let nx = -dy / n, ny = dx / n; if ((mx - g[0]) * nx + (my - g[1]) * ny < 0) { nx = -nx; ny = -ny; } return [mx + nx * d, my + ny * d, nx, ny]; };
   for (const [a, b, , c = ''] of S) s += `<path class="gs ${c}" d="M${q[a].map(f)}L${q[b].map(f)}"/>`;
   for (const [a, b, t, c = '', ref] of S) if (t) { const [x, y, nx] = dehors(a, b, 16, ref); s += `<text class="gl ${c}" x="${f(x)}" y="${f(y + 5)}" text-anchor="${nx > .35 ? 'start' : nx < -.35 ? 'end' : 'middle'}">${t}</text>`; }

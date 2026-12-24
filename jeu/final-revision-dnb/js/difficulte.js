@@ -15,7 +15,7 @@ const niveauJeu = () => DIFFICULTES[G.diff] ? G.diff : 1, diff = () => DIFFICULT
 const deci = (a, b) => { let v; do v = ri(a * 10, b * 10); while (v % 10 === 0); return v / 10; };
 /* Le niveau demandé par le jeu devient plus simple ou plus exigeant, pour toutes les familles d'un monde */
 function reglesNiveau(M) { for (const k in M.gen) { const g = M.gen[k]; M.gen[k] = (n, ...r) => g(facile() ? Math.max(1, n - 2) : dur() ? Math.min(n + 1, 4) : n, ...r); } }
-[MONDE1, MONDE2].forEach(reglesNiveau);
+[MONDE1, MONDE2, MONDE3, MONDE4, MONDE5].forEach(reglesNiveau);
 const tauxQCM = t => facile() ? Math.max(t, .5) : dur() ? t * .3 : t;
 
 /* Page de choix. debut : avant une nouvelle partie. Renvoie le niveau choisi, ou -1. */

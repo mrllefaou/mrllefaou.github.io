@@ -3,9 +3,9 @@
 const MONDES = [
   { n: 'Les Plaines de Fonctia', th: 'Les fonctions', d: 'Images, antécédents, tableaux et lecture graphique', ouvert: 1, m: MONDE1, k: ['La barrière', 'Chaque bonne réponse brise une gemme du dôme'] },
   { n: 'Les Monts Triangles', th: 'Les triangles', d: 'Pythagore, Thalès et leurs réciproques', ouvert: 1, m: MONDE2, k: ['Le contre', 'La bonne réponse renvoie le gros coup de l’ennemi'] },
-  { n: 'L’Imprimerie des Lettres', th: 'Le calcul littéral', d: 'Développer, factoriser, réduire', k: ['La fusion', 'Factoriser unit les attaques, développer partage un sort'] },
-  { n: 'L’Observatoire des Angles', th: 'La trigonométrie', d: 'Cosinus, sinus et tangente', k: ['Le grappin', 'Le bon angle fait descendre un ennemi perché'] },
-  { n: 'Le Bazar de Statistia', th: 'Statistiques et pourcentages', d: 'Moyenne, médiane, étendue, évolutions', k: ['L’analyse', 'Le bon indicateur protège l’équipe'] },
+  { n: 'L’Imprimerie des Lettres', th: 'Le calcul littéral', d: 'Développer, factoriser, réduire', ouvert: 1, m: MONDE3, k: ['La fusion', 'Factoriser unit les attaques, développer partage un sort'] },
+  { n: 'L’Observatoire des Angles', th: 'La trigonométrie', d: 'Cosinus, sinus et tangente', ouvert: 1, m: MONDE4, k: ['Le grappin', 'Le bon angle fait descendre un ennemi perché'] },
+  { n: 'Le Bazar de Statistia', th: 'Statistiques et pourcentages', d: 'Moyenne, médiane, étendue, évolutions', ouvert: 1, m: MONDE5, k: ['L’analyse', 'Un calcul juste protège l’équipe ou dégonfle un ennemi'] },
   { n: 'Les Îles aux Solides', th: 'La géométrie dans l’espace', d: 'Volumes, sections et repérage', k: ['Le point faible', 'La bonne section montre où frapper'] },
   { n: 'Le Désert des Inconnues', th: 'Les équations', d: 'Résoudre et mettre un problème en équation', k: ['La balance', 'Résoudre l’équation libère un allié prisonnier'] },
   { n: 'La Fête du Hasard', th: 'Les probabilités', d: 'Chances, tirages, arbres', k: ['Le pari', 'Calcule tes chances avant de choisir ton attaque'] },
@@ -15,7 +15,8 @@ const MONDES = [
   { n: 'Le Palais du Brevet', th: 'Toute l’année', d: 'Le grand défi final', k: ['Le mélange', 'Toutes les mécaniques, dans un même combat'] }
 ];
 /* La mécanique d'un combat vient du monde où il a lieu */
-const mecaDe = biome => ['alpage', 'dore', 'col', 'fort'].includes(biome) ? 'contre' : 'barriere';
+const MECA_BIOME = {}; // arènes à part : { nom: mécanique }
+const mecaDe = biome => MECA_BIOME[biome] ? MECA_BIOME[biome] : Suite.mecaDe(biome) ? Suite.mecaDe(biome) : ['souk', 'criee', 'gazette', 'chambre'].includes(biome) ? 'analyse' : ['lunettes', 'girouettes', 'belvedere', 'coupole'].includes(biome) ? 'grappin' : ['rue', 'affiches', 'port', 'presse'].includes(biome) ? 'fusion' : ['alpage', 'dore', 'col', 'fort'].includes(biome) ? 'contre' : 'barriere';
 const VUES = [ // petits paysages : [ciel haut, ciel bas, formes]
   ['#58b6f5', '#d8f5ff', '<path d="M0 74q40-26 90-8t110-10v44H0z" fill="#a5e874"/><path d="M0 86q60-16 110-4t90-6v24H0z" fill="#6cc452"/><path d="M14 70Q50 8 86 62T170 34" fill="none" stroke="#e8384f" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="62" r="6" fill="#fff" stroke="#e8384f" stroke-width="3"/>'],
   ['#7fa8e8', '#f0f6ff', '<path d="M-10 100L50 22l60 78z" fill="#6f86c4"/><path d="M50 22l18 24-12 6-8-6-14 4z" fill="#fff"/><path d="M80 100l56-66 60 66z" fill="#8fa6dd"/><path d="M136 34l16 18-14 4-8-4-10 2z" fill="#fff"/><path d="M0 100l28-24 40 24z" fill="#51689f"/>'],

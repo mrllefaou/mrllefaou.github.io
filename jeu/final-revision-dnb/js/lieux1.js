@@ -2,7 +2,7 @@
 /* ---------- Monde 1 : les lieux steampunk ----------
    Salle des machines (Ada), forge de Gaspard, mur blanc, portraits de Narcisse, rouages du village,
    studio de Narcisse et Salle des profs. Appelé par buildWorld() dans world.js. */
-const LIEU = { machines: [15.2, -1.6], forge: [-39.9, -2.1], mur: [-36.2, 10], trappe: [-25.6, 14.6], affiches: [[-30.4, 7.6], [-38.6, -8.6], [-29.6, -5.6], [-20.5, 8.6], [-3.6, 10], [8.4, 4.2]] };
+const LIEU = { machines: [15.2, -1.6], forge: [-39.9, -2.1], mur: [-36.2, 10], trappe: [-25.6, 14.6], empereur: [22.4, 17.4], affiches: [[-30.4, 7.6], [-38.6, -8.6], [-29.6, -5.6], [-20.5, 8.6], [-3.6, 10], [8.4, 4.2]] };
 const PROFS = 400; // décalage de la Salle des profs
 
 /* Le studio de Narcisse : façade de théâtre, grand cadre doré, projecteurs */
@@ -44,7 +44,7 @@ function lieuxMonde1(g, put, anims) {
   // --- Galerie de miroirs devant le studio
   [[36.6, -12, .5], [37.2, -15.4, .7], [45.4, -12, -.5], [44.8, -15.4, -.7]].forEach(([x, z, r], i) => { put(miroirParts(i % 2 ? CUIVRE : LAITON), x, z, r); circ(x, z, .7); });
   anims.push((t, dt, fx) => { for (const [m, s, f] of M.roues) if (f()) m.rotation.z += dt * s * .8; for (const [x, y, z, f] of M.vapeurs) if (f() && Math.random() < dt * 5) fx.add({ x: x + rand(-.1, .1), y, z, vy: 1.1, vx: .25, life: 1.6, s: rand(.4, .7), g: -.2, c: new THREE.Color('#ffffff') }); M.affiches.visible = !marche(); });
-  M.applique = () => { const o = G.q >= 3; M.grille.position.y = o ? 3 : .3; M.grille.visible = !o; M.grilleCol.off = o; M.affiches.visible = !marche(); };
+  M.applique = () => { const o = G.q >= 3; M.grille.position.y = o ? -2.7 : .3; M.grille.visible = !o; M.grilleCol.off = o; M.affiches.visible = !marche(); };
   return M;
 }
 function panneau(txt, w = 3) { const t = canvasTex(512, 96, c => { c.fillStyle = '#4a2a22'; c.fillRect(0, 0, 512, 96); c.strokeStyle = LAITON; c.lineWidth = 8; c.strokeRect(6, 6, 500, 84); c.fillStyle = '#ffe9a0'; c.textAlign = 'center'; let t = 46; do c.font = `600 ${t}px Fredoka,sans-serif`; while (c.measureText(txt).width > 440 && --t > 20); c.fillText(txt, 256, 48 + t * .35); }); return new THREE.Mesh(new THREE.PlaneGeometry(w, w * .1875), new THREE.MeshBasicMaterial({ map: t })); }

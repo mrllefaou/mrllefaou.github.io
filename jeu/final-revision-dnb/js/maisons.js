@@ -48,26 +48,25 @@ const FOYERS = [
     objet: [.2, -2.3, 2.3, 'Télé en carton', () => [[null, 'Un grand carton troué, deux boutons peints en rouge. Une affiche annonce : « Bientôt la saison 2, si je retrouve du carton. »'], ['pip', 'L’image est très nette. Il n’y a rien, mais c’est très net.', 'normal']]] }
 ];
 
-function buildMaisons() {
-  return Object.fromEntries(FOYERS.map((F, i) => {
-    const zone = 'maison' + i, s = new THREE.Group(), X = SALLES[zone].x; let anime; s.position.x = X;
-    const ft = canvasTex(512, 512, x => { for (let j = 0; j < 8; j++) for (let k = -1; k < 4; k++) { x.fillStyle = F.sol[(k + j + 4) % 2]; x.fillRect(k * 128 + (j % 2) * 64, j * 64, 128, 64); x.strokeStyle = 'rgba(70,30,20,.28)'; x.lineWidth = 3; x.strokeRect(k * 128 + (j % 2) * 64, j * 64, 128, 64); } });
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 7.9), new THREE.MeshToonMaterial({ map: ft, gradientMap })); f.rotation.x = -Math.PI / 2; f.position.z = .45; f.receiveShadow = true; s.add(f);
-    const L = [part(box(9.8, 3.4, .3), F.mur, { p: [0, 1.7, -3.6] }), ...[-1, 1].flatMap(k => [part(box(.3, 3.4, 8), F.mur, { p: [k * 4.8, 1.7, .4] }), part(rbox(.42, .22, 8.1, .05), '#fff6e4', { p: [k * 4.8, 3.45, .4] }), part(rbox(.12, .3, 7.8, .03), M_FONCE, { p: [k * 4.62, .15, .4] })]), part(rbox(9.9, .22, .42, .05), '#fff6e4', { p: [0, 3.45, -3.6] }), part(rbox(9.3, .3, .12, .03), M_FONCE, { p: [0, .15, -3.42] })];
-    // Seuil et paillasson : on ressort par là
-    L.push(part(rbox(2.1, .06, 1, .02), '#c02f52', { p: [0, .03, 3.75] }), part(rbox(1.8, .07, .75, .02), '#e8586e', { p: [0, .035, 3.75] }), ...F.parts(MEUBLE)); s.add(mesh(L, { cast: true }));
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(.55, .55), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(64, 64, c => { c.strokeStyle = '#fff6dc'; c.lineWidth = 9; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(32, 10); c.lineTo(32, 52); c.moveTo(14, 35); c.lineTo(32, 53); c.lineTo(50, 35); c.stroke(); }) })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, .085, 3.75); s.add(fl);
-    F.col.forEach(([a, b, c, d]) => rect(X + a, b, X + c, d, zone));
-    const l = glow('#ffcf6a', 5, .22); l.position.set(0, 3.2, -1); s.add(l);
-    if (F.feu !== undefined) { const h = glow('#ff8a2e', 1.8, .9); h.position.set(F.feu, .6, -2.35); s.add(h); anime = dt => { h.scale.setScalar(1.7 + Math.sin(TIME.value * 9) * .18); if (Math.random() < dt * 9) fx.add({ x: X + F.feu + rand(-.35, .35), y: .4, z: -2.4, vy: 1.1, life: .6, s: .2, c: new THREE.Color(pick(['#ffb04a', '#ff7a2e', '#ffe066'])) }); }; }
-    return [zone, { group: s, anime }];
-  }));
+/* Une pièce meublée, décrite comme dans FOYERS. Sert aussi aux librairies de Pointe-Virgule (librairies.js) */
+function buildMaisons() { return foyers(FOYERS, 'maison'); }
+const foyers = (liste, nom) => Object.fromEntries(liste.map((F, i) => [nom + i, foyer(F, nom + i)]));
+function foyer(F, zone) {
+  const s = new THREE.Group(), X = SALLES[zone].x; let anime; s.position.x = X;
+  const ft = canvasTex(512, 512, x => { for (let j = 0; j < 8; j++) for (let k = -1; k < 4; k++) { x.fillStyle = F.sol[(k + j + 4) % 2]; x.fillRect(k * 128 + (j % 2) * 64, j * 64, 128, 64); x.strokeStyle = 'rgba(70,30,20,.28)'; x.lineWidth = 3; x.strokeRect(k * 128 + (j % 2) * 64, j * 64, 128, 64); } });
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 7.9), new THREE.MeshToonMaterial({ map: ft, gradientMap })); f.rotation.x = -Math.PI / 2; f.position.z = .45; f.receiveShadow = true; s.add(f);
+  const L = [part(box(9.8, 3.4, .3), F.mur, { p: [0, 1.7, -3.6] }), ...[-1, 1].flatMap(k => [part(box(.3, 3.4, 8), F.mur, { p: [k * 4.8, 1.7, .4] }), part(rbox(.42, .22, 8.1, .05), '#fff6e4', { p: [k * 4.8, 3.45, .4] }), part(rbox(.12, .3, 7.8, .03), M_FONCE, { p: [k * 4.62, .15, .4] })]), part(rbox(9.9, .22, .42, .05), '#fff6e4', { p: [0, 3.45, -3.6] }), part(rbox(9.3, .3, .12, .03), M_FONCE, { p: [0, .15, -3.42] })];
+  // Seuil et paillasson : on ressort par là
+  L.push(part(rbox(2.1, .06, 1, .02), '#c02f52', { p: [0, .03, 3.75] }), part(rbox(1.8, .07, .75, .02), '#e8586e', { p: [0, .035, 3.75] }), ...F.parts(MEUBLE)); s.add(mesh(L, { cast: true }));
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(.55, .55), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(64, 64, c => { c.strokeStyle = '#fff6dc'; c.lineWidth = 9; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(32, 10); c.lineTo(32, 52); c.moveTo(14, 35); c.lineTo(32, 53); c.lineTo(50, 35); c.stroke(); }) })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, .085, 3.75); s.add(fl);
+  F.col.forEach(([a, b, c, d]) => rect(X + a, b, X + c, d, zone));
+  const l = glow('#ffcf6a', 5, .22); l.position.set(0, 3.2, -1); s.add(l);
+  if (F.feu !== undefined) { const h = glow('#ff8a2e', 1.8, .9); h.position.set(F.feu, .6, -2.35); s.add(h); anime = dt => { h.scale.setScalar(1.7 + Math.sin(TIME.value * 9) * .18); if (Math.random() < dt * 9) fx.add({ x: X + F.feu + rand(-.35, .35), y: .4, z: -2.4, vy: 1.1, life: .6, s: .2, c: new THREE.Color(pick(['#ffb04a', '#ff7a2e', '#ffe066'])) }); }; }
+  return { group: s, anime };
 }
-function addMaisons() {
-  const acteurs = n => ({ [n.kind]: n.model, pip: player });
-  FOYERS.forEach((F, i) => {
-    const zone = 'maison' + i, X = SALLES[zone].x, n = npc(F.qui, F.qui, X + F.pos[0], F.pos[1], { zone, face: F.face, r: F.r || 2 });
-    n.talk = () => lines(n, F.dit())();
-    const [ox, oz, h, prompt, f] = F.objet; npcs.push({ x: X + ox, z: oz, zone, r: 1.7, h, prompt, talk: async () => talk(await f(), acteurs(n)) });
-  });
+const addMaisons = (liste = FOYERS, nom = 'maison') => liste.forEach((F, i) => peuple(F, nom + i));
+/* L'habitant d'une pièce, s'il y en a un, et l'objet à regarder */
+function peuple(F, zone) {
+  const X = SALLES[zone].x, n = F.qui && npc(F.qui, F.qui, X + F.pos[0], F.pos[1], { zone, face: F.face, r: F.r || 2 }); if (n) n.talk = () => lines(n, F.dit())();
+  const [ox, oz, h, prompt, f] = F.objet; npcs.push({ x: X + ox, z: oz, zone, r: 1.7, h, prompt, talk: async () => talk(await f(), n ? { [n.kind]: n.model, pip: player } : { pip: player }) });
 }
