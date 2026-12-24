@@ -110,6 +110,8 @@ function qVocab() {
 }
 /* Transforme une question à réponse tapée en choix multiple (niveau 1) */
 function enQCM(q) {
+  if (q.type === 'expr') return exprQCM(q);
+  if (q.choix) return Object.assign(q, { type: 'qcm', opts: qcm7(q.choix) });
   if (q.type !== 'num' || q.ans.length > 1) return q; const v = q.ans[0], s = new Set([r3(v)]), o = [{ h: fr(v), ok: true }]; const put = x => { x = Math.round(x * 1000) / 1000; if (o.length < 4 && isFinite(x) && Math.abs(x - v - Math.round(x - v)) < 1e-6 && !s.has(x)) { s.add(x); o.push({ h: fr(x), v: x, ok: false }); } };
   q.conf.forEach(([x]) => put(x)); melange(q.dis || []).forEach(x => put(x)); for (let d = 1; o.length < 4; d++) { put(v + d); put(v - d); } return Object.assign(q, { type: 'qcm', opts: melange(o) });
 }

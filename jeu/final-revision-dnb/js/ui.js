@@ -26,16 +26,16 @@ const Dlg = {
   t: 0, full: '', n: 0, on: false,
   say(who, text, mood) {
     return new Promise(res => {
-      const c = CAST[who], actor = Dlg.actors && Dlg.actors[who]; $('dlg').classList.add('on'); $('dname').textContent = c ? c.name : ''; $('dname').hidden = !c; Dlg.portrait(who);
+      const c = CAST[who] || (FOES[who] && { name: FOES[who].n }), actor = Dlg.actors && Dlg.actors[who]; $('dlg').classList.add('on'); $('dname').textContent = c ? c.name : ''; $('dname').hidden = !c; Dlg.portrait(who);
       Dlg.full = text; Dlg.n = 0; Dlg.on = true; Dlg.actor = actor; if (actor && mood) actor.mood = mood;
       const vif = Vif.cur && Vif.cur.c, line = mood || humeur(text); for (const m of [actor, vif]) if (m) { m.line = line; m.talkT = 0; } if (vif) { vif.mood = actor ? actor.mood : mood || CAST[who].mood || 'normal'; vif.pose = actor && actor.pose === 'ko' ? 'ko' : 'idle'; } $('dtext').textContent = ''; $('dnext').hidden = true;
       const h = { key(k) { if (k !== 'ok' && k !== 'back') return; if (Dlg.n < text.length) { Dlg.n = text.length; Dlg.paint(); return; } Son.joue('curseur'); UI.pop(h); Dlg.on = false; for (const m of [actor, vif]) if (m) { m.talkT = 0; m.line = null; } res(); } };
       Dlg.h = h; UI.push(h);
     });
   },
-  /* Portrait vivant si une seconde vue 3D est possible, image fixe sinon */
+  /* Portrait vivant pour les personnages, image fixe pour les monstres */
   portrait(who) {
-    const img = $('dport'), v = this.vue = this.vue || Object.assign(document.createElement('canvas'), { width: 264, height: 264 }), ok = Vif.ouvre(v, who); if (ok && !v.parentNode) { v.className = 'dport'; img.after(v); }
+    const img = $('dport'), v = this.vue = this.vue || Object.assign(document.createElement('canvas'), { width: 264, height: 264 }), ok = !(CAST[who] && CAST[who].dos) && Vif.ouvre(v, who); if (ok && !v.parentNode) { v.className = 'dport'; img.after(v); }
     v.hidden = !ok; img.style.visibility = ok ? 'hidden' : ''; img.hidden = !PORTRAIT[who]; if (!ok && PORTRAIT[who]) img.src = PORTRAIT[who];
   },
   paint() { $('dtext').innerHTML = rouge(this.full.slice(0, Math.floor(this.n)).replace(/&/g, '&amp;').replace(/</g, '&lt;')); $('dnext').hidden = this.n < this.full.length; },
@@ -45,10 +45,10 @@ const Dlg = {
 $('dlg').onclick = () => Dlg.on && Dlg.h.key('ok');
 async function talk(lines, actors) { Dlg.actors = actors; for (const l of lines) await Dlg.say(...l); Dlg.close(); }
 function toast(html, ms = 2.6) { const t = el('div', 'win toast', html, $('toasts')); tween(ms).then(() => { t.classList.add('bye'); wait(.4).then(() => t.remove()); }); }
-/* Iris de transition */
-async function iris(close, d = .45, spin) {
+/* Iris de transition. Au début d'un combat (zoom), l'image s'approche, bien droite. */
+async function iris(close, d = .45, zoom) {
   const I = $('iris'), M = Math.hypot(innerWidth, innerHeight) * 1.1, cv = $('game'); I.style.display = 'block';
-  await tween(d, u => { const k = close ? 1 - u : u; I.style.width = I.style.height = k * M + 'px'; if (spin && !CALM) cv.style.transform = `scale(${1 + u * 1.4}) rotate(${u * 28}deg)`; }, close ? E.inn : E.out);
+  await tween(d, u => { const k = close ? 1 - u : u; I.style.width = I.style.height = k * M + 'px'; if (zoom && !CALM) cv.style.transform = `scale(${1 + u * .9})`; }, close ? E.inn : E.out);
   cv.style.transform = ''; if (!close) I.style.display = 'none';
 }
 const bar = (v, m, c) => `<i class="bar ${c}"><b style="width:${clamp(v / m * 100, 0, 100)}%"></b></i>`;

@@ -22,14 +22,14 @@ const Donjon = { // énigmes en cours et morceaux de décor qui bougent
   dalles: [], miroirs: [], trouves: [], q: null, qc: null, pas: 0, grilles: {}, texte: null,
   /* Consigne affichée en haut de l'écran tant que l'énigme n'est pas résolue */
   consigne(z) {
-    if (dansFort(z)) return Fort.consigne(z);
+    if (dansFort(z)) return Fort.consigne(z); if (dansImpr(z)) return Impr.consigne(z); if (dansTour(z)) return Tour.consigne(z); if (dansChambre(z)) return Chambre.consigne(z); { const M = Suite.de(z); if (M && M.consigne) { const t = M.consigne(z); if (t) return t; } if (Suite.donjon(z)) return M.donjon.consigne(z); }
     if (z === 'studio1' && !fait('dalles') && this.q) return `<small>Verrou ${this.pas + 1} sur 3</small>${this.q.q}<em>Va sur la bonne dalle.</em>`;
     if (z === 'studio2' && !fait('miroirs')) return '<small>La salle des miroirs</small>Tourne les miroirs pour guider la lumière jusqu’au cristal.';
     if (z === 'studio3' && !fait('courbe') && this.qc) return `<small>Projecteurs allumés : ${this.trouves.length} sur ${this.qc.ans.length}</small>Place-toi sur <b>tous</b> les ${ANS} de <b>${fr(this.qc.k)}</b> par <i>${this.qc.f}</i>.`;
     return '';
   },
   maj(dt, p, zone) {
-    const t = G.busy || G.mode !== 'map' ? '' : this.consigne(zone); if (t !== this.texte) { this.texte = t; let b = $('enigme'); if (!b) { b = el('div', 'win', '', document.body); b.id = 'enigme'; b.setAttribute('aria-live', 'polite'); } b.innerHTML = t; b.hidden = !t; }
+    const t = G.busy || G.mode !== 'map' ? '' : this.consigne(zone); if (t !== this.texte) { this.texte = t; let b = $('enigme'); if (!b) { b = el('div', 'win', '', document.body); b.id = 'enigme'; b.setAttribute('aria-live', 'polite'); } b.innerHTML = t; b.hidden = !t; b.classList.toggle('bas', dansImpr(zone) || dansTour(zone) || dansChambre(zone) || !!Suite.de(zone)); }
     if (G.busy || !zone.startsWith('studio')) return; const n = +zone.slice(6), dx = Math.abs(p.x - xEt(n));
     if (n < 3 && p.z < -3.9 && !fait('garde' + n)) event(() => gardien(n)); else if (n < 4 && p.z < -6.2 && dx < 1.3) event(() => monte(n + 1, true)); else if (n === 4 && G.q === 4 && p.z < -1.4) event(bossEvent);
   }
@@ -67,7 +67,7 @@ async function gardien(n) {
 /* ----- Rez-de-chaussée : les dalles ----- */
 const SPOTS = [0, 1, 2].flatMap(j => [-1, 0, 1].map(i => [i * 2.6, -.9 + j * 1.95]));
 function tireDalles() {
-  const q = Donjon.pas === 2 ? qAntecedentSimple(2) : qImage(Donjon.pas + 1), V = [q.ans[0]], put = v => { if (V.length < 9 && isFinite(v) && Number.isInteger(v * 2) && !V.includes(v)) V.push(v); }; q.conf.forEach(([v]) => put(v)); (q.dis || []).forEach(put); for (let d = 1; V.length < 9; d++) { put(q.ans[0] + d); put(q.ans[0] - d); }
+  const q = Donjon.pas === 2 ? qAntecedentSimple(2) : qImage(Donjon.pas + 1), V = [q.ans[0]], rond = Number.isInteger(q.ans[0] * 2), put = v => { v = Math.round(v * 1000) / 1000; if (V.length < 9 && isFinite(v) && (!rond || Number.isInteger(v * 2)) && !V.includes(v)) V.push(v); }; q.conf.forEach(([v]) => put(v)); (q.dis || []).forEach(put); for (let d = 1; V.length < 9; d++) { put(q.ans[0] + d); put(q.ans[0] - d); }
   Donjon.q = q; melange(V).forEach((v, i) => { const d = Donjon.dalles[i]; d.v = v; d.dessine(); });
 }
 async function dalle(d) {
@@ -107,7 +107,7 @@ function tireCourbe() {
 async function choisitX(x) {
   const q = Donjon.qc; if (fait('courbe') || Donjon.trouves.includes(x)) return; const ok = q.ans.includes(x); player.want = Math.PI; if (!ok) { Maths.note(q.fam, false); peine(); const c = q.conf.find(([v]) => v === x); await wait(.5); await solution(q, c ? c[1] : `En ${X} = ${fr(x)}, la courbe n’est pas à la hauteur ${fr(q.k)}.`); return tireCourbe(); }
   Donjon.trouves.push(x); Son.joue('juste'); const l = Donjon.lampes[Donjon.trouves.length - 1]; l.position.x = x * UX; l.visible = true; await wait(.5); if (Donjon.trouves.length < q.ans.length) return; Maths.note(q.fam, true);
-  G.donjon.courbe = 1; G.focus = { x: xEt(3), z: MUR + 1, zoom: 1.05 }; Son.joue('lumiere'); await wait(.6); const e = Donjon.panneau; await tween(1, u => { e.position.y = 7 * u; }, E.inn); Son.joue('boum'); await tween(1.3, u => Donjon.rideau(u), E.io); appliqueDonjon(); await wait(.3); save();
+  G.donjon.courbe = 1; G.focus = { x: xEt(3), z: MUR + 1, zoom: 1.05 }; Son.joue('lumiere'); await wait(.6); const e = Donjon.panneau; await tween(1, u => { e.position.y = -7 * u; }, E.inn); Son.joue('boum'); await tween(1.3, u => Donjon.rideau(u), E.io); appliqueDonjon(); await wait(.3); save();
 }
 
 /* ----- Construction ----- */
@@ -140,7 +140,7 @@ function areneStudio() {
   for (const d of [-1, 1]) for (let i = 0; i < 3; i++) L.push(part(deform(new THREE.BoxGeometry(1.5, 6.6, .3, 14, 1, 1), v => { v.z += Math.sin(v.x * 7) * .16; }), ['#8f1f3a', '#e8384f'], { p: [d * (2.3 + i * 1.35), 3.5, -8.3 - i * .06] })); L.push(part(box(3.4, 6, .2), '#1c1030', { p: [0, 3, -8.7] }), part(rbox(11, .8, .7, .1), LAITON, { p: [0, 6.95, -8.2], k: 2 }));
   { const c = document.createElement('canvas'); c.width = 192; c.height = 240; const k = c.getContext('2d'), t = new THREE.CanvasTexture(c), im = new Image(); im.onload = () => { k.fillStyle = '#7a1f45'; k.fillRect(0, 0, 192, 240); k.drawImage(im, 8, 30, 176, 176); t.needsUpdate = true; }; im.src = PORTRAIT.narcisse || ''; const mt = new THREE.MeshBasicMaterial({ map: t }); for (const x of [-18.8, -12.2, 12.2, 18.8]) { L.push(part(rbox(2.9, 3.6, .2, .08), LAITON, { p: [x, 3.9, -8.7], k: 2 })); const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3), mt); p.position.set(x, 3.9, -8.56); s.add(p); } }
   for (const [x, z, r] of [[-7.6, -6, .5], [7.4, -6.2, -.5]]) { const m = mesh(miroirParts(CUIVRE)); m.position.set(x, 0, z); m.rotation.y = r; s.add(m); } for (const x of [-9, 9]) { const h = glow('#c9a0ff', 9, .3); h.position.set(x, 5, -6.5); s.add(h); } s.add(mesh(L));
-  s.add(new THREE.HemisphereLight('#ffffff', '#b48ad8', .72)); const d = new THREE.DirectionalLight('#ffe2d0', .38); d.position.set(-1, 11, 12); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -10, near: 1, far: 40 }); d.shadow.bias = -.0006; d.shadow.normalBias = .03; s.add(d); s.fx = new Particles(s); return s;
+  s.add(new THREE.HemisphereLight('#ffffff', '#b48ad8', .72)); const d = new THREE.DirectionalLight('#ffe2d0', .38); d.position.set(-1, 11, 12); d.castShadow = true; d.shadow.mapSize.set(OMBRE, OMBRE); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -10, near: 1, far: 40 }); d.shadow.bias = -.0006; d.shadow.normalBias = .03; s.add(d); s.fx = new Particles(s); return s;
 }
 const pupitre = () => [part(rbox(.7, .1, .5, .03), '#5f3424', { p: [0, .05, 0] }), part(cyl(.07, .1, 1, 12), LAITON, { p: [0, .5, 0], k: 2 }), part(rbox(.9, .08, .62, .03), '#7a4a35', { p: [0, 1.05, 0], r: [.45, 0, 0] }), part(rbox(.72, .04, .5, .01), '#fffbe8', { p: [0, 1.1, .03], r: [.45, 0, 0] })];
 function buildDonjon() {

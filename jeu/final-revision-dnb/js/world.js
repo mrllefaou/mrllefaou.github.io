@@ -15,15 +15,19 @@ function ground(x, z) {
   let h = lerp(.35 + hill, -1.8, 1 - smooth(1.5, 3.4, Math.abs(x - river(z)))); return lerp(-2.4, h, land);
 }
 const onBridge = (x, z) => Math.abs(z - 7) < 1.25 && x > -12.6 && x < -2.6;
-function heightAt(x, z) { if (z > 500) return Monts.haut(x, z); if (x > 1360) return marchesFort(x, z); if (x > 350) return marches(x, z); if (x > 150) return z < -3.6 ? .3 : z < -3 ? .15 : 0; if (onBridge(x, z)) { const t = (x + 7.6) / 5; return Math.max(ground(x, z), .4 + .6 * (1 - t * t)); } return ground(x, z); }
+function heightAt(x, z) { if (z > 4500) return Suite.haut(x, z); if (x > 2960) return Suite.hautSalle(x, z); if (z > 3500) return Bazar.haut(x, z); if (z > 2500) return Angles.haut(x, z); if (z > 1500) return Lettres.haut(x, z); if (z > 500) return Monts.haut(x, z); if (x > 2670) return marchesChambre(x, z); if (x > 2400) return marchesTour(x, z); if (x > 1860) return marchesImpr(x, z); if (x > 1360) return marchesFort(x, z); if (x > 350) return marches(x, z); if (x > 150) return z < -3.6 ? .3 : z < -3 ? .15 : 0; if (onBridge(x, z)) { const t = (x + 7.6) / 5; return Math.max(ground(x, z), .4 + .6 * (1 - t * t)); } return ground(x, z); }
 const WATER = -.42;
 const COL = Object.fromEntries(['ext', 'trone', 'profs', 'boutique', 'hotel', 'maison0', 'maison1', 'maison2', 'maison3', 'maison4', 'studio1', 'studio2', 'studio3', 'studio4'].map(z => [z, { c: [], b: [] }]));
 const circ = (x, z, r, zone = 'ext') => { const o = { x, z, r }; COL[zone].c.push(o); return o; };
 const rect = (x0, z0, x1, z1, zone = 'ext') => { const o = { x0, z0, x1, z1 }; COL[zone].b.push(o); return o; };
 function walkable(x, z, zone) {
   if (zone === 'trone') { if (Math.abs(x - TX) > 6.6 || z < -7 || z > 9.4) return false; }
-  else if (SALLES[zone]) { const s = SALLES[zone]; if (Math.abs(x - s.x) > s.dx || z < s.z0 || z > s.z1) return false; }
+  else if (SALLES[zone]) { const s = SALLES[zone]; if (Math.abs(x - s.x) > s.dx || z < s.z0 || z > s.z1 || s.libre && !s.libre(x - s.x, z)) return false; }
   else if (zone === 'monts') { if (!Monts.libre(x, z)) return false; }
+  else if (zone === 'lettres') { if (!Lettres.libre(x, z)) return false; }
+  else if (zone === 'angles') { if (!Angles.libre(x, z)) return false; }
+  else if (zone === 'bazar') { if (!Bazar.libre(x, z)) return false; }
+  else if (Suite.carte(zone)) { const M = Suite.carte(zone); if (!M.terre.libre(x, z - M.dz)) return false; }
   else if (!onBridge(x, z) && ground(x, z) < -.12) return false;
   for (const b of COL[zone].b) if (!b.off && x > b.x0 - .32 && x < b.x1 + .32 && z > b.z0 - .32 && z < b.z1 + .32) return false;
   return true;
@@ -85,7 +89,7 @@ const champ = x => 3.6 * Math.sin(x * .75 + .5) + x * .12;
 const pick2 = (R, a) => a[Math.floor(R() * a.length)];
 
 function buildWorld() {
-  const g = new THREE.Group(), R = seeded(11), anims = [], cv = groundCanvas(), sol = solVille(); peintVille(cv, sol); const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 8;
+  const g = new THREE.Group(), R = seeded(11), anims = [], brut = groundCanvas(), pave = solVille(); peintVille(brut, pave); const cv = allege(brut), sol = allege(pave, .66), tex = new THREE.CanvasTexture(cv); tex.anisotropy = 8;
   const geo = new THREE.PlaneGeometry(MW, MD, 248, 168); geo.rotateX(-Math.PI / 2); const P = geo.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, ground(P.getX(i), P.getZ(i))); geo.computeVertexNormals();
   const gm = new THREE.MeshToonMaterial({ map: tex, gradientMap }), gr = new THREE.Mesh(geo, gm); gr.receiveShadow = true; g.add(gr);
   // Mer
@@ -127,9 +131,11 @@ function buildWorld() {
     const x = -52 + R() * 104, z = -31 + R() * 62, h = ground(x, z); if (enVille(x - 1, z) || h < .22 || distPath(x, z) < 2.7 || Math.abs(x - 27) < 3.4 || keep.some(k => Math.hypot(k[0] - x, k[1] - z) < k[2])) continue;
     const fo = FOREST(x, z), dk = x > 27; if (!fo && R() > (dk ? .1 : .085)) continue; if (!far(x, z, all, fo ? 2.15 : 3.4)) continue; const p = { x, z, y: h - .08, s: .85 + R() * .5, ry: R() * 6.28, c: pick2(R, ['#ffffff', '#f2ffe0', '#e4f6e4']) }; all.push(p);
     if (dk) { dead.push(p); circ(x, z, .35); } else if (fo && R() < .42) { pines.push(p); circ(x, z, .4); } else { (x < 4 && R() < .3 ? t3 : R() < .5 ? t1 : t2).push(p); circ(x, z, .42 * p.s); }
+    if (Math.hypot(x - LIEU.empereur[0], z - LIEU.empereur[1]) < 3.6) { [dead, pines, t1, t2, t3].forEach(L => L[L.length - 1] === p && L.pop()); COL.ext.c.pop(); } // la clairière du Gélou Impérial
   }
   g.add(instanced(treePuff('#3f9a55', '#a6e36a', 1), t1, { wind: true }), instanced(treePuff('#2f8a5c', '#86d86c', 3), t2, { wind: true }), instanced(treePuff('#e8709a', '#ffd0de', 5), t3, { wind: true }), instanced(treePine('#237058', '#6cc486'), pines, { wind: true }), instanced(treeDead(), dead));
   for (let i = 0; i < 420; i++) { const x = -50 + R() * 100, z = -30 + R() * 60, h = ground(x, z); if (enVille(x - .8, z) || h < .05 || distPath(x, z) < 1.9 || Math.hypot(x + 34, z) < 9 || Math.hypot(x + 34, z + 17) < 9 || Math.hypot(x - 41, z + 18) < 6) continue; if (R() < .22) stones.push({ x, z, y: h - .1, s: .25 + R() * .3, ry: R() * 6, c: x > 27 ? '#c8b4e0' : '#ffffff' }); else if (R() < .35 && x < 26) bush.push({ x, z, y: h - .1, s: .4 + R() * .3, ry: R() * 6 }); }
+  [stones, bush].forEach(L => { for (let i = L.length; i--;) if (L.length > 1 && Math.hypot(L[i].x - LIEU.empereur[0], L[i].z - LIEU.empereur[1]) < 3.4) L.splice(i, 1); });
   g.add(instanced(rockParts('#9a93ad', '#e6e1f0', 2), stones), instanced([part(blob(1, .08, 2), ['#3f9a55', '#9be06a'], { p: [0, .6, 0] }), part(blob(.7, .08, 4), ['#3f9a55', '#9be06a'], { p: [.85, .4, .2] }), ...[[.3, 1.4, .6], [-.6, 1.1, .6], [.9, .9, .7], [0, .8, 1]].map(p => part(sph(.12, 8, 6), '#ff6f91', { p }))], bush, { wind: true }));
   // Herbes et fleurs
   const tuft = [], fl = [], shr = []; for (let i = 0; i < 6500; i++) { const x = -52 + R() * 104, z = -31 + R() * 62, h = ground(x, z); if (enVille(x - .4, z) || h < .2 || distPath(x, z) < 1.75 || Math.hypot(x + 34, z - 3) < 6 || Math.hypot(x + 34, z + 16) < 7.5) continue; const o = { x, z, y: h - .03, s: .7 + R() * .6, ry: R() * 6 }; if (x > 28) { if (tuft.length % 3 === 0) tuft.push(Object.assign(o, { c: '#c79be8' })); else if (R() < .05) shr.push(o); } else if (R() < .17 && fl.length < 520 && !FOREST(x, z)) fl.push(Object.assign(o, { c: pick2(R, ['#ffffff', '#ffe066', '#ff9ac0', '#ffb36b', '#c9b0ff']) })); else if (FOREST(x, z) && R() < .05) shr.push(o); else if (tuft.length < 1700) tuft.push(Object.assign(o, { c: FOREST(x, z) ? '#a8d8a0' : '#ffffff' })); }
@@ -148,18 +154,27 @@ function buildWorld() {
 }
 
 /* ---------- Salle du trône ---------- */
+/* Une stèle par cristal, dans l'ordre des mondes : nom, place dans la salle (x, y, z), couleurs. Le douzième monde réunit les onze. */
+const STELES = [
+  ['des Fonctions', 3.4, .28, -6.4, C_FONCTIONS], ['des Triangles', -3.4, .28, -6.4, ['#2f78e0', '#d6ecff']], ['des Lettres', -5.2, 0, -7.6, ['#d8405a', '#ffd9c8']], ['des Angles', 5.2, 0, -7.6, ['#f0b020', '#fff3c0']],
+  ['des Données', -6.9, 0, -2.6, ['#2fa58f', '#ffe0a0']], ['des Solides', 6.9, 0, 1.4, ['#e8743a', '#ffe0c0']], ['de l’Inconnue', -6.9, 0, 2.5, ['#c08a4a', '#fff0d0']], ['du Hasard', 6.9, 0, 6, ['#8f4ae0', '#ecd6ff']],
+  ['des Droites', -6.9, 0, 6, ['#6abf3a', '#eaffd0']], ['des Reflets', 6.9, 0, 8, ['#9fb4c8', '#ffffff']], ['des Puissances', -6.9, 0, 8, ['#e0408f', '#ffd6ec']]
+];
 function buildThrone() {
   const g = new THREE.Group(); g.position.x = TX;
   const ft = canvasTex(1024, 1280, (x, w, h) => { for (let i = 0; i < 16; i++) for (let j = 0; j < 20; j++) { x.fillStyle = (i + j) % 2 ? '#e8dccb' : '#c9b6ae'; x.fillRect(i * 64, j * 64, 64, 64); x.strokeStyle = 'rgba(110,70,50,.25)'; x.lineWidth = 3; x.strokeRect(i * 64, j * 64, 64, 64); } x.fillStyle = '#ffcf3f'; x.fillRect(w / 2 - 118, 0, 236, h); x.fillStyle = '#d8405a'; x.fillRect(w / 2 - 102, 0, 204, h); x.fillStyle = '#e8586e'; for (let j = 0; j < 20; j++) { x.save(); x.translate(w / 2, j * 64 + 32); x.rotate(.785); x.fillRect(-13, -13, 26, 26); x.restore(); } });
   const f = new THREE.Mesh(new THREE.PlaneGeometry(16, 20), new THREE.MeshToonMaterial({ map: ft, gradientMap })); f.rotation.x = -Math.PI / 2; f.position.z = .5; f.receiveShadow = true; g.add(f);
-  const W = ['#8a6a78', '#d8bfae'], L = [part(box(16.6, 6, .5), W, { p: [0, 3, -9.4] }), part(box(.5, 6, 20), W, { p: [-8, 3, .5] }), part(box(.5, 6, 20), W, { p: [8, 3, .5] }), part(rbox(16.6, .4, .8, .08), LAITON, { p: [0, 6, -9.4], k: 2 }), part(rbox(.8, .4, 20, .08), LAITON, { p: [-8, 6, .5], k: 2 }), part(rbox(.8, .4, 20, .08), LAITON, { p: [8, 6, .5], k: 2 }), part(rbox(9, .16, 6.2, .05), '#b98a5a', { p: [0, .07, -6.1] }), part(rbox(8, .16, 5.4, .05), '#e2cdb0', { p: [0, .22, -6.3] }), part(box(3.2, .02, 5.8), '#d8405a', { p: [0, .3, -6.2] })];
-  for (const s of [-1, 1]) for (const z of [-5.4, -.6, 4.2]) { L.push(part(lathe([[.62, 0], [.62, .3], [.42, .45], [.36, 2.4], [.42, 4.4], [.66, 4.7], [.66, 5], [0, 5]], 20, false), ['#cbb5a6', '#fff3e2'], { p: [s * 6.2, 0, z] }), ...[.5, 2.3, 4.35].map(y => part(tore(y === 2.3 ? .38 : .47, .07, 26), y === 2.3 ? CUIVRE : LAITON, { p: [s * 6.2, y, z], r: [Math.PI / 2, 0, 0], k: 2 })), part(rbox(.08, 2.4, 1.1, .03), '#3f63c9', { p: [s * 7.7, 3.6, z + 2.4] }), part(rbox(.1, .5, .5, .04), '#ffcf3f', { p: [s * 7.66, 3.8, z + 2.4], r: [.785, 0, 0] })); circ(TX + s * 6.2, z, .6, 'trone'); }
+  const W = ['#8a6a78', '#d8bfae'], L = [part(box(16.6, 6, .5), W, { p: [0, 3, -9.4] }), part(box(.5, 6, 20), W, { p: [-8, 3, .5] }), ...murEscalier(W), part(rbox(16.6, .4, .8, .08), LAITON, { p: [0, 6, -9.4], k: 2 }), part(rbox(.8, .4, 20, .08), LAITON, { p: [-8, 6, .5], k: 2 }), part(rbox(.8, .4, 20, .08), LAITON, { p: [8, 6, .5], k: 2 }), part(rbox(9, .16, 6.2, .05), '#b98a5a', { p: [0, .07, -6.1] }), part(rbox(8, .16, 5.4, .05), '#e2cdb0', { p: [0, .22, -6.3] }), part(box(3.2, .02, 5.8), '#d8405a', { p: [0, .3, -6.2] })];
+  /* Les colonnes de devant s'effacent quand l'équipe passe derrière */
+  const devant = [-1, 1].map(s => ({ s, L: [], g: new THREE.Group() }));
+  for (const s of [-1, 1]) for (const z of [-5.4, 4.2]) { (z > 0 ? devant[s > 0 ? 1 : 0].L : L).push(part(lathe([[.62, 0], [.62, .3], [.42, .45], [.36, 2.4], [.42, 4.4], [.66, 4.7], [.66, 5], [0, 5]], 20, false), ['#cbb5a6', '#fff3e2'], { p: [s * 6.2, 0, z] }), ...[.5, 2.3, 4.35].map(y => part(tore(y === 2.3 ? .38 : .47, .07, 26), y === 2.3 ? CUIVRE : LAITON, { p: [s * 6.2, y, z], r: [Math.PI / 2, 0, 0], k: 2 }))); L.push(part(rbox(.08, 2.4, 1.1, .03), '#3f63c9', { p: [s * 7.7, 3.6, z + 2.4] }), part(rbox(.1, .5, .5, .04), '#ffcf3f', { p: [s * 7.66, 3.8, z + 2.4], r: [.785, 0, 0] })); circ(TX + s * 6.2, z, .6, 'trone'); }
   for (const x of [-4.6, 4.6]) L.push(part(rbox(1.9, 3.2, .1, .05), '#fff6e4', { p: [x, 3.2, -9.12] }), part(cyl(.95, .95, .1, 24), '#fff6e4', { p: [x, 4.8, -9.12], r: [Math.PI / 2, 0, 0] }), part(rbox(1.5, 2.9, .1, .05), '#9fe4ff', { p: [x, 3.2, -9.05] }), part(cyl(.75, .75, .1, 24), '#ffe9a0', { p: [x, 4.75, -9.05], r: [Math.PI / 2, 0, 0] }), part(box(.09, 3.2, .08), '#fff6e4', { p: [x, 3.3, -8.98] }), part(box(1.5, .09, .08), '#fff6e4', { p: [x, 3.2, -8.98] }));
   // trône, brioche en or, socle vide du cristal
   L.push(part(rbox(1.7, .7, 1.1, .12), ['#a8213f', '#e04058'], { p: [0, .62, -7.6] }), part(rbox(1.9, 3, .35, .16), '#ffcf3f', { p: [0, 1.9, -8.2] }), part(rbox(1.5, 2.5, .3, .14), '#d8405a', { p: [0, 1.85, -8.08] }), ...[-1, 1].flatMap(s => [part(rbox(.26, .3, 1.1, .1), '#ffcf3f', { p: [s * .92, 1.15, -7.6] }), part(sph(.2), '#ffcf3f', { p: [s * .85, 3.45, -8.2] })]), part(sph(.42), ['#d98a3c', '#ffd27a'], { p: [0, 3.55, -8.2], s: [1.2, .75, .8] }), part(sph(.22), ['#e8a050', '#ffe09a'], { p: [0, 3.9, -8.2] }));
-  L.push(part(lathe([[.6, 0], [.6, .15], [.35, .3], [.3, .8], [.55, 1], [.55, 1.1], [0, 1.1]], 20, false), ['#cbb8ea', '#fff'], { p: [3.4, .28, -6.4] })); circ(TX + 3.4, -6.4, .6, 'trone'); L.push(part(lathe([[.6, 0], [.6, .15], [.35, .3], [.3, .8], [.55, 1], [.55, 1.1], [0, 1.1]], 20, false), ['#cbb8ea', '#fff'], { p: [-3.4, .28, -6.4] })); circ(TX - 3.4, -6.4, .6, 'trone'); rect(TX - 1.1, -8.6, TX + 1.1, -6.6, 'trone');
+  STELES.forEach(([, x, y, z, [c]]) => { L.push(part(lathe([[.6, 0], [.6, .15], [.35, .3], [.3, .8], [.55, 1], [.55, 1.1], [0, 1.1]], 20, false), ['#cbb8ea', '#fff'], { p: [x, y, z] }), part(tore(.5, .05, 28), LAITON, { p: [x, y + 1.1, z], r: [Math.PI / 2, 0, 0], k: 2 }), part(tore(.32, .045, 22), c, { p: [x, y + 1.12, z], r: [Math.PI / 2, 0, 0] }), part(rbox(.42, .2, .06, .03), LAITON, { p: [x, y + .62, z + .31], k: 2 }), part(sph(.07, 12, 8), c, { p: [x, y + .62, z + .35] })); circ(TX + x, z, .6, 'trone'); });
+  rect(TX - 1.1, -8.6, TX + 1.1, -6.6, 'trone');
   g.add(mesh(L)); for (const x of [-4.6, 4.6]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 9), new THREE.MeshBasicMaterial({ color: '#fff3c0', transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); s.position.set(x, 2, -5.8); s.rotation.x = -.95; g.add(s); }
-  const cry = makeCrystal(C_FONCTIONS, .7); cry.position.set(3.4, 1, -6.4); cry.visible = false; const cry2 = makeCrystal(['#2f78e0', '#d6ecff'], .7); cry2.position.set(-3.4, 1, -6.4); cry2.visible = false; g.add(cry, cry2); const an = decorPalais(g, cry); return { group: g, crystal: cry, crystal2: cry2, anime: dt => { an(dt); cry2.update(TIME.value); } }; // tuyaux, rouages et horloge : vapeur.js
+  const cristaux = STELES.map(([, x, y, z, c]) => { const k = makeCrystal(c, .7); k.position.set(x, y + .72, z); k.visible = false; g.add(k); return k; }), [cry, cry2, cry3, cry4, cry5] = cristaux; const an = decorPalais(g, cry, devant); for (const d of devant) { d.g.add(mesh(d.L)); g.add(d.g); } const cage = cageRoi(); g.add(cage); return { cage, group: g, crystal: cry, crystal2: cry2, crystal3: cry3, crystal4: cry4, crystal5: cry5, cristaux, anime: dt => { an(dt); const h = player.root.position; for (const d of devant) d.g.visible = !((h.x - TX) * d.s > 3.9 && h.z > -3.6 && h.z < 4.6); for (const c of cristaux) if (c !== cry) c.update(TIME.value); }, porte: porteEscalier(g) }; // tuyaux, rouages et horloge : vapeur.js
 }
 
 /* ---------- Décors de combat ---------- */
@@ -176,5 +191,5 @@ function buildArena(biome) {
   for (let i = 0; i < 9; i++) { const an = -Math.PI * (i + .3) / 9; st.push({ x: Math.cos(an) * 8.5, z: Math.sin(an) * 6.2 - .6, y: -.1, s: .4 + R() * .5, ry: R() * 6, c: biome === 'sombre' ? '#b09ad0' : '#fff' }); } s.add(instanced(rockParts('#9a93ad', '#e6e1f0', 2), st));
   const hl = []; for (let i = 0; i < 9; i++) hl.push({ x: -44 + i * 11, z: -30 - R() * 6, y: -3, s: 7 + R() * 5, c: '#fff' }); s.add(instanced([part(blob(1, .04, 2), biome === 'sombre' ? ['#4a3578', '#7a5aa8'] : ['#5fb08a', '#9adfa0'])], hl, { outline: false, cast: false }));
   if (biome === 'sombre') { const m = mesh(studioParts()); m.position.set(1, 0, -17); m.scale.setScalar(1.15); s.add(m); } if (biome === 'plaine') { const m = mesh(castleParts()); m.position.set(-9, 0, -27); s.add(m); }
-  s.add(new THREE.HemisphereLight('#ffffff', biome === 'sombre' ? '#b48ad8' : '#dcc6ee', biome === 'sombre' ? .7 : .72)); const d = new THREE.DirectionalLight(biome === 'sombre' ? '#ffc8e8' : '#fff2d8', .38); d.position.set(-1, 11, 12); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -10, near: 1, far: 40 }); d.shadow.bias = -.0006; d.shadow.normalBias = .03; s.add(d); s.fx = new Particles(s); return s;
+  s.add(new THREE.HemisphereLight('#ffffff', biome === 'sombre' ? '#b48ad8' : '#dcc6ee', biome === 'sombre' ? .7 : .72)); const d = new THREE.DirectionalLight(biome === 'sombre' ? '#ffc8e8' : '#fff2d8', .38); d.position.set(-1, 11, 12); d.castShadow = true; d.shadow.mapSize.set(OMBRE, OMBRE); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -10, near: 1, far: 40 }); d.shadow.bias = -.0006; d.shadow.normalBias = .03; s.add(d); s.fx = new Particles(s); return s;
 }

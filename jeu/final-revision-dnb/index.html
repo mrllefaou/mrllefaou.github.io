@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Final Examen DNB (maths)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Révision du brevet (DNB) : jeu de rôle 3D pour réviser les maths de 3e en répondant à des questions en plein combat. Monde 1 : les fonctions. Monde 2 : les triangles (Pythagore, Thalès et leurs réciproques).">
+<meta name="description" content="Révision du brevet (DNB) : jeu de rôle 3D pour réviser toutes les maths de 3e en répondant à des questions en plein combat. Douze mondes : fonctions, triangles, calcul littéral, trigonométrie, statistiques, espace, équations, probabilités, fonctions affines, transformations, puissances et le Palais du Brevet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../../favicon.ico">
 <script src="../../commun/acces.js"></script>
@@ -12,9 +12,7 @@
 <style>
 @font-face{font-family:"Fredoka";src:url("../../commun/polices/fredoka.woff") format("woff");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lilita One";src:url("../../commun/polices/lilita-one.woff2") format("woff2");font-display:swap}
-/* Le titre passe derrière les fenêtres (difficulté, code, options) : sans cette ligne, il bloque les clics et le doigt */
-#title.derriere{pointer-events:none;background:none}
-#title .retour{position:absolute;top:14px;right:max(3vw,16px);padding:10px 16px;border-radius:22px;background:rgba(27,42,120,.75);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+#title .retour{position:absolute;top:14px;left:max(3vw,16px);padding:10px 16px;border-radius:22px;background:rgba(27,42,120,.75);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
 #title .retour:hover,#title .retour:focus-visible{background:#1b2a78;outline:3px solid #fff}
 </style>
 <link rel="stylesheet" href="style.css">
@@ -43,12 +41,16 @@
 <div id="flash"></div><div id="iris"></div>
 <div id="fin"></div>
 <div id="mondes"></div>
-<div id="title" class="on"><a class="retour" href="../jeu.html?classe=3e#rayon-dnb">← Retour aux jeux</a><h1><span>Final</span> <span>Examen</span> <span>DNB <small>(maths)</small></span></h1><p>Révise ton brevet, sauve le goûter du royaume</p><div id="tmenu" class="list"></div><p id="load">Le royaume se réveille…</p></div>
+<div id="voile"></div>
+<div id="title" class="on"><a class="retour" href="../jeu.html?classe=3e#rayon-dnb">← Retour aux jeux</a><h1 id="logo">Final Examen DNB (maths)</h1><p>Révise ton brevet, sauve le goûter du royaume</p><div id="tmenu" class="list"></div><div id="vitrine" aria-hidden="true"></div><p id="load">Le royaume se réveille…</p></div>
 <script>addEventListener("error",e=>{if(e.target.tagName==="SCRIPT"){const l=document.getElementById("load");if(l)l.textContent="Un fichier du jeu n’a pas pu se charger. Rechargez la page."}},true)</script>
 <script src="../../commun/three/three.min.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/models.js"></script>
 <script src="js/perso2.js"></script>
+<script src="js/perso3.js"></script>
+<script src="js/perso4.js"></script>
+<script src="js/perso5.js"></script>
 <script src="js/world.js"></script>
 <script src="js/lieux1.js"></script>
 <script src="js/ville.js"></script>
@@ -56,24 +58,110 @@
 <script src="js/maisons.js"></script>
 <script src="js/monts.js"></script>
 <script src="js/haute-pente.js"></script>
+<script src="js/murs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/cite.js"></script>
+<script src="js/observatoire.js"></script>
+<script src="js/pente-douce.js"></script>
+<script src="js/bazar.js"></script>
+<script src="js/mille-etals.js"></script>
 <script src="js/donjon.js"></script>
 <script src="js/quetes.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/data.js"></script>
 <script src="js/fort.js"></script>
+<script src="js/dragon.js"></script>
+<script src="js/imprimerie.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/chambre.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/passages.js"></script>
 <script src="js/equipement.js"></script>
+<script src="js/tresors.js"></script>
+<script src="js/gares.js"></script>
+<script src="js/librairies.js"></script>
+<script src="js/chez.js"></script>
+<script src="js/appart.js"></script>
+<script src="js/profs.js"></script>
+<script src="js/course.js"></script>
 <script src="js/battle.js"></script>
+<script src="js/fusion.js"></script>
+<script src="js/grappin.js"></script>
+<script src="js/analyse.js"></script>
+<script src="js/comite.js"></script>
 <script src="js/monde1.js"></script>
 <script src="js/monde2.js"></script>
+<script src="js/monde3.js"></script>
+<script src="js/monde4.js"></script>
+<script src="js/monde5.js"></script>
 <script src="js/mondes.js"></script>
 <script src="js/difficulte.js"></script>
+<script src="js/brouillon.js"></script>
 <script src="js/barriere.js"></script>
+<script src="js/notions.js"></script>
 <script src="js/telephone.js"></script>
 <script src="js/sauvegarde.js"></script>
 <script src="js/histoire1.js"></script>
 <script src="js/histoire2.js"></script>
+<script src="js/histoire3.js"></script>
+<script src="js/histoire4.js"></script>
+<script src="js/histoire5.js"></script>
+<script src="js/registre.js"></script>
+<script src="js/monde6.js"></script>
+<script src="js/perso6.js"></script>
+<script src="js/forme.js"></script>
+<script src="js/iles.js"></script>
+<script src="js/cube.js"></script>
+<script src="js/histoire6.js"></script>
+<script src="js/monde7.js"></script>
+<script src="js/perso7.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/desert.js"></script>
+<script src="js/temple7.js"></script>
+<script src="js/histoire7.js"></script>
+<script src="js/monde8.js"></script>
+<script src="js/perso8.js"></script>
+<script src="js/pari.js"></script>
+<script src="js/foire.js"></script>
+<script src="js/chapiteau8.js"></script>
+<script src="js/histoire8.js"></script>
+<script src="js/monde9.js"></script>
+<script src="js/perso9.js"></script>
+<script src="js/tir.js"></script>
+<script src="js/cite9.js"></script>
+<script src="js/prefecture9.js"></script>
+<script src="js/poursuite9.js"></script>
+<script src="js/histoire9.js"></script>
+<script src="js/monde10.js"></script>
+<script src="js/perso10.js"></script>
+<script src="js/damier.js"></script>
+<script src="js/musee10.js"></script>
+<script src="js/atelier10.js"></script>
+<script src="js/miroir10.js"></script>
+<script src="js/histoire10.js"></script>
+<script src="js/monde11.js"></script>
+<script src="js/perso11.js"></script>
+<script src="js/surcharge.js"></script>
+<script src="js/grottes11.js"></script>
+<script src="js/profondeurs11.js"></script>
+<script src="js/histoire11.js"></script>
+<script src="js/ultime.js"></script>
+<script src="js/monde12.js"></script>
+<script src="js/perso12.js"></script>
+<script src="js/cahier12.js"></script>
+<script src="js/melange12.js"></script>
+<script src="js/palais12.js"></script>
+<script src="js/histoire12.js"></script>
+<script src="js/final12.js"></script>
 <script src="js/farfelus.js"></script>
+<script src="js/vitrine.js"></script>
+<script src="js/cinema.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/aide.js"></script>
+<script src="js/carriere.js"></script>
+<script src="js/scenes2.js"></script>
+<script src="js/meteo.js"></script>
+<script src="js/avalanche.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

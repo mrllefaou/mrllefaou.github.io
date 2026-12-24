@@ -14,6 +14,8 @@ const EXPR = {
   confiant: { y: 'ouvert', b: 'coin', s: [.16, 0, .07] },
   malicieux: { y: 'mi', b: 'coin', s: [.12, .01, .1] },
   doux: { y: 'ouvert', b: 'petit', s: [-.14, .03, 0] },
+  dort: { y: 'ferme', b: 'petit', s: [-.12, .02, 0] },
+  cruel: { y: 'fache', b: 'coin', s: [.52, -.04, .12] },
   las: { y: 'mi', b: 'plat', s: [-.08, -.01, 0] },
   espiegle: { y: 'ouvert', b: 'dents', s: [-.05, .07, 0] },
   marchand: { y: 'mi', b: 'dents', s: [-.05, .05, .08] },
@@ -41,7 +43,7 @@ const YEUX_OUVERTS = { ouvert: 1, mi: 1, decide: 1, fache: 1, triste: 1, rond: 1
 const faceCache = {};
 function faceTex(f, yeux, bouche) {
   const key = JSON.stringify(f) + yeux + '|' + bouche; if (faceCache[key]) return faceCache[key];
-  const S = 384, t = canvasTex(S, S, x => {
+  const S = LEGER ? 256 : 384, t = canvasTex(S, S, x => {
     x.scale(S / 256, S / 256); x.lineCap = 'round'; x.lineJoin = 'round';
     const ink = f.ink || '#3a1c36', eye = f.eye || '#3a78c9', skin = new THREE.Color(f.skin || '#ffd9b8'), css = c => '#' + c.getHexString();
     const ombre = css(skin.clone().multiply(new THREE.Color('#eab0a8'))), clair = css(new THREE.Color(eye).lerp(new THREE.Color('#ffffff'), .55)), fonce = css(new THREE.Color(eye).lerp(new THREE.Color('#1c0c30'), .55));
@@ -51,6 +53,7 @@ function faceTex(f, yeux, bouche) {
     // joues
     if (!f.noBlush) for (const s of [-1, 1]) { const fort = yeux === 'joie' ? .55 : .36; ell(128 + s * (D + 27), Y + 41, 16, 8.5, `rgba(255,112,112,${fort})`); for (const k of [-6, 1]) line(`rgba(226,72,88,${fort})`, 2.4, 128 + s * (D + 27) + k + 4, Y + 37, 128 + s * (D + 27) + k, Y + 45); }
     if (f.rousseur) for (const s of [-1, 1]) for (const [a, b] of [[-9, -6], [0, -9], [8, -5]]) ell(128 + s * (D - 6) + a, Y + 40 + b, 2, 2, '#c97a4a');
+    if (f.lueur) for (const s of [-1, 1]) { const g = x.createRadialGradient(128 + s * D, Y, 8, 128 + s * D, Y, 46); g.addColorStop(0, f.lueur); g.addColorStop(.5, f.lueur + '88'); g.addColorStop(1, f.lueur + '00'); x.fillStyle = g; x.fillRect(128 + s * D - 48, Y - 48, 96, 96); }
     for (const s of [-1, 1]) {
       const cx = 128 + s * D; let ty = yeux;
       if (ty === 'joie') { x.strokeStyle = ink; x.lineWidth = 8; x.beginPath(); x.ellipse(cx, Y + 13, 21, 22, 0, Math.PI * 1.08, Math.PI * 1.92); x.stroke(); if (f.lash) line(ink, 4.5, cx + s * 20, Y + 4, cx + s * 28, Y - 1); continue; }
@@ -95,6 +98,7 @@ function faceTex(f, yeux, bouche) {
       vague: () => { x.strokeStyle = lip; x.lineWidth = 5.5; x.beginPath(); for (let i = -16; i <= 16; i += 2) x.lineTo(X + i, M + 3 + Math.sin(i * .55) * 4); x.stroke(); }
     };
     (B[bouche] || B.sourire)();
+    if (f.crocs && bouche !== 'vague') for (const s of [-1, 1]) { x.beginPath(); x.moveTo(X + s * 14, M - 5); x.lineTo(X + s * 5, M - 4); x.lineTo(X + s * 9.5, M + 13); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = lip; x.lineWidth = 2; x.stroke(); }
     if (f.fossette) for (const s of [-1, 1]) line(ombre, 4, 128 + s * 27, M - 9, 128 + s * 31, M - 2, 128 + s * 28, M + 5);
   });
   t.anisotropy = 8; return faceCache[key] = t;
@@ -287,6 +291,20 @@ function hatParts(o) {
   } else if (h === 'straw') {
     const p = [0, HC + .25, -.05], r = [-.16, 0, .03]; P(lathe([[0, .0], [.5, -.03], [.7, -.02], [.74, .02], [.7, .035], [.5, .02], [.37, .06], [.355, .24], [.27, .31], [0, .33]], 40), ['#e3ae4c', '#ffe08a'], { p, r }); for (const q of [.5, .62]) P(tore(q, .012, 40), '#c98d34', { p: [0, HC + .27, -.05], r: [H1 - .16, .03, 0] }); P(cyl(.368, .385, .085, 32), o.band || '#e4574f', { p: [0, HC + .355, -.067], r });
     if (o.brin) { P(meche([[.28, HC + .33, .2], [.42, HC + .55, .16], [.5, HC + .8, .02]], .07, { th: .3 }), o.brin); P(meche([[.3, HC + .33, .16], [.5, HC + .48, .08], [.66, HC + .62, -.06]], .06, { th: .3 }), '#fff'); }
+  } else if (h === 'turban') { // étoffe enroulée, avec une broche
+    P(sph(.46, 30, 20), [c2, c], { p: [0, HC + .24, -.06], s: [1.03, .72, 1.05], r: [-.16, 0, 0] }); for (const [y, r, t, a] of [[.16, .45, .1, .1], [.27, .44, .1, -.14], [.37, .38, .095, .12]]) P(tore(r, t, 34), css2(c, a > 0 ? '#ffffff' : '#1a0c1c', .12), { p: [0, HC + y, -.05], r: [H1 - .16, a, 0] }); P(engrenage(.09, .04), LAITON, { p: [0, HC + .3, .44], r: [-.2, 0, 0], k: 2 }); P(sph(.05, 12, 8), o.band || '#7fe6ff', { p: [0, HC + .3, .48] });
+    if (o.pan) P(meche([[-.36, HC + .16, -.2], [-.52, HC - .1, -.2], [-.46, HC - .5, -.12], [-.5, HC - .74, -.02]], .13, { th: .3 }), c);
+  } else if (h === 'cheche') { // long voile de désert, tenu par un cordon
+    P(calotte(.62, -.5, -.95, .085), [c2, c]); for (const y of [.2, .27]) P(tore(.485, .032, 40), o.band || '#5f3424', { p: [0, HC + y, -.03], r: [H1 - .2, 0, 0] }); P(tore(.25, .1, 28), c, { p: [0, HC - .37, 0], r: [H1, 0, 0] }); duo(s => P(meche([[s * .4, HC - .1, .02], [s * .46, HC - .42, .1], [s * .34, HC - .7, .2]], .12, { th: .4 }), c));
+  } else if (h === 'bouffon') { // bonnet à trois pointes, avec un grelot au bout de chacune
+    P(calotte(.6, .02, -.7, .075), [c2, c]); [[-1, 0, c2], [1, 0, c], [0, -.75, o.band || c2]].forEach(([x, z, q]) => { P(meche([[x * .2, HC + .36, z * .3], [x * .52, HC + .72, z * .5], [x * .86, HC + .62, z * .8], [x * .92, HC + .26, z * .9]], .27, { th: 1, seg: 18, rad: 16, ctr: [0, HC, 0], prof: u => Math.pow(1 - u, .7) }), q); P(sph(.085, 14, 10), LAITON, { p: [x * .92, HC + .2, z * .9], k: 2 }); }); P(tore(.47, .06, 34), o.band || LAITON, { p: [0, HC + .13, -.02], r: [H1 - .16, 0, 0] });
+  } else if (h === 'canotier') { // chapeau de forain, plat et rayé
+    const p = [0, HC + .27, -.05], r = [-.16, 0, .05]; P(cyl(.64, .64, .045, 38), [c2, c], { p, r }); P(cyl(.385, .4, .26, 34), [c2, c], { p: [0, HC + .41, -.075], r }); P(cyl(.405, .41, .12, 34), o.band || ROUGE, { p: [0, HC + .355, -.066], r });
+  } else if (h === 'mineur') { // casque de mineur et sa lampe
+    P(calotte(.48, .1, -.35, .09), [c2, c], { k: 2 }); P(deform(cyl(.6, .6, .04, 36), v => { v.z *= v.z > 0 ? 1.12 : .96; v.y -= v.x * v.x * .1; }), css2(c, '#1a0c1c', .22), { p: [0, HC + .19, .0], r: [-.02, 0, 0] }); P(meche([surTete(0, .56, .1), surTete(0, 1.2, .13), surTete(3.14, .5, .1)], .06, { th: .6, prof: () => 1 }), css2(c, '#ffffff', .3), { k: 2 });
+    P(cyl(.15, .12, .14, 22), LAITON, { p: [0, HC + .42, .52], r: [H1 - .16, 0, 0], k: 2 }); P(sph(.115, 16, 10), '#fffbd0', { p: [0, HC + .43, .585], s: [1, 1, .5] }); P(tore(.13, .03, 22), LAITON, { p: [0, HC + .43, .585], r: [-.16, 0, 0], k: 2 });
+  } else if (h === 'kepi') { // képi très droit, visière vernie et cocarde
+    const p = [0, HC + .42, -.07], r = [-.1, 0, 0]; P(cyl(.43, .47, .5, 36), [c2, c], { p, r }); P(cyl(.46, .46, .06, 36), o.band || LAITON, { p: [0, HC + .67, -.095], r, k: 2 }); P(tore(.465, .035, 36), o.band || LAITON, { p: [0, HC + .2, -.045], r: [H1 - .1, 0, 0], k: 2 }); P(cyl(.5, .5, .035, 30), '#1c1a34', { p: [0, HC + .17, .16], r: [.16, 0, 0], s: [.92, 1, .9] }); P(cyl(.13, .13, .05, 22), o.cocarde || '#e8485a', { p: [0, HC + .46, .4], r: [H1 - .1, 0, 0] }); P(cyl(.07, .07, .07, 18), '#ffffff', { p: [0, HC + .46, .405], r: [H1 - .1, 0, 0] }); if (o.plumet) P(meche([[0, HC + .62, .36], [0, HC + .95, .36], [.02, HC + 1.24, .3]], .13, { th: 1, prof: u => .6 + Math.sin(u * 3.1) * .5 }), o.plumet);
   } else if (h === 'pig') {
     const cs = o.hatC || '#7a84a6', sk = o.skin || '#ffa9b8', fo = css2(sk, '#e58aa0');
     duo(s => { P(meche([[s * .24, HC + .3, .06], [s * .4, HC + .54, .12], [s * .5, HC + .4, .3]], .15, { th: .4, ctr: [s * .3, HC, -.2] }), sk); P(meche([[s * .27, HC + .37, .135], [s * .39, HC + .51, .19], [s * .46, HC + .42, .315]], .085, { th: .2, ctr: [s * .3, HC, -.2] }), fo); P(meche([[s * .17, HC - .25, .36], [s * .21, HC - .245, .45], [s * .235, HC - .14, .465]], .042, { th: 1, prof: u => Math.pow(1 - u, .6) }), '#fffbe8'); });
@@ -413,7 +431,7 @@ function weaponParts(w) {
 const ARMES = {}; // armes ajoutées par les autres mondes (perso2.js)
 const POSES = {
   idle: { ar: 0, al: 0, az: .22, tx: 0, hx: 0 }, ready: { ar: -.75, al: -.35, az: .35, tx: .1, hx: -.05, crouch: .04 }, cast: { ar: -2.5, al: -2.3, az: .35, tx: -.08, hx: -.25 }, wind: { ar: -3.0, al: -.6, az: .3, tx: -.2, hx: .1 }, swing: { ar: -.25, al: .5, az: .3, tx: .38, hx: -.2 },
-  hurt: { ar: .5, al: .5, az: .8, tx: -.35, hx: -.2 }, guard: { ar: -1.35, al: -1.35, az: -.25, tx: .15, hx: .15, crouch: .08 }, win: { ar: -2.9, al: 0, az: .3, tx: -.05, hx: -.15 }, cheer: { ar: -2.8, al: -2.8, az: .3, tx: 0, hx: -.15 }, angry: { ar: -1.2, al: -1.2, az: .5, tx: .15, hx: 0 }, sit: { ar: -.6, al: -.6, az: .25, tx: 0, hx: 0 }, ko: { ar: -2.6, al: -2.6, az: .6, tx: 0, hx: 0 }
+  hurt: { ar: .5, al: .5, az: .8, tx: -.35, hx: -.2 }, guard: { ar: -1.35, al: -1.35, az: -.25, tx: .15, hx: .15, crouch: .08 }, win: { ar: -2.9, al: 0, az: .3, tx: -.05, hx: -.15 }, cheer: { ar: -2.8, al: -2.8, az: .3, tx: 0, hx: -.15 }, angry: { ar: -1.2, al: -1.2, az: .5, tx: .15, hx: 0 }, sit: { ar: -.6, al: -.6, az: .25, tx: 0, hx: 0 }, luge: { ar: -.95, al: -.95, az: .1, tx: -.12, hx: .06, crouch: -.06 }, ko: { ar: -2.6, al: -2.6, az: .6, tx: 0, hx: 0 }
 };
 /* Visage animé, réutilisable sur un personnage comme sur un monstre.
    surf(a, e, d) donne un point de la surface ; renvoie { group, set(expression, bouche), update(dt) } */
@@ -486,7 +504,7 @@ function makeChar(o) {
     if (parle && c.pose === 'idle' && nom === 'surprise') az = .35; if (parle && c.pose === 'idle') al -= Math.max(0, Math.sin(c.t * 4.5)) * .55;
     if (c.pose === 'angry') { ar += Math.sin(c.t * 18) * .4; al -= Math.sin(c.t * 18) * .4; } if (c.hold) { ar = -.6; az = .6; }
     armR.rotation.set(ar, 0, -cur.az - br * .03 - az); armL.rotation.set(al, 0, cur.az + br * .03 + az);
-    legL.rotation.x = c.pose === 'sit' ? -1.4 : -sw * am * 1.05; legR.rotation.x = c.pose === 'sit' ? -1.4 : sw * am * 1.05;
+    legL.rotation.x = c.pose === 'sit' || c.pose === 'luge' ? -1.4 : -sw * am * 1.05; legR.rotation.x = c.pose === 'sit' || c.pose === 'luge' ? -1.4 : sw * am * 1.05;
     cr = damp(cr, P.crouch || 0, 12, dt); sad = damp(sad, nom === 'sad' ? 1 : 0, 6, dt);
     let y = Math.abs(sw) * am * .07 - cr; if (c.pose === 'win' || c.pose === 'cheer') y += Math.abs(Math.sin(c.t * 6)) * .16; if (c.pose === 'angry') y += Math.abs(Math.sin(c.t * 9)) * .06;
     body.position.y = y; body.scale.y = 1 + br * .012; body.rotation.x = cur.tx + am * .1; head.rotation.x = cur.hx - am * .08 + br * .02 + sad * .2;
@@ -496,7 +514,7 @@ function makeChar(o) {
     const lie = c.pose === 'ko' ? 1 : 0; c.lie = damp(c.lie || 0, lie, 9, dt); body.rotation.x -= c.lie * 1.45; body.position.y += c.lie * .28;
     if (weapon) { if (c.weaponUp) weapon.quaternion.copy(armR.quaternion).invert().multiply(DEBOUT); else weapon.rotation.set(0, 0, 0); weapon.position.set(0, -.32, 0); if (c.weaponUp) weapon.position.add(new V3(0, 0, .42).applyQuaternion(weapon.quaternion)); } // lance tenue droite, à côté de la tête
   };
-  c.update(0); return c;
+  if (o.demon) demonise(c, M, haut, w); c.update(0); return c;
 }
 
 /* ---------- Monstres ----------
@@ -559,7 +577,7 @@ function makeMonster(kind) {
   const mat = persoMat(), root = new THREE.Group(), body = new THREE.Group(), vis = []; root.add(body);
   const c = { root, body, mat, pose: 'idle', mood: 'normal', t: rand(0, 9), speed: 0, h: 1, sq: 0, blink: rand(1, 4), talkT: 0, line: null, setWeapon() { } };
   const visage = (f, o = {}) => { const v = makeVisage(f, Object.assign({ brows: false }, o)); (o.parent || body).add(v.group); vis.push(v); return v; };
-  const d = MONSTRES[kind]({ c, body, visage, M: l => mesh(l, { mat, out: OUTP }), duo: f => [-1, 1].forEach(f) }); c.h = d.h;
+  const d = MONSTRES[kind]({ c, body, visage, M: l => mesh(l, { mat, out: OUTP }), duo: f => [-1, 1].forEach(f) }); c.h = d.h; c.o = d.o || {};
   c.update = dt => {
     c.t += dt; c.blink -= dt; if (c.blink < -.13) c.blink = rand(1.8, 5); if (c.talkT > 0) c.talkT -= dt; c.sq = damp(c.sq, c.pose === 'hurt' ? 1 : 0, 14, dt); d.anim();
     if (vis.length) { const E = EXPR[POSE_EXPR[c.pose] || c.line || c.mood] || EXPR.normal, bo = c.talkT > 0 ? PARLE.calme[Math.floor(c.t * 9) % 5] : E.b; for (const v of vis) { v.set(E, c.blink < 0 && YEUX_OUVERTS[E.y] ? 'ferme' : E.y, bo); v.update(dt); } }
@@ -582,6 +600,7 @@ const CAST = {
   pecheur: { name: 'Marcel', expr: 'las', hair: '#a8b0c4', hair2: '#8a93aa', hs: 'bob', beard: '#c4ccde', beard2: '#a8b0c4', nez: '#ffa98e', jaw: 1, face: { eye: '#3a78c9', brow: '#a8b0c4', browW: 13, noMouth: 1, noNose: 1 }, tenue: 'redingote', top: '#f0ca48', sleeve: '#34508a', pants: '#4a68b8', boots: '#3f6a58', hat: 'marine', band: '#4a78c8', wide: 1.12, hatC: '#fffaf0', barbe: 'ronde', manteau: '#34508a', gilet: '#f0ca48', cuff: LAITON },
   groin: { name: 'Groin', skin: '#ffa9b8', hs: '', face: { eye: '#c0392b', noNose: 1, noBlush: 1, brow: '#8a3050', browW: 10, my: 72 }, tenue: 'chaudiere', top: '#6d5a86', sleeve: '#8a74a8', cuff: '#4a3a5e', pauldron: '#9aa3c2', bord: LAITON, pants: '#4a3a5e', hat: 'pig', weapon: 'spear', wide: 1.25, mood: 'angry', scale: 1.05, plaque: '#aab2cc', hatC: '#8a92b0', trim: '#5f3424', rouage: 1 },
   sergent: { name: 'Groin-Groin', skin: '#ff94a8', hs: '', face: { eye: '#c0392b', noNose: 1, noBlush: 1, brow: '#7a2440', browW: 14, browL: .11, my: 72 }, tenue: 'chaudiere', top: '#8a2f45', sleeve: '#a83e58', cuff: OR, pauldron: CUIVRE, bord: LAITON, frange: 0, pants: '#4a3a5e', hat: 'pig', hatC: CUIVRE, trim: '#5f3424', crete: '#e8384f', weapon: 'spear', wide: 1.4, mood: 'angry', scale: 1.5, cape: '#5a2040', rouage: 1 },
+  narcisseD: { chez: 1, name: 'Narcisse Monreflet', expr: 'cruel', skin: '#9a86b8', hair: '#2a1244', hair2: '#160828', hs: 'ondule', monocle: 1, face: { eye: '#ff2f4f', noBlush: 1, sclera: '#1c0a24', lueur: '#ff2f5a', crocs: 1, lip: '#4a0a2a', brow: '#160828', browW: 11, browL: .11 }, demon: { corne: ['#160a24', '#ff4a6a'], forme: 'lyre', braise: '#ff4a6a', r: .09 }, tenue: 'redingote', top: ['#0e0818', '#2a1240'], sleeve: '#1a0c2c', cuff: '#c89a3a', bord: '#c0183a', frange: 1, glove: '#0e0818', pants: '#0e0818', boots: '#0e0818', revers: '#c89a3a', cape: '#8a0f2a', weapon: 'miroir', appareil: 1, mood: 'angry', scale: 1.68, manteau: '#1a0c2c', gilet: '#8a0f2a', noeud: '#0e0818' },
   narcisse: { name: 'Narcisse Monreflet', expr: 'hautain', skin: '#ead9f5', hair: '#5a3a86', hair2: '#432a68', hs: 'ondule', monocle: 1, face: { eye: '#e8384f', noBlush: 1, sclera: '#fff6cc', brow: '#33204a', browW: 9, browL: .11 }, tenue: 'redingote', top: ['#2f1f4f', '#553a8a'], sleeve: '#4a2f7a', cuff: LAITON, bord: '#e8384f', frange: 1, glove: '#fff6e6', pants: '#2b1836', boots: '#33204a', revers: OR, cape: '#c02f52', hat: 'top', hatC: '#4a3282', hatC2: '#2a1848', band: '#e8384f', weapon: 'miroir', appareil: 1, mood: 'angry', scale: 1.6, manteau: '#4a2f7a', gilet: '#e8384f', noeud: '#ffffff', goggles: [.9, .235, 0], verre: '#ff8a9a' },
   ada: { name: 'Ada Courbe', expr: 'doux', skin: '#d9a07a', hair: '#3a2440', hair2: '#24162c', hs: 'bun', lunettes: LAITON, face: { eye: '#1f9a8a', lash: 1, brow: '#2a1830', fossette: 1 }, robe: 1, tenue: 'redingote', top: ['#17706c', '#35b0a4'], sleeve: '#1f8a84', cuff: LAITON, manteau: '#1f8a84', gilet: '#fff3dc', noeud: '#ff9a3c', boots: '#5f3424', weapon: 'craie' },
   gaspard: { name: 'Gaspard Enclume', expr: 'las', skin: '#c98a66', hair: '#4a4a58', hair2: '#33333f', hs: 'court', beard: '#5a5a68', beard2: '#44444f', barbe: 'ronde', jaw: 1, nez: '#d08a6c', face: { eye: '#e07a2f', brow: '#33333f', browW: 14, noMouth: 1, noNose: 1 }, tenue: 'mecano', top: '#8a4a3a', sleeve: '#c98a66', cuff: '#5f3424', glove: '#5f3424', toile: '#4a3a36', pants: '#4a3a4e', wide: 1.35, scale: 1.12, goggles: [.72, .2, .1], weapon: 'marteau' },
@@ -604,16 +623,17 @@ const PORTRAIT = {}, FOND = { pip: '#8fd0ff', mira: '#ffd0e4', fen: '#bff0d0', r
 function studio(k) {
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 20), d = new THREE.DirectionalLight('#fff2d8', .38); d.position.set(-2, 3, 4); sc.add(new THREE.HemisphereLight('#fff', '#dcc6ee', .72), d); sc.background = new THREE.Color(FOND[k] || '#c8dcf8');
   const o = CAST[k], c = o ? makeChar(Object.assign({}, o, { weapon: null, weaponUp: 0, scale: 1 })) : makeMonster(k); c.blink = 2; c.root.rotation.y = .32; sc.add(c.root);
-  if (o) { const h = o.hat, y = { witch: 1.36, top: 1.38, crown: 1.28, hood: 1.28, pig: 1.24, helm: 1.26 }[h] || 1.2, z = { witch: 4.3, top: 4.5, crown: 3.9, hood: 3.9, pig: 3.9, helm: 3.8 }[h] || 3.5; cam.fov = 21; cam.updateProjectionMatrix(); cam.position.set(0, y + .06, z); cam.lookAt(0, y, 0); } else { const y = k === 'chovni' || k === 'reflet' ? 1.15 : c.h * .47, z = Math.max(3.3, c.h * 2.05); cam.position.set(0, y + .1, z); cam.lookAt(0, y, 0); }
+  if (o) { const h = o.hat, y = { witch: 1.36, top: 1.38, crown: 1.28, hood: 1.28, pig: 1.24, helm: 1.26 }[h] || 1.2, z = { witch: 4.3, top: 4.5, crown: 3.9, hood: 3.9, pig: 3.9, helm: 3.8 }[h] || 3.5; cam.fov = 21; cam.updateProjectionMatrix(); cam.position.set(0, y + .06, z); cam.lookAt(0, y, 0); } else { const grue = k === 'grue', y = grue ? 3.05 : k === 'caissier' ? 2.5 : k === 'chovni' || k === 'reflet' ? 1.15 : c.h * .47, z = grue || k === 'caissier' ? 6.4 : Math.max(3.3, c.h * 2.05); cam.position.set(0, y + .1, z); cam.lookAt(0, y, 0); }
   return { sc, cam, c };
 }
 function renderPortraits(renderer) {
   renderer.setPixelRatio(1); renderer.setSize(192, 192, false);
-  for (const k of [...Object.keys(CAST), ...Object.keys(MONSTRES)]) { const s = studio(k); for (let i = 0; i < 12; i++) { s.c.blink = 2; s.c.update(.05); } renderer.render(s.sc, s.cam); PORTRAIT[k] = renderer.domElement.toDataURL('image/png'); s.sc.traverse(o => o.geometry && o.geometry.dispose()); }
+  for (const k of [...Object.keys(CAST).filter(k => !CAST[k].chez), ...Object.keys(MONSTRES)]) { const s = studio(k); for (let i = 0; i < 12; i++) { s.c.blink = 2; s.c.update(.05); } renderer.render(s.sc, s.cam); PORTRAIT[k] = renderer.domElement.toDataURL('image/png'); libere(s.sc); }
+  for (const k in faceCache) faceCache[k].dispose();
 }
 /* Portrait animé des dialogues : le personnage parle, cligne et change d'expression */
 const Vif = {
-  r: null, st: {}, cur: null, ko: false,
-  ouvre(canvas, k) { this.cur = null; if (!CAST[k] || this.ko) return false; try { if (!this.r) { this.r = new THREE.WebGLRenderer({ canvas, antialias: true }); this.r.setPixelRatio(1); this.r.setSize(264, 264, false); } } catch (e) { this.ko = true; return false; } this.cur = this.st[k] = this.st[k] || studio(k); return true; },
-  update(dt) { if (!this.cur) return; this.cur.c.update(dt); this.r.render(this.cur.sc, this.cur.cam); }
+  st: {}, cur: null, vue: null,
+  ouvre(canvas, k) { this.cur = null; if (!CAST[k]) return false; this.vue = canvas; const L = Object.keys(this.st); if (!this.st[k] && L.length > 4) { libere(this.st[L[0]].sc); delete this.st[L[0]]; } this.cur = this.st[k] = this.st[k] || studio(k); return true; },
+  update(dt) { if (!this.cur) return; this.cur.c.update(dt); copieVue(this.vue, this.cur.sc, this.cur.cam); }
 };
