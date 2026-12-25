@@ -96,22 +96,21 @@ function buildWorld() {
   const hw = 248, hh = 168, hd = new Uint8Array(hw * hh * 4); for (let j = 0; j < hh; j++) for (let i = 0; i < hw; i++) { const o = (j * hw + i) * 4; hd[o] = clamp((ground((i / hw - .5) * MW, (j / hh - .5) * MD) + 2.4) / 3 * 255, 0, 255); hd[o + 3] = 255; }
   const ht = new THREE.DataTexture(hd, hw, hh, THREE.RGBAFormat); ht.minFilter = ht.magFilter = THREE.LinearFilter; ht.needsUpdate = true;
   const wm = new THREE.ShaderMaterial({
-    fog: true, transparent: true, uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { uT: TIME, hm: { value: ht }, tint: { value: new THREE.Color('#fff') } }),
-    vertexShader: `varying vec2 w;
+    fog: true, transparent: true, uniforms: Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), { uT: TIME, hm: { value: ht }, cauT: Eau.T, cauJ: Eau.J, tint: { value: new THREE.Color('#fff') } }),
+    vertexShader: `varying vec2 w;varying float wy;
       #include <fog_pars_vertex>
-      void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xz;vec4 mvPosition=viewMatrix*p;gl_Position=projectionMatrix*mvPosition;
+      void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xz;wy=p.y;vec4 mvPosition=viewMatrix*p;gl_Position=projectionMatrix*mvPosition;
       #include <fog_vertex>
       }`,
-    fragmentShader: `varying vec2 w;uniform float uT;uniform sampler2D hm;uniform vec3 tint;
+    fragmentShader: `${EAU_GLSL}varying vec2 w;varying float wy;uniform float uT;uniform sampler2D hm;uniform vec3 tint;
       #include <fog_pars_fragment>
       void main(){vec2 u=w/vec2(${MW}.,${MD}.)+.5;float h=(u.x<0.||u.y<0.||u.x>1.||u.y>1.)?0.:texture2D(hm,u).r*3./1.-2.4;
-      vec2 q=w*.75;q+=vec2(sin(q.y*1.3+uT*.7),cos(q.x*1.1-uT*.6))*.55;float c=sin(q.x*1.7)*sin(q.y*1.9);
-      vec3 k=mix(vec3(.20,.60,.90),vec3(.38,.84,.93),smoothstep(-2.2,-.7,h));k+=.10*smoothstep(.70,.74,abs(c))*step(abs(c),.93);
+      vec3 k=mix(vec3(.20,.60,.90),vec3(.38,.84,.93),smoothstep(-2.2,-.7,h));float pr=max(wy-h,0.);k+=vec3(.34,.36,.30)*caustique(fondEau(vec3(w.x,wy,w.y),min(pr,1.4)),5.4)*smoothstep(.1,.5,pr)*(1.-.55*smoothstep(1.,1.9,pr));
       float e=h+.03*sin(w.x*2.+uT*1.5)+.03*sin(w.y*2.3-uT*1.2);float f=smoothstep(-.74,-.72,e);float l=smoothstep(-1.05+.1*sin(uT),-1.03+.1*sin(uT),e)*(1.-smoothstep(-.96+.1*sin(uT),-.94+.1*sin(uT),e));
       k=mix(k,vec3(1.),max(f,l*.55));gl_FragColor=vec4(k*tint,.93);
       #include <fog_fragment>
       }` });
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(500, 400), wm); sea.rotation.x = -Math.PI / 2; sea.position.y = WATER; g.add(sea);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(500, 400), wm); sea.rotation.x = -Math.PI / 2; sea.position.y = WATER; sea.onBeforeRender = Eau.voit; g.add(sea);
   // Château, village, tour
   const put = (L, x, z, ry = 0, y) => { const m = mesh(L); m.position.set(x, y === undefined ? ground(x, z) - .05 : y, z); m.rotation.y = ry; g.add(m); return m; };
   put(castleParts(), -34, -16); rect(-41.2, -21, -26.8, -13.4);

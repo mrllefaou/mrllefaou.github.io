@@ -514,7 +514,7 @@ function makeChar(o) {
     const lie = c.pose === 'ko' ? 1 : 0; c.lie = damp(c.lie || 0, lie, 9, dt); body.rotation.x -= c.lie * 1.45; body.position.y += c.lie * .28;
     if (weapon) { if (c.weaponUp) weapon.quaternion.copy(armR.quaternion).invert().multiply(DEBOUT); else weapon.rotation.set(0, 0, 0); weapon.position.set(0, -.32, 0); if (c.weaponUp) weapon.position.add(new V3(0, 0, .42).applyQuaternion(weapon.quaternion)); } // lance tenue droite, à côté de la tête
   };
-  if (o.demon) demonise(c, M, haut, w); c.update(0); return c;
+  if (o.demon) demonise(c, M, haut, w); if (o.extra) o.extra(c, head, M); c.update(0); return c;
 }
 
 /* ---------- Monstres ----------

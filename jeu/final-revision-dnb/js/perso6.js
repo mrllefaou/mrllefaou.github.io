@@ -95,7 +95,7 @@ Object.assign(GEAR, {
   /* gagnés contre les boss */
   ancre: { n: 'Petite ancre', slot: 'accessoire', who: TOUS, b: { def: 9 }, principal: 'def', monde: 6, trophee: 1, d: 'Celle du Groin marin. On ne recule plus.' },
   ventouse: { n: 'Ventouse du Poulpe', slot: 'accessoire', who: TOUS, b: { atk: 9, def: 6 }, principal: 'atk', monde: 6, trophee: 1, d: 'L’épée ne glisse plus. La fourchette non plus.' },
-  bouchonxiii: { n: 'Bouchon gravé', slot: 'accessoire', who: TOUS, b: { atk: 8, mag: 8, def: 8 }, principal: 'def', monde: 6, trophee: 1, d: 'Il fermait la bouteille d’encre du Commandant. Une date y est gravée : XIII.' }
+  bouchonxiii: { n: 'Bouchon gravé', slot: 'accessoire', who: TOUS, b: { atk: 8, mag: 8, def: 8 }, principal: 'def', monde: 6, trophee: 1, d: 'Il fermait la bouteille d’encre du Commandant. Un nombre y est gravé : XIII.' }
 });
 Object.assign(TROPHEES, { ancre: () => G.m6 >= 4, ventouse: () => G.m6 >= 9, bouchonxiii: () => G.m6 >= 10 }); MATERIAUX.carapace = 'Plaque de carapace';
 Object.assign(FOES, {

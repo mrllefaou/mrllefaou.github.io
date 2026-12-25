@@ -21,17 +21,17 @@ const Suite = {
   /* Le monde où en est l'histoire : le premier qui n'est pas terminé, une fois le Bazar libéré */
   courant(s = G) { return (s.m5 || 0) < 11 ? null : this.L.find(M => (s['m' + M.n] || 0) < M.fin) || null; },
   ouvert(M, s = G) { return M.n === 6 ? (s.m5 || 0) >= 11 : (s['m' + (M.n - 1)] || 0) >= this.n(M.n - 1).fin; },
-  zero() { const r = {}; for (let n = 6; n < 13; n++) r['m' + n] = 0; return r; },
-  garde(s = G) { const r = {}; for (let n = 6; n < 13; n++) r['m' + n] = s['m' + n] || 0; return r; },
+  zero() { const r = {}; for (let n = 6; n < 14; n++) r['m' + n] = 0; return r; },
+  garde(s = G) { const r = {}; for (let n = 6; n < 14; n++) r['m' + n] = s['m' + n] || 0; return r; },
   mission(s = G) { const M = this.courant(s) || this.L[this.L.length - 1]; return M.quest[Math.min(s['m' + M.n] || 0, M.quest.length - 1)]; },
   /* La flèche : vers le train si l'on n'est pas dans le bon monde, vers le roi quand il faut rapporter le cristal */
   cible() {
-    const M = this.courant(), z = G.zone, k = mondeIci(); if (!M) return null; const m = this.pas(M), roi = m === M.fin - 1; if (k === M.n) return M.cible(m, z);
+    const M = this.courant(), z = G.zone, k = mondeIci(); if (!M) return null; const m = this.pas(M), roi = m === M.fin - 1; if (k === M.n) return M.cible(m, z); if (M.acces && k === 1) return M.acces(z);
     if (k === 1) return z === 'ext' ? roi ? [-34, -12.2, 3.4] : [GARE.wagon + .4, GARE.z + 1.6, 3] : z === 'trone' ? roi ? [TX, -5.2, 3.6] : [TX, 9, 2] : null;
     return dehors(z) ? QUAIS()[k] || null : null;
   },
   ouvre(M) {
-    if (this.cartes[M.n]) return; const c = this.cartes[M.n] = M.construit(); scene.add(c.group); const S = M.salles ? M.salles() : {}; Object.assign(salles, S); for (const k in S) { S[k].group.visible = false; scene.add(S[k].group); } ouvreGare(M.n); c.applique(); if (M.appliqueSalles) M.appliqueSalles();
+    if (this.cartes[M.n]) return; const c = this.cartes[M.n] = M.construit(); scene.add(c.group); const S = M.salles ? M.salles() : {}; Object.assign(salles, S); for (const k in S) { S[k].group.visible = false; scene.add(S[k].group); } if (M.gare) ouvreGare(M.n); c.applique(); if (M.appliqueSalles) M.appliqueSalles();
   },
   applique() { for (const M of this.L) { const c = this.cartes[M.n], t = throne.cristaux[M.n - 1]; if (t) t.visible = this.pas(M) >= M.fin; if (c) { c.applique(); if (M.appliqueSalles) M.appliqueSalles(); } if (M.prof) this.placeProf(M); if (M.etat) M.etat(); } },
   montre(z) { for (const M of this.L) { const c = this.cartes[M.n]; if (c) c.group.visible = z === M.id; } },
@@ -49,7 +49,7 @@ const Suite = {
   niveau(b) { for (const M of this.L) if (b in M.biomes) return M.biomes[b]; },
   mecaDe(b) { for (const M of this.L) if (b in M.biomes) return M.meca; },
   haut(x, z) { const M = this.n(Math.round(z / 1000) + 1); return M ? M.terre.haut(x, z - M.dz) : 0; },
-  hautSalle(x, z) { const M = this.n(6 + Math.floor((x - 2960) / 400)); return M && M.donjon && M.donjon.haut ? M.donjon.haut(x, z) : 0; },
+  hautSalle(x, z) { const M = this.n(6 + Math.floor((x - 2960) / 400)); return M && M.donjon && M.donjon.haut && M.n < 13 ? M.donjon.haut(x, z) : 0; },
   /* Une petite carte qui suit le héros */
   mini(M) {
     const T = this.cartes[M.n], c = mini, W = c.canvas.width, H = c.canvas.height, p = player.root.position, k = M.echelle || 1.55, w = W / k, h = H / k, ox = clamp(p.x + M.W / 2 - w / 2, 0, M.W - w), oz = clamp(p.z - M.dz + M.D / 2 - h / 2, 0, M.D - h), X = x => (x + M.W / 2 - ox) * k, Z = z => (z - M.dz + M.D / 2 - oz) * k, s = T.map.width / M.W;
@@ -59,7 +59,7 @@ const Suite = {
   /* Branche un monde partout : cartes, salles, gare, cours, techniques, sauvegarde */
   ajoute(M) {
     const n = M.n, dz = M.dz = (n - 1) * 1000; M.fin = M.quest.length - 1; this.L.push(M); COL[M.id] = COL[M.id] || { c: [], b: [] }; for (const k in M.pieces || {}) { COL[k] = COL[k] || { c: [], b: [] }; SALLES[k] = Object.assign({ monde: n, dehors: M.id, zoom: .88, fond: '#1c2440' }, M.pieces[k]); }
-    ajouteGare(n, Object.assign({ lieu: M.id, x: 1120 + (n - 5) * 30, o: () => [M.gare[0], M.gare[1] + dz] }, M.salleGare)); ARRETS[M.id] = M.arret; NOTIONS.push({ M: M.maths, etape: () => G['m' + n], f: M.notions }); reglesNiveau(M.maths); Object.assign(MONDES[n - 1], { ouvert: 1, m: M.maths }); if (M.chez) Chez.ajoute(M.chez, M.id, dz, n);
+    if (M.gare) { ajouteGare(n, Object.assign({ lieu: M.id, x: 1120 + (n - 5) * 30, o: () => [M.gare[0], M.gare[1] + dz] }, M.salleGare)); ARRETS[M.id] = M.arret; } NOTIONS.push({ M: M.maths, etape: () => G['m' + n], f: M.notions }); reglesNiveau(M.maths); if (MONDES[n - 1]) Object.assign(MONDES[n - 1], { ouvert: 1, m: M.maths }); if (M.chez) Chez.ajoute(M.chez, M.id, dz, n);
     MONDES_BILAN.push({ n, t: M.nom, m: () => M.maths, vu: () => G['m' + n] >= 1, fini: () => G['m' + n] >= M.fin, dans: z => z === M.id || !!M.donjon && M.donjon.dans(z) }); if (M.photos) Object.assign(TITRES_PHOTOS, M.photos);
     const c = M.code, a = CODES[CODES.length - 1], r = Object.assign({}, a, { v: CODES.length + 1 }); for (const k in c) r[k] = plus(a[k], c[k]); M.v = r.v; CODES.push(r);
   },
@@ -73,11 +73,11 @@ const Suite = {
 const MECAS = {};
 const mecaB = () => MECAS[Battle.meca];
 /* Où l'on monte dans le train, monde par monde */
-const QUAIS = () => Object.assign({ 2: [...L2(-70.6, 13.6), 3], 3: [...L3(LL.wagon[0], 7.4), 3], 4: [...L4(...LO.quai), 3], 5: [...L5(LB.wagon[0], LB.wagon[1] + 1.9), 3] }, ...Suite.L.map(M => ({ [M.n]: [M.wagon[0], M.wagon[1] + M.dz, 3] })));
+const QUAIS = () => Object.assign({ 2: [...L2(-70.6, 13.6), 3], 3: [...L3(LL.wagon[0], 7.4), 3], 4: [...L4(...LO.quai), 3], 5: [...L5(LB.wagon[0], LB.wagon[1] + 1.9), 3] }, ...Suite.L.filter(M => M.wagon).map(M => ({ [M.n]: [M.wagon[0], M.wagon[1] + M.dz, 3] })));
 /* Les arrêts de La Tangente déjà ouverts */
 function destinations() {
   const L = [['ext', 'Croustillac-ville', async () => { await voyage('ext'); save(); }], ['monts', 'Les Monts Triangles', partir]]; if (G.m2 >= 11) L.push(['lettres', 'L’Imprimerie des Lettres', partirLettres]); if (G.m3 >= 11) L.push(['angles', 'L’Observatoire des Angles', partirAngles]); if (G.m4 >= 11) L.push(['bazar', 'Le Bazar de Statistia', partirBazar]);
-  for (const M of Suite.L) if (Suite.ouvert(M)) L.push([M.id, M.nom, () => partirSuite(M)]); return L;
+  for (const M of Suite.L) if (M.gare && Suite.ouvert(M)) L.push([M.id, M.nom, () => partirSuite(M)]); return L;
 }
 async function prendTrain() {
   const ici = dehorsDe(G.zone), L = destinations().filter(d => d[0] !== ici).reverse(), ville = L.findIndex(d => d[0] === 'ext'); if (ville >= 0) L.unshift(L.splice(ville, 1)[0]); const c = await ask('Où va La Tangente ?', [...L.map(d => d[1]), 'Voir la carte des mondes', 'Rester ici']); if (c >= 0 && c < L.length) return L[c][2](); if (c === L.length) { sifflet(); await wait(.6); await carteMondes(); }
