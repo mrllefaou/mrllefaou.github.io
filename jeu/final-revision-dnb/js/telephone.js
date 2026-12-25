@@ -94,7 +94,7 @@ const PAGES = {
   async cours(page, retour, w) {
     let sel = 0; for (; ;) {
       const P = Object.keys(MAITRES).filter(rangDe), fiche = p => { const r = rangDe(p), t = SKILLS[MAITRES[p].tech].n; return `<div class="prof"><img src="${PORTRAIT[p]}" alt=""><div><h3>${CAST[p].name}</h3><p>${t} : <b>${['', 'Découverte', 'Maîtrise', 'Excellence'][r]}</b></p><p class="s">${r === 1 ? `Encore ${resteMaitrise(p)} bonnes réponses pour la Maîtrise` : r === 2 ? `Prochaine étape : ${MAITRES[p].defi}, dans la Salle des profs` : 'Répond à ton appel, une fois par combat'}</p></div></div>`; };
-      page('Cours', P.map(fiche).join('')); const M = MONDES_BILAN.filter(o => o.vu()).reverse().map(o => [o.m(), MONDES[o.n - 1].th]), L = M.flatMap(([m, t]) => m.lecons.map((l, i) => ({ m, i, o: { rayon: i ? '' : t, html: `<span>${l[0]}</span>` } })));
+      page('Cours', P.map(fiche).join('')); const M = MONDES_BILAN.filter(o => o.vu()).reverse().map(o => [o.m(), (MONDES[o.n - 1] || { th: 'Les pages ajoutées' }).th]), L = M.flatMap(([m, t]) => m.lecons.map((l, i) => ({ m, i, o: { rayon: i ? '' : t, html: `<span>${l[0]}</span>` } })));
       const i = await choose(el('div', 'list', '', w), [...L.map(l => l.o), { html: '<span>Mes progrès en maths</span>' }, { html: 'Retour' }], { start: sel }); if (i < 0 || i > L.length) return; sel = i; if (i === L.length) { page('Mes progrès', carnet() || '<p class="desc">Brise ta première barrière pour remplir cette page.</p>'); await retour(); } else await lecon(L[i].i, L[i].m);
     }
   },

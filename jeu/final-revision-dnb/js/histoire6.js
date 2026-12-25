@@ -119,7 +119,7 @@ async function roiMonde6(roi, A) {
 /* L'écran de fin d'un monde */
 async function finMonde(M, titre, texte, nomCoffres, coffre) {
   await renaissance(M.n);
-  Son.musique('titre'); const w = $('fin'), lv = Math.max(...G.team.map(h => h.lvl)), C = CHESTS.filter(coffre), S = Suite.n(M.n + 1), N = MONDES[M.n]; w.innerHTML = `<div><h2>${titre}</h2><p>${texte}</p><ul><li><b>${lv}</b>niveau atteint</li><li><b>${G.wins}</b>combats gagnés</li><li><b>${C.filter(c => G.chests.includes(c[0])).length}/${C.length}</b>${nomCoffres}</li></ul><p class="port">${G.team.map(h => `<img src="${PORTRAIT[h.id]}" alt="${heroName(h.id)}">`).join('')}</p>${carnet([M.maths])}<p>${S ? `Prochain arrêt : ${S.nom}. Le train t’attend à la gare.` : N ? `La suite, ${N.n}, arrive bientôt.` : ''}</p></div>`; w.classList.add('on'); w.scrollTop = 0;
+  Son.musique('titre'); const w = $('fin'), lv = Math.max(...G.team.map(h => h.lvl)), C = CHESTS.filter(coffre), S = [Suite.n(M.n + 1)].find(q => q && q.gare), N = MONDES[M.n]; w.innerHTML = `<div><h2>${titre}</h2><p>${texte}</p><ul><li><b>${lv}</b>niveau atteint</li><li><b>${G.wins}</b>combats gagnés</li><li><b>${C.filter(c => G.chests.includes(c[0])).length}/${C.length}</b>${nomCoffres}</li></ul><p class="port">${G.team.map(h => `<img src="${PORTRAIT[h.id]}" alt="${heroName(h.id)}">`).join('')}</p>${carnet([M.maths])}<p>${S ? `Prochain arrêt : ${S.nom}. Le train t’attend à la gare.` : N ? `La suite, ${N.n}, arrive bientôt.` : ''}</p></div>`; w.classList.add('on'); w.scrollTop = 0;
   const i = await choose(el('div', 'list', '', w.firstChild), [{ html: 'Continuer à explorer' }, { html: 'Voir la carte des mondes' }], { cancel: false }); if (i === 1) await carteMondes(); w.classList.remove('on'); Son.musique('palais');
 }
 
