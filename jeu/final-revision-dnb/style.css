@@ -179,7 +179,7 @@ h1 small{font-size:.42em;-webkit-text-stroke-width:.2em}.enonce small{font-size:
 .fiche{background:rgba(10,18,80,.35);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35}.fiche p{color:#d3e4ff}.fiche h3{font-size:20px;font-weight:600;color:var(--gold)}.fiche h4{margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}.fiche h4 img{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
 .fiche article{border-top:2px solid rgba(255,255,255,.2);margin-top:8px;padding-top:8px}.fiche .bonus{color:#fff;font-weight:600}.fiche .manque{margin-top:8px;color:#ffb8ac;font-weight:600}
 .compare{display:grid;gap:3px;margin-top:6px}.compare li{display:grid;grid-template-columns:minmax(0,1fr) 32px 48px 62px;align-items:baseline;gap:4px;white-space:nowrap}.compare b{text-align:right;font-weight:600}.compare em{font-style:normal}.compare .egal{color:#aebfee}
-:is(.compare,.rayons) i{font-style:normal;font-weight:600}.compare i{text-align:right}.plus{color:#9bf58a}.moins{color:#ffab9e}
+:is(.compare,.rayons) i{font-style:normal;font-weight:600}.compare i{text-align:right}.porteur small{display:block}.opt>.ecarts{flex:0 1 auto;max-width:58%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 10px}.ecarts i{font-style:normal;white-space:nowrap}.plus{color:#9bf58a}.moins{color:#ffab9e}
 .rayons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:8px}.rayons>*{height:min(430px,calc(100vh - 190px));overflow:auto}.rayon{font-size:15px;font-weight:600;color:var(--gold);padding:8px 8px 2px}.rayons .opt em{min-width:46px;text-align:right}
 .cards .opt{background:rgba(10,18,80,.35);border-radius:12px;padding:10px 12px 10px 38px;gap:14px}.cards .opt.sel{background:rgba(255,255,255,.2)}.cards .opt>div{flex:1;font-size:15px}.cards .s b{color:#fff;font-weight:600}
 /* Écran d'équipement : seule la liste défile, le héros et ses statistiques restent visibles */
@@ -191,6 +191,7 @@ h1 small{font-size:.42em;-webkit-text-stroke-width:.2em}.enonce small{font-size:
 #enigme{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100vw - 720px));padding:9px 18px 11px;text-align:center;font-size:18px;line-height:1.35;pointer-events:none;z-index:2}#enigme[hidden]{display:none}#enigme small{display:block;font-size:14px;color:#d3e4ff}#enigme em{display:block;font-style:normal;font-size:15px;color:#ffe9a0}
 @media(max-width:1100px){#enigme{top:120px;max-width:calc(100vw - 24px)}}@media(max-width:700px){#enigme{top:132px;font-size:16px;padding:7px 12px 9px}}
 #enigme.bas{top:auto;bottom:16px;left:auto;right:16px;transform:none;max-width:min(400px,calc(100vw - 32px))}@media(max-width:900px){#enigme.bas{bottom:84px}}
+#enigme .onglet{display:block;margin:7px auto 0;min-height:36px;padding:4px 16px;border-radius:10px;border:2px solid #fff;background:#3a4f9a;color:#fff;font:600 16px/1 Fredoka,sans-serif;cursor:pointer;pointer-events:auto;touch-action:manipulation}@media(pointer:coarse){#enigme .onglet{min-height:44px}}
 #enigme :is(.im,.an){background:#fff;padding:0 6px;border-radius:6px;text-shadow:none}
 /* Ce qu'il faut retenir d'une mission, dans les dialogues et l'application Quêtes */
 .mission{font-weight:600;color:#fff;background:#d8304a;padding:0 6px;border-radius:6px;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -319,3 +320,5 @@ body:has(#dlg.on) #enigme.bas{opacity:0}
 .tab13{border-collapse:collapse;margin:6px auto}.tab13 td,.tab13 th{border:1.5px solid #8a9ad0;padding:4px 12px;background:#fff}.tab13 th{background:#e4ecff}
 .cor13{text-align:left}.cor13 h3{display:flex;justify-content:space-between;gap:10px;color:#1f3a8a;margin:10px 0 6px}.cor13 h3 span{white-space:nowrap}.cor13>div{border-left:5px solid #2f9a5a;padding:2px 0 2px 12px;margin:0 0 9px}.cor13>div.no{border-color:#d8304a}.cor13>div.mi{border-color:#d88a1f}.cor13 p{margin:2px 0}.cor13 .s{color:#1f3a8a}
 .note13{font-size:64px;font-weight:700;text-align:center;margin:4px 0;color:#1f3ad0}.note13 small{font-size:26px}.milieu{text-align:center}
+.viseur9 .acts,.robot9q .acts,.damier10 .acts{flex-wrap:wrap}@media(max-width:480px){.viseur9 .acts,.robot9q .acts,.damier10 .acts{gap:7px}.viseur9 .acts button,.robot9q .acts button,.damier10 .acts button{padding:0 12px;font-size:16px}}
+@media(max-width:480px){.robot9q:not(.blocs13) .acts{gap:4px}.robot9q:not(.blocs13) .acts button{padding:0 5px;font-size:14px}}

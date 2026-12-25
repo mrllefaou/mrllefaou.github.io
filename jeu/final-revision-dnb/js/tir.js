@@ -25,7 +25,7 @@ const Viseur = {
       return `<g>${Q.join('')}</g></svg>`;
     })());
   },
-  /* o : { titre, texte, a, b, fa, fb, pas, amin, amax, bmin, bmax, cadre, P, murs, tours, tout, bouton, retour, refus(a, b), legende }. Renvoie [a, b], ou null si on renonce. */
+  /* o : { titre, texte, a, b, fa, fb, pas, amin, amax, bmin, bmax, cadre, P, murs, tours, tout, bouton, retour, refus(a, b), legende, fam (pour la leçon) }. Renvoie [a, b], ou null si on renonce. */
   ouvre(o) {
     return new Promise(res => {
       let a = o.a || 0, b = o.b || 0, fini = 0, rang = o.fa ? 1 : 0; const pas = o.pas || 1, w = el('div', 'win viseur9', '', document.body), tout = o.tout !== undefined ? o.tout : facile();
@@ -35,7 +35,7 @@ const Viseur = {
       const peint = () => { plan.innerHTML = this.dessin(o, a, b, tout); eq.textContent = 'y = ' + expr9(a, b); L[0][1].textContent = signe9(a); L[1][1].textContent = signe9(b); L.forEach(([d], i) => d.classList.toggle('sel', i === rang)); };
       const change = (i, s) => { if (fini || (i ? o.fb : o.fa)) return Son.joue('non'); rang = i; if (i) b = clamp(b + s, o.bmin ?? 0, o.bmax ?? 9); else a = clamp(r3(a + s * pas), o.amin ?? -3, o.amax ?? 3); mot.textContent = ''; Son.joue('curseur'); peint(); };
       const tire = async () => { if (fini) return; const r = o.refus && o.refus(a, b); if (r) { Son.joue('non'); mot.innerHTML = r; if (o.montreRefus) { plan.innerHTML = this.dessin(o, a, b, true, 'non'); } return; } fini = 1; Son.joue('ok'); plan.innerHTML = this.dessin(o, a, b, true); w.classList.add('tire'); await wait(o.pause || .9); fin([a, b]); };
-      const A = w.querySelector('.acts'); bouton(o.bouton || 'Tirer', tire, 'val', A); if (o.retour) bouton(o.retour, () => !fini && fin(null), '', A); if (o.aide) bouton('Aide', () => { mot.innerHTML = o.aide; Son.joue('ok'); }, '', A);
+      const A = w.querySelector('.acts'); bouton(o.bouton || 'Tirer', tire, 'val', A); if (o.retour) bouton(o.retour, () => !fini && fin(null), '', A); if (o.aide) bouton('Aide', () => { mot.innerHTML = o.aide; Son.joue('ok'); }, '', A); bouton('Leçon', () => !fini && Aide.cours(o.fam || 'tirDroite'), '', A);
       const H = { key(k) { if (k === 'left' || k === 'right') change(rang, k === 'left' ? -1 : 1); else if (k === 'up' || k === 'down') { if (!o.fa && !o.fb) { rang = 1 - rang; Son.joue('curseur'); peint(); } } else if (k === 'ok') tire(); else if ((k === 'back' || k === 'menu') && o.retour && !fini) fin(null); }, raw(e) { const k = e.key; if (k === '+' || k === '-') { change(rang, k === '+' ? 1 : -1); return true; } return false; } };
       UI.push(H); peint();
     });
