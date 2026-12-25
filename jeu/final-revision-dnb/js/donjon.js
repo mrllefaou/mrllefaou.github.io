@@ -29,7 +29,7 @@ const Donjon = { // énigmes en cours et morceaux de décor qui bougent
     return '';
   },
   maj(dt, p, zone) {
-    const t = G.busy || G.mode !== 'map' ? '' : this.consigne(zone); if (t !== this.texte) { this.texte = t; let b = $('enigme'); if (!b) { b = el('div', 'win', '', document.body); b.id = 'enigme'; b.setAttribute('aria-live', 'polite'); } b.innerHTML = t; b.hidden = !t; b.classList.toggle('bas', dansImpr(zone) || dansTour(zone) || dansChambre(zone) || !!Suite.de(zone)); }
+    const t = G.busy || G.mode !== 'map' ? '' : this.consigne(zone); if (t !== this.texte) { this.texte = t; let b = $('enigme'); if (!b) { b = el('div', 'win', '', document.body); b.id = 'enigme'; b.setAttribute('aria-live', 'polite'); } b.innerHTML = t; b.hidden = !t; if (t) Aide.onglet(b, zone); b.classList.toggle('bas', dansImpr(zone) || dansTour(zone) || dansChambre(zone) || !!Suite.de(zone)); }
     if (G.busy || !zone.startsWith('studio')) return; const n = +zone.slice(6), dx = Math.abs(p.x - xEt(n));
     if (n < 3 && p.z < -3.9 && !fait('garde' + n)) event(() => gardien(n)); else if (n < 4 && p.z < -6.2 && dx < 1.3) event(() => monte(n + 1, true)); else if (n === 4 && G.q === 4 && p.z < -1.4) event(bossEvent);
   }

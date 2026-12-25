@@ -65,11 +65,11 @@ function trieAnciens() {
 
 /* ----- Équiper tout de suite ce qu'on vient de trouver ----- */
 async function proposeEquiper(id) {
-  const o = GEAR[id], c = o.principal, court = { atk: 'Att', mag: 'Mag', def: 'Déf', spd: 'Vit' }[c];
+  const o = GEAR[id], court = { atk: 'Att', mag: 'Mag', def: 'Déf', spd: 'Vit' };
   for (; ;) {
     const n = libres(id), H = G.team.filter(h => peutPorter(h, id) && h.eq[o.slot] !== id); if (n < 1 || !H.length) return;
-    const gain = h => ecart(stat(h, c, Object.assign({}, h.eq, { [o.slot]: id })) - stat(h, c), ' ' + court), tous = n >= H.length && H.length > 1;
-    const i = await ask(`Équiper : ${o.n} ?`, [...(tous ? ['Toute l’équipe'] : []), ...H.map(h => `${heroName(h.id)} <small>${h.eq[o.slot] ? 'à la place de : ' + GEAR[h.eq[o.slot]].n : ''}</small> ${gain(h)}`), 'Garder en réserve']), k = i - (tous ? 1 : 0);
+    const gain = h => { const eq = Object.assign({}, h.eq, { [o.slot]: id }); return STATS.map(([c]) => [stat(h, c, eq) - stat(h, c), c]).filter(([d]) => d).map(([d, c]) => ecart(d, ' ' + court[c])).join(' ') || ecart(0); }, tous = n >= H.length && H.length > 1;
+    const i = await ask(`Équiper : ${o.n} ?`, [...(tous ? ['Toute l’équipe'] : []), ...H.map(h => `<span class="porteur">${heroName(h.id)}${h.eq[o.slot] ? `<small>à la place de : ${GEAR[h.eq[o.slot]].n}</small>` : ''}</span><span class="ecarts">${gain(h)}</span>`), 'Garder en réserve']), k = i - (tous ? 1 : 0);
     if (tous && i === 0) { H.forEach(h => equipe(h, o.slot, id)); toast(`Toute l’équipe porte : <b>${o.n}</b>`); return; } if (k < 0 || k >= H.length) return; equipe(H[k], o.slot, id); Son.joue('coffre'); toast(`${heroName(H[k].id)} porte : <b>${o.n}</b>`);
   }
 }

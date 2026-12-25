@@ -3,11 +3,11 @@
    NOTIONS : pour chaque famille de questions, l'étape de l'histoire à partir de laquelle elle peut tomber en combat,
    puis la page de cours (MONDEn.lecons) à montrer si le joueur ne l'a encore jamais vue. */
 const NOTIONS = [
-  { M: MONDE1, etape: () => G.q, f: { imgCalc: [0, 0], graImg: [0, 2], tabImg: [0, 3], vocab: [3, 0], antCalc: [3, 1], graAnt: [3, 2], tabAnt: [3, 3] } },
-  { M: MONDE2, etape: () => G.m2, f: { carre: [1, 0], vocabPyth: [3, 1], hyp: [3, 1], cote: [3, 1], vocabThales: [5, 3], thales: [5, 3], ombre: [5, 3], semblables: [5, 6], recPyth: [7, 2], recThales: [8, 4] } },
+  { M: MONDE1, etape: () => G.q, f: { imgCalc: [0, 0], graImg: [0, 2], tabImg: [0, 3], vocab: [3, 0], antCalc: [3, 1], graAnt: [3, 2], tabAnt: [3, 3], prop: [1, 4] } },
+  { M: MONDE2, etape: () => G.m2, f: { carre: [1, 0], vocabPyth: [3, 1], hyp: [3, 1], cote: [3, 1], vocabThales: [5, 3], thales: [5, 3], ombre: [5, 3], semblables: [5, 6], recPyth: [7, 2], recThales: [8, 4], vitesse: [4, 7] } },
   { M: MONDE3, etape: () => G.m3, f: { signes: [3, 0], valeur: [3, 0], vocabLit: [1, 0], reduire: [3, 1], dev: [5, 2], moins: [5, 7], prog: [5, 6], dev2: [7, 3], fact: [8, 4], ident: [8, 5] } },
-  { M: MONDE4, etape: () => G.m4, f: { vocabTrig: [1, 0], ecrTrig: [2, 1], choixTrig: [5, 2], longTrig: [5, 2], hauteur: [5, 2], angTrig: [7, 3] } },
-  { M: MONDE5, etape: () => G.m5, f: { effectif: [1, 0], frequence: [1, 0], pourcent: [3, 1], moyenne: [5, 2], etendue: [7, 3], mediane: [7, 3], vocabStat: [7, 3], evolution: [8, 4], coef: [8, 4], taux: [8, 5], depart: [8, 5] } }
+  { M: MONDE4, etape: () => G.m4, f: { vocabTrig: [1, 0], ecrTrig: [2, 1], choixTrig: [5, 2], longTrig: [5, 2], hauteur: [5, 2], angTrig: [7, 3], echelle: [6, 6] } },
+  { M: MONDE5, etape: () => G.m5, f: { effectif: [1, 0], frequence: [1, 0], pourcent: [3, 1], moyenne: [5, 2], etendue: [7, 3], mediane: [7, 3], vocabStat: [7, 3], evolution: [8, 4], coef: [8, 4], taux: [8, 5], depart: [8, 5], journal: [6, 6] } }
 ];
 const notionDe = fam => NOTIONS.find(o => fam in o.f), estVue = fam => { const o = notionDe(fam); return !o || (o.etape() || 0) >= o.f[fam][0]; }, clefCours = (M, i) => NOTIONS.findIndex(o => o.M === M) + 1 + '-' + i;
 
